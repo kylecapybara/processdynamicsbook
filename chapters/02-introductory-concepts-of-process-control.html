@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Introductory Concepts Of Process Control – Process dynamics, modeling, and control</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/03-introduction-to-control-system-implementation.html" rel="next">
+<link href="../chapters/01-introduction.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bf8541b1296accc9344c8d492b94c564.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/02-introductory-concepts-of-process-control.html"><span class="chapter-title">Introductory Concepts Of Process Control</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Introductory Concepts Of Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Control System Implementation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-continuous-linear-input-output-transfer-function-models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuous Linear Input/Output Transfer Function Models</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Frequency-Response Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Theoretical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Identification: Empirical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feedback Control Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conventional Feedback Controller Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of More Complex Control Structures</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Nonlinear Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Multivariable Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Multivariable Controllers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Sampled-Data Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selected Topics In Advanced Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review Of Matrix Algebra</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Computer-Aided Control System Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Author Index</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Subject Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-1-1" id="toc-sec-1-1" class="nav-link active" data-scroll-target="#sec-1-1">1.1 THE CHEMICAL PROCESS</a></li>
+  <li><a href="#sec-1-2" id="toc-sec-1-2" class="nav-link" data-scroll-target="#sec-1-2">1.2 AN INDUSTRIAL PERSPECTIVE OF A TYPICAL PROCESS CONTROL PROBLEM</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-2-1" id="toc-sec-1-2-1" class="nav-link" data-scroll-target="#sec-1-2-1">1.2.1 The Problem</a></li>
+  <li><a href="#sec-1-2-2" id="toc-sec-1-2-2" class="nav-link" data-scroll-target="#sec-1-2-2">1.2.2 Evolving Effective Solutions</a></li>
+  </ul></li>
+  <li><a href="#sec-phase-1" id="toc-sec-phase-1" class="nav-link" data-scroll-target="#sec-phase-1">Phase 1</a></li>
+  <li><a href="#sec-phase-2" id="toc-sec-phase-2" class="nav-link" data-scroll-target="#sec-phase-2">Phase 2</a></li>
+  <li><a href="#sec-phase-3" id="toc-sec-phase-3" class="nav-link" data-scroll-target="#sec-phase-3">Phase 3</a></li>
+  <li><a href="#sec-phase-4" id="toc-sec-phase-4" class="nav-link" data-scroll-target="#sec-phase-4">Phase 4</a></li>
+  <li><a href="#sec-1-3" id="toc-sec-1-3" class="nav-link" data-scroll-target="#sec-1-3">1.3 VARIABLES OF A PROCESS</a>
+  <ul class="collapse">
+  <li><a href="#sec-example-1-2-the-variables-of-an-industrial-furnace" id="toc-sec-example-1-2-the-variables-of-an-industrial-furnace" class="nav-link" data-scroll-target="#sec-example-1-2-the-variables-of-an-industrial-furnace">Example 1.2 THE VARIABLES OF AN INDUSTRIAL FURNACE</a></li>
+  </ul></li>
+  <li><a href="#sec-1-4" id="toc-sec-1-4" class="nav-link" data-scroll-target="#sec-1-4">1.4 THE CONCEPT OF A PROCESS CONTROL SYSTEM</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-4-1" id="toc-sec-1-4-1" class="nav-link" data-scroll-target="#sec-1-4-1">1.4.1 Control System Hardware Elements</a></li>
+  </ul></li>
+  <li><a href="#sec-sensors" id="toc-sec-sensors" class="nav-link" data-scroll-target="#sec-sensors">Sensors</a></li>
+  <li><a href="#sec-controllers" id="toc-sec-controllers" class="nav-link" data-scroll-target="#sec-controllers">Controllers</a></li>
+  <li><a href="#sec-transmitters" id="toc-sec-transmitters" class="nav-link" data-scroll-target="#sec-transmitters">Transmitters</a></li>
+  <li><a href="#sec-final-control-elements" id="toc-sec-final-control-elements" class="nav-link" data-scroll-target="#sec-final-control-elements">Final Control Elements</a></li>
+  <li><a href="#sec-other-hardware-elements" id="toc-sec-other-hardware-elements" class="nav-link" data-scroll-target="#sec-other-hardware-elements">Other Hardware Elements</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-4-2" id="toc-sec-1-4-2" class="nav-link" data-scroll-target="#sec-1-4-2">1.4.2 Control System Configuration</a></li>
+  </ul></li>
+  <li><a href="#sec-feedback-control" id="toc-sec-feedback-control" class="nav-link" data-scroll-target="#sec-feedback-control">Feedback Control</a></li>
+  <li><a href="#sec-feedforward-control" id="toc-sec-feedforward-control" class="nav-link" data-scroll-target="#sec-feedforward-control">Feedforward Control</a></li>
+  <li><a href="#sec-open-loop-control" id="toc-sec-open-loop-control" class="nav-link" data-scroll-target="#sec-open-loop-control">Open-Loop Control</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-4-3" id="toc-sec-1-4-3" class="nav-link" data-scroll-target="#sec-1-4-3">1.4.3 Some Additional Control System Terminology</a></li>
+  </ul></li>
+  <li><a href="#sec-1-5" id="toc-sec-1-5" class="nav-link" data-scroll-target="#sec-1-5">1.5 OVERVIEW OF CONTROL SYSTEM DESIGN</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-5-1" id="toc-sec-1-5-1" class="nav-link" data-scroll-target="#sec-1-5-1">1.5.1 General Principles</a></li>
+  <li><a href="#sec-1-5-2" id="toc-sec-1-5-2" class="nav-link" data-scroll-target="#sec-1-5-2">1.5.2 An Illustrative Example</a></li>
+  </ul></li>
+  <li><a href="#sec-the-process" id="toc-sec-the-process" class="nav-link" data-scroll-target="#sec-the-process">The Process</a></li>
+  <li><a href="#sec-the-problem" id="toc-sec-the-problem" class="nav-link" data-scroll-target="#sec-the-problem">The Problem</a></li>
+  <li><a href="#sec-remarks" id="toc-sec-remarks" class="nav-link" data-scroll-target="#sec-remarks">Remarks</a></li>
+  <li><a href="#sec-configuration-1" id="toc-sec-configuration-1" class="nav-link" data-scroll-target="#sec-configuration-1">Configuration 1</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-process-variables" id="toc-sec-1-process-variables" class="nav-link" data-scroll-target="#sec-1-process-variables">1. Process Variables</a></li>
+  <li><a href="#sec-2-mathematical-model" id="toc-sec-2-mathematical-model" class="nav-link" data-scroll-target="#sec-2-mathematical-model">2. Mathematical Model</a></li>
+  <li><a href="#sec-3-process-behavior" id="toc-sec-3-process-behavior" class="nav-link" data-scroll-target="#sec-3-process-behavior">3. Process Behavior</a></li>
+  </ul></li>
+  <li><a href="#sec-configuration-2" id="toc-sec-configuration-2" class="nav-link" data-scroll-target="#sec-configuration-2">Configuration 2</a></li>
+  <li><a href="#sec-configuration-3" id="toc-sec-configuration-3" class="nav-link" data-scroll-target="#sec-configuration-3">Configuration 3</a></li>
+  <li><a href="#sec-some-concluding-remarks" id="toc-sec-some-concluding-remarks" class="nav-link" data-scroll-target="#sec-some-concluding-remarks">Some Concluding Remarks</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-nonlinearities" id="toc-sec-1-nonlinearities" class="nav-link" data-scroll-target="#sec-1-nonlinearities">1. Nonlinearities</a></li>
+  <li><a href="#sec-2-modeling-errors" id="toc-sec-2-modeling-errors" class="nav-link" data-scroll-target="#sec-2-modeling-errors">2. Modeling Errors</a></li>
+  <li><a href="#sec-3-other-implementation-problems" id="toc-sec-3-other-implementation-problems" class="nav-link" data-scroll-target="#sec-3-other-implementation-problems">3. Other Implementation Problems</a></li>
+  <li><a href="#sec-4-complicated-process-structure" id="toc-sec-4-complicated-process-structure" class="nav-link" data-scroll-target="#sec-4-complicated-process-structure">4. Complicated Process Structure</a></li>
+  </ul></li>
+  <li><a href="#sec-1-6" id="toc-sec-1-6" class="nav-link" data-scroll-target="#sec-1-6">1.6 SUMMARY</a></li>
+  <li><a href="#sec-suggested-further-reading" id="toc-sec-suggested-further-reading" class="nav-link" data-scroll-target="#sec-suggested-further-reading">SUGGESTED FURTHER READING</a></li>
+  <li><a href="#sec-review-questions" id="toc-sec-review-questions" class="nav-link" data-scroll-target="#sec-review-questions">REVIEW QUESTIONS</a></li>
+  <li><a href="#sec-problems" id="toc-sec-problems" class="nav-link" data-scroll-target="#sec-problems">PROBLEMS</a></li>
+  <li><a href="#sec-1-4-2" id="toc-sec-1-4-2" class="nav-link" data-scroll-target="#sec-1-4-2">1.4 For the Problem 1.3 situation, consider now that a new feedback control law:</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="chapter-02-introductory-concepts-of-process-control" class="quarto-section-identifier"><span class="chapter-title">Introductory Concepts Of Process Control</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-0031.md -->
+<p>A formal introduction to the role of process control in the chemical process industry is important for providing motivation and laying the foundation for the more detailed study of Process Dynamics, Modeling, and Control contained in the upcoming chapters. Thus this chapter is an introductory overview of process control and how it is practiced in the chemical process industry.</p>
+<section id="sec-1-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-1">1.1 THE CHEMICAL PROCESS</h2>
+<p>In the chemical process industry, the primary objective is to combine chemical processing units, such as chemical reactors, distillation columns, extractors, evaporators, heat exchangers, etc., integrated in a rational fashion into a chemical process in order to transform raw materials and input energy into finished products. This concept is illustrated in Figure 1.1 and leads to the definition:</p>
+<p>Any single processing unit, or combinations of processing units, used for the conversion of raw materials (through any combination of chemical, physical, mechanical, or thermal changes) into finished products, is a chemical process.</p>
+<p>A concrete example of these somewhat abstract ideas is the crude fractionation section of a typical oil refinery illustrated in Figure 1.2. Here, the raw material (in this case, crude oil) is pumped from the “tank farms,” through the gas-fired preheater furnace, into the fractionator, where separation into such useful products as napthas, light gas oil, heavy gas oil, and high boiling residue takes place.</p>
+<!-- OCR source: page-0032.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-1"></a> <a href="../images/page-0032-bbox_319_64_769_211.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-0032-bbox_319_64_769_211.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.1.</strong> The chemical process.</p>
+</div>
+<p>Let us now compare this actual process with the abstract representation in Figure 1.1:</p>
+<ul>
+<li><p>The processing units are the storage tanks, the furnace, and the fractionator, along with their respective auxiliary equipment.</p></li>
+<li><p>The raw material is basically the crude oil; the air and fuel gas fed into the furnace provide the energy input realized via firing in the furnace. In addition there are often other sources of energy input to the fractionator.</p></li>
+<li><p>The condensation of lighter material at the top of the fractionator, effected by the cooling unit, constitutes energy output.</p></li>
+<li><p>The (finished) products are the naptha and residue streams from the top and bottom, respectively, and the gas oil streams from the mid-sections.</p></li>
+</ul>
+<p>The basic principles guiding the operation of the processing units of a chemical process are based on the following broad objectives:</p>
+<ol type="1">
+<li>It is desirable to operate the processing units safely.</li>
+</ol>
+<p>This means that no unit should be operated at, or near, conditions considered to be potentially dangerous either to the health of the operators or to the life of the equipment. The safety of the immediate, as well as the remote, environment also comes into consideration here. Process operating conditions that may lead to the violation of environmental regulations must be avoided.</p>
+<ol start="2" type="1">
+<li>Specified production rates must be maintained.</li>
+</ol>
+<p>The amount of product output required of a plant at any point in time is usually dictated by market requirements. Thus, production rate specifications must be met and maintained, as much as possible.</p>
+<ol start="3" type="1">
+<li>Product quality specifications must be maintained.</li>
+</ol>
+<p>Products not meeting the required quality specifications must either be discarded as waste, or, where possible, reprocessed at extra cost. The need for economic utilization of resources therefore provides the motivation for striving to satisfy product quality specifications.</p>
+<p>For the process shown in Figure 1.2, some operating constraints mandated by safety would be that the furnace tubes’ should not exceed their metallurgical temperature limit and the fractionation unit should not exceed its pressure rating.</p>
+<!-- OCR source: page-0033.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-2"></a> <a href="../images/page-0033-bbox_71_64_832_383.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-0033-bbox_71_64_832_383.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.2.</strong> The upstream end of an oil refinery.</p>
+</div>
+<p>The issues of maintaining production rates and product quality are linked for this process. The products available from crude oil are determined by their boiling points, as shown in Figure 1.3. Thus a lighter crude oil feed could produce more naptha and light gas oil, while a heavier crude oil would produce more heavy gas oil and high boiling residue. Hence the production rate possible for each of the products depends on the particular crude oil being fractionated and the quality specifications (usually a maximum boiling point for each fraction above the bottom). Thus by shifting the maximum boiling point upwards for a product such as naptha or gas oil, one could produce more of it, but it would have a lower quality (i.e., more high-boiling materials).</p>
+<p>Now, chemical processes are, by nature, dynamic, by which we mean that their variables are always changing with time. It is clear, therefore, that to achieve the above noted objectives, there is the need to monitor, and be able to induce change in, those key process variables that are related to safety, production rates, and product quality.</p>
+<p>This dual task of:</p>
+<ol type="1">
+<li><p>Monitoring certain process condition indicator variables, and,</p></li>
+<li><p>Inducing changes in the appropriate process variables in order to improve process conditions</p></li>
+</ol>
+<p>is the job of the control system. To achieve good designs for these control systems one must embark on the study of a new field, defined as follows:</p>
+<p>Process Dynamics and Control is that aspect of chemical engineering concerned with the analysis, design, and implementation of control systems that facilitate the achievement of specified objectives of process safety, production rates, and product quality.</p>
+<!-- OCR source: page-0034.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-3"></a> <a href="../images/page-0034-bbox_241_64_829_264.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-0034-bbox_241_64_829_264.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.3.</strong> Crude oil boiling point curve illustrating the product distribution of a light crude oil and a heavy crude oil.</p>
+</div>
+</section>
+<section id="sec-1-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-2">1.2 AN INDUSTRIAL PERSPECTIVE OF A TYPICAL PROCESS CONTROL PROBLEM</h2>
+<p>The next phase of our presentation of introductory concepts involves the definition of certain terms that are routinely used in connection with various components of a chemical process, and an introduction to the concept of a process control system. This will be done in Sections 1.3 and 1.4. To motivate the discussion, however, let us first examine, in this section, a typical industrial process control problem, and present what may well be a typical attempt to solve such problems, by following a simulated, but plausible, discussion between a plant engineer and a control engineer.</p>
+<p>As industrial systems go, this particular example is deliberately chosen to be simple, yet possessing enough important problematic features to capture the essence of control applications in the process industry. This allows us to focus on the essentials and avoid getting bogged down with complex details that may only be distracting at this point.</p>
+<p>Close attention should be paid to the jargon employed in communicating ideas back and forth during the dialogue. These terms will be defined and explained in the next portion of this chapter, and their importance will become obvious in subsequent chapters.</p>
+<section id="sec-1-2-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-2-1">1.2.1 The Problem</h3>
+<p>The process unit under consideration is the furnace in Figure 1.2 used to preheat the crude oil feed material to the fractionator. A more detailed schematic diagram is shown in Figure 1.4. Such units are typically found in refineries and petrochemical plants.</p>
+<p>The crude oil flowrate F and temperature <span class="math inline">\(T_{i}\)</span> at the inlet of the furnace tend to fluctuate substantially. The flowrate and temperature of the crude oil at the outlet of the furnace are, respectively, <span class="math inline">\(F_{o}\)</span> and T.</p>
+<p>It is desired to deliver the crude oil feed to the fractionator at a constant temperature <span class="math inline">\(T^{*}\)</span>, regardless of the conditions at the furnace inlet. For plant safety reasons, and because of metallurgical limits, it is mandatory that the furnace tube temperature not exceed the value <span class="math inline">\(T_{m}\)</span>.</p>
+<!-- OCR source: page-0035.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-4"></a> <a href="../images/page-0035-bbox_219_61_621_311.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-0035-bbox_219_61_621_311.jpg" class="img-fluid"></a></p>
+<p><span class="math inline">\(Q_{A} = Air Flowrate\)</span></p>
+<p><span class="math inline">\(Q_{F} = Fuel Flowrate\)</span></p>
+<p><span class="math inline">\(P_{F} = Fuel Supply Pressure\)</span></p>
+<p><span class="math inline">\(\lambda_{F} = Heat Content of Fuel\)</span></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.4.</strong> Crude oil preheater furnace.</p>
+</div>
+<p>The heat content of the heating fuel, as well as the fuel supply pressure, are also known to vary because of disturbances in the fuel gas coming from a different processing unit in the refinery complex.</p>
+<p>The furnace control problem may be summarized as follows:</p>
+<p>Deliver crude oil feed to the fractionator at a constant temperature <span class="math inline">\(T^{*}\)</span>, and flowrate <span class="math inline">\(F_{o}\)</span>, regardless of all the factors potentially capable of causing the furnace outlet temperature T to deviate from this desired value, making sure that the temperature of the tube surfaces within the furnace does not, at any time, exceed the value <span class="math inline">\(T_{m}\)</span>.</p>
+<p>Observe the presence of the three objectives related to safety, product quality, and production rate, namely: furnace temperature limit <span class="math inline">\(T_{m}\)</span>, the required target temperature <span class="math inline">\(T^{*}\)</span>, for the furnace “product”, and the crude oil throughput <span class="math inline">\(F_{o}\)</span>, respectively.</p>
+</section>
+<section id="sec-1-2-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-2-2">1.2.2 Evolving Effective Solutions</h3>
+<p>The various phases in the evolution of an acceptable solution to typical industrial control problems are illustrated by the following dialogue between a plant engineer (PE), charged with the responsibility of smooth operation of the plant (in this case, the furnace), and the control engineer (CE), who is responsible for assisting in providing solutions to control-related process operation problems.</p>
+</section>
+</section>
+<section id="sec-phase-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-phase-1">Phase 1</h2>
+<p>CE: What are your operating objectives?</p>
+<p>PE: We would like to deliver the crude oil to the fractionation unit downstream at a consistent target temperature <span class="math inline">\(T^{*}\)</span>. The value of this set-point is usually determined by the crude oil type, and desired refinery throughput; it therefore changes every 2–3 days.</p>
+<!-- OCR source: page-0036.md -->
+<p>Also, we have an upper limit constraint <span class="math inline">\((T_{m})\)</span> on how high the furnace tube temperatures can get.</p>
+<p>CE: So, of your two process outputs, <span class="math inline">\(F_{0}\)</span>, and T, the former is set externally by the fractionator, while the latter is the one you are concerned about controlling?</p>
+<p>PE: Yes.</p>
+<p>CE: Your control objective is therefore to regulate the process output T as well as deal with the servo problem of set-point changes every 2–3 days?</p>
+<p>PE: Yes.</p>
+<p>CE: Of your input variables which ones do you really have control over?</p>
+<p>PE: Only the air flowrate, and the fuel flowrate; and even then, we usually preset the air flowrate and change only the fuel flowrate when necessary. Our main control variable is the air-to-fuel ratio.</p>
+<p>CE: The other input variables, the crude oil feed rate F, and inlet temperature <span class="math inline">\(T_{i}\)</span>, are therefore disturbances?</p>
+<p>PE: Yes.</p>
+<p>CE: Any other process variables of importance that I should know of?</p>
+<p>PE: Yes, the fuel supply pressure <span class="math inline">\(P_{F}\)</span>, and the fuel’s heat content <span class="math inline">\(\lambda_{F}\)</span>; they vary significantly, and we don’t have any control over these variations. They are also disturbances.</p>
+<p>CE: What sort of instrumentation do you have for data acquisition and control action implementation?</p>
+<p>PE: We have thermocouples for measuring the temperatures T and <span class="math inline">\(T_{i}\)</span>; flow meters for measuring F, <span class="math inline">\(Q_{F}\)</span>; and a control valve on the fuel line. We have an optical pyrometer installed for monitoring the furnace tube temperature. An alarm is tripped if the temperature gets within a few degrees of the upper limit constraint.</p>
+</section>
+<section id="sec-phase-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-phase-2">Phase 2</h2>
+<p>CE: Do you have a process model available for this furnace?</p>
+<p>PE: No; but there’s an operator who understands the process behavior quite well. We have tried running the process on manual (control) using this operator, but the results weren’t acceptable. The record shown below, taken off the outlet temperature strip-chart recorder, is fairly representative. This is the response to a step increase in the inlet feedrate F. (See Figure 1.5).</p>
+<p>CE: Do you have an idea of what might be responsible?</p>
+<p>PE: Yes. We think it has to do with basic human limitations; his anticipation of the effect of the feed disturbance is ingenious, but imperfect, and he just couldn’t react</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-1-5"></a> <a href="../images/page-0036-bbox_291_729_819_909.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-0036-bbox_291_729_819_909.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.5.</strong> System performance under manual control.</p>
+</div>
+<!-- OCR source: page-0037.md -->
+<p>fast enough, or accurately enough, to the influence of the additional disturbance effects of variations in fuel supply pressure and heat content.</p>
+<p>CE: Let’s start with a simple feedback system then. Let’s install a temperature controller that uses measurements of the furnace outlet temperature T to adjust the fuel flowrate <span class="math inline">\(Q_F\)</span> accordingly [Figure 1.6(a)]. We will use a PID controller with these controller parameter values to start with (proportional band = 70%, reset rate = 2 repeats/min, derivative time = 0). Feel free to retune the controller if necessary. Let’s discuss the results as soon as you are ready.</p>
+</section>
+<section id="sec-phase-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-phase-3">Phase 3</h2>
+<p>PE: The performance of the feedback system [see Figure 1.6(b)], even though better than with manual control, is still not acceptable; too much low-temperature feed is sent to the fractionator during the first few hours following each throughput increase.</p>
+<p>CE: (After a little thought) What is needed is a means by which we can change fuel flow the instant we detect a change in the feed flowrate. Try this feedforward control strategy by itself first (Figure 1.7); augment this with feedback only if you find it necessary (Figure 1.8(a)).</p>
+</section>
+<section id="sec-phase-4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-phase-4">Phase 4</h2>
+<p>PE: With the feedforward strategy by itself, there was the definite advantage of quickly compensating for the effect of the disturbance, at least initially. The main problem was the nonavailability of the furnace outlet temperature measurement to the controller, with the result that we had offsets. Since we can’t afford the persistent offset, we had to activate the feedback system. As expected the addition of feedback rectified this problem (Figure 1.8(b)).</p>
+<p>PE: We have one major problem left: the furnace outlet temperature still fluctuates, sometimes rather unacceptably, whenever we observe variations in the fuel delivery pressure. In addition, we are pretty sure that the variations in the fuel’s heat content contributes to these fluctuations, but we have no easy way of quantitatively monitoring these heat content variations. At this point, however, they don’t seem to be as significant as supply pressure variations.</p>
+<p>CE: Let’s focus on the problem caused by the variations in fuel supply pressure. It is easy to see why this should be a problem. The controller can only adjust the valve on the fuel line; and even though we expect that specific valve positions should correspond to specific fuel flowrates, this will be so only if the delivery pressure is constant. Any fluctuations in delivery pressure means that the controller will not get the fuel flowrate it asks for.</p>
+<p>We must install an additional loop to ensure that the temperature controller gets the actual flowrate change it demands; a mere change in valve position will not ensure this.</p>
+<p>We will install a flow controller in between the temperature controller and the control valve on the fuel line. The task of this inner loop controller will be to ensure that the fuel flowrate demanded by the temperature controller is actually delivered to the furnace regardless of supply pressure variations. The addition of this cascade control system should work well. (See Figure 1.9 for the final control system and its performance.)</p>
+<p>Having overheard the successful design and installation of a control system, let us now continue with our introduction to the basic concepts and terminology of process control.</p>
+<!-- OCR source: page-0038.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-6"></a> <a href="../images/page-0038-bbox_274_71_601_221.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../images/page-0038-bbox_274_71_601_221.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li></li>
+</ol>
+<p><a href="../images/page-0038-bbox_591_66_828_212.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../images/page-0038-bbox_591_66_828_212.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.6.</strong> The feedback control system.</p>
+</div>
+<p><a class="textbook-anchor figure-anchor" id="fig-1-7"></a> <a href="../images/page-0038-bbox_291_279_590_416.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="../images/page-0038-bbox_291_279_590_416.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li></li>
+</ol>
+<p><a href="../images/page-0038-bbox_600_276_828_407.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="../images/page-0038-bbox_600_276_828_407.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.7.</strong> The feedforward control system.</p>
+</div>
+<p><a class="textbook-anchor figure-anchor" id="fig-1-8"></a> <a href="../images/page-0038-bbox_267_474_575_643.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="../images/page-0038-bbox_267_474_575_643.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li></li>
+</ol>
+<p><a href="../images/page-0038-bbox_601_514_826_645.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="../images/page-0038-bbox_601_514_826_645.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.8.</strong> The feedforward/feedback control system.</p>
+</div>
+<p><a class="textbook-anchor figure-anchor" id="fig-1-9"></a> <a href="../images/page-0038-bbox_231_704_551_892.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="../images/page-0038-bbox_231_704_551_892.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li></li>
+</ol>
+<p><a href="../images/page-0038-bbox_583_729_834_876.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="../images/page-0038-bbox_583_729_834_876.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.9.</strong> The final control system (feedforward/feedback-plus-cascade).</p>
+</div>
+<!-- OCR source: page-0039.md -->
+</section>
+<section id="sec-1-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-3">1.3 VARIABLES OF A PROCESS</h2>
+<p>The state of affairs within, or in the immediate environment of, a typical processing unit is usually indicated by such quantities as temperature, flowrates in and out of containing vessels, pressure, composition, etc. These are referred to as the variables of the process, or process variables. Recall that in our discussion of the furnace control problem we frequently referred to such variables as these.</p>
+<p>It is customary to classify these variables according to whether they simply provide information about process conditions, or whether they are capable of influencing process conditions. On the first level, therefore, there are two categories of process variables: input and output variables.</p>
+<p>Input variables are those that independently stimulate the system and can thereby induce change in the internal conditions of the process.</p>
+<p>Output variables are those by which one obtains information about the internal state of the process.</p>
+<p>It is appropriate, at this point, to introduce what is called a state variable and distinguish it from an output variable. State variables are generally recognized as:</p>
+<p>That minimum set of variables essential for completely describing the internal state (or condition) of a process.</p>
+<p>The state variables are therefore the true indicators of the internal state of the process system. The actual manifestation of these internal states by measurement is what yields an output. Thus the output variable is, in actual fact, some measurement either of a single state variable or a combination of state variables.</p>
+<p>On a second level, it is possible to further classify input variables as follows:</p>
+<ol type="1">
+<li><p>Those input variables that are at our disposal to manipulate freely as we choose are called manipulated (or control) variables.</p></li>
+<li><p>Those over which we have no control (i.e., those whose values we are in no position to decide at will) are called disturbance variables.</p></li>
+</ol>
+<p>Finally, we must note that some process variables (output as well as input variables) are directly available for measurement while some are not. Those process variables whose values are made available by direct on-line measurement are classified as measured variables; the others are called unmeasured variables (see Figure 1.10.)</p>
+<p>Although output variables are defined as measurements, it is possible that some outputs are not measured on-line (no instrument is installed on the process) but require infrequent samples to be taken to the laboratory for analysis. Thus for control system design these are usually considered unmeasured outputs in the sense that the measurements are not available frequently enough for control purposes.</p>
+<!-- OCR source: page-0040.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-10"></a> <a href="../images/page-0040-bbox_226_66_844_237.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="../images/page-0040-bbox_226_66_844_237.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.10.</strong> The variables of a process.</p>
+</div>
+<p>Let us now illustrate these ideas with the following examples.</p>
+<p>Example 1.1 THE VARIABLES OF A STIRRED HEATING TANK PROCESS.</p>
+<p>Consider the stirred heating tank process shown in Figure 1.11 below, in which it is required to regulate the temperature of the liquid in the tank (as measured by a thermocouple) in the face of fluctuations in inlet temperature <span class="math inline">\(T_{i}\)</span>. The flowrates in and out are constant and equal.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-1-11"></a> <a href="../images/page-0040-bbox_307_439_761_683.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="../images/page-0040-bbox_307_439_761_683.jpg" class="img-fluid"></a></p>
+<p>INPUT VARIABLES: Q — steam rate in [MANIPULATED]</p>
+<p><span class="math inline">\(T_{i}\)</span> — inlet stream temperature [DISTURBANCE]</p>
+<p>OUTPUT VARIABLE: T — tank temperature [MEASURABLE]</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.11.</strong> The stirred heating tank process.</p>
+</div>
+<p>In this case, clearly our main concern is with the temperature of the liquid in the tank; thus T is the output variable. It is, in fact, a measured output variable, since it is measured by a thermocouple.</p>
+<p>Observe now that the value of this variable T is affected by changes in the values of both <span class="math inline">\(T_{i}\)</span> and Q. These are therefore the input variables. However, only Q can be manipulated at will. Thus, <span class="math inline">\(T_{i}\)</span> is a disturbance variable, while Q is the manipulated variable.</p>
+<p>Let us now formally consider the variables of the industrial furnace discussed in Section 1.2.</p>
+<!-- OCR source: page-0041.md -->
+<section id="sec-example-1-2-the-variables-of-an-industrial-furnace" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-1-2-the-variables-of-an-industrial-furnace">Example 1.2 THE VARIABLES OF AN INDUSTRIAL FURNACE</h3>
+<p>Referring back to the description of the process given earlier in Section 1.2, it is clear that T, the outlet temperature, is our output variable. Next, we note that the value of this variable is affected by a host of other variables that must be carefully considered in order to classify them properly.</p>
+<p>Of all the variables that can affect the value of T, only <span class="math inline">\(Q_{A}\)</span>, the air flowrate, and <span class="math inline">\(Q_{F}\)</span>, the fuel flowrate, can be manipulated at will; they are therefore the manipulated (or control) variables.</p>
+<p>The other variables, F (the inlet feedrate), <span class="math inline">\(T_{i}\)</span> (the inlet temperature), <span class="math inline">\(P_{F}\)</span> (the fuel supply pressure), and <span class="math inline">\(\lambda_{F}\)</span> (the fuel’s heat content), all vary in a manner that we cannot control; hence they are all disturbance variables.</p>
+<p>This process, therefore, has one output variable, two manipulated input (i.e., control) variables, and four disturbance variables.</p>
+<p>One final point of interest. As we shall see later on in Chapter 4, when we take up the issue of mathematical descriptions of process systems, it is fairly common to represent the process variables as follows:</p>
+<p>y — the output variable</p>
+<p>u — the input (control) variable</p>
+<p>d — the disturbance variable, and</p>
+<p>x — the state variable (whenever needed)</p>
+<p>The appropriate corresponding vector quantities, y, u, d, and x, are used whenever the variables involved in each category number more than one. We shall adopt this notation in our subsequent discussion.</p>
+</section>
+</section>
+<section id="sec-1-4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-4">1.4 THE CONCEPT OF A PROCESS CONTROL SYSTEM</h2>
+<p>As earlier noted, the dynamic (i.e., ever changing) nature of chemical processes makes it imperative that we have some means of effectively monitoring, and inducing change in, the process variables of interest.</p>
+<p>In a typical chemical process (recall, for example, the furnace of Section 1.2) the process control system is the entity that is charged with the responsibility for monitoring outputs, making decisions about how best to manipulate inputs so as to obtain desired output behavior, and effectively implementing such decisions on the process.</p>
+<p>It is therefore convenient to break down the responsibility of the control system into the following three major tasks:</p>
+<ol type="1">
+<li><p>Monitoring process output variables by measurement</p></li>
+<li><p>Making rational decisions regarding what corrective action is needed on the basis of the information about the current and desired state of the process</p></li>
+<li><p>Effectively implementing these decisions on the process</p></li>
+</ol>
+<p>When these tasks are carried out manually by a human operator we have a manual control system; on the other hand, a control system in which these tasks are carried out in an automatic fashion by a machine is known as an automatic control system; in particular, when the machine involved is a computer, we have a computer control system.</p>
+<!-- OCR source: page-0042.md -->
+<p>With the possible exception of the manual control system, all other control systems require certain hardware elements for carrying out each of the above itemized tasks. Let us now introduce these hardware elements, reserving a more detailed discussion of the principles and practice of control system implementation to Chapter 2.</p>
+<section id="sec-1-4-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-4-1">1.4.1 Control System Hardware Elements</h3>
+<p>The hardware elements required for the realization of the control system’s tasks of measurement, decision making, and corrective action implementation typically fall into the following categories: sensors, controllers, transmitters, and final control elements.</p>
+</section>
+</section>
+<section id="sec-sensors" class="level2">
+<h2 class="anchored" data-anchor-id="sec-sensors">Sensors</h2>
+<p>The first task, that of acquiring information about the status of the process output variables, is carried out by sensors (also called measuring devices or primary elements). In most process control applications, the sensors are usually needed for pressure, temperature, liquid level, flow, and composition measurements. Typical examples are: thermocouples (for temperature measurements), differential pressure cells (for liquid level measurements), gas/liquid chromatographs (for composition measurements), etc.</p>
+</section>
+<section id="sec-controllers" class="level2">
+<h2 class="anchored" data-anchor-id="sec-controllers">Controllers</h2>
+<p>The decision maker, and hence the “heart” of the control system, is the controller; it is the hardware element with “built-in” capacity for performing the only task requiring some form of “intelligence.”</p>
+<p>The controller hardware may be pneumatic in nature (in which case it operates on air signals), or it may be electronic (in which case, it operates on electrical signals). Electronic controllers are more common in more modern industrial process control applications.</p>
+<p>The pneumatic and electronic controllers are limited to fairly simple operations which we shall have cause to discuss more fully later. When more complex control operations are required, the digital computer is usually used as a controller.</p>
+</section>
+<section id="sec-transmitters" class="level2">
+<h2 class="anchored" data-anchor-id="sec-transmitters">Transmitters</h2>
+<p>How process information acquired by the sensor gets to the controller, and the controller decision gets back to the process, is the responsibility of devices known as transmitters. Measurement and control signals may be transmitted as air pressure signals, or as electrical signals. Pneumatic transmitters are required for the former, and electrical ones for the latter.</p>
+</section>
+<section id="sec-final-control-elements" class="level2">
+<h2 class="anchored" data-anchor-id="sec-final-control-elements">Final Control Elements</h2>
+<p>Final control elements have the task of actually implementing, on the process, the control command issued by the controller. Most final control elements are control valves (usually pneumatic, i.e., they are air-driven), and they occur in various shapes, sizes, and have several modes of specific operation. Some other examples of final control elements include: variable speed fans, pumps, and compressors; conveyors; and relay switches.</p>
+<!-- OCR source: page-0043.md -->
+</section>
+<section id="sec-other-hardware-elements" class="level2">
+<h2 class="anchored" data-anchor-id="sec-other-hardware-elements">Other Hardware Elements</h2>
+<p>In transmitting information back and forth between the process and the controller, the need to convert one type of signal to another type is often unavoidable. For example, it will be necessary to convert the electrical signal from an electronic controller to a pneumatic signal needed to operate a control valve. The devices used for such signal transformations are called transducers, and as will be further discussed in Chapter 2, various types are available for various signal transformations.</p>
+<p>Also, for computer control applications, it is necessary to have devices known as analog-to-digital (A/D) and digital-to-analog (D/A) converters. This is because, as will be elaborated further in Chapter 2, while the rest of the control system operates on analog signals (electric voltage or pneumatic pressure), the computer operates digitally, giving out, and receiving, only binary numbers. A/D converters make the process information available in recognizable form to the computer, while the D/A converters make the computer commands accessible to the process.</p>
+<section id="sec-1-4-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-4-2">1.4.2 Control System Configuration</h3>
+<p>Depending primarily upon the structure of the decision-making process in relation to the information-gathering and decision-implementation ends, a process control system can be configured in several different ways. Let us introduce some of the most common configurations.</p>
+</section>
+</section>
+<section id="sec-feedback-control" class="level2">
+<h2 class="anchored" data-anchor-id="sec-feedback-control">Feedback Control</h2>
+<p>The control system illustrated in Figure 1.12 operates by feeding process output information back to the controller. Decisions based on such “fed back” information is then implemented on the process. This is known as a feedback control structure, and it is one of the simplest, and by far the most common, control structures employed in chemical process control. It was introduced for the furnace example in Figure 1.6(a).</p>
+<p>DISTURBANCE</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-1-12"></a> <a href="../images/page-0043-bbox_176_741_710_911.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="../images/page-0043-bbox_176_741_710_911.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.12.</strong> The feedback control configuration.</p>
+</div>
+<!-- OCR source: page-0044.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-13"></a> <a href="../images/page-0044-bbox_291_67_809_196.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="../images/page-0044-bbox_291_67_809_196.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.13.</strong> The feedforward control configuration.</p>
+</div>
+<p>It is important to point out the intuitively appealing nature of this control structure. Observe that it makes use of current information about the output of the process to determine what action to take in regulating process behavior. We must note, however, that with such a structure, the effect of any disturbance entering the process must first be registered by the process as an upset in its output before corrective control action can be taken; i.e., controller decisions are taken “after the fact.”</p>
+</section>
+<section id="sec-feedforward-control" class="level2">
+<h2 class="anchored" data-anchor-id="sec-feedforward-control">Feedforward Control</h2>
+<p>In Figure 1.13 we have a situation in which it is information about an incoming disturbance that gets directly communicated to the controller instead of actual system output information. With this configuration, the controller decision is taken before the process is affected by the incoming disturbance. This is the feedforward control structure (compare with Figure 1.12) since the controller decision is based on information that is being “fed forward.” As we shall see later, feedforward control has proved indispensable in dealing with certain process control problems.</p>
+<p>The main feature of the feedforward configuration is the choice of measuring the disturbance variable rather than the output variable that we desire to regulate. The potential advantage of this strategy has already been noted. Further reflection on this strategy will, however, also reveal a potential drawback: the controller has no information about the conditions existing at the process output, the actual process variable we are concerned about regulating.</p>
+<p>Thus the controller detects the entrance of disturbances and before the process is upset attempts to compensate for their effects somehow (typically based on an imperfect process model); however, the controller is unable to determine the accuracy of this compensation, since this strategy does not call for a measurement of the process output. This is often a significant disadvantage as was noted in Section 1.2.</p>
+</section>
+<section id="sec-open-loop-control" class="level2">
+<h2 class="anchored" data-anchor-id="sec-open-loop-control">Open-Loop Control</h2>
+<p>When, as shown in Figure 1.14, the controller decision is not based upon any measurement information gathered from any part of the process, but upon some sort of internally generated strategy, we have an open-loop control structure. This is because the controller makes decisions without the advantage of</p>
+<!-- OCR source: page-0045.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-14"></a> <a href="../images/page-0045-bbox_200_63_697_246.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="../images/page-0045-bbox_200_63_697_246.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.14.</strong> The open loop control configuration.</p>
+</div>
+<p>information that “closes the loop” between the output and input variables of the process, as is the case with the feedback control configuration (see Figure 1.12.) This otherwise vital loop is “open.” However, this does not necessarily constitute a handicap.</p>
+<p>Perhaps the most common example of an open-loop control system can be found in the simple timing device used for some traffic lights. Regardless of the volume of traffic, the timer is set such that the period of time for which the light remains green, yellow, or red is predetermined.</p>
+<p>We shall study these and other control system structures in greater detail later.</p>
+<section id="sec-1-4-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-4-3">1.4.3 Some Additional Control System Terminology</h3>
+<p>Important process variables that have been selected to receive the attention of the control system typically have target values at which they are required to be maintained. These target values are called set-points. Maintaining these process variables at their prescribed set-points is, of course, the main objective of the process control system, be it manual or automatic. However, output variables deviate from their set-points:</p>
+<ol type="1">
+<li><p>Either as a result of the effect of disturbances, or</p></li>
+<li><p>Because the set-point itself has changed.</p></li>
+</ol>
+<p>We have regulatory control when the control system’s task is solely that of counteracting the effect of disturbances in order to maintain the output at its set-point (as was the case in the furnace example of Section 1.2). When the objective is to cause the output to track the changing set-point, we have servo control (see Figure 1.15.)</p>
+</section>
+</section>
+<section id="sec-1-5" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-5">1.5 OVERVIEW OF CONTROL SYSTEM DESIGN</h2>
+<p>The design of effective control systems is the main objective of the process control engineer. The following is an overview of the steps involved in successfully carrying out the task of control system design, followed by an illustrative example.</p>
+<!-- OCR source: page-0046.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-15"></a> <a href="../images/page-0046-bbox_326_67_766_221.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="../images/page-0046-bbox_326_67_766_221.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li></li>
+</ol>
+<p>Time</p>
+<p><a href="../images/page-0046-bbox_330_224_770_381.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="../images/page-0046-bbox_330_224_770_381.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<p>Time</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.15.</strong> Possible process responses under (a) servo; (b) regulatory control.</p>
+</div>
+<section id="sec-1-5-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-5-1">1.5.1 General Principles</h3>
+<p>Step 1. Assess the process and define control objectives.</p>
+<p>The issues to be resolved in this step include the following:</p>
+<ol type="1">
+<li><p>Why is there a need for control?</p></li>
+<li><p>Can the problem be solved only by control, or is there another alternative (such as redesigning part of the process)?</p></li>
+<li><p>What do we expect the control system to achieve?</p></li>
+</ol>
+<p>Step 2. Select the process variables to be used in achieving the control objectives articulated in Step 1.</p>
+<p>Here we must answer the following questions:</p>
+<ol type="1">
+<li><p>Which output variables are crucial and therefore must be measured in order to facilitate efficient monitoring of process conditions?</p></li>
+<li><p>Which disturbances are most serious? Which ones can be measured?</p></li>
+<li><p>Which input variables can be manipulated for effective regulation of the process?</p></li>
+</ol>
+<p>Step 3. Select control structure.</p>
+<p>What control configuration is chosen depends on the nature of the control problem posed by the process system. The usual alternatives are: Feedback, Feedforward, Open Loop, and others which we shall discuss later.</p>
+<!-- OCR source: page-0047.md -->
+<p>Step 4. Design controller.</p>
+<p>This step can be carried out to varying degrees of sophistication, but it essentially involves the following:</p>
+<p>Obtain a control law by which, given information about the process (current and past outputs, past inputs and disturbances, and sometimes even future predictions of the system output), a control decision is determined which the controller implements by adjusting the appropriate manipulated variables accordingly.</p>
+<p>The process control engineer requires a thorough understanding of the process itself as well as a proper understanding of the principles of Process Dynamics and Control in order to accomplish these steps to a successful control system design.</p>
+<p>The task of designing effective controllers is central to the successful operation of chemical plants. This task is made easier if we understand both the dynamic as well as the steady state behavior of the process. Observe that to make rational control decisions, it helps to know how process outputs respond to process inputs. This is the key issue in Process Dynamics. This is also why Process Dynamics is the usual precursor to a study of Process Control.</p>
+<p>To assist in this study of process dynamics, it is important to have some sort of quantitative assessment of process behavior; this is usually in the form of a mathematical model. The use of process models in analyzing the dynamic behavior of process systems will be discussed in Part II of this book, while the issue of how process models are developed will be taken up in Part III. The design of controllers of various types is the main issue taken up in Part IV.</p>
+</section>
+<section id="sec-1-5-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-5-2">1.5.2 An Illustrative Example</h3>
+<p>Thus far, our introduction to the fundamental principles and philosophies of process control has been somewhat qualitative in nature. We now illustrate the quantitative aspects with the following example.</p>
+</section>
+</section>
+<section id="sec-the-process" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-process">The Process</h2>
+<p>The process under consideration is the simple cylindrical liquid receiver shown in Figure 1.16. Liquid flows in at the rate <span class="math inline">\(F_{i}\)</span> and is permitted to flow out at a possibly different flowrate F. The tank’s cross-sectional area is considered uniform, with a constant value <span class="math inline">\(A_{c}\)</span>. Control valves are available at both the inlet and outlet pipes; a differential pressure level measuring device is available for providing liquid level measurements; flow measurement devices are available for monitoring both inflow and outflow.</p>
+<!-- OCR source: page-0048.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-16"></a> <a href="../images/page-0048-bbox_261_60_846_221.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img src="../images/page-0048-bbox_261_60_846_221.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.16.</strong> The liquid receiver.</p>
+</div>
+</section>
+<section id="sec-the-problem" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-problem">The Problem</h2>
+<p>It is desired to design a control system that will maintain a constant liquid level in the tank. The inlet and outlet flow valves are allowed to vary around their nominal values. An electronic controller is available.</p>
+</section>
+<section id="sec-remarks" class="level2">
+<h2 class="anchored" data-anchor-id="sec-remarks">Remarks</h2>
+<ol type="1">
+<li><p>Note that even for such a simple process, with a very straightforward control problem, it is possible to configure the system in a number of different ways.</p></li>
+<li><p>The different configurations will obviously give rise to different control systems whose performances we shall now proceed to demonstrate.</p></li>
+</ol>
+</section>
+<section id="sec-configuration-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-configuration-1">Configuration 1</h2>
+<p>The first configuration we will consider is as shown in Figure 1.17 where the outflow is used to regulate the liquid level, using a feedback strategy. The main features of this configuration are as follows:</p>
+<section id="sec-1-process-variables" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-process-variables">1. Process Variables</h3>
+<p>Input variables: <span class="math inline">\(F_{i}\)</span> (a disturbance variable)</p>
+<p>F (the control variable)</p>
+<p>Output variable: h, (the liquid level measurement)</p>
+</section>
+<section id="sec-2-mathematical-model" class="level3">
+<h3 class="anchored" data-anchor-id="sec-2-mathematical-model">2. Mathematical Model</h3>
+<p>It can be shown (see Part III) that an appropriate mathematical model for the process configured this way, obtained by carrying out a material balance around the system, is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-1"></a> <span class="math display">\[ A_{c}\frac{dh}{dt}=F_{i}-F \tag{1.1} \]</span></p>
+<p>At steady state, the time derivative vanishes, and if the inflow and outflow have respective steady-state values of <span class="math inline">\(F_{is}\)</span> and <span class="math inline">\(F_{s}\)</span>, then Eq. (1.1) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-2"></a> <span class="math display">\[ 0=F_{is}-F_{s} \tag{1.2} \]</span></p>
+<!-- OCR source: page-0049.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-17"></a> <a href="../images/page-0049-bbox_141_59_751_239.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="../images/page-0049-bbox_141_59_751_239.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.17.</strong> Configuration 1: feedback strategy.</p>
+</div>
+<p>Subtracting Eq. (1.2) from Eq. (1.1) now gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-3"></a> <span class="math display">\[ A_{c}\frac{dh}{dt}=\left(F_{i}-F_{is}\right)-\left(F-F_{s}\right) \tag{1.3} \]</span></p>
+<p>For reasons that will become clearer later, we now find it convenient to define the following deviation variables:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-02-introductory-concepts-of-process-control-4"></a> <span class="math display">\[ \begin{aligned}y&amp;=(h-h_{s})\\d&amp;=(F_{i}-F_{is})\\u&amp;=(F-F_{s})\end{aligned} \]</span></p>
+<p>so that Eq. (1.3) becomes, in these new variables:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-4"></a> <span class="math display">\[ \frac{dy}{dt}=\frac{1}{A_{c}}d-\frac{1}{A_{c}}u \tag{1.4} \]</span></p>
+</section>
+<section id="sec-3-process-behavior" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-process-behavior">3. Process Behavior</h3>
+<p>Let us consider how this system will respond to the situation in which the inflowrate <span class="math inline">\(F_i\)</span> suddenly increases from its steady-state value of <span class="math inline">\(F_{is}\)</span> to <span class="math inline">\((F_{is} + \xi)\)</span>. Keep in mind that with this configuration, the variable <span class="math inline">\(F_i\)</span> is now a disturbance.</p>
+<p>The simplest feedback control law, and perhaps the most intuitive, is that which requires the automatic level controller to change the outflow proportionately to the observed deviation of h from <span class="math inline">\(h_{s}\)</span>. Mathematically, this translates to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-02-introductory-concepts-of-process-control-6"></a> <span class="math display">\[ F=F_{s}+K\left(h-h_{s}\right) \]</span></p>
+<p>or, in terms of the deviation variables introduced above:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-5"></a> <span class="math display">\[ u=K y \tag{1.5} \]</span></p>
+<p>This is known as proportional control — for obvious reasons — and the parameter K is known as the proportional controller gain. (Other types of control laws will be encountered later on.)</p>
+<!-- OCR source: page-0050.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-18"></a> <a href="../images/page-0050-bbox_287_61_797_295.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img src="../images/page-0050-bbox_287_61_797_295.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.18.</strong> Tank level response to inlet flowrate (proportional control).</p>
+</div>
+<p>Let us note here that with the above control law, an increase in the value of h over its steady-state value <span class="math inline">\(h_{s}\)</span> provokes an increase in outflow F, an action that brings down the liquid level. Observe, therefore, that this controller appears to make sensible control decisions.</p>
+<p>We shall now investigate the actual overall system response to the disturbance <span class="math inline">\(d = \xi\)</span>, for various values of the controller parameter K, by substituting Eq. (1.5) for u in Eq. (1.4), and solving the resulting equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-6"></a> <span class="math display">\[ \frac{dy}{dt}=\frac{\xi}{A_{c}}-\frac{Ky}{A_{c}} \tag{1.6} \]</span></p>
+<p>This is a linear, first-order, ordinary differential equation whose solution for constant <span class="math inline">\(\xi\)</span> is easily written down (see Appendix B) as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-7"></a> <span class="math display">\[ y(t)\;=\;\frac{\xi}{K}\bigg[1-\exp\bigg(-\frac{K}{A_{c}}t\bigg)\bigg] \tag{1.7} \]</span></p>
+<p>A sketch of this response for various values of the parameter K is shown in Figure 1.18.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-1-19"></a> <a href="../images/page-0050-bbox_304_692_814_900.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img src="../images/page-0050-bbox_304_692_814_900.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.19.</strong> Configuration 2: feedforward strategy.</p>
+</div>
+<!-- OCR source: page-0051.md -->
+<p>The important points to note here are:</p>
+<ol type="1">
+<li>Without control action, (i.e., u = 0 in Eq. (1.4), or, equivalently, K = 0 in Eq. (1.6)), the system response is obtained by solving the equation:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-8"></a> <span class="math display">\[ \frac{dy}{dt}=\frac{\xi}{A_{c}} \tag{1.8} \]</span></p>
+<p>In other words, the system response is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-9"></a> <span class="math display">\[ y=\frac{\xi}{A_{c}}t \tag{1.9} \]</span></p>
+<p>implying a perpetual increase in the liquid level. (Of course, there is a physical limit imposed by the finite capacity of the tank.) A little reflection upon the physics of this process confirms that this should indeed be the case.</p>
+<ol start="2" type="1">
+<li><p>With proportional feedback control, as indicated in Figure 1.18, there is substantial improvement in the system response; the otherwise indefinite increase in liquid level when no controller is employed is now contained, for all finite values of K. The system now settles to a new steady-state height, even though different from the desired value. Recall that the desired situation is for h to remain at <span class="math inline">\(h_{s}\)</span>, or, equivalently, y = 0; observe that this is not achievable for any finite values of K. For y = 0 in Eq. (1.7), we require <span class="math inline">\(K = \infty\)</span>.</p></li>
+<li><p>When a process output settles down to a steady-state value different from the specified set-point, there is said to be an offset. Note that the offset is reduced as K increases and is actually eliminated as <span class="math inline">\(K \to \infty\)</span>.</p></li>
+</ol>
+</section>
+</section>
+<section id="sec-configuration-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-configuration-2">Configuration 2</h2>
+<p>Next, consider the configuration shown in Figure 1.19, where, as in Configuration 1, the outflow is still the control variable used to regulate the liquid level, but the feedforward strategy is now employed. The input, output, and disturbance variables for this configuration remain exactly as in Configuration 1; only the control strategy is different.</p>
+<p>With this new configuration, any change observed in the inlet flowrate is communicated directly to the feedforward controller which adjusts the outflow accordingly.</p>
+<p>How do we determine a control law for this feedforward controller? It turns out that we may easily take advantage of our knowledge of the characteristics of this simple process and employ the following purely commonsensical arguments in arriving at such a control law:</p>
+<ol type="1">
+<li>Because of the nature of this process, if inflow equals outflow, then whatever quantity of liquid comes in also leaves, so that whatever material was initially accumulated within the system is neither increased nor depleted. Under these circumstances, the liquid level must remain constant.</li>
+</ol>
+<!-- OCR source: page-0052.md -->
+<ol start="2" type="1">
+<li>The required control law is therefore the one that requires outflow F to be set equal to the inflow <span class="math inline">\(F_{i}\)</span> at all times.</li>
+</ol>
+<p>Mathematically, this translates to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-10"></a> <span class="math display">\[ F=F_{i} \tag{1.10} \]</span></p>
+<p>Substituting this into the mathematical model for the process, Eq. (1.1) gives the interesting result:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-11"></a> <span class="math display">\[ A_{c}\frac{dh}{dt}=0 \tag{1.11} \]</span></p>
+<p>which requires that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-12"></a> <span class="math display">\[ h=\mathrm{c o n s t a n t} \tag{1.12} \]</span></p>
+<p>The implication of this result is that, so long as the inflow can be measured with sufficient accuracy, and the outflow can be regulated also with sufficient accuracy, this strategy will keep the liquid level constant at all times; i.e., we have perfect regulatory control. However, this particular scheme is incapable of changing the setpoint for liquid level (i.e., of servo control). Practical issues such as how accurately inflow can be measured and outflow regulated constitute important limitations here and would probably make this scheme unsuitable.</p>
+</section>
+<section id="sec-configuration-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-configuration-3">Configuration 3</h2>
+<p>A third possibility for configuring this system is shown in Figure 1.20, where the liquid is allowed to flow out by gravity, at a rate determined jointly by the hydrostatic pressure and the valve resistance. The outlet valve stem position is fixed and does not vary with time. The inflow — not the outflow this time — is used to regulate the level, employing a feedback strategy.</p>
+<p>Observe now that where Configuration 2 is a mere variation on the theme of Configuration 1, this new configuration is totally different in philosophy. Let us confirm this by examining its main features, and comparing with those of Configuration 1.</p>
+<p>Input variable: <span class="math inline">\(F_{i}\)</span> (now the control variable and the only input)</p>
+<p>Output variable: h (the liquid level measurement)</p>
+<p>The only other variable, F, the outflow, which played a major role in Configuration 1 (and its variation, Configuration 2), is now solely dependent on the hydrostatic pressure and the valve resistance; it has lost its status as a manipulated variable.</p>
+<!-- OCR source: page-0053.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-20"></a> <a href="../images/page-0053-bbox_147_63_721_241.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img src="../images/page-0053-bbox_147_63_721_241.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.20.</strong> Configuration 3.</p>
+</div>
+<p>Note also that we now no longer have a disturbance variable to contend with. By virtue of the installation of a controller to manipulate <span class="math inline">\(F_{i}\)</span> for the purpose of regulating the liquid level, this variable has given up its status as a disturbance variable to become a control variable, one whose value we can determine at will.</p>
+<p>If we assume, for now, that the outflow from the tank is directly proportional to the liquid level (strictly speaking, this is not always true), and that the constant of proportionality is the valve resistance c, then one can easily show, once more, that a material balance around the system yields the following mathematical model:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-13"></a> <span class="math display">\[ A_{c}\frac{dh}{dt}=F_{i}-ch \tag{1.13} \]</span></p>
+<p>or, in terms of the deviation variables:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-02-introductory-concepts-of-process-control-16"></a> <span class="math display">\[ \begin{aligned}y&amp;=h-h_{s}\\u&amp;=F_{i}-F_{is}\end{aligned} \]</span></p>
+<p>Eq. (1.13) becomes</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-14"></a> <span class="math display">\[ \frac{dy}{dt}=-\frac{c}{A_{c}}y+\frac{1}{A_{c}}u \tag{1.14} \]</span></p>
+<p>A comparison of this equation with Eq. (1.4) shows that we are now dealing with an entirely different system configuration.</p>
+</section>
+<section id="sec-some-concluding-remarks" class="level2">
+<h2 class="anchored" data-anchor-id="sec-some-concluding-remarks">Some Concluding Remarks</h2>
+<p>In order not to encourage an unduly false, and simplistic, view of chemical process control problems on the basis of the above illustrative example, the following is just a sample of some typical complications one would normally expect to encounter in practice.</p>
+<!-- OCR source: page-0054.md -->
+<section id="sec-1-nonlinearities" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-nonlinearities">1. Nonlinearities</h3>
+<p>The process model equations we have dealt with have been linear, and thus easy to analyze. This is not always the case. A case in point is the model in Eq. (1.13) for the system in Figure 1.20. In reality, outflow is often proportional to the square root of liquid level, implying that a more realistic model will be:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-1-15"></a> <span class="math display">\[ A_{c}\frac{d h}{d t}=F_{i}-c\sqrt{h} \tag{1.15} \]</span></p>
+<p>which is not nearly as easy to analyze.</p>
+</section>
+<section id="sec-2-modeling-errors" class="level3">
+<h3 class="anchored" data-anchor-id="sec-2-modeling-errors">2. Modeling Errors</h3>
+<p>With the exception of the most trivial process, it is impossible for a mathematical model to represent exactly all aspects of process behavior. This fact notwithstanding, however, the usefulness of the mathematical model should not be underestimated; we just need to keep its limitations in proper perspective. The effectiveness of any control system designed on the basis of a process model will, of course, depend on the integrity of such a model in representing the process.</p>
+</section>
+<section id="sec-3-other-implementation-problems" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-other-implementation-problems">3. Other Implementation Problems</h3>
+<p>The illustrative example is strictly a flow process involving a reasonably incompressible fluid. This fact frees us from worrying about problems created by fluid transportation through connecting pipes.</p>
+<p>Observe that were we dealing with a thermal system, in which liquid streams at different temperatures are moved around in the pipes, or if our system were to involve mixing streams of different liquid compositions, then the situation would be different. To effect temperature, or composition, changes by moving such liquids around, we must now consider the fact that the time it takes to flow from one point to the other within a pipe can quite often be so significant as to introduce a delay in the system’s response to the effect of control action. As we will see later, the influence of such delays can become a most serious consideration in the design of a control system.</p>
+<p>Even when a control system is impeccably designed, perfect implementation may be limited by, among other things, such factors as imperfect measurements, inaccurate transmission, or control valve inertia (leading to inaccurate valve actuation), factors that by and large are unavoidable in practice.</p>
+</section>
+<section id="sec-4-complicated-process-structure" class="level3">
+<h3 class="anchored" data-anchor-id="sec-4-complicated-process-structure">4. Complicated Process Structure</h3>
+<p>It is the rare chemical process that is as simple as the example just dealt with; the variables involved are usually more numerous, and their interrelationships more complicated. It is in fact not unusual to have to deal with an integration of several such processes. Nevertheless, the knowledge gained from investigating such simple processes can be gainfully applied to the more complicated versions, sometimes with only minimal, quite often obvious, additional considerations, and sometimes with considerable modifications that may not be immediately obvious.</p>
+<!-- OCR source: page-0055.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-1-21"></a> <a href="../images/page-0055-bbox_101_64_757_279.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-26"><img src="../images/page-0055-bbox_101_64_757_279.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 1.21.</strong> Dual liquid level and temperature control system.</p>
+</div>
+<p>To put this important point in proper perspective, consider the situation in which our previous example process, as configured in Figure 1.20, now has an additional problem: the temperature of the liquid leaving the tank is now to be regulated because of the introduction of a new disturbance stream bringing in liquid at an erratically varying temperature <span class="math inline">\(T_{d}\)</span>, at a flowrate <span class="math inline">\(F_{d}\)</span>. To facilitate this dual level and temperature control task, a hot liquid line is provided, from which liquid at temperature <span class="math inline">\(T_{H}\)</span> and flowrate <span class="math inline">\(F_{H}\)</span> is made available. The original inlet stream, the only one available in Configuration 3 (Figure 1.20), is now treated as the cold stream. The new situation arising from these additions is shown in Figure 1.21.</p>
+<p>The transformation from the system of Figure 1.20 to the one in Figure 1.21, to be sure, is not trivial. We have tacitly assumed that the cold inlet stream will retain its assignment as the control variable for liquid level regulation, leaving the task of temperature control to the hot stream, by default.</p>
+<p>The first additional consideration raised here, therefore, is this:</p>
+<p>How are we sure that the hot stream will not be more effective as a control variable for regulating the level?</p>
+<p>Or, put more fundamentally:</p>
+<p>Which control variable should be used in regulating which output variable to achieve maximum effectiveness?</p>
+<p>Even after we have resolved the nontrivial issue of which control variable to pair with which output variable, we are faced with a second important consideration:</p>
+<p>Assuming the input/output pairing implied in the configuration of Figure 1.21, can the cold stream regulate the liquid level without upsetting the hot stream’s task of regulating the liquid temperature?</p>
+<p>The answer, of course, is in the negative; the level controller will always interfere with the liquid temperature, and hence with the temperature controller. The converse is also true; the temperature controller will affect the liquid level and hence interfere with the level controller. This situation of mutual interference from otherwise independent controllers is known as interaction and is a key element in the analysis of the behavior of processes having multiple input and multiple output variables.</p>
+<!-- OCR source: page-0056.md -->
+<p>To transfer the knowledge gained from investigating the system in Figure 1.20 to the one in Figure 1.21 requires due consideration of, at least, the two issues raised above.</p>
+<p>This last example should motivate our study of the more advanced control strategies discussed in Part IVB and Part IVC.</p>
+</section>
+</section>
+<section id="sec-1-6" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-6">1.6 SUMMARY</h2>
+<p>The objective in this introductory chapter has been to provide no more than a panoramic overview of the basic concepts and philosophies of automatic control as they apply in the chemical process industry.</p>
+<p>We have attempted to define that usually abstract entity known as the chemical process, and, in identifying the main objectives of process operations, i.e., meeting safety, production rate, and product quality specifications, it has become clear that these objectives cannot be realized without the aid of a control system. This is because of the fundamentally dynamic character of these processes.</p>
+<p>Some of the most frequently used process control concepts and terminologies were first introduced, in their natural settings, via a discussion arising between a plant engineer and a control engineer in their search for a solution to a typical industrial control problem involving a preheater furnace. This motivated the somewhat more formal definitions of these terms which followed.</p>
+<p>The role of the control system, i.e., that of process monitoring, decision making about how best to maintain control, and control action implementation, have been highlighted; the hardware elements that make it possible for this role to be carried out (sensors, transmitters, controllers, final control elements) have been identified.</p>
+<p>We have seen that a typical control system can be configured in several different ways, depending on what process system information it uses to make control decisions, and how these decisions are actually implemented. A few of the most important control system configurations, namely, the ubiquitous feedback, the industrially indispensable feedforward and cascade, and the (infrequently used) open loop-configurations, were introduced and illustrated before the central issue of what control systems design entails was reviewed.</p>
+<p>The illustrative example introduced in the last section was for the purpose of providing a quantitative illustration of the most vital ideas which, up until then, had only been discussed at a qualitative level. The simplicity of the example was for pedagogic convenience only; to avoid the pitfall of erroneously thinking that all process control problems have the same facile bearings, the additional complications that usually accompany more realistic systems were quickly noted before rounding up the discussion.</p>
+<p>Before proceeding to a detailed study of Process Dynamics, Modeling, and Process Control, one more task remains: that of providing a more detailed introduction to the principles and practice of data acquisition and control action implementation. The next chapter is devoted to this.</p>
+<!-- OCR source: page-0057.md -->
+</section>
+<section id="sec-suggested-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="sec-suggested-further-reading">SUGGESTED FURTHER READING</h2>
+<p>A historical perspective of what the theory and practice of Process Dynamics and Control used to be in the past may be found in several classic texts. A few of these are:</p>
+<ol type="1">
+<li><p>Eckman, D. P., Principles of Industrial Process Control, J. Wiley, New York (1948)</p></li>
+<li><p>Truxal, J. G., Automatic Feedback Control System Synthesis, McGraw-Hill, New York (1955)</p></li>
+<li><p>Ceaglske, N. H., Automatic Process Control for Chemical Engineers, J. Wiley, New York (1956)</p></li>
+<li><p>Eckman, D. P., Automatic Process Control, J. Wiley, New York (1958)</p></li>
+<li><p>Del Toro, V. and S.R. Parker, Principles of Control Systems Engineering, McGraw-Hill, New York (1960)</p></li>
+<li><p>Williams, T. J., Systems Engineering for the Process Industries, McGraw-Hill, New York (1961)</p></li>
+</ol>
+<p>The industrial perspective of process control is presented in greater detail, complete with practical considerations based on actual experience in the following references:</p>
+<ol start="7" type="1">
+<li><p>Buckley, P. S., Techniques of Process Control, J. Wiley, New York (1964)</p></li>
+<li><p>Shinskey, F. G., Process Control Systems (2nd ed.), McGraw-Hill, New York (1979)</p></li>
+<li><p>Lee, W. and V. W. Weekman, Jr., “Advanced Control Practice in the Chemical Process Industry: A View from Industry,” AIChE J, 22, 27 (1976)</p></li>
+</ol>
+<p>The more theoretical foundations of modern control techniques may be found in several textbooks and research monographs. Two of the more easily accessible ones are:</p>
+<ol start="10" type="1">
+<li><p>Brogan, W. L., Modern Control Theory, Quantum Publishers, New York (1974)</p></li>
+<li><p>Ray, W. H., Advanced Process Control, Butterworths, Boston (1989) (paperback reprint of original 1981 book)</p></li>
+</ol>
+<p>In each first chapter of the following books, one will find introductory examples that may be of interest in the way they are used to provide a preview of the design, analysis, and implementation of control systems. Reference 14, in particular, contains an interesting catalog of examples of control systems that occur in nature.</p>
+<ol start="12" type="1">
+<li><p>Coughanowr, D. R. and L. B. Koppel, Process Systems Analysis and Control, McGraw-Hill, New York (1965) (2nd ed., D. R. Coughanowr, McGraw-Hill, New York (1991))</p></li>
+<li><p>Luyben, W. L., Process Modeling, Simulation, and Control for Chemical Engineers (2nd ed.), McGraw-Hill, New York (1991)</p></li>
+<li><p>Weber, T. W., An Introduction to Process Dynamics and Control, Wiley-Interscience, New York (1973)</p></li>
+</ol>
+</section>
+<section id="sec-review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-review-questions">REVIEW QUESTIONS</h2>
+<ol type="1">
+<li><p>What are the three broad objectives on which the basic guiding principles of process operation are based?</p></li>
+<li><p>Based on the guiding principles in operating a chemical process (Section 1.1), can you guess why pneumatic controllers, actuators, and transmitters can be found in many plants?</p></li>
+<li><p>What are the main concerns of Process Dynamics and Control as a subject matter within the chemical engineering discipline?</p></li>
+</ol>
+<!-- OCR source: page-0058.md -->
+<ol start="4" type="1">
+<li><p>What is the difference between the input and the output variables of a chemical process?</p></li>
+<li><p>What is a state variable? How are they related to output variables?</p></li>
+<li><p>How can you distinguish a manipulated (control) variable from a disturbance variable?</p></li>
+<li><p>What are the three main responsibilities of the control system? Assign to each of these responsibilities the hardware elements required for carrying out the indicated tasks.</p></li>
+<li><p>Differentiate between a manual and an automatic control system.</p></li>
+<li><p>What makes an automatic control system a computer control system?</p></li>
+<li><p>What are transducers used for?</p></li>
+<li><p>What differentiates a feedback control system configuration from the feedforward configuration?</p></li>
+<li><p>What is unique about the open-loop control system configuration?</p></li>
+<li><p>Differentiate between a servo control problem and a regulatory control problem. Can you guess which will be more common in a plant in which the processes operate predominantly in the neighborhood of steady-state conditions for long periods of time?</p></li>
+</ol>
+</section>
+<section id="sec-problems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-problems">PROBLEMS</h2>
+<p>1.1 The process shown in Figure P1.1 is a distillation column used to separate a binary mixture of methanol and water. It is desired to regulate the composition of methanol in both overhead and bottoms product streams: <span class="math inline">\(x_{D}\)</span> and <span class="math inline">\(x_{B}\)</span> respectively. Let us assume that the reflux flowrate L can be varied, but both overhead and bottoms product flowrates, respectively, D and B, are determined by the steady-state</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-p1-1"></a> <a href="../images/page-0058-bbox_317_634_826_916.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-27"><img src="../images/page-0058-bbox_317_634_826_916.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure P1.1.</strong> Binary distillation column.</p>
+</div>
+<!-- OCR source: page-0059.md -->
+<p>material balance <span class="math inline">\(F = D + B\)</span>. The feedrate to the column F, as well as the feed temperature T, are known to vary. The steam supply pressure to the reboiler P is also known to vary; Q is the steam flowrate through the thermal siphon reboiler.</p>
+<ol type="a">
+<li><p>Identify the output, manipulated (i.e., control), and disturbance variables of this process.</p></li>
+<li><p>Assume that feed temperature measurements are available, and that this information is used to adjust the steam flow into the reboiler in order to control the bottoms product composition. What type of control system configuration is this? Will this be an effective way of regulating the value of <span class="math inline">\(x_{B}\)</span>? Explain what control problems one might expect this control system configuration to suffer from.</p></li>
+<li><p>If the steam supply pressure variations become too frequent, what control system configuration would you suggest to minimize the effect which such variations will have on the regulation of <span class="math inline">\(x_{B}\)</span>? Sketch this configuration.</p></li>
+</ol>
+<p>1.2 Consider the crude oil preheater furnace introduced in Section 1.2. The following simplified mathematical model for the process may be obtained by applying a steady-state energy balance which requires that:</p>
+<p>Heat input through fuel = Heat required to heat feed from <span class="math inline">\(T_{i}\)</span> to T, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p1-1"></a> <span class="math display">\[ \lambda_{F}\;Q_{F}\;=\;F C_{p}\bigg(\mathrm{T}-T_{i}\bigg) \tag{P1.1} \]</span></p>
+<p>Here, <span class="math inline">\(C_{p}\)</span> is the specific heat capacity of the crude oil feed.</p>
+<ol type="a">
+<li><p>Use this information to derive a control law that, given measurements of the disturbance variable <span class="math inline">\(T_i\)</span>, and assuming that the physical properties of the fuel and the crude oil are available, prescribes how to adjust <span class="math inline">\(Q_F\)</span> so that <span class="math inline">\(T\)</span> attains the desired value <span class="math inline">\(T^*\)</span>.</p></li>
+<li><p>Identify the potential problems a controller based on such a control law is likely to suffer from.</p></li>
+</ol>
+<p>1.3 A liquid receiver of the type used in the example of Section 1.5 has a cross-sectional area of <span class="math inline">\(1.5 \, m^2\)</span>. Under steady state conditions, the inlet and outlet flows are steady at <span class="math inline">\(0.05 \, m^3/s\)</span> with accumulated liquid at a level of <span class="math inline">\(3 \, m\)</span>.</p>
+<p>Under proportional-only feedback control with <span class="math inline">\(K = 0.05\)</span>, derive the system response to a sudden increase in inlet flowrate from 0.05 to 0.075 <span class="math inline">\(m^3/s\)</span> and draw this response as a function of time.</p>
+<p>To what new level does the liquid in the tank settle down after steady state is achieved? What is the offset?</p>
+</section>
+<section id="sec-1-4-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-1-4-2">1.4 For the Problem 1.3 situation, consider now that a new feedback control law:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-p1-2"></a> <span class="math display">\[ u=K\left[y\quad+\quad\int_{0}^{t}y(\tau)d\tau\right] \tag{P1.2} \]</span></p>
+<p>is to be applied. Rederive the new system response and establish that, in this case, there will be no offset.</p>
+<p>1.5 To illustrate the effect of inaccurate measurements on feedforward control systems, consider the situation where, for the system of Configuration 2 in Section 1.5, there is a consistent error <span class="math inline">\(\delta\)</span> in the measurement of the inflow <span class="math inline">\(F_{i}\)</span>, so that the feedforward control law employed is no longer as in Eq. (1.10) but as shown below:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p1-3"></a> <span class="math display">\[ F=F_{i}+\delta \tag{P1.3} \]</span></p>
+<p>Show that in this case the liquid level in the tank does not remain constant but in fact decreases linearly with time for <span class="math inline">\(\delta &gt; 0\)</span>.</p>
+<!-- OCR source: page-0060.md -->
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/01-introduction.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Introduction</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/03-introduction-to-control-system-implementation.html" class="pagination-link" aria-label="Introduction To Control System Implementation">
+        <span class="nav-page-text"><span class="chapter-title">Introduction To Control System Implementation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
