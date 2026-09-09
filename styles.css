@@ -1,0 +1,101 @@
+/* Keep OCR tables readable on narrow screens and give them a clear header row. */
+table[border] {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1rem auto 1.5rem;
+  border-collapse: collapse;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+}
+
+table[border] td,
+table[border] th {
+  min-width: 4rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  vertical-align: middle;
+}
+
+table[border] tr:first-child td,
+table[border] tr:first-child th {
+  background: #eef2f7;
+  font-weight: 600;
+}
+
+table[border] tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+/* Keep scanned figures readable while the lightbox opens the original image. */
+main img.img-fluid {
+  max-width: min(100%, 44rem);
+  max-height: 28rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Keep captions visually separate from the OCR body text. The OCR step marks
+   these blocks with a deterministic rule based on image order and caption
+   numbering. */
+main .textbook-figure-caption {
+  max-width: 44rem;
+  margin: -0.25rem auto 1.7rem;
+  padding: 0.55rem 1rem 0.65rem;
+  border: 0;
+  color: #52606d;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+main .textbook-figure-caption p {
+  margin: 0;
+}
+
+main .textbook-figure-caption strong {
+  color: #334e68;
+  font-style: normal;
+}
+
+.book-hero {
+  margin: 0 0 2rem;
+  padding: 1.5rem 1.6rem 1.35rem;
+  border: 1px solid #d9e2ec;
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, #f7fbff 0%, #eef5fb 100%);
+}
+
+.book-kicker {
+  margin: 0 0 0.55rem;
+  color: #627d98;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.book-hero h2 {
+  margin-top: 0;
+  color: #243b53;
+}
+
+.book-lead {
+  max-width: 48rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.book-byline {
+  margin: 0;
+  color: #627d98;
+  font-size: 0.95rem;
+}
+
+.book-overview table td,
+.book-overview table th {
+  vertical-align: top;
+}

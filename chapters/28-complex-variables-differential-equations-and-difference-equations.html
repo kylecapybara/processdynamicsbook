@@ -1,0 +1,2968 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>COMPLEX VARIABLES, DIFFERENTIAL EQUATIONS, AND DIFFERENCE EQUATIONS – Process dynamics, modeling, and control</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/29-review-of-matrix-algebra.html" rel="next">
+<link href="../chapters/27-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/28-complex-variables-differential-equations-and-difference-equations.html"><span class="chapter-title">COMPLEX VARIABLES, DIFFERENTIAL EQUATIONS, AND DIFFERENCE EQUATIONS</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-topics-in-chemical-engineering-a-series-of-textbooks-and-monographs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TOPICS IN CHEMICAL ENGINEERING A Series of Textbooks and Monographs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-process-dynamics-modeling-and-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">process dynamics, modeling, and control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTRODUCTORY CONCEPTS OF PROCESS CONTROL</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTRODUCTION TO CONTROL SYSTEM IMPLEMENTATION</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">BASIC ELEMENTS OF DYNAMIC ANALYSIS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-linear-input-output-transfer-function-models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CONTINUOUS LINEAR INPUT/OUTPUT TRANSFER FUNCTION MODELS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DYNAMIC BEHAVIOR OF LINEAR LOW-ORDER SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DYNAMIC BEHAVIOR OF LINEAR HIGHER ORDER SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">FREQUENCY-RESPONSE ANALYSIS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">part III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THEORETICAL PROCESS MODELING</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PROCESS IDENTIFICATION: EMPIRICAL PROCESS MODELING</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">part IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">FEEDBACK CONTROL SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CONVENTIONAL FEEDBACK CONTROLLER DESIGN</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DESIGN OF MORE COMPLEX CONTROL STRUCTURES</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CONTROLLER DESIGN FOR PROCESSES WITH DIFFICULT DYNAMICS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CONTROLLER DESIGN FOR NONLINEAR SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTRODUCTION TO MULTIVARIABLE SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTERACTION ANALYSIS AND MULTIPLE SINGLE-LOOP DESIGNS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DESIGN OF MULTIVARIABLE CONTROLLERS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTRODUCTION TO SAMPLED-DATA SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TOOLS OF DISCRETE-TIME SYSTEMS ANALYSIS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">SELECTED TOPICS IN ADVANCED PROCESS CONTROL</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PROCESS CONTROL SYSTEM SYNTHESIS — SOME CASE STUDIES</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CONTROL SYSTEM SYMBOLS USED IN PROCESS AND INSTRUMENTATION DIAGRAMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">COMPLEX VARIABLES, DIFFERENTIAL EQUATIONS, AND DIFFERENCE EQUATIONS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">REVIEW OF MATRIX ALGEBRA</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">COMPUTER-AIDED CONTROL SYSTEM DESIGN</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">author index</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">subject index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#b.1-complex-variables" id="toc-b.1-complex-variables" class="nav-link active" data-scroll-target="#b.1-complex-variables">B.1 COMPLEX VARIABLES</a></li>
+  <li><a href="#cartesian-or-rectangular-representation" id="toc-cartesian-or-rectangular-representation" class="nav-link" data-scroll-target="#cartesian-or-rectangular-representation">Cartesian (or Rectangular) Representation</a></li>
+  <li><a href="#absolute-value-or-modulus" id="toc-absolute-value-or-modulus" class="nav-link" data-scroll-target="#absolute-value-or-modulus">Absolute Value (or Modulus)</a></li>
+  <li><a href="#complex-conjugate" id="toc-complex-conjugate" class="nav-link" data-scroll-target="#complex-conjugate">Complex Conjugate</a></li>
+  <li><a href="#polar-representation" id="toc-polar-representation" class="nav-link" data-scroll-target="#polar-representation">Polar Representation</a></li>
+  <li><a href="#the-exponential-polar-form" id="toc-the-exponential-polar-form" class="nav-link" data-scroll-target="#the-exponential-polar-form">The Exponential Polar Form</a></li>
+  <li><a href="#transformations" id="toc-transformations" class="nav-link" data-scroll-target="#transformations">Transformations</a>
+  <ul class="collapse">
+  <li><a href="#from-cartesian-to-polar" id="toc-from-cartesian-to-polar" class="nav-link" data-scroll-target="#from-cartesian-to-polar">1. From Cartesian to Polar</a></li>
+  <li><a href="#from-polar-to-cartesian" id="toc-from-polar-to-cartesian" class="nav-link" data-scroll-target="#from-polar-to-cartesian">2. From Polar to Cartesian</a></li>
+  <li><a href="#b.2-linear-differential-equations" id="toc-b.2-linear-differential-equations" class="nav-link" data-scroll-target="#b.2-linear-differential-equations">B.2 LINEAR DIFFERENTIAL EQUATIONS</a></li>
+  </ul></li>
+  <li><a href="#matrix-methods" id="toc-matrix-methods" class="nav-link" data-scroll-target="#matrix-methods">Matrix Methods</a>
+  <ul class="collapse">
+  <li><a href="#b.3-linear-difference-equations" id="toc-b.3-linear-difference-equations" class="nav-link" data-scroll-target="#b.3-linear-difference-equations">B.3 LINEAR DIFFERENCE EQUATIONS</a></li>
+  <li><a href="#b.4-nonlinear-differential-equations" id="toc-b.4-nonlinear-differential-equations" class="nav-link" data-scroll-target="#b.4-nonlinear-differential-equations">B.4 NONLINEAR DIFFERENTIAL EQUATIONS</a></li>
+  </ul></li>
+  <li><a href="#numerical-methods" id="toc-numerical-methods" class="nav-link" data-scroll-target="#numerical-methods">Numerical Methods</a></li>
+  <li><a href="#the-euler-method" id="toc-the-euler-method" class="nav-link" data-scroll-target="#the-euler-method">The Euler Method</a></li>
+  <li><a href="#the-improved-euler-method" id="toc-the-improved-euler-method" class="nav-link" data-scroll-target="#the-improved-euler-method">The Improved Euler Method</a></li>
+  <li><a href="#the-runge-kutta-method" id="toc-the-runge-kutta-method" class="nav-link" data-scroll-target="#the-runge-kutta-method">The Runge-Kutta Method</a></li>
+  <li><a href="#higher-order-equations" id="toc-higher-order-equations" class="nav-link" data-scroll-target="#higher-order-equations">Higher Order Equations</a></li>
+  <li><a href="#references-and-suggested-further-reading" id="toc-references-and-suggested-further-reading" class="nav-link" data-scroll-target="#references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</a></li>
+  <li><a href="#laplace-and-z-transforms" id="toc-laplace-and-z-transforms" class="nav-link" data-scroll-target="#laplace-and-z-transforms">LAPLACE AND z-TRANSFORMS</a>
+  <ul class="collapse">
+  <li><a href="#c.1-introduction-the-general-integral-transform" id="toc-c.1-introduction-the-general-integral-transform" class="nav-link" data-scroll-target="#c.1-introduction-the-general-integral-transform">C.1 INTRODUCTION: THE GENERAL INTEGRAL TRANSFORM</a></li>
+  <li><a href="#c.2-the-fourier-transform" id="toc-c.2-the-fourier-transform" class="nav-link" data-scroll-target="#c.2-the-fourier-transform">C.2 THE FOURIER TRANSFORM</a></li>
+  <li><a href="#c.3-the-laplace-transform" id="toc-c.3-the-laplace-transform" class="nav-link" data-scroll-target="#c.3-the-laplace-transform">C.3 THE LAPLACE TRANSFORM</a></li>
+  </ul></li>
+  <li><a href="#basic-properties" id="toc-basic-properties" class="nav-link" data-scroll-target="#basic-properties">Basic Properties</a>
+  <ul class="collapse">
+  <li><a href="#linearity" id="toc-linearity" class="nav-link" data-scroll-target="#linearity">1. Linearity</a></li>
+  <li><a href="#transform-of-derivatives" id="toc-transform-of-derivatives" class="nav-link" data-scroll-target="#transform-of-derivatives">2. Transform of Derivatives</a></li>
+  <li><a href="#transform-of-integrals" id="toc-transform-of-integrals" class="nav-link" data-scroll-target="#transform-of-integrals">3. Transform of Integrals</a></li>
+  <li><a href="#time-change-of-scale" id="toc-time-change-of-scale" class="nav-link" data-scroll-target="#time-change-of-scale">4. Time Change of Scale</a></li>
+  <li><a href="#time-shift" id="toc-time-shift" class="nav-link" data-scroll-target="#time-shift">6. Time Shift</a></li>
+  <li><a href="#transform-of-periodic-functions" id="toc-transform-of-periodic-functions" class="nav-link" data-scroll-target="#transform-of-periodic-functions">9. Transform of Periodic Functions</a></li>
+  <li><a href="#final-value-theorem" id="toc-final-value-theorem" class="nav-link" data-scroll-target="#final-value-theorem">10. Final-Value Theorem</a></li>
+  <li><a href="#initial-value-theorem" id="toc-initial-value-theorem" class="nav-link" data-scroll-target="#initial-value-theorem">11. Initial-Value Theorem</a></li>
+  <li><a href="#the-convolution-theorem" id="toc-the-convolution-theorem" class="nav-link" data-scroll-target="#the-convolution-theorem">12. The Convolution Theorem</a></li>
+  <li><a href="#example-c.3-partial-fraction-expansion-repeated-roots" id="toc-example-c.3-partial-fraction-expansion-repeated-roots" class="nav-link" data-scroll-target="#example-c.3-partial-fraction-expansion-repeated-roots">Example C.3 PARTIAL FRACTION EXPANSION: REPEATED ROOTS</a></li>
+  </ul></li>
+  <li><a href="#c.4-the-z-transform" id="toc-c.4-the-z-transform" class="nav-link" data-scroll-target="#c.4-the-z-transform">C.4 THE z-TRANSFORM</a></li>
+  <li><a href="#c.4.1-definition-and-inverse-formula" id="toc-c.4.1-definition-and-inverse-formula" class="nav-link" data-scroll-target="#c.4.1-definition-and-inverse-formula">C.4.1 Definition and Inverse Formula</a>
+  <ul class="collapse">
+  <li><a href="#time-shift-to-the-left" id="toc-time-shift-to-the-left" class="nav-link" data-scroll-target="#time-shift-to-the-left">2. Time Shift to the Left</a></li>
+  <li><a href="#time-shift-to-the-right" id="toc-time-shift-to-the-right" class="nav-link" data-scroll-target="#time-shift-to-the-right">3. Time Shift to the Right</a></li>
+  <li><a href="#transform-of-forward-and-backward-differences" id="toc-transform-of-forward-and-backward-differences" class="nav-link" data-scroll-target="#transform-of-forward-and-backward-differences">4. Transform of (Forward and Backward) Differences</a></li>
+  <li><a href="#complex-shift" id="toc-complex-shift" class="nav-link" data-scroll-target="#complex-shift">5. Complex Shift</a></li>
+  <li><a href="#complex-integration" id="toc-complex-integration" class="nav-link" data-scroll-target="#complex-integration">8. Complex Integration</a></li>
+  <li><a href="#final-value-theorem-1" id="toc-final-value-theorem-1" class="nav-link" data-scroll-target="#final-value-theorem-1">9. Final-Value Theorem</a></li>
+  <li><a href="#initial-value-theorem-1" id="toc-initial-value-theorem-1" class="nav-link" data-scroll-target="#initial-value-theorem-1">10. Initial-Value Theorem</a></li>
+  <li><a href="#the-discrete-convolution-theorem" id="toc-the-discrete-convolution-theorem" class="nav-link" data-scroll-target="#the-discrete-convolution-theorem">11. The Discrete Convolution Theorem</a></li>
+  <li><a href="#example-c.6-solution-of-a-first-order-difference-equation-by-z-transforms-and-partial-fraction-expansion" id="toc-example-c.6-solution-of-a-first-order-difference-equation-by-z-transforms-and-partial-fraction-expansion" class="nav-link" data-scroll-target="#example-c.6-solution-of-a-first-order-difference-equation-by-z-transforms-and-partial-fraction-expansion">Example C.6 SOLUTION OF A FIRST-ORDER DIFFERENCE EQUATION BY z-TRANSFORMS, AND PARTIAL FRACTION EXPANSION</a></li>
+  <li><a href="#example-c.7-partial-fraction-expansion-repeated-roots-in-z-transforms" id="toc-example-c.7-partial-fraction-expansion-repeated-roots-in-z-transforms" class="nav-link" data-scroll-target="#example-c.7-partial-fraction-expansion-repeated-roots-in-z-transforms">Example C.7 PARTIAL FRACTION EXPANSION: REPEATED ROOTS IN z-TRANSFORMS</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">COMPLEX VARIABLES, DIFFERENTIAL EQUATIONS, AND DIFFERENCE EQUATIONS</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-1181.md -->
+<p>B</p>
+<p>Classical process control is known to rest on such traditional fundamental elements as linear ordinary differential equations, the Laplace transform, and the closely related topic of complex variables. The corresponding fundamental elements for computer control are linear difference equations, z-transforms, and, again, complex variables. Since Laplace and z-transforms are discussed elsewhere in this book (see Chapters 3 and 24 for the respective introductions and Appendix C for a more complete review) this appendix is therefore devoted to reviewing first the algebra of complex variables, then some basic elements of linear ordinary differential and difference equations that are most relevant to process dynamics and control studies. Brief summaries of pertinent issues regarding nonlinear ordinary differential equations are also included.</p>
+<section id="b.1-complex-variables" class="level3">
+<h3 class="anchored" data-anchor-id="b.1-complex-variables">B.1 COMPLEX VARIABLES</h3>
+<section id="b.1.1-definition-of-a-complex-number" class="level4">
+<h4 class="anchored" data-anchor-id="b.1.1-definition-of-a-complex-number">B.1.1 Definition of a Complex Number</h4>
+<p>A complex number z is defined in terms of an ordered pair of real numbers <span class="math inline">\((x,y)\)</span> and the imaginary number <span class="math inline">\(j = \sqrt{-1}\)</span> as follows:</p>
+<p><span class="math display">\[ z=(x,y)\;=\;x+jy \]</span></p>
+<p>(B.1)</p>
+<p>The real numbers x and y are called, respectively, the real and the imaginary parts of z; and it is customary to express this as:</p>
+<p><span class="math display">\[ \mathrm{Re}z=x;\mathrm{Im}z=y \]</span></p>
+<p>(B.2)</p>
+<p>1155</p>
+<!-- OCR source: page-1182.md -->
+<p>1156</p>
+<p>APPENDIX B</p>
+<p><a href="../images/page-1182-bbox_351_48_731_224.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-1182-bbox_351_48_731_224.jpg" class="img-fluid"></a></p>
+<p>Figure B.1. The complex number.</p>
+</section>
+<section id="b.1.2-representations-of-complex-numbers" class="level4">
+<h4 class="anchored" data-anchor-id="b.1.2-representations-of-complex-numbers">B.1.2 Representations of Complex Numbers</h4>
+<p>Since a complex number is defined in terms of an ordered pair of real numbers <span class="math inline">\((x, y)\)</span>, it is natural to associate each complex number with a point P in a plane whose Cartesian coordinates are x and y (see Figure B.1). With such representation, each complex number corresponds to just one point in the plane, and conversely, each point in the plane is associated with just one complex number.</p>
+<p>In this context, the Cartesian x-y plane is referred to as the complex plane; the Cartesian x-axis becomes known as the “real axis” and the y-axis as the “imaginary axis.” It is customary to then refer to diagrams such as in Figure B.1 as Argand diagrams. Observe now that the same point P shown in Figure B.1 can be located in the complex plane as the end point of a vector of length r units displaced at an angle <span class="math inline">\(\theta\)</span> (radians) from the positive real axis. Thus we may equally well identify the complex number z by the ordered pair <span class="math inline">\((r, \theta)\)</span>.</p>
+<p>In general it is possible to represent a complex number in any of these two entirely equivalent forms (known respectively as the Cartesian and the polar forms) and, as will be seen below, one representation is usually more convenient than the other for performing certain algebraic operations.</p>
+</section>
+</section>
+<section id="cartesian-or-rectangular-representation" class="level2">
+<h2 class="anchored" data-anchor-id="cartesian-or-rectangular-representation">Cartesian (or Rectangular) Representation</h2>
+<p>The Cartesian representation of a complex number is as given in Eq. (B.1), i.e.:</p>
+<p><span class="math display">\[ z=x+jy \]</span></p>
+<p>(B.1)</p>
+</section>
+<section id="absolute-value-or-modulus" class="level2">
+<h2 class="anchored" data-anchor-id="absolute-value-or-modulus">Absolute Value (or Modulus)</h2>
+<p>The absolute value (or modulus) of the complex number in Eq. (B.1) is the nonnegative real number denoted <span class="math inline">\(|z|\)</span> and defined by:</p>
+<p><span class="math display">\[ |z|=\sqrt{x^{2}+y^{2}} \]</span></p>
+<p>(B.3)</p>
+<p>From Figure B.1 it is obvious that this represents the distance from the point P to the origin. From Eq. (B.2) we now note that:</p>
+<p><span class="math display">\[ |z|^{2}\;=\;(\mathrm{Re}\;z)^{2}+(\mathrm{Im}\;z)^{2} \]</span></p>
+<p>(B.4)</p>
+<!-- OCR source: page-1183.md -->
+<p>1157</p>
+</section>
+<section id="complex-conjugate" class="level2">
+<h2 class="anchored" data-anchor-id="complex-conjugate">Complex Conjugate</h2>
+<p>Associated with every complex number z with Cartesian representation given in Eq. (B.1) is the number <span class="math inline">\(\overline{z}\)</span>, its complex conjugate defined as:</p>
+<p><span class="math display">\[ \overline{z}=x-jy \]</span></p>
+<p>(B.5)</p>
+<p>That is, <span class="math inline">\(\overline{z}\)</span> is a number represented by the point <span class="math inline">\((x, -y)\)</span>, a mirror image of the number z reflected in the real axis. The following are important relations to note about complex numbers and their conjugates.</p>
+<ol type="1">
+<li>Their moduli:</li>
+</ol>
+<p><span class="math display">\[ |z|=|z| \]</span></p>
+<p>(B.6)</p>
+<ol start="2" type="1">
+<li>Their sum and their difference:</li>
+</ol>
+<p><span class="math display">\[ \mathrm{Re}z=\frac{z+\overline{z}}{2}\;;\;\mathrm{Im}z=\frac{z-\overline{z}}{2j} \]</span></p>
+<p>(B.7)</p>
+<ol start="3" type="1">
+<li>Their product:</li>
+</ol>
+<p><span class="math display">\[ z\overline{z}=|z|^{2} \]</span></p>
+<p>(B.8)</p>
+<p>Relation Eq. (B.8) is particularly useful; it indicates that multiplying a complex number by its conjugate produces a (nonnegative) real number.</p>
+</section>
+<section id="polar-representation" class="level2">
+<h2 class="anchored" data-anchor-id="polar-representation">Polar Representation</h2>
+<p>The point <span class="math inline">\((x, y)\)</span> may be represented instead by its polar coordinates <span class="math inline">\((r, \theta)\)</span>; in this case, the corresponding complex number may be represented as:</p>
+<p><span class="math display">\[ z=r\angle\theta \]</span></p>
+<p>(B.9)</p>
+<p>where the symbol <span class="math inline">\(\angle\)</span> is used to indicate implicitly that <span class="math inline">\(\theta\)</span> is an angle. The explicit polar representation corresponding to Eq. (B.1) is obtained by noting that</p>
+<p><span class="math display">\[ x=r\cos\theta\ ;\qquad \text{and}\quad y=r\sin\theta \]</span></p>
+<p>so that z may now be written as:</p>
+<p><span class="math display">\[ z=r(\cos\theta+j\sin\theta) \]</span></p>
+<p>(B.10)</p>
+<p>The Modulus and the Argument</p>
+<p>Note that the modulus of the complex number in this form is given by:</p>
+<p><span class="math display">\[ |z|=r\sqrt{\cos^{2}\theta+\sin^{2}\theta}=r \]</span></p>
+<p>(B.11)</p>
+<!-- OCR source: page-1184.md -->
+<p>1158</p>
+<p>APPENDIX B</p>
+<p>The angle <span class="math inline">\(\theta\)</span> is called the argument of z, and we may write: <span class="math inline">\(\theta = \arg z\)</span>. If the complex number z is interpreted as a directed line segment in the complex plane connecting the point <span class="math inline">\((x, y)\)</span> and the origin, then, as stated earlier, r is the length (or magnitude) of this line and <span class="math inline">\(\theta\)</span> the angle (in radians) that this line makes with the positive real axis. Observe, however, that <span class="math inline">\(\theta\)</span> is not unique because for any positive integer k, the angles given by <span class="math inline">\((\theta + 2k\pi)\)</span> equally qualify as arguments of the same complex number. Thus we define the principal value of <span class="math inline">\(\arg z\)</span> (sometimes denoted by <span class="math inline">\(\arg z\)</span>) as that unique value of <span class="math inline">\(\theta\)</span> for which:</p>
+<p><span class="math display">\[ -\pi&lt;\theta\leq\pi \]</span></p>
+<p>(B.12)</p>
+</section>
+<section id="the-exponential-polar-form" class="level2">
+<h2 class="anchored" data-anchor-id="the-exponential-polar-form">The Exponential Polar Form</h2>
+<p>It is possible to employ Euler’s formula:</p>
+<p><span class="math display">\[ e^{j\theta}\;=\;\cos\theta+j\sin\theta \]</span></p>
+<p>(B.13)</p>
+<p>in Eq. (B.10) to obtain straightforwardly:</p>
+<p><span class="math display">\[ z=r e^{j\theta} \]</span></p>
+<p>(B.14)</p>
+<p>This is sometimes referred to as the exponential polar form for obvious reasons.</p>
+</section>
+<section id="transformations" class="level2">
+<h2 class="anchored" data-anchor-id="transformations">Transformations</h2>
+<p>The following is a summary of the relationships used for transforming one complex number representation to the other.</p>
+<section id="from-cartesian-to-polar" class="level3">
+<h3 class="anchored" data-anchor-id="from-cartesian-to-polar">1. From Cartesian to Polar</h3>
+<p>Given: <span class="math inline">\(z = x + jy\)</span>, the required <span class="math inline">\(r\)</span> and <span class="math inline">\(\theta\)</span> are obtained from:</p>
+<p><span class="math display">\[ r=\sqrt{x^{2}+y^{2}} \]</span></p>
+<p>(B.15a)</p>
+<p>and</p>
+<p><span class="math display">\[ \theta=\tan^{-1}\left(\frac{y}{x}\right) \]</span></p>
+<p>(B.15b)</p>
+<p>In using Eq. (B.15b) care must be taken to ensure that the quadrant in which the point <span class="math inline">\((x, y)\)</span> falls is taken into consideration. The potential pitfall lies in the fact that the individual signs associated with x and with y — the most critical information needed to determine <span class="math inline">\(\theta\)</span> accurately — are lost in the process of evaluating the ratio y/x. The information about the quadrant in which z is located is not “automatically” contained in Eq. (B.15b); it must be “manually” supplied. Observe therefore that as it stands, Eq. (B.15b) will always give <span class="math inline">\(\theta\)</span> values in the range <span class="math inline">\([-\pi/2, \pi/2]\)</span>; this will be valid as long as x is positive. When x is negative, the appropriate value of <span class="math inline">\(\theta\)</span> is obtained by adding <span class="math inline">\(\pi\)</span>.</p>
+<!-- OCR source: page-1185.md -->
+<p>1159</p>
+</section>
+<section id="from-polar-to-cartesian" class="level3">
+<h3 class="anchored" data-anchor-id="from-polar-to-cartesian">2. From Polar to Cartesian</h3>
+<p>Given: <span class="math inline">\(z = r \angle \theta\)</span> either in the trigonometric form in Eq. (B.10), or in the exponential form in Eq. (B.14), the required Cartesian <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> numbers are obtained from:</p>
+<p><span class="math display">\[ x=r\cos\theta \]</span></p>
+<p>(B.16a)</p>
+<p>and</p>
+<p><span class="math display">\[ y=r\sin\theta \]</span></p>
+<p>(B.16b)</p>
+<section id="b.1.3-algebraic-operations" class="level4">
+<h4 class="anchored" data-anchor-id="b.1.3-algebraic-operations">B.1.3 Algebraic Operations</h4>
+<p>The same basic algebraic operations of addition, subtraction, division, and multiplication possible with real numbers can also be carried out with complex numbers. While it is true, in principle, that all the algebraic operations can be performed using both the Cartesian and the polar forms, it is also true that for each algebraic operation, there is a preferred complex number representation which considerably simplifies the required manipulation.</p>
+<p>In what follows, it is without loss of generality that we illustrate algebraic operations using two complex numbers <span class="math inline">\(z_{1}\)</span> and <span class="math inline">\(z_{2}\)</span> given in the Cartesian form by:</p>
+<p><span class="math display">\[ z_{1}\;=\;x_{1}+j y_{1} \]</span></p>
+<p>(B.17a)</p>
+<p><span class="math display">\[ z_{2}\;=\;x_{2}+j y_{2} \]</span></p>
+<p>(B.17b)</p>
+<p>and by:</p>
+<p><span class="math display">\[ z_{1}\;=\;r_{1}\;e^{j\theta_{1}} \]</span></p>
+<p>(B.18a)</p>
+<p><span class="math display">\[ z_{2}\;=\;r_{2}\;e^{j\theta_{2}} \]</span></p>
+<p>(B.18b)</p>
+<p>in (exponential) polar form; the extension to three or more complex numbers is straightforward.</p>
+<ol type="1">
+<li>Addition and Subtraction: (Cartesian Form Preferred)</li>
+</ol>
+<p><span class="math display">\[ \begin{aligned}z_{1}\pm z_{2}&amp;=\left(x_{1}+j y_{1}\right)\pm\left(x_{2}+j y_{2}\right)\\&amp;=\left(x_{1}\pm x_{2}\right)+j\left(y_{1}\pm y_{2}\right)\end{aligned} \]</span></p>
+<p>(B.19)</p>
+<ol start="2" type="1">
+<li>Multiplication: (Exponential Polar Form Preferred)</li>
+</ol>
+<p><span class="math display">\[ \begin{aligned}z_{1}.z_{2}&amp;=\left(r_{1}e^{j\theta_{1}}\right)\left(r_{2}e^{j\theta_{2}}\right)\\&amp;=r_{1}r_{2}e^{j(\theta_{1}+\theta_{2})}\end{aligned} \]</span></p>
+<p>(B.20)</p>
+<p>Using the alternative Cartesian form, we obtain:</p>
+<p><span class="math display">\[ z_{1}.z_{2}=\left(x_{1}+j y_{1}\right)\left(x_{2}+j y_{2}\right) \]</span></p>
+<!-- OCR source: page-1186.md -->
+<p>1160</p>
+<p>APPENDIX B</p>
+<p>which, upon expanding and rearranging becomes:</p>
+<p><span class="math display">\[ z_{1}.z_{2}=\left(x_{1}x_{2}-y_{1}y_{2}\right)+j\left(x_{1}y_{2}+y_{1}x_{2}\right) \]</span></p>
+<p>(B.21)</p>
+<ol start="3" type="1">
+<li>Division: (Exponential Polar Form Preferred)</li>
+</ol>
+<p><span class="math display">\[ \begin{aligned}\frac{z_{1}}{z_{2}}&amp;=\frac{\left(r_{1}e^{j\theta_{1}}\right)}{\left(r_{2}e^{j\theta_{2}}\right)}\\&amp;=\frac{r_{1}}{r_{2}}e^{j(\theta_{1}-\theta_{2})}\end{aligned} \]</span></p>
+<p>(B.22)</p>
+<p>It is instructive to examine how division is performed using the Cartesian form:</p>
+<p><span class="math display">\[ \frac{z_{1}}{z_{2}}=\frac{\left(x_{1}+jy_{1}\right)}{\left(x_{2}+jy_{2}\right)} \]</span></p>
+<p>(B.23)</p>
+<p>We must now eliminate the complex number in the denominator and replace it with a real number; this is achieved by multiplying both numerator and denominator in Eq. (B.23) by the complex conjugate of <span class="math inline">\(z_{2}\)</span>, a procedure known as rationalization, i.e.:</p>
+<p><span class="math display">\[ \frac{z_{1}}{z_{2}}=\frac{\left(x_{1}+jy_{1}\right)}{\left(x_{2}+jy_{2}\right)}\frac{\left(x_{2}-jy_{2}\right)}{\left(x_{2}-jy_{2}\right)} \]</span></p>
+<p>with the result that:</p>
+<p><span class="math display">\[ \frac{z_{1}}{z_{2}}=\frac{\left(x_{1}x_{2}+y_{1}y_{2}\right)+j\left(-x_{1}y_{2}+y_{1}x_{2}\right)}{x_{2}^{2}+y_{2}^{2}} \]</span></p>
+<p>The following important relations regarding the moduli and arguments of the product and quotient of two complex numbers follow directly from the results given above.</p>
+<ol type="1">
+<li>Products: If <span class="math inline">\(z = z_{1}z_{2}\)</span> then:</li>
+</ol>
+<p><span class="math display">\[ |z|=\left|z_{1}\right|\left|z_{2}\right| \]</span></p>
+<p>(B.24)</p>
+<p>and</p>
+<p><span class="math display">\[ \arg\left(z\right)=\arg\left(z_{1}\right)+\arg\left(z_{2}\right) \]</span></p>
+<p>(B.25)</p>
+<ol start="2" type="1">
+<li>Quotients: If <span class="math inline">\(z = \frac{z_{1}}{z_{2}}\)</span> then:</li>
+</ol>
+<p><span class="math display">\[ |z|=\frac{|z_{1}|}{|z_{2}|} \]</span></p>
+<p>(B.26)</p>
+<p>and</p>
+<p><span class="math display">\[ \arg\left(z\right)=\arg\left(z_{1}\right)-\arg\left(z_{2}\right) \]</span></p>
+<p>(B.27)</p>
+<!-- OCR source: page-1187.md -->
+<p>1161</p>
+</section>
+<section id="b.1.4-powers-and-roots-of-complex-numbers" class="level4">
+<h4 class="anchored" data-anchor-id="b.1.4-powers-and-roots-of-complex-numbers">B.1.4 Powers and Roots of Complex Numbers</h4>
+<p>The exponential polar form is useful for representing integral powers of a complex number. If the complex number represented by Eq. (B.14):</p>
+<p><span class="math display">\[ z=r e^{j\theta} \]</span></p>
+<p>(B.14)</p>
+<p>is multiplied by itself n times, we obtain the result that:</p>
+<p><span class="math display">\[ z^{n}\;=\;r^{n}e^{j n\theta} \]</span></p>
+<p>(B.28)</p>
+<p>Similarly, we have:</p>
+<p><span class="math display">\[ z^{-n}\;=\;r^{-n}e^{-j n\theta} \]</span></p>
+<p>(B.29)</p>
+<p>In particular, if <span class="math inline">\(r = 1\)</span> in Eq. (B.28), we obtain:</p>
+<p><span class="math display">\[ (e^{j\theta})^{n}\;=\;e^{j n\theta} \]</span></p>
+<p>(B.30)</p>
+<p>and upon introducing Euler’s formula Eq. (B.13) for both sides of Eq. (B.30), we have:</p>
+<p><span class="math display">\[ (\cos\theta+j\sin\theta)^{n}=\cos n\theta+j\sin n\theta \]</span></p>
+<p>(B.31)</p>
+<p>This result is known as de Moivre’s theorem; it is particularly useful in finding the roots of equations involving the complex number z. To illustrate, we consider the classic problem of finding the n complex roots of the equation:</p>
+<p><span class="math display">\[ z^{n}-1=0 \]</span></p>
+<p>(B.32)</p>
+<p>where n is a positive integer. This is first rearranged as:</p>
+<p><span class="math display">\[ z^{n}\;=\;1\;=\;1e^{j0} \]</span></p>
+<p>(B.33)</p>
+<p>where we have written 1 in the exponential polar form. Observe now that in this form, the modulus and argument are given by:</p>
+<p><span class="math display">\[ r=1\quad \text{and}\quad\theta=0+2\pi k \]</span></p>
+<p>having recalled the fact that <span class="math inline">\(\theta\)</span>, along with any other angle equal to <span class="math inline">\(\theta\)</span> plus integral multiples of <span class="math inline">\(2\pi\)</span>, are equally valid arguments of the same complex number. Thus, in the trigonometric form Eq. (B.33) becomes:</p>
+<p><span class="math display">\[ z^{n}=1=\cos2\pi k+j\sin2\pi k;\;(k=0,1,2,\ldots,n-1) \]</span></p>
+<p>(B.34)</p>
+<p>so that:</p>
+<p><span class="math display">\[ z=1^{1/n}=\left(\cos2\pi k+j\sin2\pi k\right)^{1/n};\;(k=0,1,2,\ldots,n-1) \]</span></p>
+<p>We may now apply de Moivre’s theorem to the RHS and obtain finally:</p>
+<p><span class="math display">\[ z=\cos\left(\frac{2\pi k}{n}\right)+j\sin\left(\frac{2\pi k}{n}\right)(k=0,1,2,\ldots,n-1) \]</span></p>
+<p>(B.35)</p>
+<!-- OCR source: page-1188.md -->
+<p>1162</p>
+<p>APPENDIX B</p>
+<p>as the expression for the n roots of the Eq. (B.32).</p>
+<p>The references provided at the end of the Appendix (particularly Ref. [6]) are recommended to the reader interested in further information on complex variables.</p>
+</section>
+</section>
+<section id="b.2-linear-differential-equations" class="level3">
+<h3 class="anchored" data-anchor-id="b.2-linear-differential-equations">B.2 LINEAR DIFFERENTIAL EQUATIONS</h3>
+<p>In general, any equation of the following type:</p>
+<p><span class="math display">\[ a_{0}(t)\frac{d^{n}y}{dt^{n}}+a_{1}(t)\frac{d^{n-1}y}{dt^{n-1}}+\cdots+a_{n-1}(t)\frac{dy}{dt}+a_{n}(t)y=q(t) \]</span></p>
+<p>(B.36)</p>
+<p>involving functions of <span class="math inline">\(t\)</span> (the independent variable), along with <span class="math inline">\(y\)</span> and its derivatives (with respect to <span class="math inline">\(t\)</span>) up to the <span class="math inline">\(n\)</span>th derivative, is known as a linear, differential equation of order <span class="math inline">\(n\)</span>. It is said to be linear because so long as the coefficients <span class="math inline">\(a_i(t), i = 0, 1, 2, \ldots, n\)</span>, and <span class="math inline">\(q(t)\)</span> are functions of <span class="math inline">\(t\)</span> alone (or are constant), the equation is in fact linear in the dependent variable <span class="math inline">\(y\)</span> and its <span class="math inline">\(n\)</span> derivatives; it is of order <span class="math inline">\(n\)</span> because the <span class="math inline">\(n\)</span>th derivative <span class="math inline">\(d^n y/dt^n\)</span> is the highest differential involved. If in particular <span class="math inline">\(q(t) = 0\)</span>, the equation is further classified as homogeneous; otherwise it is nonhomogeneous.</p>
+<p>The following is a summary of some key methods for solving the most important classes of these linear differential equations.</p>
+<section id="b.2.1-first-order-equations" class="level4">
+<h4 class="anchored" data-anchor-id="b.2.1-first-order-equations">B.2.1 First-Order Equations</h4>
+<p>Consider the linear first-order homogeneous differential equation:</p>
+<p><span class="math display">\[ \frac{dy}{dt}+\alpha y=0 \]</span></p>
+<p>(B.37)</p>
+<p>where <span class="math inline">\(\alpha\)</span> is a constant; it is easily solved by rearranging and separating the variables to give:</p>
+<p><span class="math display">\[ y(t)\;=\;e^{-\alpha t}y(0) \]</span></p>
+<p>(B.38)</p>
+<p>Of course not all first-order equations are this simple; but the concepts here illustrated are useful in solving the more general equations.</p>
+<p>The general nonhomogeneous linear first-order equation is given by:</p>
+<p><span class="math display">\[ \frac{dy}{dt}+\alpha(t)y=q(t) \]</span></p>
+<p>(B.39)</p>
+<p>It is usually solved by the method of integrating factors and has the more general solution:</p>
+<p><span class="math display">\[ y(t)=\exp\left[-\int\alpha(t)dt\right]\left\{y(0)+\int\exp\left[\int\alpha(t)dt\right]q(t)dt\right\} \]</span></p>
+<p>(B.40)</p>
+<!-- OCR source: page-1189.md -->
+<p>1163</p>
+<p>In the special case when the coefficient <span class="math inline">\(\alpha\)</span> is a constant, the first-order differential Eq. (B. 39) becomes:</p>
+<p><span class="math display">\[ \frac{dy(t)}{dt}+\alpha y(t)=q(t) \]</span></p>
+<p>(B.41)</p>
+<p>and the solution will then be obtained immediately from Eq. (B.40) as:</p>
+<p><span class="math display">\[ y(t)\;=\;e^{-\alpha t}\;y(0)\;+\;e^{-\alpha t}\int_{0}^{t}e^{\alpha\sigma}\;q(\sigma)d\sigma \]</span></p>
+<p>or</p>
+<p><span class="math display">\[ y(t)\;=\;e^{-\alpha t}\;y(0)\;+\;\int_{0}^{t}e^{-\alpha(t-\sigma)}\;q(\sigma)d\sigma \]</span></p>
+<p>(B.42)</p>
+<p>Note that to avoid the potential confusion arising from using the same variable t in the limit of the integral and as the integration variable, it is customary to introduce a dummy time argument (say, <span class="math inline">\(\sigma\)</span>) under the integral sign, and retain t for current time (and hence in the upper limit).</p>
+<p>It is straightforward to show (and the reader is encouraged to do so as an exercise) that if we wish to solve the standard state-space model (Eq. (4.28) from Chapter 4) which includes both control action <span class="math inline">\(u(t)\)</span> and disturbance <span class="math inline">\(d(t)\)</span>, i.e.:</p>
+<p><span class="math display">\[ \frac{d x(t)}{d t}=a x(t)+b u(t)+\gamma d(t) \]</span></p>
+<p>(B.43)</p>
+<p><span class="math display">\[ y=c x(t) \]</span></p>
+<p>then the solution is:</p>
+<p><span class="math display">\[ y(t)\;=\;e^{a t}\;y(0)+c\int_{0}^{t}e^{a(t-\sigma)}\;b u(\sigma)\;d\sigma+c\int_{0}^{t}e^{a(t-\sigma)}\gamma d(\sigma)\;d\sigma \]</span></p>
+<p>(B.44)</p>
+</section>
+<section id="b.2.2-higher-order-equations" class="level4">
+<h4 class="anchored" data-anchor-id="b.2.2-higher-order-equations">B.2.2 Higher Order Equations</h4>
+<p>The nth-order linear equation with constant coefficients:</p>
+<p><span class="math display">\[ a_{0}\frac{d^{n}y}{dt^{n}}+a_{1}\frac{d^{n-1}y}{dt^{n-1}}+\cdots+a_{n-1}\frac{dy}{dt}+a_{n}y=q(t) \]</span></p>
+<p>(B.45)</p>
+<p>will have a solution of the form:</p>
+<p><span class="math display">\[ y(t)\;=\;A_{0}+\sum_{i=1}^{n}A_{i}e^{m_{i}t} \]</span></p>
+<p>(B.46)</p>
+<p>where the <span class="math inline">\(m_{i}\)</span> are the n roots of the characteristic equation:</p>
+<p><span class="math display">\[ a_{0}m^{n}+a_{1}m^{n-1}+\ldots+a_{n-1}m+a_{n}=0 \]</span></p>
+<p>(B.47)</p>
+<!-- OCR source: page-1190.md -->
+<p>1164</p>
+<p>APPENDIX B</p>
+<p>The specific form of the solution is most easily found from the method of Laplace transforms (see Appendix C); it is also possible to solve these equations by matrix methods as shown below.</p>
+</section>
+</section>
+</section>
+<section id="matrix-methods" class="level2">
+<h2 class="anchored" data-anchor-id="matrix-methods">Matrix Methods</h2>
+<p>Consider the situation in which a new set of variables, <span class="math inline">\(z_{1}(t)\)</span>, <span class="math inline">\(z_{2}(t)\)</span>, …, <span class="math inline">\(z_{n}(t)\)</span> are introduced to represent the variable y and its first n-1 derivatives as follows:</p>
+<p><span class="math display">\[ \begin{aligned}z_{1}(t)\quad&amp;=\quad y\\z_{2}(t)\quad&amp;=\quad\frac{dy}{dt}\\z_{3}(t)\quad&amp;=\quad\frac{d^{2}y}{dt^{2}}\\&amp;\cdots\quad\cdots\quad\cdots\\z_{n-1}(t)\quad&amp;=\quad\frac{d^{n-2}y}{dt^{n-2}}\\z_{n}(t)\quad&amp;=\quad\frac{d^{n-1}y}{dt^{n-1}}\end{aligned} \]</span></p>
+<p>(B.48)</p>
+<p>From here we easily obtain:</p>
+<p><span class="math display">\[ \begin{aligned}\frac{dz_{1}(t)}{dt}&amp;=z_{2}(t)\\\frac{dz_{2}(t)}{dt}&amp;=z_{3}(t)\\&amp;\cdots\quad\cdots\\\frac{dz_{n-1}(t)}{dt}&amp;=z_{n}(t)\end{aligned} \]</span></p>
+<p>(B.49)</p>
+<p>and</p>
+<p><span class="math display">\[ \frac{d z_{n}(t)}{d t}=\frac{d^{n}y}{d t^{n}}=\frac{1}{a_{0}}\left[q(t)-a_{1}z_{n}(t)-\ldots-a_{n-1}z_{2}(t)-a_{n}z_{1}(t)\right] \]</span></p>
+<p>where the RHS expression has been obtained by solving Eq. (B.45) for <span class="math inline">\(d^{n}y/dt^{n}\)</span> and introducing Eq. (B.48) appropriately. This set of n linear first-order equations now constitute an alternative representation of the linear nth-order equation. Written in the more compact vector-matrix form (see Appendix D) Eq. (B.49) becomes:</p>
+<p><span class="math display">\[ \frac{d\mathbf{z}(t)}{dt}=\mathbf{A}\mathbf{z}(t)+\mathbf{f}(t) \]</span></p>
+<p>(B.50)</p>
+<p>where the <span class="math inline">\(n\)</span>-dimensional vectors <span class="math inline">\(\mathbf{z}(t)\)</span>, <span class="math inline">\(\mathbf{f}(t)\)</span>, and the <span class="math inline">\(n \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> are given by:</p>
+<!-- OCR source: page-1191.md -->
+<p>1165</p>
+<p><span class="math display">\[ \mathbf{z}(t)=\begin{bmatrix}z_{1}(t)\\ z_{2}(t)\\ \cdots\\ z_{n}(t)\end{bmatrix};\quad\mathbf{f}(t)=\begin{bmatrix}0\\ 0\\ \cdots\\ \frac{q(t)}{a_{0}}\end{bmatrix}; \]</span></p>
+<p>(B.51)</p>
+<p><span class="math display">\[ \mathbf{A}=\left[\begin{array}{c c c c c}{{{0}}}&amp;{{{1}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{1}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{1}}} \\{{{\frac{-a_{n}}{a_{0}}}}}&amp;{{{\frac{-a_{n-1}}{a_{0}}}}}&amp;{{{\frac{-a_{n-2}}{a_{0}}}}}&amp;{{{\cdots}}}&amp;{{{\frac{-a_{1}}{a_{0}}}}}\end{array}\right] \]</span></p>
+<p>It is important to note the similarity between Eqs. (B.50) and (B.41); instead of the scalar functions and coefficients we now have vector functions and matrix coefficients.</p>
+<p>The more compact matrix Eq. (B.50) may now be solved by the methods discussed in Appendix D; the solution is:</p>
+<p><span class="math display">\[ \mathbf{z}(t)~=~e^{\mathbf{A}(t-t_{0})}\mathbf{z}_{0}+\int_{t_{0}}^{t}e^{\mathbf{A}(t-\sigma)}\mathbf{f}(\sigma)~d\sigma~. \]</span></p>
+<p>(B.52)</p>
+<p>where <span class="math inline">\(z_0\)</span> is the value of the vector <span class="math inline">\(z\)</span> at the point <span class="math inline">\(t = t_0\)</span>. The matrix exponentials, <span class="math inline">\(e^{\mathbf{A}(t - t_0)}\)</span>, <span class="math inline">\(e^{\mathbf{A}(t - \sigma)}\)</span>, may be evaluated using the relation Eq. (D.87) in Appendix D.</p>
+<p>Note that the general state-space representation, first presented in Chapter 4 (Eq. (4.30)), is a special form of Eq. (B.50):</p>
+<p><span class="math display">\[ \begin{aligned}\frac{d\mathbf{x}(t)}{dt}&amp;=\mathbf{A}\mathbf{x}(t)+\mathbf{B}\mathbf{u}(t)+\Gamma\mathbf{d}(t)\\\mathbf{y}&amp;=\mathbf{C}\mathbf{x}(t)\end{aligned} \]</span></p>
+<p>(B.53)</p>
+<p>This has the general solution (from Eq. (B.52)):</p>
+<p><span class="math display">\[ \begin{aligned}\mathbf{x}(t)&amp;=e^{\mathbf{A}(t-t_{0})}\mathbf{x}_{0}+\int_{t_{0}}^{t}e^{\mathbf{A}(t-\sigma)}[\mathbf{B}\mathbf{u}(\sigma)+\Gamma\mathbf{d}(\sigma)]d\sigma\\\mathbf{y}(t)&amp;=\mathbf{C}\mathbf{x}(t)\end{aligned} \]</span></p>
+<p>(B.54)</p>
+<p>where the matrix exponentials may be computed using Eq. (D.87) of Appendix D.</p>
+<p>In the special case where the coefficient matrices A, B, <span class="math inline">\(\Gamma\)</span>, C in Eq. (B.53) are functions of t, the solution takes the form shown in Eqs. (D.91) and (D.92) in Appendix D.</p>
+<!-- OCR source: page-1192.md -->
+<p>1166</p>
+<p>APPENDIX B</p>
+<section id="b.2.3-delay-differential-equations" class="level4">
+<h4 class="anchored" data-anchor-id="b.2.3-delay-differential-equations">B.2.3 Delay-Differential Equations</h4>
+<p>In modeling the dynamic behavior of certain processes, the resulting equations indicate relations between the dependent variable (say, y) and its derivatives evaluated at different time arguments, for example:</p>
+<p><span class="math display">\[ \frac{d y(t)}{d t}=a_{0}y(t)+a_{1}y(t-\alpha) \]</span></p>
+<p>(B.55)</p>
+<p>which involves not only <span class="math inline">\(y(t)\)</span> and its first derivative, but also the function with the delay-time argument. Equations of this type are known as delay-differential (or differential-difference) equations. Even though they are closely related to differential equations, solving them requires specialized techniques. A particularly readable discussion of such equations is contained in Driver (1977) [11].</p>
+<p>Of all equations involving delay-time arguments, the types most commonly encountered in process control are usually of the form:</p>
+<p><span class="math display">\[ \frac{d y(t)}{d t}=a y(t)+b u(t-\alpha) \]</span></p>
+<p>(B.56)</p>
+<p>(and minor variations thereof) where the delay-time argument is not associated with the unknown function <span class="math inline">\(y(t)\)</span> but with the “forcing function.” The solutions to such equations are most straightforwardly obtained using the method of Laplace transforms (see Appendix C).</p>
+</section>
+<section id="b.3-linear-difference-equations" class="level3">
+<h3 class="anchored" data-anchor-id="b.3-linear-difference-equations">B.3 LINEAR DIFFERENCE EQUATIONS</h3>
+<p>Consider the situation in which, instead of dealing with a continuous function, <span class="math inline">\(y(t)\)</span>, as in the previous section, we now have a sequence <span class="math inline">\(y(0)\)</span>, <span class="math inline">\(y(1)\)</span>, <span class="math inline">\(y(2)\)</span>, <span class="math inline">\(y(3)\)</span>, …, <span class="math inline">\(y(k)\)</span>, …, <span class="math inline">\(y(n)\)</span>, where k, the index of the sequence, takes on only discrete, integer values. Such sequences generated by difference equations are used to represent discrete-time processes introduced in Chapter 4 and developed in great detail in Chapters 23–26.</p>
+<section id="b.3.1-first-order-difference-equations" class="level4">
+<h4 class="anchored" data-anchor-id="b.3.1-first-order-difference-equations">B.3.1 First-Order Difference Equations</h4>
+<p>By analogy with the continuous first-order differential Eq. (B.41), the nonhomogeneous first-order difference equation with constant coefficients is given by:</p>
+<p><span class="math display">\[ y(k)\;+\;\alpha y(k-1)\;=\;q(k) \]</span></p>
+<p>(B.57)</p>
+<p>where <span class="math inline">\(q(k)\)</span> is a known sequence. To build up a solution from the initial value <span class="math inline">\(y(0)\)</span>, we obtain:</p>
+<p><span class="math display">\[ y(1)\;=\;-y(0)\;\alpha_{,}+q(1) \]</span></p>
+<p>and subsequent substitution into Eq. (B.57) for consecutive values of k gives:</p>
+<!-- OCR source: page-1193.md -->
+<p>1167</p>
+<p><span class="math display">\[ y(2)\;=\;y(0)\left(-\alpha\right)^{2}-\alpha q(1)+q(2) \]</span></p>
+<p><span class="math display">\[ y(3)\;=\;y(0)\left(-\alpha\right)^{3}+\left(-\alpha\right)^{2}q(1)-\alpha q(2)\;+\;q(3) \]</span></p>
+<p>from which we see that, in general:</p>
+<p><span class="math display">\[ y(k)\;=\;y(0)(-\alpha)^{k}\;+\;\sum_{i=1}^{k}(-\alpha)^{k-i}\;q(i) \]</span></p>
+<p>(B.58)</p>
+<p>is the solution to Eq. (B.57). Note the analogy between Eqs. (B.58) and (B.42), the solution to the continuous differential Eq. (B.41).</p>
+<p>From Chapter 4 we recall that the standard discrete-time model with control <span class="math inline">\(u(k)\)</span>, disturbance <span class="math inline">\(d(k)\)</span>, and output <span class="math inline">\(y(k)\)</span> has the form:</p>
+<p><span class="math display">\[ \begin{aligned}x(k+1)&amp;=ax(k)+bu(k)+\gamma d(k)\\y(k)&amp;=cx(k)\end{aligned} \]</span></p>
+<p>(B.59)</p>
+<p>Applying the result in Eq. (B.58) we obtain the solution:</p>
+<p><span class="math display">\[ y(k)\;=\;y(0)a^{k}\;+\;c\;\sum_{i=1}^{k}a^{k-i}\left[b u(i-1)+\gamma d(i-1)\right] \]</span></p>
+<p>(B.60)</p>
+<p>If we now compare Eq. (B.59) with Eq. (B.43) and then compare their respective solutions, Eqs. (B.60) and (B.44), we observe that the two solutions are completely analogous, with <span class="math inline">\(e^{at}\)</span> in Eq. (B.44) replaced by <span class="math inline">\(a^{k}\)</span>, and the integral replaced by the finite sum.</p>
+</section>
+<section id="b.3.2-general-nth-order-difference-equations" class="level4">
+<h4 class="anchored" data-anchor-id="b.3.2-general-nth-order-difference-equations">B.3.2 General nth-Order Difference Equations</h4>
+<p>As was the case with ordinary differential equations, nonhomogeneous, constant coefficient, linear difference equations arise from process models (cf.&nbsp;Chapters 23–26):</p>
+<p><span class="math display">\[ a_{0}y(k)+a_{1}y(k-1)+a_{2}y(k-2)+\ldots+a_{n}y(k-n)\;=\;q(k) \]</span></p>
+<p>(B.61)</p>
+<p>This nth-order difference equation will have a solution of the form:</p>
+<p><span class="math display">\[ y(k)\;=\;A_{0}+\sum_{i=1}^{n}A_{i}(m_{i})^{k} \]</span></p>
+<p>(B.62)</p>
+<p>where the <span class="math inline">\(m_{i}, i=1,2\ldots n\)</span>, are the n roots of the characteristic equation:</p>
+<p><span class="math display">\[ a_{0}m^{n}+a_{1}m^{n-1}\;+\;a_{2}m^{n-2}\;+\;\ldots\;+\;a_{n}\;=\;0 \]</span></p>
+<p>(B.63)</p>
+<p>Just as we use Laplace transforms with ordinary differential equations, it is possible to use z-transforms (the “discrete counterpart” of Laplace transforms) to solve linear difference equations having constant coefficients. The technique involved is discussed in Appendix C. It is also possible to convert the nth-order difference equation into a system of n first-order difference equations and employ matrix methods.</p>
+<!-- OCR source: page-1194.md -->
+<p>1168</p>
+<p>APPENDIX B</p>
+<p>By introducing <span class="math inline">\(n\)</span> new variables <span class="math inline">\(z_{1}(k), z_{2}(k), \ldots, z_{n}(k)\)</span> defined as follows:</p>
+<p><span class="math display">\[ \begin{aligned}z_{1}(k)\quad&amp;=\quad y(k-n+1)\\z_{2}(k)\quad&amp;=\quad y(k-n+2)\\z_{3}(k)\quad&amp;=\quad y(k-n+3)\\&amp;\cdots\quad\cdots\quad\cdots\\z_{n-2}(k)\quad&amp;=\quad y(k-2)\\z_{n-1}(k)\quad&amp;=\quad y(k-1)\\z_{n}(k)\quad&amp;=\quad y(k)\end{aligned} \]</span></p>
+<p>(B.64)</p>
+<p>it is possible to convert Eq. (B.61) into a system of n linear first-order difference equations. From Eq. (B.64) we easily obtain:</p>
+<p><span class="math display">\[ \begin{aligned}z_{1}(k)&amp;=z_{2}(k-1)\\z_{2}(k)&amp;=z_{3}(k-1)\\&amp;\cdots=\cdots\\z_{n-2}(k)&amp;=z_{n-1}(k-1)\\z_{n-1}(k)&amp;=z_{n}(k-1)\end{aligned} \]</span></p>
+<p>(B.65)</p>
+<p>and finally, from Eq. (B.61), we obtain, upon solving for <span class="math inline">\(y(k)\)</span>, and using the appropriate new <span class="math inline">\(z_{i}(k-1)\)</span> variables for each <span class="math inline">\(y(k-i)\)</span> term:</p>
+<p><span class="math display">\[ z_{n}(k)=\frac{1}{a_{0}}\left[q(k)-a_{1}z_{n}(k-1)-\cdots-a_{n-1}z_{2}(k-1)-a_{n}z_{1}(k-1)\right] \]</span></p>
+<p>This system of n equations may now be written in the more compact vector-matrix form as:</p>
+<p><span class="math display">\[ \mathbf{z}(k)\;=\;\Phi\mathbf{z}(k-1)+\mathbf{f}(k) \]</span></p>
+<p>(B.66)</p>
+<p>where we see that the <span class="math inline">\(n\)</span>-dimensional vectors <span class="math inline">\(\mathbf{z}(k)\)</span>, <span class="math inline">\(\mathbf{f}(k)\)</span>, and the <span class="math inline">\(n \times n\)</span> matrix <span class="math inline">\(\Phi\)</span> are given by:</p>
+<p><span class="math display">\[ \mathbf{z}(k)=\begin{bmatrix}z_{1}(k)\\ z_{2}(k)\\ \cdots\\ z_{n}(k)\end{bmatrix};\qquad\mathbf{f}(k)=\begin{bmatrix}0\\ 0\\ \cdots\\ \frac{q(k)}{a_{0}}\end{bmatrix}; \]</span></p>
+<!-- OCR source: page-1195.md -->
+<p>1169</p>
+<p><span class="math display">\[ \Phi=\left[\begin{array}{c c c c c}{{{0}}}&amp;{{{1}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{1}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{1}}} \\{{{\frac{-a_{n}}{a_{0}}}}}&amp;{{{\frac{-a_{n-1}}{a_{0}}}}}&amp;{{{\frac{-a_{n-2}}{a_{0}}}}}&amp;{{{\cdots}}}&amp;{{{\frac{-a_{1}}{a_{0}}}}}\end{array}\right] \]</span></p>
+<p>This is now the matrix representation of the nth-order linear difference equation. Again, it is important to note the similarity between Eqs. (B.66) and (B.57); instead of the scalar functions and coefficients we now have vector functions and matrix coefficients. By following precisely the same arguments that led to the derivation of the solution in Eq. (B.58) — paying due respect to the peculiar laws of matrix algebra (see Appendix D) — we may obtain the solution to Eq. (B.66) just as straightforwardly; the result is:</p>
+<p><span class="math display">\[ \mathbf{z}(k)\;=\;\Phi^{k}\mathbf{z}(0)+\sum_{i=1}^{k}\Phi^{k-i}\;\mathbf{f}(i) \]</span></p>
+<p>(B.67)</p>
+<p>where <span class="math inline">\(\mathbf{z}(0)\)</span> represents the vector of initial conditions on <span class="math inline">\(\mathbf{z}(k)\)</span>.</p>
+<p>The linear discrete-time model for multivariable systems was presented in Chapter 4 (and discussed in detail in Chapters 24–26). This is a special case of Eq. (B.66) and takes the form:</p>
+<p><span class="math display">\[ \begin{aligned}\mathbf{x}(k+1)&amp;=\Phi\mathbf{x}(k)+\mathbf{B}\mathbf{u}(k)+\Gamma\mathbf{d}(k)\\\mathbf{y}(k)&amp;=\mathbf{C}\mathbf{x}(k)\end{aligned} \]</span></p>
+<p>(B.68)</p>
+<p>By extension of the results above, the solution to Eq. (B.68) may be written:</p>
+<p><span class="math display">\[ \begin{aligned}\mathbf{x}(k)&amp;=\Phi^{k}\mathbf{x}(0)+\sum_{i=1}^{k}\Phi^{k-i}\left[\mathbf{B}\mathbf{u}(i-1)+\Gamma\mathbf{d}\left(i-1\right)\right]\\\mathbf{y}(k)&amp;=\mathbf{C}\mathbf{x}(k)\end{aligned} \]</span></p>
+<p>(B.69)</p>
+</section>
+</section>
+<section id="b.4-nonlinear-differential-equations" class="level3">
+<h3 class="anchored" data-anchor-id="b.4-nonlinear-differential-equations">B.4 NONLINEAR DIFFERENTIAL EQUATIONS</h3>
+<p>As stated earlier, any equation that expresses a relation between a function <span class="math inline">\(y(t)\)</span> and its derivatives is a differential equation; in particular, if the indicated relationship is nonlinear, we have a nonlinear differential equation. For example, the equation:</p>
+<p><span class="math display">\[ \frac{dy}{dt}=f(t,y) \]</span></p>
+<p>(B.70)</p>
+<p>is a first-order nonlinear differential equation if <span class="math inline">\(f(t,y)\)</span> is a nonlinear function of y. The general nonlinear nth-order differential equation may be represented as:</p>
+<p><span class="math display">\[ f\left(\frac{d^{n}y}{dt^{n}};\frac{d^{n-1}y}{dt^{n-1}};\ldots;\frac{dy}{dt};y;t\right)=0 \]</span></p>
+<p>(B.71)</p>
+<p>where <span class="math inline">\(f(\cdot)\)</span> is some nonlinear function of the indicated arguments.</p>
+<!-- OCR source: page-1196.md -->
+<p>1170</p>
+<p>APPENDIX B</p>
+<p>For linear equations, there are well-defined, systematic procedures for finding solutions in all cases, some of which were reviewed in Section B.2. Unfortunately there are no corresponding general procedures for generating solutions to all nonlinear equations. In fact, the determination of analytical solutions for nonlinear equations of any order is not always possible in general; only in a few very special cases are there some specialized methods for obtaining analytical solutions. In the vast majority of cases, one must resort to numerical techniques for constructing the approximate solutions. Thus, this section will be devoted to describing the basic approaches to numerical solution of nonlinear differential equations.</p>
+</section>
+</section>
+<section id="numerical-methods" class="level2">
+<h2 class="anchored" data-anchor-id="numerical-methods">Numerical Methods</h2>
+<p>The basic premise of numerical methods may be summarized as follows:</p>
+<ol type="1">
+<li>The differential equation in question has an unknown solution which may be represented as:</li>
+</ol>
+<p><span class="math display">\[ y=\eta(t) \]</span></p>
+<p>(B.72)</p>
+<ol start="2" type="1">
+<li><p>This continuous function <span class="math inline">\(\eta(t)\)</span> cannot always be obtained in its “true” functional form (explicitly) by analytical techniques so an attempt is made at generating instead the discrete sequence <span class="math inline">\(\eta(t_0)\)</span>, <span class="math inline">\(\eta(t_1)\)</span>, <span class="math inline">\(\eta(t_2)\)</span>, …, <span class="math inline">\(\eta(t_k)\)</span>, …, representing the numerical values it takes at specific discrete points <span class="math inline">\(t_0 &lt; t_1 &lt; t_2 &lt; \ldots &lt; t_k &lt; \ldots\)</span> separated by an interval of size <span class="math inline">\(\Delta t\)</span>.</p></li>
+<li><p>The continuous variables in the differential equation are therefore replaced by discrete variables and the derivatives by appropriate finite difference quotients. The differential equation is thereby converted to a difference equation (in the form of a recurrence relation) which is easily solved especially when programmed on a high-speed digital computer.</p></li>
+<li><p>Since this process involves some approximation, the discrete sequence generated from the “surrogate” difference equation, which we shall refer to as <span class="math inline">\(y(0)\)</span>, <span class="math inline">\(y(1)\)</span>, <span class="math inline">\(y(2)\)</span>, …, <span class="math inline">\(y(k)\)</span>, …, will not match the true but unknown values <span class="math inline">\(\eta(t_0)\)</span>, <span class="math inline">\(\eta(t_1)\)</span>, <span class="math inline">\(\eta(t_2)\)</span>, …, <span class="math inline">\(\eta(t_k)\)</span>, …, precisely; however, approximation errors associated with a good numerical method are usually small.</p></li>
+<li><p>What differentiates one numerical method from another is the technique adopted for deriving the “surrogate” difference equation from the original differential equation.</p></li>
+</ol>
+<p>Before reviewing specific numerical techniques, we note the following important issues and questions raised by numerical methods:</p>
+<ol type="1">
+<li>The numerical solution <span class="math inline">\(y(0)\)</span>, <span class="math inline">\(y(1)\)</span>, <span class="math inline">\(y(2)\)</span>, …, <span class="math inline">\(y(k)\)</span>, … constitutes only an approximation to the exact but unknown solution because of unavoidable errors introduced in the course of its computation. These errors arise from two separate sources: (a) from the numerical methods formula itself (which must be obtained by introducing some approximations), and (b) from the fact that in any computation, only a finite number of significant</li>
+</ol>
+<!-- OCR source: page-1197.md -->
+<p>1171</p>
+<p>digits can be retained. The former is referred to as discretization (or formula) error; the latter as round-off error.</p>
+<ol start="2" type="1">
+<li><p>Is it always possible to estimate the magnitude of these errors? This question is important from the point of view of evaluating the integrity of the solutions generated by various numerical methods.</p></li>
+<li><p>As <span class="math inline">\(\Delta t\)</span> the interval between the discrete points <span class="math inline">\(t_{0}, t_{1}, t_{2}, \ldots, t_{k}, \ldots\)</span> tends to zero, will the values taken by the numerical approximation also tend to the values of the exact, but unknown, solution? This question addresses the issue of convergence.</p></li>
+</ol>
+<p>These and other related issues not mentioned here are critical to the successful generation of numerical solutions and are therefore discussed in great detail in texts devoted exclusively to numerical methods. The supplied references [15,16] are recommended to the reader interested in pursuing these aspects further. For now we will review a few of the key techniques used to obtain numerical solutions to differential equations.</p>
+</section>
+<section id="the-euler-method" class="level2">
+<h2 class="anchored" data-anchor-id="the-euler-method">The Euler Method</h2>
+<p>In solving the nonlinear first-order equation:</p>
+<p><span class="math display">\[ \frac{dy}{dt}=f(t,y) \]</span></p>
+<p>(B.73)</p>
+<p>given the initial condition <span class="math inline">\(y(t_{0}) = y(0)\)</span>:</p>
+<ol type="1">
+<li><p>If we let <span class="math inline">\(y(k)\)</span> represent <span class="math inline">\(y(t)\)</span> at the point <span class="math inline">\(t = t_k\)</span> and therefore replace the continuous <span class="math inline">\(f(t, y)\)</span> with <span class="math inline">\(f(t_k, y(k))\)</span>, and</p></li>
+<li><p>If we replace the derivative with the finite difference approximation:</p></li>
+</ol>
+<p><span class="math display">\[ \frac{dy(t)}{dt}\approx\frac{y\Big(t_{k+1}\Big)-y\Big(t_{k}\Big)}{\Delta t} \]</span></p>
+<p>(B.74)</p>
+<p>then the differential equation becomes:</p>
+<p><span class="math display">\[ \frac{y\Big(t_{k+1}\Big)-y\Big(t_{k}\Big)}{\Delta t}=f(t_{k},y(k)) \]</span></p>
+<p>(B.75)</p>
+<p>which is easily rearranged to give:</p>
+<p><span class="math display">\[ y\Big(t_{k+1}\Big)\;=\;y\Big(t_{k}\Big)\;+\;\Delta t f(t_{k},y(k)) \]</span></p>
+<p>(B.76)</p>
+<p>or, simply:</p>
+<p><span class="math display">\[ y(k+1)\;=\;y(k)\;+\;\Delta t f(t_{k},y(k)) \]</span></p>
+<p>(B.77)</p>
+<!-- OCR source: page-1198.md -->
+<p>1172</p>
+<p>APPENDIX B</p>
+<p>Observe now that starting with the initial value <span class="math inline">\(y(0)\)</span>, Eq. (B.77) can be used recursively to generate the sequence <span class="math inline">\(y(1)\)</span>, <span class="math inline">\(y(2)\)</span>, <span class="math inline">\(y(3)\)</span>, … as the required approximate solution to Eq. (B.73).</p>
+<p>The formula in Eq. (B.75) is known as Euler’s method; it represents one of the simplest schemes available for solving initial-value problems. It has the advantage that it is very straightforward to use, and very easy to program on the computer; its main disadvantage is that it is not very accurate. It can be shown that the local formula error for Euler’s method is proportional to <span class="math inline">\((\Delta t)^{2}\)</span> and to the second derivative of <span class="math inline">\(\eta(t)\)</span>, the true, but unknown solution.</p>
+<p>While it is true, in general, that the accuracy of Euler’s method may be improved by reducing the interval size <span class="math inline">\(\Delta t\)</span>, unfortunately there is a limit beyond which any further reduction in interval size actually worsens the accuracy. Observe that as <span class="math inline">\(\Delta t\)</span> is reduced, many more steps are required in going from <span class="math inline">\(t_{0}\)</span> to the final point <span class="math inline">\(t_{N}\)</span>; but round-off error is introduced at each step of the calculation so that the accumulated round-off error actually increases as the interval size <span class="math inline">\(\Delta t\)</span> is reduced. Clearly it is possible to cross a point where the increased accuracy achieved by the interval size reduction is offset by the increase in the accumulated round-off error.</p>
+</section>
+<section id="the-improved-euler-method" class="level2">
+<h2 class="anchored" data-anchor-id="the-improved-euler-method">The Improved Euler Method</h2>
+<p>The simple Euler method may be improved upon as follows: Let us once again consider the equation:</p>
+<p><span class="math display">\[ y^{\prime}(t)=\frac{dy}{dt}=f(t,y) \]</span></p>
+<p>(B.73)</p>
+<p>with its initial condition <span class="math inline">\(y(t_0) = y(0)\)</span> whose unknown solution is given by <span class="math inline">\(y = \eta(t)\)</span>. By integrating from the point <span class="math inline">\(t_k\)</span> to <span class="math inline">\(t_{k+1}\)</span> we obtain:</p>
+<p><span class="math display">\[ \eta(t_{k+1})=\eta(t_{k})+\int_{t_{k}}^{t_{k+1}}f(t,\eta(t))dt \]</span></p>
+<p>(B.78)</p>
+<p>Observe therefore that in relation to Eq. (B.78) the Euler formula:</p>
+<p><span class="math display">\[ y(k+1)\;=\;y(k)\;+\;\Delta t f(t_{k},y(k)) \]</span></p>
+<p>(B.77)</p>
+<p>is equivalent to replacing <span class="math inline">\(f[t, \eta(t)]\)</span> over the entire interval <span class="math inline">\([t_k, t_{k+1}]\)</span> by <span class="math inline">\(f(t_k, y(k))\)</span>, the approximate value taken at the left-hand boundary of the interval. A better approximation may be obtained if <span class="math inline">\(f(t, \eta(t))\)</span> in Eq. (B.78) is replaced by an average of its value at the two boundaries of the interval, i.e:</p>
+<p><span class="math display">\[ f(t,\eta(t))\approx\frac{f(t_{k},\eta(t_{k}))+f(t_{k+1},\eta(t_{k+1}))}{2} \]</span></p>
+<p>and upon replacing <span class="math inline">\(\eta(t_k)\)</span> and <span class="math inline">\(\eta(t_{k+1})\)</span> with their respective approximate values <span class="math inline">\(y(k)\)</span> and <span class="math inline">\(y(k+1)\)</span> we obtain the improved formula:</p>
+<!-- OCR source: page-1199.md -->
+<p>1173</p>
+<p><span class="math display">\[ y(k+1)\;=\;y(k)\;+\;\Delta t\left\{\frac{f(t_{k},y(k))\;+\;f(t_{k+1},y(k+1))}{2}\right\} \]</span></p>
+<p>(B.79)</p>
+<p>The only complication now is the appearance of the unknown <span class="math inline">\(y(k+1)\)</span> in the RHS of Eq. (B.79); this is resolved by introducing the simpler Euler formula Eq. (B.77) in its place. Simplifying the notation further by using <span class="math inline">\(y'(k)\)</span> to represent <span class="math inline">\(f(t_k, y(k))\)</span> we obtain the final result:</p>
+<p><span class="math display">\[ y(k+1)\;=\;y(k)\;+\;\Delta t\left\{\frac{y^{\prime}(k)\;+\;f(t_{k+1},y(k)+\Delta t y^{\prime}(k))}{2}\right\} \]</span></p>
+<p>(B.80)</p>
+<p>It can be shown that the local formula error for the improved Euler method is proportional to <span class="math inline">\((\Delta t)^{3}\)</span>, and since the only reasonable values for <span class="math inline">\(\Delta t\)</span> are usually such that <span class="math inline">\(|\Delta t| \ll 1\)</span>, it follows that the improved formula is indeed more accurate. It should be noted that the improved accuracy has been achieved at the expense of increased computation.</p>
+</section>
+<section id="the-runge-kutta-method" class="level2">
+<h2 class="anchored" data-anchor-id="the-runge-kutta-method">The Runge-Kutta Method</h2>
+<p>The formula:</p>
+<p><span class="math display">\[ y(k+1)\;=\;y(k)\;+\;\frac{\Delta t}{6}\left(c_{1}+2c_{2}+2c_{3}+c_{4}\right) \]</span></p>
+<p>(B.81)</p>
+<p>where</p>
+<p><span class="math display">\[ c_{1}\;=\;f(t_{k},y(k)) \]</span></p>
+<p>(B.82a)</p>
+<p><span class="math display">\[ c_{2}\;=\;f\bigg(t_{k}+\frac{1}{2}\Delta t;y(k)+\frac{1}{2}\Delta t c_{1}\bigg) \]</span></p>
+<p>(B.82b)</p>
+<p><span class="math display">\[ c_{3}\;=\;f\bigg(t_{k}+\frac{1}{2}\Delta t;y(k)+\frac{1}{2}\Delta t c_{2}\bigg) \]</span></p>
+<p>(B.82c)</p>
+<p><span class="math display">\[ c_{4}\;=\;f\bigg(t_{k}+\Delta t;y(k)+\Delta t c_{3}\bigg) \]</span></p>
+<p>(B.82d)</p>
+<p>is similar to the improved Euler formula except that <span class="math inline">\(f(t,\eta(t))\)</span> is now replaced by a weighted average of the values it takes at various points in the interval <span class="math inline">\([t_k, t_{k+1}]\)</span>.</p>
+<p>This is the formula for the (fourth-order) Runge-Kutta method; it is a very accurate and very popular method for obtaining numerical solutions to initial-value problems (despite the fact that it is more complicated than any of the Euler methods). It can be shown that the local formula error for this method is proportional to <span class="math inline">\((\Delta t)^{5}\)</span>.</p>
+<p>It should be mentioned that there are many other categories of numerical methods (e.g., variable step-size, multistep, etc.) which are discussed at length in standard texts on numerical methods. However, the reader should also note that computer software packages abound which offer a wide variety of these numerical techniques so that it is no longer necessary for one to write one’s own program for carrying out the required computations. It is, however, important for one to understand the implications of using one method as opposed to another.</p>
+<!-- OCR source: page-1200.md -->
+<p>1174</p>
+<p>APPENDIX B</p>
+</section>
+<section id="higher-order-equations" class="level2">
+<h2 class="anchored" data-anchor-id="higher-order-equations">Higher Order Equations</h2>
+<p>It can be easily shown that any higher order differential equation can be reduced to a system of several first-order equations of the type in Eq. (B.73). Numerical techniques applicable to first-order equations extend quite straightforwardly to systems of first-order equations. Thus problems involving higher order equations, or those involving systems of first-order equations, do not raise any additional issues of consequence. See, for example, Refs. [14, 16].</p>
+</section>
+<section id="references-and-suggested-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</h2>
+<p>General references that cover several aspects of applied mathematical methods (particularly complex variables and ordinary differential equations) abound; the following, arranged roughly in order of increasing depth, is a small, somewhat representative selection.</p>
+<ol type="1">
+<li><p>Stephenson, G., Mathematical Methods for Science Students, Longmans, London (1971)</p></li>
+<li><p>Greenberg, M. D., Foundations of Applied Mathematics, Prentice-Hall, Englewood Cliffs, NJ (1978)</p></li>
+<li><p>Kreyszig, E., Advanced Engineering Mathematics, (3rd ed.), J. Wiley, New York (1972)</p></li>
+<li><p>Wylie, C. R., Advanced Engineering Mathematics, (4th ed.), McGraw-Hill, New York (1975)</p></li>
+<li><p>Sokolnikoff, I. and R. Redheffer, Mathematics of Physics and Modern Engineering, McGraw-Hill, New York (1966)</p></li>
+</ol>
+<p>The following are two specific references on the subject of Complex Variables: the first is more modern and discusses applications; the second is considered a classic treatise on the theory with very little by way of applications.</p>
+<ol start="6" type="1">
+<li><p>Churchill, R. V., J. W. Brown, and R. F. Verhey, Complex Variables and Applications, (3rd ed.), McGraw-Hill, New York (1976)</p></li>
+<li><p>Copson, E. T., Theory of Functions of a Complex Variable, Clarendon Press, Oxford (1935)</p></li>
+</ol>
+<p>The following are references on the general topic of Ordinary Differential Equations: Ref. [8] is very pleasant to read, Ref. [9] is a venerable classic, Ref. [10] gets very theoretical at times, and Ref. [11] contains a systematic treatment of Delay-differential equations.</p>
+<ol start="8" type="1">
+<li><p>Boyce, W. E. and R. C. DiPrima, Elementary Differential Equations and Boundary Value Problems, (3rd ed.), J. Wiley, New York (1977)</p></li>
+<li><p>Ince, E. L., Ordinary Differential Equations, Dover, New York (1956)</p></li>
+<li><p>Coddington, E. and N. Levinson, Theory of Ordinary Differential Equations, McGraw-Hill, New York (1955)</p></li>
+<li><p>Driver, R. D., Ordinary and Delay-differential Equations, Springer-Verlag, New York (1977)</p></li>
+</ol>
+<p>Two important references providing detailed and thorough treatments of the topic of Difference Equations are:</p>
+<ol start="12" type="1">
+<li><p>Goldberg, S., Introduction to Difference Equations, J. Wiley, New York (1958)</p></li>
+<li><p>Milne-Thompson, L. M., The Calculus of Finite Differences, Macmillan, London (1933)</p></li>
+</ol>
+<!-- OCR source: page-1201.md -->
+<p>1175</p>
+<p>There are numerous useful references on the general subject of Numerical Methods; the following is somewhat of a representative sample in terms of breadth and depth of coverage.</p>
+<ol start="14" type="1">
+<li><p>Hornbeck, R. W., Numerical Methods, Quantum Publishers, New York (1975)</p></li>
+<li><p>Conte, S. D. and C. de Boor, Elementary Numerical Methods, (2nd ed.), McGraw-Hill, New York (1972)</p></li>
+<li><p>Carnahan, B., H. Luther, and J. Wilkes, Applied Numerical Methods, J. Wiley, New York (1969)</p></li>
+<li><p>Henrici, P., Elements of Numerical Analysis, J. Wiley, New York (1964)</p></li>
+</ol>
+<p>The following are references that focus attention on the more computational aspects of Numerical Methods: Ref. [18] is a good introductory text, while the more recent Ref. [19] is a comprehensive and immensely useful (almost indispensable) reference book.</p>
+<ol start="18" type="1">
+<li><p>Kuo, S. S., Computer Applications of Numerical Methods, Addison-Wesley, Reading, MA (1972)</p></li>
+<li><p>Flannery, B. P., S. A. Teukolsky, and W. T. Vettering, Numerical Recipes (in C or in Fortran): The Art of Scientific Computing, W. H. Press, Cambridge University Press (1988)</p></li>
+</ol>
+<p>Two of the more specialized references concerned with the numerical solution of Ordinary Differential equations are: Ref. [20], authored by a well-respected practitioner, and Ref. [21], a more advanced treatment of the same subject.</p>
+<ol start="20" type="1">
+<li><p>Gear, C. W., Numerical Initial-value Problems in Ordinary Differential Equations, Prentice-Hall, Englewood Cliffs, NJ (1971)</p></li>
+<li><p>Henrici, P., Discrete Variable Methods in Ordinary Differential Equations”, J. Wiley, New York (1962)</p></li>
+</ol>
+<!-- OCR source: page-1202.md -->
+<!-- OCR source: page-1203.md -->
+<p>C</p>
+</section>
+<section id="laplace-and-z-transforms" class="level2">
+<h2 class="anchored" data-anchor-id="laplace-and-z-transforms">LAPLACE AND z-TRANSFORMS</h2>
+<p>Integral transforms have had a most enduring impact on the analysis and design of linear control systems and are key components of the engineer’s toolbox. The most popular of these have been the Laplace transform for continuous systems, and the z-transform for discrete systems. Even though certain aspects of the Laplace and z-transforms have been introduced in Chapters 3 and 24, the material presented here is intended to be a more complete summary. A brief introduction, first to the general family of integral transforms, and then to the Fourier transform in particular, precedes the main subject matter; it is designed to emphasize the close ties between the Laplace transform and the Fourier transform. The unifying theme is extended finally to the z-transform by presenting it as a natural consequence of applying the Laplace transform to sampled functions.</p>
+<section id="c.1-introduction-the-general-integral-transform" class="level3">
+<h3 class="anchored" data-anchor-id="c.1-introduction-the-general-integral-transform">C.1 INTRODUCTION: THE GENERAL INTEGRAL TRANSFORM</h3>
+<p>The process of multiplying a function of a single variable <span class="math inline">\(t\)</span>, say, <span class="math inline">\(f(t)\)</span>, by <span class="math inline">\(K(s,t)\)</span>, a function of two variables <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span>, and integrating the resulting product with respect to <span class="math inline">\(t\)</span> between limits <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, gives rise to a function of the single surviving variable <span class="math inline">\(s\)</span>, say, <span class="math inline">\(\hat{f}(s)\)</span>; the original function, <span class="math inline">\(f(t)\)</span>, is thus “transformed” to <span class="math inline">\(\hat{f}(s)\)</span> by the indicated process that may be represented mathematically as:</p>
+<p><span class="math display">\[ \mathrm{T}\left\{f(t)\right\}=\int_{a}^{b}K(s,t)f(t)d t=\hat{f}(s) \]</span></p>
+<p>(C.1)</p>
+<p>This is an expression for the general integral transform; <span class="math inline">\(K(s,t)\)</span>, the function of two variables that serves as the multiplier in the transform formula is called the kernel of the transform.</p>
+<p>By specifying various kernels and limits of integration, several useful integral transforms can be obtained from Eq. (C.1). For example, when <span class="math inline">\(a = 0\)</span>, <span class="math inline">\(b = \infty\)</span>, and <span class="math inline">\(K(s, t) = e^{-st}\)</span>, we have the Laplace transform defined in Eq. (3.1). Some other examples are:</p>
+<p>1177</p>
+<!-- OCR source: page-1204.md -->
+<p>1178</p>
+<p>APPENDIX C</p>
+<ol type="1">
+<li><p>FOURIER TRANSFORM: <span class="math inline">\(a = -\infty, b = \infty, K(\omega, t) = e^{-j\omega t}\)</span></p></li>
+<li><p>HANKEL TRANSFORM: <span class="math inline">\(a = 0, b = \infty, K(\lambda, t) = t J_v(\lambda t)\)</span>, where <span class="math inline">\(J_v(\lambda t)\)</span> is Bessel’s function (of the first kind) of order <span class="math inline">\(v &gt; -1/2\)</span></p></li>
+<li><p>MELLIN TRANSFORM: <span class="math inline">\(a = 0, b = \infty, K(s, t) = t^{s-1}\)</span></p></li>
+<li><p>LAGUERRE TRANSFORM: <span class="math inline">\(a = 0, b = \infty, K(n, t) = e^{-t} L_n(t)\)</span>, where <span class="math inline">\(L_n(t)\)</span> is the Laguere polynomial of order <span class="math inline">\(n\)</span></p></li>
+</ol>
+<p>Such integral transform formulas are usually accompanied by the “inverse” expression of the kind:</p>
+<p><span class="math display">\[ \mathrm{T}^{-1}\{\hat{f}(s)\}=\int_{a^{*}}^{b^{*}}K^{*}(s,t)\hat{f}(s)d s=f(t) \]</span></p>
+<p>(C.2)</p>
+<p>by which the original function, <span class="math inline">\(f(t)\)</span>, may be recovered from its transformed version, <span class="math inline">\(\hat{f}(s)\)</span>, using <span class="math inline">\(K^{*}(s,t)\)</span>, the kernel of the inverse transform formula, and integrating out the s variable between the limits <span class="math inline">\(a^{*}\)</span> and <span class="math inline">\(b^{*}\)</span>. For example, the corresponding inverse Laplace transform expression has:</p>
+<p><span class="math display">\[ a^{*}=\alpha+j\omega,b^{*}=\alpha-j\omega \text{and} K^{*}(s,t)=e^{st}2\pi j \]</span></p>
+<p>and, for the inverse Hankel transform:</p>
+<p><span class="math display">\[ a^{*}=0,b^{*}=\infty,\mathrm{a n d}K^{*}(\lambda,t)=\lambda J_{v}(\lambda t) \]</span></p>
+<p>The integral transform of Eq. (C.1) and its inverse relation in Eq. (C.2) constitute a “transform pair.”</p>
+<p>Integral transform pairs in general have found significant application in science and engineering; and some transforms are more natural than others for certain applications. For example, in certain aspects of the theory of elasticity, the Mellin transform is the more natural choice. For process control applications, however, the Laplace and Fourier transforms are the most natural and most useful; and it will be shown later that for the analysis and design of discrete-time control systems, it is in fact just a clever adaptation of the Laplace transform that leads to the more natural z-transform.</p>
+</section>
+<section id="c.2-the-fourier-transform" class="level3">
+<h3 class="anchored" data-anchor-id="c.2-the-fourier-transform">C.2 THE FOURIER TRANSFORM</h3>
+<p>The Fourier series expansion for a function <span class="math inline">\(f(t)\)</span> over the interval <span class="math inline">\([-L, L]\)</span> is given by:</p>
+<p><span class="math display">\[ \begin{array}{r l}{f(t)}&amp;{=\frac{a_{0}}{2}+\displaystyle\sum_{n=1}^{\infty}a_{n}\cos\left(\frac{n\pi t}{L}\right)+b_{n}\sin\left(\frac{n\pi t}{L}\right)}\end{array} \]</span></p>
+<p>(C.3)</p>
+<p>where the coefficients are given by:</p>
+<!-- OCR source: page-1205.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1179</p>
+<p><span class="math display">\[ a_{n}=\frac{1}{L}\int_{-L}^{L}f(t)\cos\left(\frac{n\pi t}{L}\right)dt \]</span></p>
+<p>(C.4a)</p>
+<p>and</p>
+<p><span class="math display">\[ b_{n}=\frac{1}{L}\int_{-L}^{L}f(t)\sin\left(\frac{n\pi t}{L}\right)dt \]</span></p>
+<p>(C.4b)</p>
+<p>By substituting Eq. (C.4) into Eq. (C.3) and taking limits as <span class="math inline">\(L \to \infty\)</span>, after carefully carrying out the required manipulations, and using the exponential representation for the sin and cos functions, we obtain:</p>
+<p><span class="math display">\[ f(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{j\omega t}\int_{-\infty}^{\infty}f(\tau)e^{-j\omega\tau}d\tau d\omega \]</span></p>
+<p>(C.5)</p>
+<p>This is the Fourier integral formula; it provides the origin of the Fourier transform and its inverse. For, if we were to define:</p>
+<p><span class="math display">\[ \hat{f}(\omega)\equiv\int_{-\infty}^{\infty}f(t)e^{-j\omega t}d t \]</span></p>
+<p>(C.6)</p>
+<p>then Eq. (C.5) immediately becomes:</p>
+<p><span class="math display">\[ f(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\hat{f}(\omega)e^{j\omega t}d\omega \]</span></p>
+<p>(C.7)</p>
+<p>We may now observe that, in the spirit of the general integral transform pair given in Eqs. (C.1) and (C.2), Eq. (C.6) expresses the transform of the function <span class="math inline">\(f(t)\)</span>, and Eq. (C.7) the corresponding inverse. Thus, <span class="math inline">\(\hat{f}(\omega)\)</span> defined as in Eq. (C.6) is called the “Fourier transform” of <span class="math inline">\(f(t)\)</span>, and Eq. (C.7) is the corresponding inverse “Fourier transform” formula by which <span class="math inline">\(f(t)\)</span> is recovered from <span class="math inline">\(\hat{f}(\omega)\)</span>. Note that the domain of <span class="math inline">\(f(t)\)</span> is infinite.</p>
+</section>
+<section id="c.3-the-laplace-transform" class="level3">
+<h3 class="anchored" data-anchor-id="c.3-the-laplace-transform">C.3 THE LAPLACE TRANSFORM</h3>
+<p>Not all functions are Fourier transformable. In particular, some important functions employed in process dynamics and control — for example, the step function, and the ramp function — are not Fourier transformable because they are functions that do not decay to zero fast enough as <span class="math inline">\(t \to \infty\)</span>. Also, the domain of the functions encountered in process dynamics and control is usually the semi-infinite region <span class="math inline">\(0 \leq t &lt; \infty\)</span> and not the infinite region of the Fourier transform. Thus the Fourier transform may not be the most natural for process dynamics and control problems in general. The Laplace transform is the result of modifying the Fourier transform to better suit such problems.</p>
+<!-- OCR source: page-1206.md -->
+<p>1180</p>
+<p>APPENDIX C</p>
+<section id="c.3.1-definition-and-inverse-formula" class="level4">
+<h4 class="anchored" data-anchor-id="c.3.1-definition-and-inverse-formula">C.3.1 Definition and Inverse Formula</h4>
+<p>Consider a function <span class="math inline">\(f(t)\)</span> that satisfies the following conditions:</p>
+<ol type="1">
+<li><p>It is “piecewise regular”; (i.e., it is bounded in every interval of the form <span class="math inline">\(0 \leq t_1 \leq t \leq t_2\)</span>, and has at most a finite number of maxima and minima, and a finite number of finite discontinuities).</p></li>
+<li><p>It is of “exponential order” (i.e., there exist constants <span class="math inline">\(a, M\)</span>, and <span class="math inline">\(T\)</span> such that <span class="math inline">\(e^{-at} | f(t) | &lt; M\)</span> for all <span class="math inline">\(t &gt; T\)</span>).</p></li>
+</ol>
+<p>Note that if <span class="math inline">\(e^{-at} | f(t) | &lt; M\)</span> then it is also true that <span class="math inline">\(e^{-a_1 t} | f(t) | &lt; M\)</span> for all <span class="math inline">\(a_1 &gt; a\)</span>; therefore, the <span class="math inline">\(a\)</span> required by Condition 2 is not unique. Now, let <span class="math inline">\(\alpha\)</span> be the greatest lower bound (infimum) of the set of <span class="math inline">\(a\)</span> values for which Condition 2 is satisfied: then <span class="math inline">\(\alpha\)</span> is called the “abscissa of convergence” of the function <span class="math inline">\(f(t)\)</span>.</p>
+<p>Now, by virtue of Condition 2 and this definition of the abscissa of convergence, for any function satisfying these two conditions, the following composite function:</p>
+<p><span class="math display">\[ \phi(t)\;=\;\begin{cases}0;&amp;t&lt;0\\e^{-\alpha t}f(t);&amp;t&gt;0\end{cases} \]</span></p>
+<p>(C.8)</p>
+<p>is guaranteed to be Fourier transformable regardless of whether <span class="math inline">\(f(t)\)</span> is or not. Introducing Eq. (C.8) into Eq. (C.5) gives:</p>
+<p><span class="math display">\[ e^{-\alpha t}f(t)\;=\;\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{j\omega t}\int_{0}^{\infty}(e^{-\alpha\tau}f(\tau))e^{-j\omega\tau}d\tau d\omega \]</span></p>
+<p>so that:</p>
+<p><span class="math display">\[ f(t)\;=\;\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{(\alpha+j\omega)t}\int_{0}^{\infty}f(\tau)e^{-(\alpha+j\omega)\tau}d\tau d\omega \]</span></p>
+<p>(C.9)</p>
+<p>and by introducing the new variable:</p>
+<p><span class="math display">\[ s\;=\;\alpha+j\omega \]</span></p>
+<p>(C.10)</p>
+<p>Eq. (C.9) becomes:</p>
+<p><span class="math display">\[ f(t)\;=\;\lim_{\omega\to\infty}\frac{1}{2\pi j}\int_{\alpha-j\omega}^{\alpha+j\omega}e^{s t}\int_{0}^{\infty}f(\tau)e^{-s\tau}d\tau d s \]</span></p>
+<p>(C.11)</p>
+<p>and now, by defining:</p>
+<p><span class="math display">\[ \hat{f}(s)\;=\;\int_{0}^{\infty}f(t)e^{-s t}\;d t \]</span></p>
+<p>(C.12)</p>
+<p>Eq. (C.11) immediately becomes:</p>
+<!-- OCR source: page-1207.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1181</p>
+<p><span class="math display">\[ f(t)=\lim_{\omega\to\infty}\frac{1}{2\pi j}\int_{\alpha-j\omega}^{\alpha+j\omega}\hat{f}(s)e^{st}ds \]</span></p>
+<p>(C.13)</p>
+<p>giving the Laplace transform and its inversion formula.</p>
+<p>From Eq. (C.10) we may observe that the Laplace transform variable s is complex. Also, the path of integration indicated in the inversion formula is the straight line in the complex plane from <span class="math inline">\(\alpha - j\omega\)</span> to <span class="math inline">\(\alpha + j\omega\)</span> as <span class="math inline">\(\omega \to \infty\)</span>; it is known as the Bromwich path, and simply denoted by “C” in the expression in Chapter 3. Thus, as initially stated in Chapter 3:</p>
+<p>The Laplace transform of a function <span class="math inline">\(f(t)\)</span> that is piecewise regular and of exponential order is given by Eq. (C.12); the corresponding inverse transform is given by Eq. (C.13).</p>
+<p>In principle, therefore, according to Eq. (C.13), contour integration in the complex plane must be carried out in order to invert a Laplace transform; however, in practice, it is customary to use tables of Laplace transforms, an example of which is presented at the end of this section.</p>
+</section>
+<section id="c.3.2-properties-and-useful-theorems-of-laplace-transforms" class="level4">
+<h4 class="anchored" data-anchor-id="c.3.2-properties-and-useful-theorems-of-laplace-transforms">C.3.2 Properties and Useful Theorems of Laplace Transforms</h4>
+</section>
+</section>
+</section>
+<section id="basic-properties" class="level2">
+<h2 class="anchored" data-anchor-id="basic-properties">Basic Properties</h2>
+<section id="linearity" class="level3">
+<h3 class="anchored" data-anchor-id="linearity">1. Linearity</h3>
+<p><span class="math display">\[ L\left\{c_{1}f_{1}(t)+c_{2}f_{2}(t)\right\}=c_{1}L\left\{f_{1}(t)\right\}+c_{2}L\left\{f_{2}(t)\right\} \]</span></p>
+<p>(C.14)</p>
+<p>Extension to linear combination of n functions is straightforward.</p>
+</section>
+<section id="transform-of-derivatives" class="level3">
+<h3 class="anchored" data-anchor-id="transform-of-derivatives">2. Transform of Derivatives</h3>
+<p><span class="math display">\[ L\left\{\frac{d f}{d t}\right\}=\left.s\hat{f}(s)-f(t)\right|_{t=0} \]</span></p>
+<p>(C.15)</p>
+<p><span class="math display">\[ L\left\{\frac{d^{2}f}{d t^{2}}\right\}=s^{2}\hat{f}(s)-s f(t)\bigg|_{t=0}-\left.\frac{d f(t)}{d t}\right|_{t=0} \]</span></p>
+<p>(C.16)</p>
+<p>or, in general, if <span class="math inline">\(f^{(n)}(t)\)</span> represents the nth derivative of <span class="math inline">\(f(t)\)</span>, and by convention, <span class="math inline">\(f^{(0)}(t) = f(t)\)</span>:</p>
+<p><span class="math display">\[ \begin{array}{r l}{L\left\{f^{(n)}(t)\right\}}&amp;{=s^{n}\hat{f}(s)-\displaystyle\sum_{k=0}^{n-1}s^{k}f^{(n-1-k)}(t)\Big|_{t=0}}\end{array} \]</span></p>
+<p>(C.17)</p>
+<p>When all the initial conditions are zero, then:</p>
+<p><span class="math display">\[ L\left\{f^{(n)}(t)\right\}=s^{n}\hat{f}(s) \]</span></p>
+<p>(C.18)</p>
+<p>and an nth derivative is turned to an nth power of s. This result is very useful in obtaining transfer functions from differential equation models; it provides the</p>
+<!-- OCR source: page-1208.md -->
+<p>1182</p>
+<p>APPENDIX C</p>
+<p>motivation for working with deviation variables, since, by definition, these have zero initial conditions.</p>
+</section>
+<section id="transform-of-integrals" class="level3">
+<h3 class="anchored" data-anchor-id="transform-of-integrals">3. Transform of Integrals</h3>
+<p><span class="math display">\[ L\left\{\int_{0}^{t}f(\tau)d\tau\right\}=\frac{1}{s}\hat{f}(s) \]</span></p>
+<p>(C.19)</p>
+<p>Additional Properties Useful In Engineering Applications</p>
+<p>If <span class="math inline">\(L\{f(t)\} = \hat{f}(s)\)</span>, then:</p>
+</section>
+<section id="time-change-of-scale" class="level3">
+<h3 class="anchored" data-anchor-id="time-change-of-scale">4. Time Change of Scale</h3>
+<p><span class="math display">\[ L\left\{f(a t)\right\}=\frac{1}{a}\hat{f}\left(\frac{s}{a}\right) \]</span></p>
+<p>(C.20a)</p>
+<p>Conversely, if <span class="math inline">\(L^{-1}\left\{\hat{f}(s)\right\}=f(t)\)</span>, then:</p>
+<p><span class="math display">\[ L^{-1}\left\{\hat{f}(b s)\right\}=\frac{1}{b}f\left(\frac{t}{b}\right) \]</span></p>
+<p>(C.20b)</p>
+<ol start="5" type="1">
+<li>Complex Shift (i.e., shift in s)</li>
+</ol>
+<p><span class="math display">\[ L^{-1}\left\{\hat{f}(s-a)\right\}=e^{a t}f(t) \]</span></p>
+<p>(C.21)</p>
+<p>Typical application: Since <span class="math inline">\(L^{-1}(1/s) = 1\)</span>, then by Eq. (C.21):</p>
+<p><span class="math display">\[ L^{-1}\left\{\frac{1}{s+a}\right\}=e^{-at} \]</span></p>
+<p>(C.22)</p>
+</section>
+<section id="time-shift" class="level3">
+<h3 class="anchored" data-anchor-id="time-shift">6. Time Shift</h3>
+<p><span class="math display">\[ L\left\{f(t-a)\right\}=e^{-a s}\hat{f}(s) \]</span></p>
+<p>(C.23a)</p>
+<p>Conversely:</p>
+<p><span class="math display">\[ L^{-1}\left\{e^{-a s}\hat{f}(s)\right\}=f(t-a) \]</span></p>
+<p>(C.23b)</p>
+<p>This is very useful in obtaining time-domain behavior of time-delay systems.</p>
+<ol start="7" type="1">
+<li>Complex Differentiation (or transform of time product)</li>
+</ol>
+<p><span class="math display">\[ L\{t f(t)\}\;=\;-\frac{d}{d s}\hat{f}(s) \]</span></p>
+<p>(C.24a)</p>
+<p>Conversely:</p>
+<!-- OCR source: page-1209.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1183</p>
+<p><span class="math display">\[ f(t)\;=\;\frac{-1}{t}L^{-1}\left\{\frac{d}{d s}\hat{f}(s)\right\} \]</span></p>
+<p>(C.24b)</p>
+<p>Typical application: since <span class="math inline">\(L\{e^{-at}\} = 1/(s + a)\)</span>, then by Eq. (C.24a):</p>
+<p><span class="math display">\[ L\left\{te^{-at}\right\}=\frac{1}{(s+a)^{2}} \]</span></p>
+<p>(C.25)</p>
+<p>Eq. (C.24b) is helpful when the inverse of a transform is not easy to find but the inverse of the derivative is known. For example, if:</p>
+<p><span class="math display">\[ \hat{f}(s)\;=\;\ln\left[\frac{(s+1)}{(s-1)}\right] \]</span></p>
+<p>because</p>
+<p><span class="math display">\[ \frac{d}{ds}\hat{f}(s)=\frac{1}{s+1}-\frac{1}{s-1} \]</span></p>
+<p>then by Eq. (C.24b):</p>
+<p><span class="math display">\[ f(t)\;=\;-\frac{1}{t}\left(e^{-t}-e^{t}\right)\;=\;\frac{1}{t}2\;\mathrm{s i n h}t \]</span></p>
+<p>The general form of Eq. (C.24a) is:</p>
+<p><span class="math display">\[ L\{t^{n}f(t)\}\;=\;(-1)^{n}\frac{d^{n}}{d s^{n}}\hat{f}(s) \]</span></p>
+<p>(C.26)</p>
+<p>which may be used to deduce, for example, that since <span class="math inline">\(L[1] = 1/s\)</span>, then:</p>
+<p><span class="math display">\[ L\left\{t^{n}\right\}=\frac{n!}{s^{n+1}} \]</span></p>
+<ol start="8" type="1">
+<li>Complex Integration (or transform of time quotient)</li>
+</ol>
+<p><span class="math display">\[ L\left\{\frac{f(t)}{t}\right\}=\int_{s}^{\infty}\hat{f}(s)ds \]</span></p>
+<p>(C.27)</p>
+</section>
+<section id="transform-of-periodic-functions" class="level3">
+<h3 class="anchored" data-anchor-id="transform-of-periodic-functions">9. Transform of Periodic Functions</h3>
+<p>For an arbitrary function <span class="math inline">\(f(t)\)</span> that is periodic with period <span class="math inline">\(T\)</span> (i.e., the behavior of the function is identical over the time intervals <span class="math inline">\([0, T]\)</span>, <span class="math inline">\([T, 2T]\)</span>, …, <span class="math inline">\([(n-1)T, nT]\)</span>), let:</p>
+<p><span class="math display">\[ \Phi(s)\;=\;\int_{0}^{T}f(t)e^{-st}\,dt \]</span></p>
+<p>(C.28)</p>
+<p>then</p>
+<!-- OCR source: page-1210.md -->
+<p>1184</p>
+<p>APPENDIX C</p>
+<p><span class="math display">\[ L\{f(t)\}\;=\;\frac{\Phi(s)}{1-e^{-Ts}} \]</span></p>
+<p>(C.29)</p>
+<p>For example, if <span class="math inline">\(f(t)\)</span> is a train of spikes of unit height, precisely <span class="math inline">\(\Delta t\)</span> time units apart, then because <span class="math inline">\(\Phi(s) = 1\)</span>, we have in this case that:</p>
+<p><span class="math display">\[ \hat{f}(s)\;=\;\frac{1}{1-e^{-s\Delta t}} \]</span></p>
+<p>(C.30)</p>
+<p>(Compare with the z-transform of the sampled unit step function given in Chapter 24.)</p>
+</section>
+<section id="final-value-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="final-value-theorem">10. Final-Value Theorem</h3>
+<p><span class="math display">\[ \lim_{t\to\infty}f(t)\;=\;\lim_{s\to0}\;[s\hat{f}(s)] \]</span></p>
+<p>(C.31)</p>
+<p>provided <span class="math inline">\(s\hat{f}(s)\)</span> does not become infinite for any value of <span class="math inline">\(s\)</span> with a positive real part; i.e., <span class="math inline">\(s\hat{f}(s)\)</span> has no positive poles. (The theorem is applicable only to functions for which the limit as <span class="math inline">\(t\to\infty\)</span> exists.) This result is very useful for obtaining the steady-state gain of a (stable) process from its transfer function.</p>
+</section>
+<section id="initial-value-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="initial-value-theorem">11. Initial-Value Theorem</h3>
+<p><span class="math display">\[ \lim_{t\to0}f(t)\;=\;\lim_{s\to\infty}\;[s\hat{f}(s)] \]</span></p>
+<p>(C.32)</p>
+<p>applicable only to functions for which the limit as <span class="math inline">\(t \to \infty\)</span> exists. This result was used in Chapter 7 to analyze the behavior of inverse-response systems.</p>
+</section>
+<section id="the-convolution-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="the-convolution-theorem">12. The Convolution Theorem</h3>
+<p>If <span class="math inline">\(L\{f(t)\} = \hat{f}(s)\)</span>, and <span class="math inline">\(L\{g(t)\} = \hat{g}(s)\)</span>, then:</p>
+<p><span class="math display">\[ L\left\{\int_{0}^{t}f(t-\lambda)g(\lambda)d\lambda\right\}=L\left\{\int_{0}^{t}f(\lambda)g(t-\lambda)d\lambda\right\}=\hat{f}(s)\hat{g}(s) \]</span></p>
+<p>(C.33)</p>
+<p>applicable in obtaining impulse-response models from transform-domain transfer function models. To take full advantage of this theorem, it is helpful also to know the following about the convolution operation.</p>
+<p>The convolution of two functions <span class="math inline">\(f(t)\)</span> and <span class="math inline">\(g(t)\)</span> of a real variable t, written symbolically as:</p>
+<p><span class="math display">\[ \xi(t)\;=\;f(t)*g(t) \]</span></p>
+<p>(C.34a)</p>
+<p>is defined as:</p>
+<p><span class="math display">\[ \xi(t)\;=\;\int_{0}^{t}f(t-\lambda)g(\lambda)\;d\lambda \]</span></p>
+<p>(C.34b)</p>
+<!-- OCR source: page-1211.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1185</p>
+<p>It has the following properties:</p>
+<p>• Commutativity:</p>
+<p><span class="math display">\[ f(t)*g(t)\;=\;g(t)*f(t) \]</span></p>
+<p>• Associativity:</p>
+<p><span class="math display">\[ [f(t)*g(t)]*h(t)\;=\;f(t)*[g(t)*h(t)] \]</span></p>
+<p>• Distributivity:</p>
+<p>(with respect to addition)</p>
+<p><span class="math display">\[ [f(t)+g(t)]*h(t)\;=\;f(t)*h(t)+g(t)*h(t) \]</span></p>
+<p>The commutativity property is employed, for example, in the first equality in Eq. (C.33).</p>
+<section id="c.3.3-solution-of-linear-differential-equations" class="level4">
+<h4 class="anchored" data-anchor-id="c.3.3-solution-of-linear-differential-equations">C.3.3 Solution of Linear Differential Equations</h4>
+<p>One of the most important applications of Laplace transforms is in the solution of linear differential equations. Consider the general nth-order linear differential equation:</p>
+<p><span class="math display">\[ a_{n}\frac{d^{n}y}{dt^{n}}+a_{n-1}\frac{d^{n-1}y}{dt^{n-1}}+\cdots+a_{1}\frac{dy}{dt}+a_{0}y=f(t) \]</span></p>
+<p>(C.35)</p>
+<p>and for simplicity, let us assume that all the initial conditions are zero. Taking Laplace transforms of both sides (and for convenience, simplifying the notation by dropping the ^ used to distinguish the Laplace transformed function), we have, from Eq. (C.18), that:</p>
+<p><span class="math display">\[ \left(a_{n}s^{n}\;+\;a_{n-1}s^{n-1}\;+\;\ldots\;+\;a_{1}s\;+\;a_{0}\right)y(s)\;=\;f(s) \]</span></p>
+<p>(C.36)</p>
+<p>which is easily solved for <span class="math inline">\(y(s)\)</span> to give:</p>
+<p><span class="math display">\[ y(s)=\frac{f(s)}{\left(a_{n}s^{n}+a_{n-1}s^{n-1}+\cdots+a_{1}s+a_{0}\right)} \]</span></p>
+<p>(C.37)</p>
+<p>For any specific forcing function, <span class="math inline">\(f(t)\)</span>, with a Laplace transform, <span class="math inline">\(f(s)\)</span>, in principle, the solution of the differential equation, <span class="math inline">\(y(t)\)</span>, is now that particular function whose Laplace transform appears on the right-hand side of Eq. (C.37).</p>
+<p>It is impractical to construct a Laplace transform table general enough to contain all possible functions, <span class="math inline">\(y(t)\)</span>, and their corresponding transforms, <span class="math inline">\(y(s)\)</span>; thus in its present general form, Eq. (C.37) cannot be inverted to obtain the required <span class="math inline">\(y(t)\)</span>. However, it is possible to express the right-hand side of Eq. (C.37) as a sum of simpler functions whose inverse transforms are easily found. For example, if for a given <span class="math inline">\(f(s)\)</span>, the n roots of the denominator polynomial in Eq. (C.37) are real and distinct, and given as <span class="math inline">\(r_{1}, r_{2}, \ldots, r_{n}\)</span>, then it is possible to express Eq. (C.37) as:</p>
+<p><span class="math display">\[ y(s)=\frac{A_{1}}{s-r_{1}}+\frac{A_{2}}{s-r_{2}}+\cdots+\frac{A_{n}}{s-r_{n}} \]</span></p>
+<p>(C.38)</p>
+<p>By the linearity property of Laplace transforms, and by the fact that:</p>
+<!-- OCR source: page-1212.md -->
+<p>1186</p>
+<p>APPENDIX C</p>
+<p><span class="math display">\[ L^{-1}\{1/(s-a)\}\;=\;e^{a t} \]</span></p>
+<p>we now obtain the required <span class="math inline">\(y(t)\)</span> as:</p>
+<p><span class="math display">\[ y(t)\;=\;A_{1}\;e^{r_{1}t}\;+\;A_{2}\;e^{r_{2}t}\;+\;\ldots\;+\;A_{n}\;e^{r_{n}t} \]</span></p>
+<p>(C.39)</p>
+<p>Observe that the expression in Eq. (C.38) is an expansion of the original complicated function in terms of simpler “partial fractions”; the procedure for converting Eq. (C.37) to the form in Eq. (C.38) is therefore known as partial fraction expansion. This is the key step in using Laplace transforms to solve linear differential equations.</p>
+</section>
+<section id="c.3.4-partial-fraction-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="c.3.4-partial-fraction-expansion">C.3.4 Partial Fraction Expansion</h4>
+<p>This series of procedures involves expressing the rational function, <span class="math inline">\(R(s)\)</span>, represented by:</p>
+<p><span class="math display">\[ R(s)\;=\;\frac{P(s)}{Q(s)} \]</span></p>
+<p>(C.40)</p>
+<p>as a sum of partial fractions. It is assumed that <span class="math inline">\(P(s)\)</span>, a polynomial of order p, has no common factors with <span class="math inline">\(Q(s)\)</span>, a polynomial of order q; that all the coefficients are real; and that <span class="math inline">\(p &lt; q\)</span>; i.e., that <span class="math inline">\(R(s)\)</span> is strictly proper. (We will later present a procedure for the situation in which <span class="math inline">\(p = q\)</span>, i.e., when <span class="math inline">\(R(s)\)</span> is merely proper.)</p>
+<p>The procedures assume that the <span class="math inline">\(q\)</span> roots of <span class="math inline">\(Q(s), r_{1}, r_{2}, \ldots, r_{q}\)</span>, are known. The possible characteristics of these roots give rise to three distinct cases:</p>
+<ol type="1">
+<li><p>All q roots are real and distinct</p></li>
+<li><p>A subset of the roots are repeated</p></li>
+<li><p>Some of the roots occur as complex conjugates</p></li>
+</ol>
+<p>CASE 1: Real and distinct roots.</p>
+<p>In this case:</p>
+<p><span class="math display">\[ \frac{P(s)}{Q(s)}=\frac{P(s)}{(s-r_{1})(s-r_{2})\cdots(s-r_{q})}=\frac{A_{1}}{s-r_{1}}+\frac{A_{2}}{s-r_{2}}+\cdots+\frac{A_{q}}{s-r_{q}} \]</span></p>
+<p>(C.41)</p>
+<p>and we want to find <span class="math inline">\(A_i, i = 1, 2, \ldots, q\)</span>. Multiplying by <span class="math inline">\((s - r_1)\)</span> gives:</p>
+<p><span class="math display">\[ \frac{(s-r_{1})P(s)}{Q(s)}=\frac{P(s)}{(s-r_{2})\cdots(s-r_{q})}=A_{1}+\frac{A_{2}(s-r_{1})}{s-r_{2}}+\cdots+\frac{A_{q}(s-r_{1})}{s-r_{q}} \]</span></p>
+<p>(C.42)</p>
+<p>and by setting <span class="math inline">\(s = r_{1}\)</span>, we obtain the result:</p>
+<p><span class="math display">\[ A_{1}=\lim_{s\to r_{1}}\left[(s-r_{1})\frac{P(s)}{Q(s)}\right] \]</span></p>
+<p>(C.43)</p>
+<!-- OCR source: page-1213.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1187</p>
+<p>In general:</p>
+<p><span class="math display">\[ A_{i}=\lim_{s\to r_{i}}\left[(s-r_{i})\frac{P(s)}{Q(s)}\right] \]</span></p>
+<p>(C.44)</p>
+<p>Thus, if we let <span class="math inline">\(\Phi_i(s)\)</span> represent what remains of <span class="math inline">\(R(s)\)</span> after the factor <span class="math inline">\((s - r_i)\)</span> has been removed from the denominator polynomial <span class="math inline">\(Q(s)\)</span>, i.e.:</p>
+<p><span class="math display">\[ \Phi_{i}(s)\;=\;(s-r_{i})\;R_{i}(s) \]</span></p>
+<p>(C.45)</p>
+<p>then Eq. (C.44) translates to:</p>
+<p><span class="math display">\[ A_{i}\;=\;\Phi_{i}\left(r_{i}\right) \]</span></p>
+<p>(C.46)</p>
+<p>Example C.1 PARTIAL FRACTION EXPANSION: DISTINCT ROOTS.</p>
+<p>Obtain a partial fraction expansion for the function:</p>
+<p><span class="math display">\[ R(s)=\frac{(s+5)}{(s+2)(s+3)} \]</span></p>
+<p>Solution:</p>
+<p><span class="math display">\[ \frac{(s+5)}{(s+2)(s+3)}=\frac{A_{1}}{s+2}+\frac{A_{2}}{s+3} \]</span></p>
+<p>Multiplying by <span class="math inline">\((s+2)\)</span> and setting <span class="math inline">\(s=-2\)</span> we obtain immediately <span class="math inline">\(A_{1}=3\)</span>. Similarly, multiplying by <span class="math inline">\((s+3)\)</span> and setting <span class="math inline">\(s=-3\)</span> gives <span class="math inline">\(A_{2}=-2\)</span>.</p>
+<p>Example C.2 PARTIAL FRACTION EXPANSION: DISTINCT ROOTS.</p>
+<p>Obtain a partial fraction expansion for the function:</p>
+<p><span class="math display">\[ R(s)=\frac{(s^{2}+5s+1)}{s(s^{2}+5s+6)} \]</span></p>
+<p>Solution:</p>
+<p>Factoring the denominator quadratic gives:</p>
+<p><span class="math display">\[ R(s)=\frac{(s^{2}+5s+1)}{s(s+2)(s+3)} \]</span></p>
+<p>so that:</p>
+<p><span class="math display">\[ \frac{(s^{2}+5s+1)}{s(s+2)(s+3)}=\frac{A_{1}}{s}+\frac{A_{2}}{s+2}+\frac{A_{3}}{s+3} \]</span></p>
+<p>Clearly:</p>
+<p><span class="math display">\[ \Phi_{1}(s)=(s^{2}+5s+1)/(s+2)(s+3) \]</span></p>
+<p><span class="math display">\[ \Phi_{2}(s)=(s^{2}+5s+1)/s(s+3) \]</span></p>
+<p><span class="math display">\[ \Phi_{3}(s)=(s^{2}+5s+1)/s(s+2) \]</span></p>
+<!-- OCR source: page-1214.md -->
+<p>1188</p>
+<p>APPENDIX C</p>
+<p>Thus:</p>
+<p><span class="math display">\[ A_{1}=\Phi_{1}(0)=\frac{1}{6} \]</span></p>
+<p><span class="math display">\[ A_{2}=\Phi_{2}(-2)=\frac{5}{2} \]</span></p>
+<p><span class="math display">\[ A_{3}=\Phi_{3}(-3)=-\frac{5}{3} \]</span></p>
+<p>are the required coefficients. This is the partial fraction expansion result used in Example 3.3 of Chapter 3.</p>
+<p>CASE 2: Repeated roots.</p>
+<p>In this case, we consider that <span class="math inline">\(Q(s)\)</span> has <span class="math inline">\(q - k\)</span> distinct roots and one root, <span class="math inline">\(r_m\)</span>, is repeated <span class="math inline">\(k\)</span> times, thus:</p>
+<p><span class="math display">\[ R(s)=\frac{P(s)}{Q(s)}=\left(\frac{A_{1}}{s-r_{1}}+\cdots+\frac{A_{q-k}}{s-r_{q-k}}\right)+\frac{P^{*}(s)}{(s-r_{m})^{k}} \]</span></p>
+<p>(C.47a)</p>
+<p>or</p>
+<p><span class="math display">\[ R(s)\;=\;R^{0}(s)\;+\;R^{*}(s) \]</span></p>
+<p>(C.47b)</p>
+<p>where <span class="math inline">\(R^{0}(s)\)</span> corresponds to the sum of unrepeated factors in winged brackets.</p>
+<p>Observe that the coefficients <span class="math inline">\(A_{i}, i = 1, 2, \ldots, q - k\)</span> can be found as in Case 1. Now expand the remaining term as follows:</p>
+<p><span class="math display">\[ R^{*}(s)=\frac{P^{*}(s)}{(s-r_{m})^{k}}=\frac{B_{k}}{(s-r_{m})^{k}}+\frac{B_{k-1}}{(s-r_{m})^{k-1}}+\cdots+\frac{B_{2}}{(s-r_{m})^{2}}+\frac{B_{1}}{(s-r_{m})} \]</span></p>
+<p>(C.48)</p>
+<p>Multiplying by <span class="math inline">\((s - r_m)^k\)</span> in Eq. (C.47a), using Eq. (C.48), and setting <span class="math inline">\(s = r_m\)</span> gives:</p>
+<p><span class="math display">\[ B_{k}=\lim_{s\to r_{m}}\left[\left(s-r_{m}\right)^{k}\frac{P(s)}{Q(s)}\right] \]</span></p>
+<p>(C.49)</p>
+<p>To simplify the notation, if we define:</p>
+<p><span class="math display">\[ \Phi^{*}(s)=(s-r_{m})^{k}\frac{P(s)}{Q(s)}=(s-r_{m})^{k}R(s) \]</span></p>
+<p>(C.50)</p>
+<p>i.e., what is left of <span class="math inline">\(R(s)\)</span> after <span class="math inline">\((s - r_m)^k\)</span> has been removed, then we have:</p>
+<p><span class="math display">\[ B_{k}=\Phi^{*}\Big(r_{m}\Big) \]</span></p>
+<p>(C.51)</p>
+<p>The other <span class="math inline">\(B_{i}\)</span> coefficients are obtained by differentiation. Observe from Eqs. (C.47) and (C.48) that:</p>
+<p><span class="math display" id="eq-c-52">\[ \begin{align*}(s-r_{m})^{k}R(s)&amp;=(s-r_{m})^{k}R^{0}(s)+B_{k}^{^{\prime}}+(s-r_{m})B_{k-1}+(s-r_{m})^{2}B_{k-2}+\cdots+\\&amp;\quad(s-r_{m})^{k-2}B_{2}+(s-r_{m})^{k-1}B_{1}\tag{C.52}\end{align*} \]</span></p>
+<!-- OCR source: page-1215.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1189</p>
+<p>And now, by differentiating with respect to s and setting <span class="math inline">\(s = r_{m}\)</span>, we obtain:</p>
+<p><span class="math display">\[ \lim_{s\to r_{m}}\frac{d}{ds}\left[(s-r_{m})^{k}R(s)\right]=B_{k-1} \]</span></p>
+<p>(C.53)</p>
+<p>or</p>
+<p><span class="math display">\[ B_{k-1}=\left[\frac{d}{d s}\Phi^{*}(s)\right]_{s=r_{m}} \]</span></p>
+<p>(C.54)</p>
+<p>The others are determined similarly by repeated differentiation in Eq. (C.52). The result is:</p>
+<p><span class="math display">\[ B_{j}=\frac{1}{(k-j)!}\left[\frac{d^{(k-j)}\Phi^{*}(s)}{d s^{(k-j)}}\right]_{s=r_{m}} \]</span></p>
+<p>(C.55)</p>
+<p>It is straightforward to generalize these results to the case with several sets of repeated roots.</p>
+</section>
+</section>
+<section id="example-c.3-partial-fraction-expansion-repeated-roots" class="level3">
+<h3 class="anchored" data-anchor-id="example-c.3-partial-fraction-expansion-repeated-roots">Example C.3 PARTIAL FRACTION EXPANSION: REPEATED ROOTS</h3>
+<p>Obtain a partial fraction expansion for the function:</p>
+<p><span class="math display">\[ R(s)\;=\;\frac{1}{s(s^{2}+6s+9)} \]</span></p>
+<p>Solution:</p>
+<p>Factoring the denominator quadratic gives:</p>
+<p><span class="math display">\[ R(s)\;=\;\frac{1}{s(s+3)^{2}} \]</span></p>
+<p>which we wish to expand as:</p>
+<p><span class="math display">\[ \frac{1}{s(s+3)^{2}}=\frac{A_{1}}{s}+\frac{B_{2}}{(s+3)^{2}}+\frac{B_{1}}{(s+3)} \]</span></p>
+<p>In this case, the repeated root is at s = 3, and:</p>
+<p><span class="math display">\[ P(s)\;=\;1 \]</span></p>
+<p><span class="math display">\[ Q(s)\;=\;s(s+3)^{2} \]</span></p>
+<p>Also:</p>
+<p><span class="math display">\[ \Phi^{*}(s)\;=\;\frac{1}{s} \]</span></p>
+<p>Thus, we obtain, in the usual manner (multiplying by s and setting s = 0):</p>
+<p><span class="math display">\[ A_{1}=\frac{1}{9} \]</span></p>
+<!-- OCR source: page-1216.md -->
+<p>1190</p>
+<p>APPENDIX C</p>
+<p>Next, we obtain:</p>
+<p><span class="math display">\[ B_{2}\;=\;\Phi^{*}(-3)\;=\;-\frac{1}{3} \]</span></p>
+<p>and finally, since:</p>
+<p><span class="math display">\[ \frac{d}{d s}\Phi^{*}(s)\;=\;-\frac{1}{s^{2}} \]</span></p>
+<p>then we have:</p>
+<p><span class="math display">\[ B_{1}\;=\;-\frac{1}{9} \]</span></p>
+<p>The complete partial fraction expansion is therefore given by:</p>
+<p><span class="math display">\[ \frac{1}{s(s+3)^{2}}=\frac{1/9}{s}+\frac{-1/3}{(s+3)^{2}}+\frac{-1/9}{(s+3)} \]</span></p>
+<p>CASE 3: Complex conjugate roots.</p>
+<p>In this case:</p>
+<p><span class="math display">\[ R(s)=\frac{P(s)}{Q(s)}=\frac{C_{1}}{(s-r)}+\frac{C_{2}}{(s-r^{*})}+R^{+}(s) \]</span></p>
+<p>(C.56)</p>
+<p>where r and <span class="math inline">\(r^{*}\)</span> are complex conjugate roots:</p>
+<p><span class="math display">\[ r,r^{*}=a\pm b j \]</span></p>
+<p>(C.57)</p>
+<p>and <span class="math inline">\(R^{+}(s)\)</span> is the remaining portion of <span class="math inline">\(R(s)\)</span>. If we let <span class="math inline">\(\Phi^{+}(s)\)</span> be what is left of <span class="math inline">\(R(s)\)</span> after <span class="math inline">\((s-r)(s-r^{*})\)</span> has been removed, i.e.:</p>
+<p><span class="math display">\[ \begin{align*}\varPhi^{+}(s)\;=\;(s-r)(s-r^{*})R(s)\\=\;[(s-a)^{2}+b^{2}]R(s)\end{align*} \]</span></p>
+<p>(C.58a)</p>
+<p>(C.58b)</p>
+<p>then <span class="math inline">\(C_{1}\)</span> and <span class="math inline">\(C_{2}\)</span> are obtained in the usual manner, by multiplying in turn first by <span class="math inline">\((s-r)\)</span>, and setting <span class="math inline">\(s=r\)</span>, and then by <span class="math inline">\((s-r^{*})\)</span> and setting <span class="math inline">\(s=r^{*}\)</span>; the result is:</p>
+<p><span class="math display">\[ C_{1}\;=\;\left[\frac{\varPhi^{+}(r)}{(r-r^{*})}\right] \]</span></p>
+<p>(C.59)</p>
+<p><span class="math display">\[ C_{2}\;=\;\left[\frac{\varPhi^{+}(r^{*})}{(r^{*}-r)}\right] \]</span></p>
+<p>(C.60)</p>
+<p>It is easy to show that <span class="math inline">\(C_{2}\)</span> will always be the complex conjugate of <span class="math inline">\(C_{1}\)</span>, so that in actual fact, only one of them need be evaluated.</p>
+<p>Example C.4 PARTIAL FRACTION EXPANSION: COMPLEX ROOTS.</p>
+<p>Obtain a partial fraction expansion for the function:</p>
+<p><span class="math display">\[ R(s)\;=\;\frac{4}{s(s^{2}+2s+2)} \]</span></p>
+<!-- OCR source: page-1217.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1191</p>
+<p>Solution:</p>
+<p>Factoring the denominator quadratic gives:</p>
+<p><span class="math display">\[ R(s)\;=\;\frac{4}{s(s-r)(s-r^{*})} \]</span></p>
+<p>with</p>
+<p><span class="math display">\[ r=-\left(1+j\right);r^{*}=-\left(1-j\right) \]</span></p>
+<p>and we wish to expand this as:</p>
+<p><span class="math display">\[ \frac{4}{s(s-r)(s-r^{*})}=\frac{A_{1}}{s}+\frac{C_{1}}{(s+1+j)}+\frac{C_{2}}{(s+1-j)} \]</span></p>
+<p>In this case:</p>
+<p><span class="math display">\[ \Phi^{+}(s)\;=\;\frac{4}{s} \]</span></p>
+<p>and since <span class="math inline">\(r - r^* = -2j\)</span>, we obtain from Eq. (C.59) that:</p>
+<p><span class="math display">\[ C_{1}=-1-j \]</span></p>
+<p>and from here that:</p>
+<p><span class="math display">\[ C_{2}=-1+j \]</span></p>
+<p>We obtain <span class="math inline">\(A_{1}\)</span> in the usual manner (multiply by s, set s = 0) to be 2. The complete partial fraction expansion is therefore given by:</p>
+<p><span class="math display">\[ \frac{4}{s(s-r)(s-r^{*})}=\frac{2}{s}+\frac{(-1-j)}{(s+1+j)}+\frac{(-1+j)}{(s+1-j)} \]</span></p>
+<p>Note from Eqs. (C.59) and (C.60), and also from the example, that <span class="math inline">\(C_{1}\)</span> and <span class="math inline">\(C_{2}\)</span> will naturally occur as complex numbers. This is awkward if the end result is not merely partial fraction expansion, but the Laplace inversion to obtain <span class="math inline">\(R(t)\)</span>. For this reason, Eq. (C.56) is often consolidated to:</p>
+<p><span class="math display">\[ R(s)=\frac{P(s)}{Q(s)}=\frac{C_{1}(s-r^{*})+C_{1}^{*}(s-r)}{(s-a)^{2}+b^{2}}+R^{+}(s) \]</span></p>
+<p>(C.61)</p>
+<p>where we have made use of the fact that <span class="math inline">\(C_{2}=C_{1}^{*}\)</span>, the complex conjugate of <span class="math inline">\(C_{1}\)</span>. It is now easy to show that Eq. (C.61) simplifies to:</p>
+<p><span class="math display">\[ R(s)\;=\;2\alpha\frac{(s-a)}{(s-a)^{2}+b^{2}}\;-\;2\beta\frac{b}{(s-a)^{2}+b^{2}}\;+\;R^{+}(s) \]</span></p>
+<p>(C.62)</p>
+<p>where</p>
+<p><span class="math display">\[ \alpha=\operatorname{Re}(C_{1})=\operatorname{Re}\left[\frac{\varPhi^{+}(r)}{(r-r^{*})}\right] \]</span></p>
+<p>(C.63a)</p>
+<!-- OCR source: page-1218.md -->
+<p>1192</p>
+<p>APPENDIX C</p>
+<p><span class="math display">\[ \beta=\mathrm{Im}(C_{1})=\mathrm{Im}\left[\frac{\Phi^{+}(r)}{(r-r^{*})}\right] \]</span></p>
+<p>(C.63b)</p>
+<p>The Laplace inversion of Eq. (C.62) will therefore be:</p>
+<p><span class="math display">\[ R(t)\;=\;2e^{a t}\left(\alpha\cos b t\;-\;\beta\sin b t\right)\;+\;R^{+}(t) \]</span></p>
+<p>(C.64)</p>
+<p>Thus, for the function in Example C.4, <span class="math inline">\(a = -1\)</span>, <span class="math inline">\(b = -1\)</span>, <span class="math inline">\(\alpha = -1\)</span>, <span class="math inline">\(\beta = -1\)</span>, and the inverse transform is:</p>
+<p><span class="math display">\[ R(t)\;=\;2+2\;e^{-t}\left[\sin\left(-t\right)-\cos\left(-t\right)\right] \]</span></p>
+<p>or</p>
+<p><span class="math display">\[ R(t)\;=\;2-2\;e^{-t}\left(\sin t+\cos t\right) \]</span></p>
+<p>CASE 4: R(s) not strictly proper.</p>
+<p>When <span class="math inline">\(p = q\)</span> (i.e., the numerator and denominator polynomials of <span class="math inline">\(R(s)\)</span> are of equal order), <span class="math inline">\(R(s)\)</span> is now merely proper. The procedure for handling this case calls for expressing <span class="math inline">\(R(s)\)</span> as:</p>
+<p><span class="math display">\[ R(s)\;=\;A_{0}\;+\;R_{1}(s) \]</span></p>
+<p>(C.64)</p>
+<p>where <span class="math inline">\(R_{1}(s)\)</span> is now strictly proper and can therefore be expanded as before. It is easy to show that <span class="math inline">\(A_{0}\)</span> is given by:</p>
+<p><span class="math display">\[ A_{0}=\lim_{s\to\infty}R(s) \]</span></p>
+<p>(C.65)</p>
+<p>Example C.5 PARTIAL FRACTION EXPANSION: R(s) NOT STRICTLY PROPER.</p>
+<p>Obtain a partial fraction expansion for the function:</p>
+<p><span class="math display">\[ R(s)\;=\;\frac{(s^{2}+4s+3)}{(s^{2}+9s+20)} \]</span></p>
+<p>Solution:</p>
+<p>Factoring both the numerator and the denominator quadratics we obtain:</p>
+<p><span class="math display">\[ R(s)\;=\;\frac{(s+3)(s+1)}{(s+4)(s+5)} \]</span></p>
+<p>which is not strictly proper. First we obtain <span class="math inline">\(A_0\)</span> by dividing numerator and denominator by <span class="math inline">\(s^2\)</span>, before taking the limit as <span class="math inline">\(s \to \infty\)</span>; giving the result <span class="math inline">\(A_0 = 1\)</span>. Thus, we may expand <span class="math inline">\(R(s)\)</span> as follows:</p>
+<p><span class="math display">\[ \frac{(s+3)(s+1)}{(s+4)(s+5)}=1+\frac{A_{1}}{(s+4)}+\frac{A_{2}}{(s+5)} \]</span></p>
+<p>obtaining in the usual manner that <span class="math inline">\(A_{1}=3\)</span>, and <span class="math inline">\(A_{2}=-8\)</span>. The complete partial fraction expansion is now given by:</p>
+<!-- OCR source: page-1219.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1193</p>
+<p><span class="math display">\[ R (s) = 1 + \frac {3}{(s + 4)} - \frac {8}{(s + 5)} \]</span></p>
+<p>The transfer function of the lead/lag system is an example of a rational function which is not strictly proper.</p>
+<p>Reference [1] should be consulted for more information about the Laplace transform and its application in engineering. A table of Laplace transforms of some common functions is provided below in Table C.1. References [2, 3] contain more extensive tables of Laplace transforms.</p>
+<p>Table C.1. Table of Laplace Transforms of Some Common Functions</p>
+<table border="1">
+<tbody><tr>
+<td>
+</td>
+<td>
+<span class="math inline">\(\hat{f}(s)\)</span>
+</td>
+<td>
+<span class="math inline">\(f(t)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+1.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s}\)</span>
+</td>
+<td>
+1
+</td>
+</tr>
+<tr>
+<td>
+2.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s^2}\)</span>
+</td>
+<td>
+t
+</td>
+</tr>
+<tr>
+<td>
+3.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s^n}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{t^{n-1}}{(n-1)!}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+4.
+</td>
+<td>
+<span class="math inline">\(s^{-3/2}\)</span>
+</td>
+<td>
+<span class="math inline">\(2\sqrt{\frac{t}{\pi}}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+5.
+</td>
+<td>
+<span class="math inline">\(\frac{\Gamma(k)}{s^k} (k \geq 0)\)</span>
+</td>
+<td>
+<span class="math inline">\(t^{k-1}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+6.
+</td>
+<td>
+<span class="math inline">\(\frac{\Gamma(k)}{(s+a)^k} (k \geq 0)\)</span>
+</td>
+<td>
+<span class="math inline">\(t^{k-1}e^{-at}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+7a.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s+a}\)</span>
+</td>
+<td>
+<span class="math inline">\(e^{-at}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+7b.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{\tau s+1}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{\tau}e^{-t/\tau}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+8.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s(\tau s+1)}\)</span>
+</td>
+<td>
+<span class="math inline">\(1-e^{-t/\tau}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+9a.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{(s+a)^2}\)</span>
+</td>
+<td>
+<span class="math inline">\(te^{-at}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+9b.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{(\tau s+1)^2}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{t}{\tau^2}e^{-t/\tau}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+10.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s(\tau s+1)^2}\)</span>
+</td>
+<td>
+<span class="math inline">\(1-(1+t/\tau)e^{-t/\tau}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+11a.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{(s+a)^n} (n=1,2,\ldots)\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{(n-1)!}t^{n-1}e^{-at}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+11b.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{(\tau s+1)^n} (n=1,2,\ldots)\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{\tau^n(n-1)!}t^{n-1}e^{-t/\tau}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+12.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{(s+a)(s+b)}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{(b-a)}(e^{-at}-e^{-bt})\)</span>
+</td>
+</tr>
+</tbody></table>
+<!-- OCR source: page-1220.md -->
+<p>1194</p>
+<p>APPENDIX C</p>
+<p>Table C.1. Continued</p>
+<table border="1">
+<tbody><tr>
+<td>
+</td>
+<td>
+<span class="math inline">\(\hat{f}(s)\)</span>
+</td>
+<td>
+<span class="math inline">\(f(t)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+13.
+</td>
+<td>
+<span class="math inline">\(\frac{s}{(s+a)(s+b)}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{(b-a)}\left(be^{-bt}-ae^{-at}\right)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+14.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s(s+a)(s+b)}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{ab}\left[1+\frac{1}{(a-b)}\left(be^{-at}-ae^{-bt}\right)\right]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+15.
+</td>
+<td>
+<span class="math inline">\(\frac{b}{s^2+b^2}\)</span>
+</td>
+<td>
+sin bt
+</td>
+</tr>
+<tr>
+<td>
+16.
+</td>
+<td>
+<span class="math inline">\(\frac{b}{s^2-b^2}\)</span>
+</td>
+<td>
+sinh bt
+</td>
+</tr>
+<tr>
+<td>
+17.
+</td>
+<td>
+<span class="math inline">\(\frac{s}{s^2+b^2}\)</span>
+</td>
+<td>
+cos bt
+</td>
+</tr>
+<tr>
+<td>
+18.
+</td>
+<td>
+<span class="math inline">\(\frac{s}{s^2-b^2}\)</span>
+</td>
+<td>
+cosh bt
+</td>
+</tr>
+<tr>
+<td>
+19.
+</td>
+<td>
+<span class="math inline">\(\frac{b^2}{s(s^2+b^2)}\)</span>
+</td>
+<td>
+(1-cos bt)
+</td>
+</tr>
+<tr>
+<td>
+20.
+</td>
+<td>
+<span class="math inline">\(\frac{b}{(s+a)^2+b^2}\)</span>
+</td>
+<td>
+<span class="math inline">\(e^{-at}\sin bt\)</span>
+</td>
+</tr>
+<tr>
+<td>
+21.
+</td>
+<td>
+<span class="math inline">\(\frac{s+a}{(s+a)^2+b^2}\)</span>
+</td>
+<td>
+<span class="math inline">\(e^{-at}\cos bt\)</span>
+</td>
+</tr>
+<tr>
+<td>
+22.
+</td>
+<td>
+<span class="math inline">\(\hat{f}(s+a)\)</span>
+</td>
+<td>
+<span class="math inline">\(e^{-at}f(t)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+23.
+</td>
+<td>
+<span class="math inline">\(e^{-bs}\hat{f}(s)\)</span>
+</td>
+<td>
+<span class="math inline">\(f(t-b)\)</span>; with <span class="math inline">\(f(t)=0\)</span> for <span class="math inline">\(t&amp;lt;0\)</span>
+</td>
+</tr>
+</tbody></table>
+</section>
+</section>
+<section id="c.4-the-z-transform" class="level2">
+<h2 class="anchored" data-anchor-id="c.4-the-z-transform">C.4 THE z-TRANSFORM</h2>
+<p>Just as the Laplace transform arises from specializing the Fourier transform for a one-sided (semi-infinite) independent variable, we will now show that the z-transform derives from specializing the Laplace transform for sampled functions that take nonzero values only at discrete points in time. Such a preamble is necessary if the apparent nonsymmetry between the z-transform and its inversion formula is to be understood properly.</p>
+</section>
+<section id="c.4.1-definition-and-inverse-formula" class="level2">
+<h2 class="anchored" data-anchor-id="c.4.1-definition-and-inverse-formula">C.4.1 Definition and Inverse Formula</h2>
+<p>Consider the situation in which the continuous function <span class="math inline">\(f(t)\)</span> in the Laplace transform expression Eq. (C.12) is sampled so that it takes on finite values <span class="math inline">\(f(t_k)\)</span> at discrete points, <span class="math inline">\(t_0, t_1, \ldots, t_i, \ldots\)</span> in time, at regular intervals of size <span class="math inline">\(\Delta t\)</span> . Let this sampled version of <span class="math inline">\(f(t)\)</span> be <span class="math inline">\(f^*(t)\)</span> . Then <span class="math inline">\(f^*(t) = f(t_k)\)</span> only at the sample point <span class="math inline">\(t_k = k\Delta t\)</span> , for <span class="math inline">\(k = 0, 1, 2, \ldots\)</span> ; it is zero elsewhere. It therefore appears as a “train”</p>
+<!-- OCR source: page-1221.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1195</p>
+<p>of spikes at the discrete sample points <span class="math inline">\(t_{0}, t_{1}, \ldots, t_{i}, \ldots\)</span>, and may therefore be represented mathematically as:</p>
+<p><span class="math display">\[ f^{*}(t)\;=\;\sum_{k=0}^{\infty}f(t_{k})\;\delta(t-t_{k}) \]</span></p>
+<p>(C.66)</p>
+<p>where <span class="math inline">\(\delta(t - t_k)\)</span> is the delta function.</p>
+<p>We now wish to find the Laplace transform of this function by introducing Eq. (C.66) into Eq. (C.12):</p>
+<p><span class="math display">\[ L\{f^{*}(t)\}\;=\;\int_{0}^{\infty}e^{-s t}\left[\sum_{k=0}^{\infty}f(t_{k})\;\delta(t-t_{k})\right]d t \]</span></p>
+<p>(C.67)</p>
+<p>Now, by the linearity property of Laplace transforms, we know that the transform of a sum is the sum of the individual transforms; thus Eq. (C.67) becomes:</p>
+<p><span class="math display">\[ L\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}\left[\int_{0}^{\infty}e^{-s t}f(t_{k})\;\delta(t-t_{k})\;d t\right] \]</span></p>
+<p>(C.68)</p>
+<p>The integral is easily evaluated by invoking the property of the delta function, and Eq. (C.68) becomes:</p>
+<p><span class="math display">\[ L\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}f(t_{k})\;e^{-s t_{k}} \]</span></p>
+<p>or, by replacing <span class="math inline">\(t_{k}\)</span> with <span class="math inline">\(k \Delta t\)</span>, we obtain finally:</p>
+<p><span class="math display">\[ \hat{f}^{*}(s)\;=\;L\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}f(t_{k})e^{-s k\Delta t} \]</span></p>
+<p>(C.69)</p>
+<p>This should now be compared with the Laplace transform of the continuous function, <span class="math inline">\(f(t)\)</span>:</p>
+<p><span class="math display">\[ \hat{f}(s)\;=\;\int_{0}^{\infty}f(t)\;e^{-s t}\;d t \]</span></p>
+<p>(C.12)</p>
+<p>where we observe that Eq. (C.69) is a discretized version of Eq. (C.12).</p>
+<p>If now for convenience (to simplify the expression in Eq. (C.69)), we introduce the notation:</p>
+<p><span class="math display">\[ z=e^{s\Delta t} \]</span></p>
+<p>(C.70)</p>
+<p>and refer to the resulting <span class="math inline">\(L[f^{*}(t)]\)</span> as the “z-transform” of <span class="math inline">\(f^{*}(t)\)</span>, then Eq. (C.69) becomes:</p>
+<p><span class="math display">\[ \hat{f}(z)\;=\;\mathcal{Z}\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}f(t_{k})z^{-k} \]</span></p>
+<p>(C.71)</p>
+<!-- OCR source: page-1222.md -->
+<p>1196</p>
+<p>APPENDIX C</p>
+<p>which is the “formal” definition of the z-transform of the sampled signal <span class="math inline">\(f^{*}(t)\)</span>.</p>
+<p>Because Eq. (C.69) is a valid Laplace transform, its inverse transform is given by Eq. (C.13); and upon introducing the transformation in Eq. (C.70), we obtain:</p>
+<p><span class="math display">\[ f(t_{k})=f^{*}(t)=\frac{1}{2\pi j}\int_{\zeta_{1}}^{\zeta_{2}}\hat{f}(z)z^{k}\frac{d z}{z} \]</span></p>
+<p>(C.72)</p>
+<p>where</p>
+<p><span class="math display">\[ \begin{aligned}\zeta_{1}&amp;=e^{-(\alpha-j\omega)\Delta t}\\\zeta_{2}&amp;=e^{-(\alpha+j\omega)\Delta t}\end{aligned} \]</span></p>
+<p>Thus unlike the other integral transforms for which the transform and its inverse appear symmetric, the z-transform and its inverse appear to be nonsymmetric. However, this is merely an artifact of the notational convenience employed: in its “fundamental” (if not entirely practical) form, the transform is actually as shown in Eq. (C.67), and it is as symmetrical with the inverse in Eq. (C.72), as Eqs. (C.12) and (C.13) are.</p>
+<p>As with Laplace transforms, it should be noted that the inverse transform formula is hardly ever used for inverting a z-transform. It is customary to use Tables of z-transforms, an example of which is presented at the end of this section.</p>
+<section id="c.4.2-properties-and-useful-theorems-of-z--transforms" class="level4">
+<h4 class="anchored" data-anchor-id="c.4.2-properties-and-useful-theorems-of-z--transforms">C.4.2 Properties and Useful Theorems of z -Transforms</h4>
+<p>The following are some properties and theorems of the z-transform that are particularly useful in engineering applications. Some of them have precise parallels with the Laplace transform, and some do not. Because of the peculiar nature of discrete signals, some of these properties have no equivalent for the Laplace transform; by the same token some of the properties of the Laplace transform also have no precise z-transform equivalent.</p>
+<p><span class="math display">\[ \mathcal{Z}\big\{c_{1}f_{1}(k)+c_{2}f_{2}(k)\big\}\;=\;c_{1}\mathcal{Z}\big\{f_{1}(k)\big\}\;+\;c_{2}\mathcal{Z}\big\{f_{2}(k)\big\} \]</span></p>
+<p>(C.73)</p>
+<p>Extension to linear combination of n functions is straightforward.</p>
+</section>
+<section id="time-shift-to-the-left" class="level3">
+<h3 class="anchored" data-anchor-id="time-shift-to-the-left">2. Time Shift to the Left</h3>
+<p>If <span class="math inline">\(\mathcal{Z}\{f(k)\} = \hat{f}(z)\)</span>, then:</p>
+<p><span class="math display">\[ \mathcal{Z}\{f(k+1)\}\;=\;\hat{z f}(z)-z f(0) \]</span></p>
+<p>(C.74)</p>
+<p>and if <span class="math inline">\(f(0) = 0\)</span>, then:</p>
+<p><span class="math display">\[ \mathcal{Z}\{f(k+1)\}\;=\;\hat{z f}(z) \]</span></p>
+<p>(C.75)</p>
+<!-- OCR source: page-1223.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1197</p>
+<p>Also:</p>
+<p><span class="math display">\[ \mathcal{Z}\{f(k+2)\}\;=\;z^{2}\hat{f}(z)-z^{2}f(0)-z f(1) \]</span></p>
+<p>(C.76)</p>
+<p>and in general:</p>
+<p><span class="math display">\[ \mathcal{Z}\{f(k+m)\}\;=\;z^{m}\hat{f}(z)-z^{m}f(0)-z^{m-1}f(1)-\ldots-z f(m-1) \]</span></p>
+<p>(C.77)</p>
+<p>or</p>
+<p><span class="math display">\[ \mathcal{Z}\{f(k+m)\}\;=\;z^{m}\left[\hat{f}(z)-\sum_{k=0}^{m-1}f(k)z^{-k}\right] \]</span></p>
+<p>(C.78)</p>
+</section>
+<section id="time-shift-to-the-right" class="level3">
+<h3 class="anchored" data-anchor-id="time-shift-to-the-right">3. Time Shift to the Right</h3>
+<p><span class="math display">\[ \mathcal{Z}\{f(k-m)\}\;=\;z^{-m}\hat{f}(z) \]</span></p>
+<p>(C.79)</p>
+</section>
+<section id="transform-of-forward-and-backward-differences" class="level3">
+<h3 class="anchored" data-anchor-id="transform-of-forward-and-backward-differences">4. Transform of (Forward and Backward) Differences</h3>
+<p>Define the forward difference operator, <span class="math inline">\(\Delta\)</span>, as:</p>
+<p><span class="math display">\[ \Delta f(k)\;=\;f(k+1)-f(k) \]</span></p>
+<p>(C.80)</p>
+<p>then we may make use of Eq. (C.74) to obtain:</p>
+<p><span class="math display">\[ \mathcal{Z}\{\Delta f(k)\}\;=\;(z-1)\hat{f}(z)-z f(0) \]</span></p>
+<p>(C.81)</p>
+<p>Similarly, since from Eq. (C.80):</p>
+<p><span class="math display">\[ \Delta^{2}f(k)\;=\;\Delta(\Delta f(k))\;=\;f(k+2)-2f(k+1)+f(k) \]</span></p>
+<p>(C.82)</p>
+<p>then</p>
+<p><span class="math display">\[ \mathcal{Z}\{\Delta^{2}f(k)\}\;=\;(z-1)^{2}\hat{f}(z)-z(z-1)f(0)-z\Delta f(0) \]</span></p>
+<p>(C.83)</p>
+<p>In general:</p>
+<p><span class="math display">\[ \mathcal{Z}\{\Delta^{m}f(k)\}\;=\;(z-1)^{m}\hat{f}(z)-z\sum_{i=0}^{m-1}(z-1)^{m-i-1}\Delta^{i}f(0) \]</span></p>
+<p>(C.84)</p>
+<p>Define the backward difference operator, <span class="math inline">\(\nabla\)</span>, as:</p>
+<p><span class="math display">\[ \nabla f(k)\;=\;f(k)-f(k-1) \]</span></p>
+<p>(C.85)</p>
+<p>Then we may make use of Eq. (C.79) to obtain:</p>
+<p><span class="math display">\[ \mathcal{Z}\{\nabla f(k)\}\;=\;(1-z^{-1})\hat{f}(z) \]</span></p>
+<p>(C.86)</p>
+<p>Similarly, since from Eq. (C.85):</p>
+<p><span class="math display">\[ \nabla^{2}f(k)\;=\;\nabla(\nabla f(k))\;=\;f(k)-2f(k-1)\;+\;f(k-2) \]</span></p>
+<p>(C.86)</p>
+<!-- OCR source: page-1224.md -->
+<p>1198</p>
+<p>APPENDIX C</p>
+<p>then</p>
+<p><span class="math display">\[ \mathcal{Z}\{\nabla^{2}f(k)\}\;=\;(1-z^{-1})^{2}\hat{f}(z) \]</span></p>
+<p>(C.87)</p>
+<p>and in general:</p>
+<p><span class="math display">\[ \mathcal{Z}\{\nabla^{m}f(k)\}\;=\;(1-z^{-1})^{m}\hat{f}(z) \]</span></p>
+<p>(C.88)</p>
+</section>
+<section id="complex-shift" class="level3">
+<h3 class="anchored" data-anchor-id="complex-shift">5. Complex Shift</h3>
+<p>If the function <span class="math inline">\(f(t)\)</span> is sampled with sample time <span class="math inline">\(\Delta t\)</span> to obtain <span class="math inline">\(f(k)\)</span>, then the sampled version of the function <span class="math inline">\(e^{-at}f(t)\)</span> is <span class="math inline">\(r^{-k}f(k)\)</span> where:</p>
+<p><span class="math display">\[ r=e^{a\Delta t} \]</span></p>
+<p>We now have the result:</p>
+<p><span class="math display">\[ \mathcal{Z}\{r^{-k}f(k)\}\;=\;\hat{f}(r z) \]</span></p>
+<p>(C.89)</p>
+<p>and the converse:</p>
+<p><span class="math display">\[ \mathcal{Z}^{-1}\{\hat{f}(r z)\}\;=\;r^{-k}f(k) \]</span></p>
+<p>(C.90)</p>
+<p>Typical application: since <span class="math inline">\(\mathcal{Z}^{-1}\{1/(1-z^{-1})\}=1\)</span>, then by Eq. (C.90):</p>
+<p><span class="math display">\[ \mathcal{Z}^{-1}\left\{\frac{1}{1-p z^{-1}}\right\}=\left(p^{-1}\right)^{-k}=p^{k} \]</span></p>
+<p>(C.91)</p>
+<p>(cf.&nbsp;Example 24.3)</p>
+<ol start="6" type="1">
+<li>Transform of Sums</li>
+</ol>
+<p><span class="math display">\[ \mathcal{Z}\left\{\sum_{i=0}^{k}f(i)\right\}=\frac{1}{1-z^{-1}}\hat{f}(z) \]</span></p>
+<p>(C.92)</p>
+<ol start="7" type="1">
+<li>Complex Differentiation</li>
+</ol>
+<p><span class="math display">\[ \mathcal{Z}\{k f(k)\}\;=\;-z\frac{d}{d z}\hat{f}(z) \]</span></p>
+<p>(C.93)</p>
+<p>and in general:</p>
+<p><span class="math display">\[ \mathcal{Z}\{k^{n}f(k)\}\;=\;(-1)^{n}\bigg[z\;\frac{d^{n}}{d z^{n}}\hat{f}(z)\bigg] \]</span></p>
+<p>(C.94)</p>
+<p>Typical application: since the z-transform of the unit step function <span class="math inline">\(f(k) = 1(k)\)</span> is known to be <span class="math inline">\(1/(1 - z^{-1})\)</span>, then by Eq. (C.93), the z-transform of the unit ramp function <span class="math inline">\(f(k) = k\)</span> is obtained as:</p>
+<!-- OCR source: page-1225.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1199</p>
+<p><span class="math display">\[ \begin{aligned}\mathcal{Z}\{k\}&amp;=\mathcal{Z}\{k\;1(k)\}=-z\frac{d}{dz}\left(\frac{1}{1-z^{-1}}\right)\\&amp;=\frac{z^{-1}}{(1-z^{-1})^{-2}}\end{aligned} \]</span></p>
+</section>
+<section id="complex-integration" class="level3">
+<h3 class="anchored" data-anchor-id="complex-integration">8. Complex Integration</h3>
+<p><span class="math display">\[ \mathcal{Z}\left\{\frac{f(k)}{k}\right\}=\int_{z}^{\infty}\frac{\hat{f}(\zeta)}{\zeta}d\zeta+\lim_{k\to0}\frac{f(k)}{k} \]</span></p>
+<p>(C.95)</p>
+</section>
+<section id="final-value-theorem-1" class="level3">
+<h3 class="anchored" data-anchor-id="final-value-theorem-1">9. Final-Value Theorem</h3>
+<p><span class="math display">\[ \lim_{t\to\infty}f^{*}(t)=\lim_{k\to\infty}f(k)=\lim_{z\to1}\left[(1-z^{-1})\hat{f}(z)\right] \]</span></p>
+<p>(C.96)</p>
+<p>provided <span class="math inline">\((1 - z^{-1})\hat{f}(z)\)</span> has no poles outside of the unit disk. (The theorem is applicable only to functions for which the limit as <span class="math inline">\(k \to \infty\)</span> exists.) As with the Laplace transform equivalent, this result is very useful for obtaining the steady-state gain of a (stable) process from its pulse transfer function (incorporating the ZOH element).</p>
+</section>
+<section id="initial-value-theorem-1" class="level3">
+<h3 class="anchored" data-anchor-id="initial-value-theorem-1">10. Initial-Value Theorem</h3>
+<p><span class="math display">\[ \lim_{t\to0}f^{*}(t)=\lim_{k\to0}f(k)=\lim_{z\to\infty}\hat{f}(z)] \]</span></p>
+<p>(C.97)</p>
+<p>applicable only to functions for which the limit as <span class="math inline">\(z \to \infty\)</span> exists.</p>
+</section>
+<section id="the-discrete-convolution-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="the-discrete-convolution-theorem">11. The Discrete Convolution Theorem</h3>
+<p>If <span class="math inline">\(\mathcal{Z}\{f(k)\} = \hat{f}(z)\)</span>, and <span class="math inline">\(\mathcal{Z}\{g(k)\} = \hat{g}(z)\)</span>, then:</p>
+<p><span class="math display">\[ \mathcal{Z}\left\{\sum_{i=0}^{\infty}f(k-i)g(i)\right\}=\mathcal{Z}\left\{\sum_{i=0}^{\infty}f(i)g(k-i)\right\}=\hat{f}(z)\hat{g}(z) \]</span></p>
+<p>(C.98)</p>
+<p>This is a precise discrete equivalent of the convolution theorem of Laplace transforms given as Property 12 in the previous section. The result is applicable in obtaining impulse-response models from pulse transfer functions.</p>
+<section id="c.4.3-solution-of-linear-difference-equations" class="level4">
+<h4 class="anchored" data-anchor-id="c.4.3-solution-of-linear-difference-equations">C.4.3 Solution of Linear Difference Equations</h4>
+<p>As with the Laplace transform, the z-transform finds application in the solution of linear difference equations. Consider the linear difference equation:</p>
+<p><span class="math display">\[ y(k)+a_{1}y(k-1)+\ldots+a_{n}y(k-n)=b_{1}u(k-1)+\ldots+b_{m}u(k-m) \]</span></p>
+<p>(C.99)</p>
+<p>By taking z-transforms of both sides (and dropping the ^ for convenience), we obtain:</p>
+<!-- OCR source: page-1226.md -->
+<p>1200</p>
+<p>APPENDIX C</p>
+<p><span class="math display">\[ \left(1+a_{1}z^{-1}+\ldots+a_{n}z^{-n}\right)y(z)=\left(b_{1}z^{-1}+\ldots+b_{m}z^{-m}\right)u(z) \]</span></p>
+<p>which is solved for <span class="math inline">\(y(z)\)</span> to yield:</p>
+<p><span class="math display">\[ y(z)=\frac{\left(b_{1}z^{-1}+\ldots+b_{m}z^{-m}\right)}{\left(1+a_{1}z^{-1}+\ldots+a_{n}z^{-n}\right)}u(z) \]</span></p>
+<p>(C.100)</p>
+<p>Thus the solution to Eq. (C.99) for any given (z-transformable) sequence <span class="math inline">\(u(k)\)</span> is given by that function <span class="math inline">\(y(k)\)</span> whose z-transform is given in Eq. (C.100). Thus, as with the Laplace transform, the main challenge in finding such solutions lies in inverting the indicated z-transform.</p>
+<p>The technique of z-transform inversion by long division (or, equivalently expansion as an infinite series) was discussed in Chapter 24. It is not as popular as the technique of partial fraction expansion.</p>
+</section>
+<section id="c.4.4-partial-fraction-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="c.4.4-partial-fraction-expansion">C.4.4 Partial Fraction Expansion</h4>
+<p>The procedure for obtaining partial fraction expansions is valid for all rational polynomials <span class="math inline">\(R(\bullet)\)</span> regardless of the argument. Thus, what was presented in Section C.3.4 applies directly once we replace s by z (or by <span class="math inline">\(z^{-1}\)</span>). We will therefore merely illustrate with some specific examples.</p>
+</section>
+</section>
+<section id="example-c.6-solution-of-a-first-order-difference-equation-by-z-transforms-and-partial-fraction-expansion" class="level3">
+<h3 class="anchored" data-anchor-id="example-c.6-solution-of-a-first-order-difference-equation-by-z-transforms-and-partial-fraction-expansion">Example C.6 SOLUTION OF A FIRST-ORDER DIFFERENCE EQUATION BY z-TRANSFORMS, AND PARTIAL FRACTION EXPANSION</h3>
+<p>Use z-transforms to solve the first-order difference equation:</p>
+<p><span class="math display">\[ y(k)\;=\;0.7y(k-1)\;+\;1.5u(k-1) \]</span></p>
+<p>(C.101)</p>
+<p>given that <span class="math inline">\(u(k) = 1\)</span> for all <span class="math inline">\(k\)</span>. (That is, find the unit step response of the first-order system whose model is as in Eq. (C.101).)</p>
+<p>Solution:</p>
+<p>By taking z-transforms of both sides and rearranging, we obtain:</p>
+<p><span class="math display">\[ y(z)\;=\;\frac{1.5z^{-1}}{1-0.7z^{-1}}\;u(z) \]</span></p>
+<p>or, introducing the z-transform of the unit step function for <span class="math inline">\(u(z)\)</span>:</p>
+<p><span class="math display">\[ y(z)\;=\;\frac{1.5z^{-1}}{(1-z^{-1})(1-0.7z^{-1})} \]</span></p>
+<p>(C.102)</p>
+<p>We now wish to expand the rational function of <span class="math inline">\(z^{-1}\)</span> as:</p>
+<p><span class="math display">\[ \frac{1.5z^{-1}}{(1-z^{-1})(1-0.7z^{-1})}=\frac{A_{1}}{(1-z^{-1})}+\frac{A_{2}}{(1-0.7z^{-1})} \]</span></p>
+<p>(C.103)</p>
+<p>Since the roots of the denominator polynomial are real and distinct (they are located at <span class="math inline">\(z=1\)</span> and <span class="math inline">\(z=0.7\)</span>), we proceed as in Section C.3.4: multiplying in Eq. (C.103) by <span class="math inline">\((1-z^{-1})\)</span></p>
+<!-- OCR source: page-1227.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1201</p>
+<p>and setting <span class="math inline">\(z = 1\)</span> we obtain immediately <span class="math inline">\(A_{1} = 5\)</span>. Similarly, multiplying by <span class="math inline">\((1 - 0.7z^{-1})\)</span> and setting <span class="math inline">\(s = 0.7\)</span> gives <span class="math inline">\(A_{2} = -5\)</span>.</p>
+<p>Thus, by partial fraction expansion Eq. (C.102) becomes:</p>
+<p><span class="math display">\[ y(z)=\frac{5}{(1-z^{-1})}-\frac{5}{(1-0.7z^{-1})} \]</span></p>
+<p>(C.104)</p>
+<p>from where the required solution is obtained from the inverse z-transform of Eq. (C.104) as:</p>
+<p><span class="math display">\[ y(k)\;=\;5\big[1-(0.7)^{k}\big] \]</span></p>
+<p>(C.105)</p>
+<p>The next example illustrates how to handle repeated roots.</p>
+</section>
+<section id="example-c.7-partial-fraction-expansion-repeated-roots-in-z-transforms" class="level3">
+<h3 class="anchored" data-anchor-id="example-c.7-partial-fraction-expansion-repeated-roots-in-z-transforms">Example C.7 PARTIAL FRACTION EXPANSION: REPEATED ROOTS IN z-TRANSFORMS</h3>
+<p>Obtain a partial fraction expansion of the function:</p>
+<p><span class="math display">\[ y(z)=\frac{0.8-0.3z^{-1}}{(1-z^{-1})^{2}(1-0.5z^{-1})} \]</span></p>
+<p>(C.106)</p>
+<p>Solution:</p>
+<p>Because of the repeated pole at z = 1, we wish to expand the RHS of Eq. (C.106) as:</p>
+<p><span class="math display">\[ \frac{0.8-0.3z^{-1}}{(1-z^{-1})^{2}(1-0.5z^{-1})}=\frac{A_{1}}{(1-0.5z^{-1})}+\frac{B_{2}}{(1-z^{-1})^{2}}+\frac{B_{1}}{(1-z^{-1})} \]</span></p>
+<p>We obtain <span class="math inline">\(A_{1}=0.2\)</span> in the usual manner: multiply by <span class="math inline">\((1-0.5z^{-1})\)</span> and set <span class="math inline">\(z=0.5\)</span>. And now:</p>
+<p><span class="math display">\[ \Phi^{*}(z)\;=\;\frac{0.8-0.3z^{-1}}{(1-0.5z^{-1})} \]</span></p>
+<p>and from it we obtain <span class="math inline">\(B_{2}\)</span> immediately as 1.0 by setting z = 1. Next, by differentiation, we obtain:</p>
+<p><span class="math display">\[ \frac{d}{dz}\Phi^{*}(z)\;=\;\frac{-0.1}{(z-0.5)^{2}} \]</span></p>
+<p>from where we now obtain <span class="math inline">\(B_{1}\)</span> as -0.4 by setting z = 1. The required complete partial fraction expansion is therefore:</p>
+<p><span class="math display">\[ \frac{0.8-0.3z^{-1}}{(1-z^{-1})^{2}(1-0.5z^{-1})}=\frac{0.2}{(1-0.5z^{-1})}+\frac{1}{(1-z^{-1})^{2}}+\frac{-0.4}{(1-z^{-1})} \]</span></p>
+<p>(C.107)</p>
+<p>which the reader may verify by longhand calculation.</p>
+<p>The references given below should be consulted for more information about the theory of the z-transform, and its various applications.</p>
+<p>A table of z-transforms of some common functions is provided below in Table C.2; Table C.3 contains some common s transfer functions and the corresponding pulse transfer functions incorporating the zero-order hold element.</p>
+<!-- OCR source: page-1228.md -->
+<p>1202</p>
+<p>APPENDIX C</p>
+<p>Table C.2 Table of z-Transforms of Some Common Functions (Sample Time = <span class="math inline">\(\Delta t\)</span>)</p>
+<table border="1">
+<tbody><tr>
+<td>
+</td>
+<td>
+<span class="math inline">\(\hat{f}(s)\)</span>
+</td>
+<td>
+<span class="math inline">\(f(t)\)</span>
+</td>
+<td>
+<span class="math inline">\(f(k)\)</span>
+</td>
+<td>
+<span class="math inline">\(\hat{f}(z) = Z \{f(k)\}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+1.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s}\)</span>
+</td>
+<td>
+<span class="math inline">\(1(t)\)</span>
+</td>
+<td>
+<span class="math inline">\(1(k)\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{1 - z^{-1}}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+2.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s^2}\)</span>
+</td>
+<td>
+<span class="math inline">\(t\)</span>
+</td>
+<td>
+<span class="math inline">\(k\Delta t\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{\Delta tz^{-1}}{(1 - z^{-1})^2}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+3.
+</td>
+<td>
+<span class="math inline">\(\frac{(n-1)!}{s^n}\)</span>
+</td>
+<td>
+<span class="math inline">\(t^{n-1}\)</span>
+</td>
+<td>
+<span class="math inline">\((k\Delta t)^{n-1}\)</span>
+</td>
+<td>
+<span class="math inline">\(\lim_{a \to 0} (-1)^{n-1} \frac{\partial^{n-1}}{\partial a^{n-1}} \left( \frac{z}{z - e^{-a\Delta t}} \right)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+4a.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s + a}\)</span>
+</td>
+<td>
+<span class="math inline">\(e^{-at}\)</span>
+</td>
+<td>
+<span class="math inline">\(e^{-ak\Delta t}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{1 - e^{-a\Delta t}z^{-1}}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+4b.
+</td>
+<td>
+-
+</td>
+<td>
+-
+</td>
+<td>
+<span class="math inline">\(p^k\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{1 - pz^{-1}}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+5.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{(s + a)^2}\)</span>
+</td>
+<td>
+<span class="math inline">\(te^{-at}\)</span>
+</td>
+<td>
+<span class="math inline">\(k\Delta te^{-ak\Delta t}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{\Delta te^{-a\Delta t}z^{-1}}{(1 - e^{-a\Delta t}z^{-1})^2}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+6.
+</td>
+<td>
+<span class="math inline">\(\frac{s}{(s + a)^2}\)</span>
+</td>
+<td>
+<span class="math inline">\((1 - at)e^{-at}\)</span>
+</td>
+<td>
+<span class="math inline">\((1 - ak\Delta t)e^{-ak\Delta t}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1 - (1 + a\Delta t)e^{-a\Delta t}z^{-1}}{(1 - e^{-a\Delta t}z^{-1})^2}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+7a.
+</td>
+<td>
+<span class="math inline">\(\frac{a}{s(s + a)}\)</span>
+</td>
+<td>
+<span class="math inline">\(1 - e^{-at}\)</span>
+</td>
+<td>
+<span class="math inline">\(1 - e^{-ak\Delta t}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{(1 - e^{-a\Delta t})z^{-1}}{(1 - z^{-1})(1 - e^{-a\Delta t}z^{-1})}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+7b.
+</td>
+<td>
+-
+</td>
+<td>
+-
+</td>
+<td>
+<span class="math inline">\(1 - p^k\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{(1 - p)z^{-1}}{(1 - z^{-1})(1 - pz^{-1})}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+8a.
+</td>
+<td>
+<span class="math inline">\(\frac{b - a}{(s + a)(s + b)}\)</span>
+</td>
+<td>
+<span class="math inline">\(e^{-at} - e^{-bt}\)</span>
+</td>
+<td>
+<span class="math inline">\(e^{-ak\Delta t} - e^{-bk\Delta t}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{(e^{-a\Delta t} - e^{-b\Delta t})z^{-1}}{(1 - e^{-a\Delta t}z^{-1})(1 - e^{-b\Delta t}z^{-1})}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+8b.
+</td>
+<td>
+-
+</td>
+<td>
+-
+</td>
+<td>
+<span class="math inline">\((p_1)^k - (p_2)^k\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{(p_1 - p_2)z^{-1}}{(1 - p_1z^{-1})(1 - p_2z^{-1})}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+9.
+</td>
+<td>
+<span class="math inline">\(\frac{b}{(s^2 + b^2)}\)</span>
+</td>
+<td>
+sin bt
+</td>
+<td>
+sin bkt
+</td>
+<td>
+<span class="math inline">\(\frac{z^{-1}\sin b\Delta t}{(1 - 2z^{-1}\cos b\Delta t + z^{-2})}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+10.
+</td>
+<td>
+<span class="math inline">\(\frac{s}{(s^2 + b^2)}\)</span>
+</td>
+<td>
+cos bt
+</td>
+<td>
+cos bkt
+</td>
+<td>
+<span class="math inline">\(\frac{1 - z^{-1}\cos b\Delta t}{(1 - 2z^{-1}\cos b\Delta t + z^{-2})}\)</span>
+</td>
+</tr>
+</tbody></table>
+<!-- OCR source: page-1229.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1203</p>
+<p>Table C.3. Some Common Continuous Transfer Functions and Equivalent Pulse Transfer</p>
+<p>Functions with Zero-Order Hold Sampling.</p>
+<p>(Sample Time = <span class="math inline">\(\Delta t\)</span>)</p>
+<table border="1">
+<tbody><tr>
+<td>
+</td>
+<td>
+<span class="math inline">\(g(s)\)</span>
+</td>
+<td>
+<span class="math inline">\(g(z) = \frac{b_{1}z^{-1} + b_{2}z^{2}}{1 + a_{1}z^{-1} + a_{2}z^{2}}\)</span>
+</td>
+<td>
+<span class="math inline">\(g(k)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+1.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s}\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1} = \Delta t; b_{2} = 0\)</span> <span class="math inline">\(a_{1} = -1; a_{2} = 0\)</span>
+</td>
+<td>
+<span class="math inline">\(\Delta t k^{-1}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+2.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s^{2}}\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1} = \frac{\Delta t^{2}}{2}; b_{2} = \frac{\Delta t^{2}}{2}\)</span> <span class="math inline">\(a_{1} = -2; a_{2} = 1\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{k\Delta t^{2}}{2} + \frac{(k-1)\Delta t^{2}}{2}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+3.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s^{n}}\)</span>
+</td>
+<td>
+<span class="math inline">\((1 - z^{-1}) \lim_{a \to 0} \frac{(-1)^{n}}{n!} \frac{\partial^{n}}{\partial a^{n}} \left(\frac{z}{z - e^{\Delta t}}\right)\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{(k\Delta t)^{n}}{n!} - \frac{[(k-1)\Delta t]^{n}}{n!}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+4.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{\tau s + 1}\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1} = (1 - e^{-\Delta t/\tau}); b_{2} = 0\)</span> <span class="math inline">\(a_{1} = -e^{-\Delta t/\tau}; a_{2} = 0\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1}p^{k-1}\)</span> <span class="math inline">\(b_{1} = (1-p); p = e^{-\Delta t/\tau}\)</span> or: <span class="math inline">\((p^{k-1} - p^{k})\)</span>
+</td>
+</tr>
+</tbody></table>
+<!-- OCR source: page-1230.md -->
+<p>1204</p>
+<p>APPENDIX C</p>
+<p>Table C.3. Continued</p>
+<table border="1">
+<tbody><tr>
+<td>
+.
+</td>
+<td>
+<span class="math inline">\(g(s)\)</span>
+</td>
+<td>
+<span class="math inline">\(g(z) = \frac{b_{1}z^{-1} + b_{2}z^{-2}}{1 + a_{1}z^{-1} + a_{2}z^{-2}}\)</span>
+</td>
+<td>
+<span class="math inline">\(g(k)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+5.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{s(s+1)}\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1} = \tau \left(\frac{\Delta t}{\tau} - 1 + e^{-\Delta t/\tau}\right);\)</span><span class="math inline">\(b_{2} = \tau \left(1 - e^{-\Delta t/\tau} - \frac{\Delta t}{\tau}e^{-\Delta t/\tau}\right)\)</span><span class="math inline">\(a_{1} = -(1 + e^{-\Delta t/\tau})\)</span><span class="math inline">\(a_{2} = e^{-\Delta t/\tau}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{b_{1}}{1-p}\left(1-p^{k}\right) + \frac{b_{2}}{1-p}\left(1-p^{k-1}\right)\)</span><span class="math inline">\(b_{1} = \tau \left(\frac{\Delta t}{\tau} - 1 + p\right)\)</span><span class="math inline">\(b_{2} = \tau \left(1-p-\frac{\Delta t}{\tau}\right)p\)</span><span class="math inline">\(p = e^{-\Delta t/\tau}\)</span><br>: <span class="math inline">\(\Delta t - \tau (p^{k-1} - p^{k})\)</span>
+</td>
+</tr>
+<tr>
+<td>
+6.
+</td>
+<td>
+<span class="math inline">\(\frac{ab}{(s+a)(s+b)}\)</span><span class="math inline">\((a \neq b)\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1} = \frac{[b(1-e^{-a\Delta t})-a(1-e^{-b\Delta t})]}{(b-a)}\)</span><span class="math inline">\(b_{2} = \frac{[a e^{-a\Delta t}(1-e^{-b\Delta t})-b e^{-b\Delta t}(1-e^{-a\Delta t})]}{(b-a)}\)</span><span class="math inline">\(a_{1} = -(e^{-a\Delta t} + e^{-b\Delta t})\)</span><span class="math inline">\(a_{2} = (e^{-a\Delta t})(e^{-b\Delta t})\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{b_{1}}{p_{1}-p_{2}}\left(p_{1}^{k}-p_{2}^{k}\right) + \frac{b_{2}}{p_{1}-p_{2}}\left(p_{1}^{k-1}-p_{2}^{k-1}\right)\)</span><span class="math inline">\(b_{1} = \frac{[b(1-p_{1})-a(1-p_{2})]}{(b-a)}\)</span><span class="math inline">\(b_{2} = \frac{[a p_{1}(1-p_{2})-b p_{2}(1-p_{1})]}{(b-a)}\)</span><span class="math inline">\(p_{1} = e^{-a\Delta t}\)</span><span class="math inline">\(p_{2} = e^{-b\Delta t}\)</span>
+</td>
+</tr>
+</tbody></table>
+<!-- OCR source: page-1231.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1205</p>
+<p>Table C.3. Continued</p>
+<table border="1">
+<tbody><tr>
+<td>
+</td>
+<td>
+<span class="math inline">\(g(s)\)</span>
+</td>
+<td>
+<span class="math inline">\(g(z) = \frac{b_{1}z^{-1} + b_{2}z^{2}}{1 + a_{1}z^{-1} + a_{2}z^{2}}\)</span>
+</td>
+<td>
+<span class="math inline">\(g(k)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+7.
+</td>
+<td>
+<span class="math inline">\(\frac{a^{2}}{(s + a)^{2}}\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1} = 1 - (1 + a\Delta t)e^{-a\Delta t}\)</span> <span class="math inline">\(b_{2} = e^{-a\Delta t}(e^{-a\Delta t} + a\Delta t - 1)\)</span> <span class="math inline">\(a_{1} = -2e^{-a\Delta t}\)</span> <span class="math inline">\(a_{2} = (e^{-a\Delta t})^{2}\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1}kp^{k-1} + b_{2}(k-1)p^{k-2}\)</span> <span class="math inline">\(b_{1} = 1 - (1 + a\Delta t)p\)</span> <span class="math inline">\(b_{2} = p(p + a\Delta t - 1)\)</span> <span class="math inline">\(p = e^{-a\Delta t}\)</span> or: <span class="math inline">\([(1 - a\Delta t)p^{k-1} - p^{k}]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+8.
+</td>
+<td>
+<span class="math inline">\(\frac{1}{\tau^{2}s^{2} + 2\zeta\tau s + 1}\)</span>
+</td>
+<td>
+<span class="math inline">\(\omega = \frac{\sqrt{1-\zeta^{2}}}{\tau}; \zeta &amp;lt; 1\)</span> <span class="math inline">\(b_{1} = 1 - e^{-\zeta\Delta t/\tau}\left[\cos\left(\omega\Delta t\right) + \frac{\zeta}{\omega\tau}\sin\left(\omega\Delta t\right)\right]\)</span> <span class="math inline">\(b_{2} = (e^{-\zeta\Delta t/\tau})^{2} + e^{-\zeta\Delta t/\tau}\left[\frac{\zeta}{\omega\tau}\sin\left(\omega\Delta t\right) - \cos\left(\omega\Delta t\right)\right]\)</span> <span class="math inline">\(a_{1} = -2e^{-\zeta\Delta t/\tau}\cos\left(\omega\Delta t\right)\)</span> <span class="math inline">\(a_{2} = (e^{-\zeta\Delta t/\tau})^{2}\)</span>
+</td>
+<td>
+<span class="math inline">\(p^{k-1}[\cos\omega(k-1)\Delta t + \gamma\sin\omega(k-1)\Delta t]\)</span><span class="math inline">\(-p^{k}[\cos\omega k\Delta t + \gamma\sin\omega k\Delta t]\)</span><span class="math inline">\(\omega = \frac{\sqrt{1-\zeta^{2}}}{\tau}; \zeta &amp;lt; 1\)</span> <span class="math inline">\(\gamma = \frac{\zeta}{\omega\tau}\)</span> <span class="math inline">\(p = e^{-\zeta\Delta t/\tau}\)</span>
+</td>
+</tr>
+</tbody></table>
+<!-- OCR source: page-1232.md -->
+<p>1206</p>
+<p>APPENDIX C</p>
+<p>Table C.3. Continued</p>
+<table border="1">
+<tbody><tr>
+<td>
+</td>
+<td>
+<span class="math inline">\(g(s)\)</span>
+</td>
+<td>
+<span class="math inline">\(g(z) = \frac{b_{1}z^{-1} + b_{2}z^{-2}}{1 + a_{1}z^{-1} + a_{2}z^{-2}}\)</span>
+</td>
+<td>
+<span class="math inline">\(g(k)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+9.
+</td>
+<td>
+<span class="math inline">\(\frac{s}{(s + a)^{2}}\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1} = \Delta te^{-a\Delta t}\)</span> <span class="math inline">\(b_{2} = -\Delta te^{-a\Delta t}\)</span> <span class="math inline">\(a_{1} = -2e^{-a\Delta t}\)</span> <span class="math inline">\(a_{2} = (e^{-a\Delta t})^{2}\)</span>
+</td>
+<td>
+<span class="math inline">\(\Delta t [kp^{k} - (k-1)p^{k-1}]\)</span> <span class="math inline">\(p = e^{-a\Delta t}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+10.
+</td>
+<td>
+<span class="math inline">\(\frac{(s + c)}{(s + a)(s + b)}\)</span>
+</td>
+<td>
+<span class="math inline">\(b_{1} = \frac{[ab(e^{-a\Delta t} - e^{-b\Delta t}) + bc(1 - e^{-a\Delta t}) - ac(1 - e^{-b\Delta t})]}{ab(b - a)}\)</span> <span class="math inline">\(b_{2} = \frac{[c(b - a)e^{-a\Delta t}e^{-b\Delta t} + a(c - b)e^{-a\Delta t} + b(a - c)e^{-b\Delta t}]}{ab(b - a)}\)</span> <span class="math inline">\(a_{1} = -(e^{-a\Delta t} + e^{b\Delta t})\)</span> <span class="math inline">\(a_{2} = (e^{-a\Delta t})(e^{-b\Delta t})\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{b_{1}}{p_{1} - p_{2}} \frac{(p_{1}^{k} - p_{2}^{k}) + \frac{b_{2}}{p_{1} - p_{2}}(p_{1}^{k-1} - p_{2}^{k-1})}{[ab(p_{1} - p_{2}) + bc(1 - p_{1}) - ac(1 - p_{2})]}\)</span> <span class="math inline">\(b_{1} = \frac{ab(b - a)}{[c(b - a)p_{1}p_{2} + a(c - b)p_{1} + b(a - c)p_{2}]}\)</span> <span class="math inline">\(b_{2} = \frac{ab(b - a)}{p_{1} = e^{-a\Delta t}}\)</span> <span class="math inline">\(p_{2} = e^{-b\Delta t}\)</span>
+</td>
+</tr>
+</tbody></table>
+<!-- OCR source: page-1233.md -->
+<p>LAPLACE AND z-TRANSFORMS</p>
+<p>1207</p>
+<p>A general reference that covers several aspects of Laplace transforms theory and applications is:</p>
+<ol type="1">
+<li>Churchill, R. V., Modern Operational Mathematics in Engineering, McGraw-Hill, New York (1958)</li>
+</ol>
+<p>More extensive tables of Laplace transforms may be found, for example, in:</p>
+<ol start="2" type="1">
+<li><p>CRC Standard Mathematical Tables, Chemical Rubber Co., Cleveland (1978)</p></li>
+<li><p>Abramowitz, M. and I. A. Stegun, Handbook of Mathematical Functions, National Bureau of Standards, Washington, D. C. (1964)</p></li>
+</ol>
+<p>A detailed treatment of the theory and application of z-transforms may be found in Ref. [4]; a more abbreviated but useful discussion may be found in Ref. [5]. Each of these references contains more extensive tables of z-transforms Ref. [6] contains many worked examples of partial fraction expansions for rational polynomials in the z variable.</p>
+<ol start="4" type="1">
+<li><p>Jury, E. l., Theory and Application of the z-transform Method, J. Wiley, New York (1964)</p></li>
+<li><p>Kuo, B. C., Analysis and Synthesis of Sampled-Data Control Systems, Prentice-Hall, Englewood Cliffs, NJ (1963)</p></li>
+<li><p>Ogata, K., Discrete-Time Control Systems, Prentice-Hall, Englewood Cliffs, NJ (1987)</p></li>
+</ol>
+<!-- OCR source: page-1234.md -->
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/27-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="pagination-link" aria-label="CONTROL SYSTEM SYMBOLS USED IN PROCESS AND INSTRUMENTATION DIAGRAMS">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">CONTROL SYSTEM SYMBOLS USED IN PROCESS AND INSTRUMENTATION DIAGRAMS</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/29-review-of-matrix-algebra.html" class="pagination-link" aria-label="REVIEW OF MATRIX ALGEBRA">
+        <span class="nav-page-text"><span class="chapter-title">REVIEW OF MATRIX ALGEBRA</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"openEffect":"zoom","selector":".lightbox","loop":false,"descPosition":"bottom","closeEffect":"zoom"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

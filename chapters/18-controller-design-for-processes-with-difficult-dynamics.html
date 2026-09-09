@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>CONTROLLER DESIGN FOR PROCESSES WITH DIFFICULT DYNAMICS – Process dynamics, modeling, and control</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/19-controller-design-for-nonlinear-systems.html" rel="next">
+<link href="../chapters/17-design-of-more-complex-control-structures.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/18-controller-design-for-processes-with-difficult-dynamics.html"><span class="chapter-title">CONTROLLER DESIGN FOR PROCESSES WITH DIFFICULT DYNAMICS</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-topics-in-chemical-engineering-a-series-of-textbooks-and-monographs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TOPICS IN CHEMICAL ENGINEERING A Series of Textbooks and Monographs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-process-dynamics-modeling-and-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">process dynamics, modeling, and control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTRODUCTORY CONCEPTS OF PROCESS CONTROL</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTRODUCTION TO CONTROL SYSTEM IMPLEMENTATION</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">BASIC ELEMENTS OF DYNAMIC ANALYSIS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-linear-input-output-transfer-function-models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CONTINUOUS LINEAR INPUT/OUTPUT TRANSFER FUNCTION MODELS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DYNAMIC BEHAVIOR OF LINEAR LOW-ORDER SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DYNAMIC BEHAVIOR OF LINEAR HIGHER ORDER SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">FREQUENCY-RESPONSE ANALYSIS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">part III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THEORETICAL PROCESS MODELING</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PROCESS IDENTIFICATION: EMPIRICAL PROCESS MODELING</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">part IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">FEEDBACK CONTROL SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CONVENTIONAL FEEDBACK CONTROLLER DESIGN</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DESIGN OF MORE COMPLEX CONTROL STRUCTURES</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">CONTROLLER DESIGN FOR PROCESSES WITH DIFFICULT DYNAMICS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CONTROLLER DESIGN FOR NONLINEAR SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTRODUCTION TO MULTIVARIABLE SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTERACTION ANALYSIS AND MULTIPLE SINGLE-LOOP DESIGNS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">DESIGN OF MULTIVARIABLE CONTROLLERS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">INTRODUCTION TO SAMPLED-DATA SYSTEMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TOOLS OF DISCRETE-TIME SYSTEMS ANALYSIS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">SELECTED TOPICS IN ADVANCED PROCESS CONTROL</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PROCESS CONTROL SYSTEM SYNTHESIS — SOME CASE STUDIES</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">CONTROL SYSTEM SYMBOLS USED IN PROCESS AND INSTRUMENTATION DIAGRAMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">COMPLEX VARIABLES, DIFFERENTIAL EQUATIONS, AND DIFFERENCE EQUATIONS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">REVIEW OF MATRIX ALGEBRA</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">COMPUTER-AIDED CONTROL SYSTEM DESIGN</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">author index</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">subject index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#difficult-process-dynamics" id="toc-difficult-process-dynamics" class="nav-link active" data-scroll-target="#difficult-process-dynamics">17.1 DIFFICULT PROCESS DYNAMICS</a>
+  <ul class="collapse">
+  <li><a href="#characteristics-of-difficult-process-dynamics" id="toc-characteristics-of-difficult-process-dynamics" class="nav-link" data-scroll-target="#characteristics-of-difficult-process-dynamics">17.1.1 Characteristics of Difficult Process Dynamics</a></li>
+  <li><a href="#nonminimum-phase-nmp-systems" id="toc-nonminimum-phase-nmp-systems" class="nav-link" data-scroll-target="#nonminimum-phase-nmp-systems">17.1.2 Nonminimum Phase (NMP) systems</a></li>
+  </ul></li>
+  <li><a href="#time-delay-systems" id="toc-time-delay-systems" class="nav-link" data-scroll-target="#time-delay-systems">17.2 TIME-DELAY SYSTEMS</a>
+  <ul class="collapse">
+  <li><a href="#control-problems" id="toc-control-problems" class="nav-link" data-scroll-target="#control-problems">17.2.1 Control Problems</a></li>
+  <li><a href="#conventional-feedback-controller-design" id="toc-conventional-feedback-controller-design" class="nav-link" data-scroll-target="#conventional-feedback-controller-design">17.2.2 Conventional Feedback Controller Design</a></li>
+  </ul></li>
+  <li><a href="#classical-techniques" id="toc-classical-techniques" class="nav-link" data-scroll-target="#classical-techniques">Classical Techniques</a>
+  <ul class="collapse">
+  <li><a href="#time-delay-compensation" id="toc-time-delay-compensation" class="nav-link" data-scroll-target="#time-delay-compensation">17.2.3 Time-Delay Compensation</a></li>
+  </ul></li>
+  <li><a href="#design-procedure" id="toc-design-procedure" class="nav-link" data-scroll-target="#design-procedure">Design Procedure</a>
+  <ul class="collapse">
+  <li><a href="#design-g_c" id="toc-design-g_c" class="nav-link" data-scroll-target="#design-g_c">2. Design <span class="math inline">\(g_{c}\)</span></a></li>
+  </ul></li>
+  <li><a href="#inverse-response-systems" id="toc-inverse-response-systems" class="nav-link" data-scroll-target="#inverse-response-systems">17.3 INVERSE-RESPONSE SYSTEMS</a>
+  <ul class="collapse">
+  <li><a href="#control-problems-1" id="toc-control-problems-1" class="nav-link" data-scroll-target="#control-problems-1">17.3.1 Control Problems</a></li>
+  <li><a href="#conventional-feedback-controller-design-1" id="toc-conventional-feedback-controller-design-1" class="nav-link" data-scroll-target="#conventional-feedback-controller-design-1">17.3.2 Conventional Feedback Controller Design</a></li>
+  </ul></li>
+  <li><a href="#classical-techniques-ziegler-nichols-designs" id="toc-classical-techniques-ziegler-nichols-designs" class="nav-link" data-scroll-target="#classical-techniques-ziegler-nichols-designs">Classical Techniques: Ziegler-Nichols Designs</a>
+  <ul class="collapse">
+  <li><a href="#example-17.1-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-ziegler-nichols-method" id="toc-example-17.1-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-ziegler-nichols-method" class="nav-link" data-scroll-target="#example-17.1-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-ziegler-nichols-method">Example 17.1 DESIGN OF A CONVENTIONAL PID CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM BY THE ZIEGLER-NICHOLS METHOD</a></li>
+  </ul></li>
+  <li><a href="#classical-techniques-cohen-and-coon-designs" id="toc-classical-techniques-cohen-and-coon-designs" class="nav-link" data-scroll-target="#classical-techniques-cohen-and-coon-designs">Classical Techniques: Cohen and Coon Designs</a>
+  <ul class="collapse">
+  <li><a href="#example-17.2-approximate-time-delay-model-for-an-inverse-response-system-using-a-reverse-padé-approximation" id="toc-example-17.2-approximate-time-delay-model-for-an-inverse-response-system-using-a-reverse-padé-approximation" class="nav-link" data-scroll-target="#example-17.2-approximate-time-delay-model-for-an-inverse-response-system-using-a-reverse-padé-approximation">Example 17.2 APPROXIMATE TIME-DELAY MODEL FOR AN INVERSE-RESPONSE SYSTEM USING A REVERSE PADÉ APPROXIMATION</a></li>
+  <li><a href="#example-17.3-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-cohen-and-coon-method" id="toc-example-17.3-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-cohen-and-coon-method" class="nav-link" data-scroll-target="#example-17.3-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-cohen-and-coon-method">Example 17.3 DESIGN OF A CONVENTIONAL PID CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM BY THE COHEN AND COON METHOD</a></li>
+  </ul></li>
+  <li><a href="#solution" id="toc-solution" class="nav-link" data-scroll-target="#solution">Solution:</a>
+  <ul class="collapse">
+  <li><a href="#inverse-response-compensation" id="toc-inverse-response-compensation" class="nav-link" data-scroll-target="#inverse-response-compensation">17.3.3 Inverse-Response Compensation</a></li>
+  <li><a href="#example-17.4-design-of-an-inverse-response-compensator" id="toc-example-17.4-design-of-an-inverse-response-compensator" class="nav-link" data-scroll-target="#example-17.4-design-of-an-inverse-response-compensator">Example 17.4 DESIGN OF AN INVERSE-RESPONSE COMPENSATOR</a></li>
+  <li><a href="#example-17.5-closed-loop-stability-of-an-inverse-response-system-under-conventional-feedback-control-with-and-without-the-compensator" id="toc-example-17.5-closed-loop-stability-of-an-inverse-response-system-under-conventional-feedback-control-with-and-without-the-compensator" class="nav-link" data-scroll-target="#example-17.5-closed-loop-stability-of-an-inverse-response-system-under-conventional-feedback-control-with-and-without-the-compensator">Example 17.5 CLOSED-LOOP STABILITY OF AN INVERSE-RESPONSE SYSTEM UNDER CONVENTIONAL FEEDBACK CONTROL WITH AND WITHOUT THE COMPENSATOR</a></li>
+  </ul></li>
+  <li><a href="#open-loop-unstable-systems" id="toc-open-loop-unstable-systems" class="nav-link" data-scroll-target="#open-loop-unstable-systems">17.4 OPEN-LOOP UNSTABLE SYSTEMS</a>
+  <ul class="collapse">
+  <li><a href="#example-17.6-stabilization-of-a-first-order-open-loop-unstable-system-by-proportional-feedback-control" id="toc-example-17.6-stabilization-of-a-first-order-open-loop-unstable-system-by-proportional-feedback-control" class="nav-link" data-scroll-target="#example-17.6-stabilization-of-a-first-order-open-loop-unstable-system-by-proportional-feedback-control">Example 17.6 STABILIZATION OF A FIRST-ORDER OPEN-LOOP UNSTABLE SYSTEM BY PROPORTIONAL FEEDBACK CONTROL</a></li>
+  <li><a href="#example-17.7-stabilization-of-an-open-loop-unstable-system-by-closed-loop-pole-placement" id="toc-example-17.7-stabilization-of-an-open-loop-unstable-system-by-closed-loop-pole-placement" class="nav-link" data-scroll-target="#example-17.7-stabilization-of-an-open-loop-unstable-system-by-closed-loop-pole-placement">Example 17.7 STABILIZATION OF AN OPEN-LOOP UNSTABLE SYSTEM BY CLOSED-LOOP POLE PLACEMENT</a></li>
+  <li><a href="#example-17.8-conditional-closed-loop-stability-of-an-open-loop-unstable-system" id="toc-example-17.8-conditional-closed-loop-stability-of-an-open-loop-unstable-system" class="nav-link" data-scroll-target="#example-17.8-conditional-closed-loop-stability-of-an-open-loop-unstable-system">Example 17.8 CONDITIONAL CLOSED-LOOP STABILITY OF AN OPEN-LOOP UNSTABLE SYSTEM</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">17.5 SUMMARY</a></li>
+  <li><a href="#references-and-suggested-further-reading" id="toc-references-and-suggested-further-reading" class="nav-link" data-scroll-target="#references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</a></li>
+  <li><a href="#review-questions" id="toc-review-questions" class="nav-link" data-scroll-target="#review-questions">REVIEW QUESTIONS</a></li>
+  <li><a href="#problems" id="toc-problems" class="nav-link" data-scroll-target="#problems">PROBLEMS</a></li>
+  <li><a href="#for-the-time-delay-process-with-the-following-transfer-function-model" id="toc-for-the-time-delay-process-with-the-following-transfer-function-model" class="nav-link" data-scroll-target="#for-the-time-delay-process-with-the-following-transfer-function-model">17.1 For the time-delay process with the following transfer-function model:</a></li>
+  <li><a href="#it-is-required-to-control-a-certain-inverse-response-system-whose-transfer-function-model-is-given-as" id="toc-it-is-required-to-control-a-certain-inverse-response-system-whose-transfer-function-model-is-given-as" class="nav-link" data-scroll-target="#it-is-required-to-control-a-certain-inverse-response-system-whose-transfer-function-model-is-given-as">17.3 It is required to control a certain inverse-response system whose transfer-function model is given as:</a></li>
+  <li><a href="#a-certain-process-whose-transfer-function-is-given-as" id="toc-a-certain-process-whose-transfer-function-is-given-as" class="nav-link" data-scroll-target="#a-certain-process-whose-transfer-function-is-given-as">17.6 A certain process whose transfer function is given as:</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">CONTROLLER DESIGN FOR PROCESSES WITH DIFFICULT DYNAMICS</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-0625.md -->
+<p>The open-loop dynamic behavior of certain processes are so different from what one normally observes for most other processes that they pose special controller design problems. If we cast our minds back to our studies of the dynamic behavior of various processes in Part II, we will recall that processes with inverse response, as well as those with time delays, exhibit dynamic behavior that is qualitatively different from what we would expect of “normal” dynamic systems. Also in this class are processes that show open-loop instability.</p>
+<p>As we might expect, the control problems created by these processes can be quite difficult. As a result, controller design strategies that will produce effective controllers for such processes must necessarily take into consideration the unusual open-loop dynamic behavior they exhibit. This chapter is thus concerned with controller design for processes having these difficult types of dynamics: time delays, inverse response, and open-loop instability.</p>
+<section id="difficult-process-dynamics" class="level2">
+<h2 class="anchored" data-anchor-id="difficult-process-dynamics">17.1 DIFFICULT PROCESS DYNAMICS</h2>
+<p>So far in our discussion on control system design, we have tacitly assumed that, by itself in the open loop (before the controller is attached), the process to be controlled exhibits no especially difficult dynamic behavior that might require special attention. For such a system, if the input variable were, for example, increased from an initial steady-state value of <span class="math inline">\(u_{1}\)</span> to a new value of, say, <span class="math inline">\(u_{1} + \Delta u\)</span>, the dynamic behavior is considered normal if the output variable responds qualitatively as one of the responses depicted in Figures 17.1(a) and (b); i.e., the output satisfies the following conditions:</p>
+<ol type="1">
+<li><p>It begins to respond quickly without significant delay.</p></li>
+<li><p>It heads directly for a new steady-state value without first taking an excursion in the opposite direction.</p></li>
+<li><p>It finally settles to a new steady-state value.</p></li>
+</ol>
+<!-- OCR source: page-0626.md -->
+<p><a href="../images/page-0626-bbox_229_61_521_226.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-0626-bbox_229_61_521_226.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li></li>
+</ol>
+<p><a href="../images/page-0626-bbox_587_59_879_226.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-0626-bbox_587_59_879_226.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<div class="textbook-figure-caption" id="fig-17-1">
+<p><strong>Figure 17.1.</strong> Step responses for processes with “normal” open-loop dynamics.</p>
+</div>
+<p>The control system structures discussed up to this point do an adequate job of controlling processes with “normal” dynamics as we have seen from many previous examples.</p>
+<p>By contrast, conventional control systems often do a poor job of controlling the three classes of processes with difficult dynamics. Thus we need to analyze the key features of these difficult processes and provide new control system designs for improved closed-loop performance of these processes.</p>
+<section id="characteristics-of-difficult-process-dynamics" class="level3">
+<h3 class="anchored" data-anchor-id="characteristics-of-difficult-process-dynamics">17.1.1 Characteristics of Difficult Process Dynamics</h3>
+<p>From our studies in Part II, we know that the presence of any of these difficult characteristics in the dynamic behavior of a process will be identified in the process model as indicated below:</p>
+<p>• Time delay</p>
+<p>transfer function has the <span class="math inline">\(e^{-\alpha s}\)</span> term</p>
+<p>• Inverse response</p>
+<p>transfer function has a RHP zero</p>
+<p>• Open-loop instability</p>
+<p>transfer function has a RHP pole</p>
+<p>Processes that exhibit “normal” behavior do not have any of these terms in their transfer function models.</p>
+<p>As we recall from Chapter 8, when the response of a process is as depicted in Figure 17.2(a), i.e., it exhibits an initial, distinct period of no response, we have a time-delay (or dead-time) process.</p>
+<p>A process with time delay thus violates the first condition noted above for normal dynamic behavior: it does not respond instantaneously to input changes. Unfortunately, a substantial number of chemical processes exhibit time-delay (or time-delay-like) behavior.</p>
+<p><a href="../images/page-0626-bbox_297_770_444_875.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-0626-bbox_297_770_444_875.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li></li>
+</ol>
+<p><a href="../images/page-0626-bbox_476_769_625_875.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-0626-bbox_476_769_625_875.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<p><a href="../images/page-0626-bbox_657_766_809_876.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-0626-bbox_657_766_809_876.jpg" class="img-fluid"></a></p>
+<ol start="3" type="a">
+<li></li>
+</ol>
+<div class="textbook-figure-caption" id="fig-17-2">
+<p><strong>Figure 17.2.</strong> Step responses for processes with difficult dynamics: (a) time delay, (b) inverse response, (c) open-loop unstable.</p>
+</div>
+<!-- OCR source: page-0627.md -->
+<p>A process with inverse response violates the second condition for normal dynamic behavior in that, even though its step response eventually ends up heading in the direction of the new steady state, it starts out initially heading in the opposite direction, away from the new steady state, changing direction somewhere during the course of time. Such a response is depicted in Figure 17.2(b). Examples of physical processes that exhibit this unusual dynamic behavior were given in Chapter 7.</p>
+<p>As we saw in Chapter 11, a process for which the step response is unbounded, i.e., the output increases (or decreases) indefinitely with time, as depicted in Figure 17.2(c) (or, also as in Figure 11.1(b)), is said to be open-loop unstable for obvious reasons. An open-loop unstable process thus violates the third condition noted above; its output fails to settle to a new steady-state value in response to a step change in the input. The most well-known chemical processes that exhibits open-loop instability is the exothermic CSTR.</p>
+<p>Before we analyze these three classes of processes in more mathematical detail, it is useful to consider physical reasons why they would cause difficulty for a conventional feedback controller:</p>
+<ol type="1">
+<li><p>Processes with time delays have a significant delay before they respond to control action (cf.&nbsp;Figure 17.2(a)) so that controllers with aggressive action (high controller gain) will tend to overcompensate and become unstable. Thus there is a limit on the controller gain that can be used for a process with time delay.</p></li>
+<li><p>Processes with inverse response will initially move in the wrong direction as they respond to control action (cf.&nbsp;Figure 17.2(b)). Thus if the controller is tuned too tightly (high controller gain) it will attempt to correct for the movement in the wrong direction and overcompensate. Again there is a limit on the controller gain that can be used for a process having inverse response.</p></li>
+<li><p>Processes that are open-loop unstable will “run away” without control, so most of the controller tuning procedures of Chapter 15 cannot be applied. In addition, open-loop unstable processes can be unstable for various reasons so that simple PI control may not be enough to stabilize them.</p></li>
+</ol>
+<p>These difficult dynamics translate into unusual phase behavior as we see next.</p>
+</section>
+<section id="nonminimum-phase-nmp-systems" class="level3">
+<h3 class="anchored" data-anchor-id="nonminimum-phase-nmp-systems">17.1.2 Nonminimum Phase (NMP) systems</h3>
+<p>Processes with time delays and with inverse response are sometimes collectively referred to as nonminimum phase (NMP) systems, a term first introduced by Bode [1]. Let us explain the meaning of this terminology.</p>
+<p>A process with a general, “normal” transfer function, <span class="math inline">\(g_1(s)\)</span> has identical amplitude ratio (AR) characteristics as the process whose transfer function is <span class="math inline">\(g_2(s) = g_1(s) e^{-\alpha s}\)</span>, but the phase angle characteristics are very different: that much we know from Chapter 9. If <span class="math inline">\(g_1(s)\)</span> has <span class="math inline">\(n\)</span> poles and <span class="math inline">\(m\)</span> zeros, as we may recall, its phase angle <span class="math inline">\(\phi_1(s)\)</span>, approaches <span class="math inline">\((n - m) \times (-90^\circ)\)</span> asymptotically at high frequencies. The phase angle of <span class="math inline">\(g_2(s)\)</span>, on the other hand, is given by:</p>
+<p><span class="math display" id="eq-17-1">\[ \phi_{2}(s)\;=\;\phi_{1}(s)-\;\alpha\omega \tag{17.1} \]</span></p>
+<!-- OCR source: page-0628.md -->
+<p>and decreases monotonically due to the influence of the delay term.</p>
+<p>Thus of all possible transfer functions that show identical AR characteristics, the one possessing a time delay cannot be the one having the minimum possible phase characteristics.</p>
+<p>In a similar vein, the two processes having transfer functions:</p>
+<p><span class="math display" id="eq-17-2">\[ g_{1}(s)\;=\;g^{\circ}(s)(1+\eta s) \tag{17.2} \]</span></p>
+<p>and</p>
+<p><span class="math display" id="eq-17-3">\[ g_{2}(s)\;=\;g^{\circ}(s)(1-\eta s) \tag{17.3} \]</span></p>
+<p>show identical AR characteristics but the asymptotic limit of the phase angle for <span class="math inline">\(g_{2}(s)\)</span> is <span class="math inline">\(-180^{\circ}\)</span> in excess of the corresponding value for <span class="math inline">\(g_{1}(s)\)</span>. Thus, the process <span class="math inline">\(g_{2}(s)\)</span> does not have the smallest possible phase characteristics of all processes with which it shares identical AR characteristics:</p>
+<p>Thus in general, within a class of processes <span class="math inline">\(\{g_1(s), g_2(s), \ldots, g_n(s)\}\)</span> having amplitude ratio characteristics <span class="math inline">\(\{AR_1, AR_2, \ldots, AR_n\}\)</span>, all identical (i.e., <span class="math inline">\(AR_1 = AR_2 = \ldots = AR_n\)</span>), and phase angles <span class="math inline">\(\{\phi_1, \phi_2, \ldots, \phi_n\}\)</span> of which the minimum is designated <span class="math inline">\(\phi_{min}\)</span>, if <span class="math inline">\(g_i\)</span> contains a time-delay element or a RHP zero, then <span class="math inline">\(\phi_i \neq \phi_{min}\)</span>.</p>
+<p>It is in this sense that such systems are referred to as nonminimum phase systems.</p>
+<p>It has been customary to reserve the term nonminimum phase for time-delay and inverse-response systems only (see for example [2]). What is not widely acknowledged, however, is the fact that open-loop unstable systems also exhibit nonminimum phase characteristics.</p>
+<p>Observe, for example, that the first-order process:</p>
+<p><span class="math display" id="eq-17-4">\[ g_{1}(s)\;=\;\frac{K}{\tau s\;+\;1} \tag{17.4} \]</span></p>
+<p>has identical AR behavior as the open-loop unstable process:</p>
+<p><span class="math display" id="eq-17-5">\[ g_{2}(s)\;=\;\frac{K}{\tau s\;-\;1} \tag{17.5} \]</span></p>
+<p>(although the AR is meaningless since the unstable process does not have finite output amplitude); however, it can be shown that:</p>
+<p><span class="math display" id="eq-17-6">\[ \phi_{2}\;=\;-180^{\circ}+\phi_{1} \tag{17.6} \]</span></p>
+<p>so that the open-loop unstable process is also nonminimum phase.</p>
+<p>In fact, as originally presented by Bode [1], it was actually the RHP pole and the RHP zero — and, of course, the time delay — and not the systems in whose transfer functions they appear, that were referred to as the nonminimum phase elements. A system which therefore contains any nonminimum phase element, be it a RHP pole, a RHP zero, or a time delay, is a NMP system.</p>
+<p>Observe therefore that the systems we have decided to focus attention on in this chapter share a common feature: they all contain nonminimum phase elements. The presence of NMP elements in a process system’s transfer function is thus identified as being responsible for its “difficult” dynamic behavior; it is also the source of a considerable amount of difficulty in control systems design.</p>
+<!-- OCR source: page-0629.md -->
+<p>Another aspect of processes with “difficult” dynamics is presented in Chapter 19; there we show the serious problems which arise when, in order to achieve high performance, the controller must contain an inverse of the process model.</p>
+<p>Let us now consider in more detail the special control problems presented by these systems, and the controller design techniques available for handling them.</p>
+</section>
+</section>
+<section id="time-delay-systems" class="level2">
+<h2 class="anchored" data-anchor-id="time-delay-systems">17.2 TIME-DELAY SYSTEMS</h2>
+<section id="control-problems" class="level3">
+<h3 class="anchored" data-anchor-id="control-problems">17.2.1 Control Problems</h3>
+<p>When a time-delay element is present in a feedback control loop, the following obvious control problems arise:</p>
+<ol type="1">
+<li><p>With a delay in the measuring device, control action will be based on delayed, hence obsolete, process information that is usually not representative of the current situation within the process.</p></li>
+<li><p>If the process itself has an input delay (because of a transport delay or other process feature), then the effect of the control action will not be immediately felt by the process, compounding the problem even further.</p></li>
+</ol>
+<p>It is easy to see how such a situation could provoke instability.</p>
+<p>To provide a quantitative sense of how much destabilization can be caused by the presence of a delay element in a process transfer function, recall Figure 9.3, the Bode diagram of a “normal” first-order system; observe that the phase angle asymptotically approaches a limiting value of <span class="math inline">\(-90^{\circ}\)</span>. Thus from our discussion in Chapter 15, this “normal” system can never go unstable under proportional feedback control since the phase angle can never attain the critical value of <span class="math inline">\(-180^{\circ}\)</span>.</p>
+<p>By contrast, consider the Bode diagram for the open-loop transfer function of a first-order system with time delay given in Figure 9.18. Now the phase angle characteristics have been radically transformed: where there once was a limiting value of <span class="math inline">\(-90^{\circ}\)</span>, there is now in fact no limit; the phase angle decreases monotonically with frequency. Thus there is now a limiting value of proportional controller gain at which the phase angle crosses <span class="math inline">\(-180^{\circ}\)</span> and the system becomes unstable. Furthermore, the higher the value of the time delay, the smaller this limiting value of controller gain becomes.</p>
+</section>
+<section id="conventional-feedback-controller-design" class="level3">
+<h3 class="anchored" data-anchor-id="conventional-feedback-controller-design">17.2.2 Conventional Feedback Controller Design</h3>
+<p>Let us consider the general model for a process with time delay as:</p>
+<p><span class="math display" id="eq-17-7">\[ g(s)\;=\;g^{*}(s)\;e^{-\alpha s} \tag{17.7} \]</span></p>
+<!-- OCR source: page-0630.md -->
+<p>where <span class="math inline">\(g^{*}(s)\)</span> has “normal” dynamics. Under conventional feedback control as shown in Figure 17.3, the closed-loop system has the characteristic equation:</p>
+<p><span class="math display" id="eq-17-8">\[ 1+g_{c}g^{*}(s)e^{-\alpha s}=0 \tag{17.8} \]</span></p>
+<p>As discussed above, the increased phase lag of the delay term requires, for closed-loop stability, a reduction in the allowable value of the controller gain. The closed-loop system will therefore have to be more sluggish than the corresponding system without delay. Therefore even though conventional controllers can be used for time-delay systems, we usually have to sacrifice speed of response in order to have closed-loop stability.</p>
+</section>
+</section>
+<section id="classical-techniques" class="level2">
+<h2 class="anchored" data-anchor-id="classical-techniques">Classical Techniques</h2>
+<p>The techniques for designing conventional feedback controllers for time-delay systems are no different from what we have already discussed in Chapter 15. As evidenced by the performance of the conventional feedback controllers designed in Chapter 15 for the example time-delay system:</p>
+<p><span class="math display" id="eq-17-9">\[ g(s)\;=\;\frac{6e^{-3s}}{15s+1} \tag{17.9} \]</span></p>
+<p>(see Figures 15.11–15.12) acceptable results can be obtained using these classical techniques provided the time delay is not too large. In this case, closed-loop stability, and acceptable overall closed-loop performance can be obtained without sacrificing too much of the speed of response.</p>
+<p>The major problem with conventional feedback controller design for time-delay systems lies in the fact that for systems with large time delays, considerably smaller controller gains are recommended yielding sluggish response. Under these circumstances, it is customary to employ a scheme that explicitly takes the presence of the time delay into consideration and actively compensates for it. Such an approach is referred to, in general, as time-delay compensation.</p>
+<section id="time-delay-compensation" class="level3">
+<h3 class="anchored" data-anchor-id="time-delay-compensation">17.2.3 Time-Delay Compensation</h3>
+<p>To implement time-delay compensation, we can alter the control scheme shown in Figure 17.3 to the new configuration of Figure 17.4 where a minor feedback loop has been introduced around the conventional controller, as shown. The subscript m denotes a model, while unsubscripted elements are the real process. Thus:</p>
+<p><span class="math display" id="eq-17-10">\[ y_{m}(s)\;=\;g_{m}^{*}(s)\;e^{-\alpha_{m}s}\;u(s) \tag{17.10} \]</span></p>
+<p><a href="../images/page-0630-bbox_223_819_872_903.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../images/page-0630-bbox_223_819_872_903.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption" id="fig-17-3">
+<p><strong>Figure 17.3.</strong> Block diagram of a time-delay system under conventional feedback control.</p>
+</div>
+<!-- OCR source: page-0631.md -->
+<p><a href="../images/page-0631-bbox_102_71_789_169.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../images/page-0631-bbox_102_71_789_169.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption" id="fig-17-4">
+<p><strong>Figure 17.4.</strong> Block diagram incorporating the Smith predictor.</p>
+</div>
+<p>represents the model of the real process. Let us define new variables <span class="math inline">\(y^{*}(s)\)</span>, <span class="math inline">\(y_{m}^{*}(s)\)</span> as follows:</p>
+<p><span class="math display" id="eq-17-11">\[ \begin{aligned}y^{*}(s)&amp;=g^{*}(s)u(s)\\y_{m}^{*}(s)&amp;=g_{m}^{*}(s)u(s)\end{aligned} \tag{17.11} \]</span></p>
+<p>Since the actual process output y is given by:</p>
+<p><span class="math display" id="eq-17-12">\[ y(s)\;=\;g^{*}(s)e^{-\alpha s}\;u(s) \tag{17.12} \]</span></p>
+<p>then <span class="math inline">\(y^{*}(s)\)</span> is the output of the “undelayed” version of the process output <span class="math inline">\(y(s)\)</span>.</p>
+<p>Let us proceed to analyze the time-delay compensator assuming for the moment that there are no model errors (so that <span class="math inline">\(g_m(s) = g(s)\)</span> and <span class="math inline">\(\alpha_m = \alpha\)</span>). Observe that the signal reaching the controller, designated as <span class="math inline">\(\varepsilon_c\)</span> in the diagram, is a “corrected” error signal given by:</p>
+<p><span class="math display" id="eq-17-13">\[ \varepsilon_{c}=y_{d}-y(s)-[y^{*}(s)-y(s)] \tag{17.13} \]</span></p>
+<p>or</p>
+<p><span class="math display" id="eq-17-14">\[ \varepsilon_{c}=y_{d}-y^{*}(s) \tag{17.14} \]</span></p>
+<p>implying, as a result, that the block diagram of Figure 17.4 is apparently equivalent to that shown in Figure 17.5. If this is so (and we will soon show that it is) then the net result of the introduction of the minor loop is therefore to eliminate the time-delay factor from the feedback loop — where it causes stability problems — and “move” it outside of the loop, where it has no effect on closed-loop system stability. The characteristic equation of the equivalent system in Figure 17.5 is:</p>
+<p><span class="math display" id="eq-17-15">\[ 1+g_{c}g^{*}(s)\;=\;0 \tag{17.15} \]</span></p>
+<p>which no longer contains the time-delay element and therefore allows the use of higher controller gains without placing the closed-loop stability in jeopardy.</p>
+<p><a href="../images/page-0631-bbox_131_835_758_917.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="../images/page-0631-bbox_131_835_758_917.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption" id="fig-17-5">
+<p><strong>Figure 17.5.</strong> Equivalent block diagram for system incorporating the Smith predictor.</p>
+</div>
+<!-- OCR source: page-0632.md -->
+<p>This control scheme is due to Smith [3, 4], and the minor loop of Figure 17.4 is generally known as the Smith predictor for reasons that will be explained shortly.</p>
+<p>Let us establish directly from the block diagram in Figure 17.4 that the closed-loop characteristic equation is really as in Eq. (17.15). Again, assuming that there are no model errors, we can consolidate the minor loop around the controller to obtain the transfer-function relationship between <span class="math inline">\(\varepsilon\)</span> and u as:</p>
+<p><span class="math display" id="eq-17-16">\[ u\;=\;g_{c}^{*}\varepsilon \tag{17.16} \]</span></p>
+<p>where</p>
+<p><span class="math display" id="eq-17-17">\[ g_{c}^{*}=\frac{g_{c}}{1+g_{c}g^{*}\left(1-e^{-\alpha s}\right)} \tag{17.17} \]</span></p>
+<p>The overall closed-loop transfer function is now given by:</p>
+<p><span class="math display" id="eq-17-18">\[ y=\frac{g^{*}(s)e^{-\alpha s}g_{c}^{*}}{1+g^{*}(s)e^{-\alpha s}g_{c}^{*}}y_{d} \tag{17.18} \]</span></p>
+<p>If we now introduce Eq. (17.17) for <span class="math inline">\(g_{c}^{*}\)</span>, we obtain:</p>
+<p><span class="math display" id="eq-17-19">\[ g^{*}(s)e^{-\alpha s}g_{c}^{*}=\frac{g^{*}g_{c}e^{-\alpha s}}{1+g^{*}g_{c}-g^{*}g_{c}e^{-\alpha s}} \tag{17.19} \]</span></p>
+<p>so that:</p>
+<p><span class="math display" id="eq-17-20">\[ 1+g^{*}(s)e^{-\alpha s}g_{c}^{*}=\frac{1+g^{*}g_{c}}{1+g^{*}g_{c}-g^{*}g_{c}e^{-\alpha s}} \tag{17.20} \]</span></p>
+<p>Simplifying the expression for the closed-loop transfer function in Eq. (17.18) by combining Eqs. (17.19) and (17.20) gives:</p>
+<p><span class="math display" id="eq-17-21">\[ y=\left(\frac{g^{*}g_{c}}{1+g^{*}g_{c}}\right)e^{-\alpha s}y_{d} \tag{17.21} \]</span></p>
+<p>establishing two things:</p>
+<ol type="1">
+<li><p>The Figure 17.5 block diagram is indeed equivalent to that in Figure 17.4, because Eq. (17.21) is the closed-loop transfer function for the Figure 17.5 system.</p></li>
+<li><p>The characteristic equation for the system is as given in Eq. (17.15), by inspection of the denominator Eq. (17.21).</p></li>
+</ol>
+<p>The specialized control scheme we have just considered is known in general as time-delay compensation because, as we have seen, the minor loop (which differentiates it from the conventional controller) was introduced to compensate for the presence of the time delay. The minor loop is therefore often referred to as a compensator.</p>
+<!-- OCR source: page-0633.md -->
+<p>It is important to note the following points about this time-delay compensation scheme:</p>
+<ol type="1">
+<li><p>The effective action of the compensator is to feed the signal <span class="math inline">\(y^{*}\)</span> to the controller instead of the actual process output y.</p></li>
+<li><p>By the definition in Eqs. (17.11) and (17.12), we may observe that:</p></li>
+</ol>
+<p><span class="math display">\[ y^{*}(s)\;=\;e^{\alpha s}y(s) \]</span></p>
+<p>so that:</p>
+<p><span class="math display" id="eq-17-22">\[ y^{*}(t)\;=\;y(t+\alpha) \tag{17.22} \]</span></p>
+<p>and it becomes perfectly clear that <span class="math inline">\(y^{*}(t)\)</span> is a prediction of <span class="math inline">\(y(t)\)</span> exactly <span class="math inline">\(\alpha\)</span> time units ahead, hence the name “Smith predictor” generally associated with the scheme.</p>
+<ol start="3" type="1">
+<li><p>The scheme will work perfectly as long as the process model is perfectly known; modeling errors will obviously affect its performance. The most significant criticism of the Smith predictor technique is its sensitivity to modeling errors.</p></li>
+<li><p>In those chemical processes for which the time delays are due to transport of material and/or energy through long pipes, the time delays observed for such processes will vary with the fluid flowrate; an increase in flowrate giving rise to lower time delays, and vice-versa. The Smith predictor scheme is designed for constant time delays and may therefore not perform as well for systems with time delays which vary significantly over time.</p></li>
+</ol>
+</section>
+</section>
+<section id="design-procedure" class="level2">
+<h2 class="anchored" data-anchor-id="design-procedure">Design Procedure</h2>
+<p>The following is the design procedure for using the Smith predictor for time-delay compensation:</p>
+<ol type="1">
+<li>Design the Smith Predictor (the minor loop)</li>
+</ol>
+<p>Recall that the implication of this minor loop is to cause the controller to utilize a “corrected error” signal <span class="math inline">\(\varepsilon_{c}\)</span> instead of the actual error <span class="math inline">\(\varepsilon\)</span>; i.e., the control law is:</p>
+<p><span class="math display" id="eq-17-23">\[ u=g_{c}\varepsilon_{c} \tag{17.23} \]</span></p>
+<p>where</p>
+<p><span class="math display" id="eq-17-24">\[ \varepsilon_{c}=\varepsilon-(y^{*}-y) \tag{17.24} \]</span></p>
+<p>The design of the minor loop involves setting up a means by which <span class="math inline">\(y^{*}\)</span> and y are produced from the process model, typically by simulation, using a digital computer; y is obtained directly from the process model, and <span class="math inline">\(y^{*}\)</span> is obtained from the undelayed version of the process model.</p>
+<!-- OCR source: page-0634.md -->
+<section id="design-g_c" class="level3">
+<h3 class="anchored" data-anchor-id="design-g_c">2. Design <span class="math inline">\(g_{c}\)</span></h3>
+<p>Since, according to the Smith predictor scheme, the controller “thinks” it is controlling the process <span class="math inline">\(g^{*}(s)\)</span> for which there is no time delay (see Figure 17.5), we now design the controller on this basis, using any of the previously discussed techniques; i.e., design <span class="math inline">\(g_{c}\)</span> for the undelayed version of the time-delay system. Observe that the absence of the time delay from the apparent process permits the use of much higher controller gains than would otherwise be allowable. However, since, for perfect delay compensation, the Smith predictor requires a perfect model, and real models are never perfect, we must be cautious in choosing the controller parameters for <span class="math inline">\(g_{c}\)</span>. In practice, one would choose controller parameters large enough to achieve much better performance than feedback control alone, but not so large as to cause serious deterioration in performance resulting from inevitable plant/model mismatch.</p>
+</section>
+</section>
+<section id="inverse-response-systems" class="level2">
+<h2 class="anchored" data-anchor-id="inverse-response-systems">17.3 INVERSE-RESPONSE SYSTEMS</h2>
+<section id="control-problems-1" class="level3">
+<h3 class="anchored" data-anchor-id="control-problems-1">17.3.1 Control Problems</h3>
+<p>The major problem created by the inverse-response system is the confusing scenario it presents to the automatic controller: observe that having taken the proper action that will eventually yield the desired result, the controller is first given the impression that it, in fact, took the wrong action. The “uninformed” controller, in reacting to this illogical state of affairs, is liable to compound the problem further. It is therefore not difficult to see that such a system’s closed-loop stability stands in real jeopardy.</p>
+<p>One can obtain a sense of the destabilizing effect caused by the presence of a RHP zero in a system’s transfer function by recalling Figure 9.16, the Bode diagram for the process whose open-loop transfer function is:</p>
+<p><span class="math display" id="eq-17-25">\[ g(s)\;=\;\frac{(1-3s)}{(2s+1)(5s+1)} \tag{17.25} \]</span></p>
+<p>Without the RHP zero in the numerator, the transfer function will be second order, and from our results in Chapter 9, we know that the phase angle will asymptotically approach a limiting value of <span class="math inline">\(-180^{\circ}\)</span> — implying that the closed-loop system will always be stable, since, theoretically, the phase angle only attains the critical value of <span class="math inline">\(-180^{\circ}\)</span> at infinite frequency.</p>
+<p>With the RHP zero present, observe from Figure 9.16 that the limiting value for the phase angle has been altered to <span class="math inline">\(-270^{\circ}\)</span> and as such, there is now a finite (crossover) frequency at which <span class="math inline">\(\phi = -180^{\circ}\)</span>, and hence there is a limiting value of <span class="math inline">\(K_{c}\)</span> above which the system will be unstable.</p>
+<p>Typically, inverse-response systems are controlled either using conventional PID control or an inverse-response compensator, similar in nature to the time-delay compensator discussed in the previous section. Let us look at the details of these controller designs more closely.</p>
+<!-- OCR source: page-0635.md -->
+</section>
+<section id="conventional-feedback-controller-design-1" class="level3">
+<h3 class="anchored" data-anchor-id="conventional-feedback-controller-design-1">17.3.2 Conventional Feedback Controller Design</h3>
+<p>Because the derivative mode of the PID controller endows it with “anticipatory” character, this controller, of all the conventional controllers, is able to cope somewhat with controlling the inverse-response system; it does this by anticipating the “wrong way behavior” and appropriately accommodating it.</p>
+<p>It is not difficult to visualize how the PID controller achieves this: at the initial stage of the process response, rather than the error reducing in response to the correct controller action, it actually increases because of the inversion. However, the derivative of the error is also positive during this period, and when this information is incorporated into the controller equation (in this case for the PID controller), the result is a further increase in the magnitude of the control action. On the other hand, immediately after the inversion is over, and the response begins heading in the right direction, the derivative of the error is negative and usually quite large, translating into a net decrease in control action.</p>
+<p>Thus, at the initial stage, when the initial, temporary increase in the error would cause other conventional controllers to increase the control action slowly, the PID controller, with its access to the derivative of the error, actually accelerates the applied control action. When the initial period of inversion is over, and it is now advantageous to reduce the magnitude of control action in order not to overshoot the objective, the PID controller is again able to do precisely this, because of the negative derivative of the error in this region.</p>
+</section>
+</section>
+<section id="classical-techniques-ziegler-nichols-designs" class="level2">
+<h2 class="anchored" data-anchor-id="classical-techniques-ziegler-nichols-designs">Classical Techniques: Ziegler-Nichols Designs</h2>
+<p>As demonstrated by Waller and Nygardas [5], the Ziegler-Nichols settings for PID controllers yield acceptable control of inverse-response systems. (Later in Chapter 19, we will uncover another justification for why, of all conventional feedback controllers, only the PID type can be used to control the inverse-response system with any degree of success.) Let us illustrate with an example.</p>
+<section id="example-17.1-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-ziegler-nichols-method" class="level3">
+<h3 class="anchored" data-anchor-id="example-17.1-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-ziegler-nichols-method">Example 17.1 DESIGN OF A CONVENTIONAL PID CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM BY THE ZIEGLER-NICHOLS METHOD</h3>
+<p>Design a PID controller for the inverse-response system of Eq. (17.25) using the frequency-response Ziegler-Nichols technique.</p>
+<p>Solution:</p>
+<p>Figure 17.6 shows the Bode diagram for the system under proportional-only control: i.e., the open-loop transfer function is given by:</p>
+<p><span class="math display" id="eq-17-26">\[ g(s)g_{c}(s)=\frac{K_{c}(1-3s)}{(2s+1)(5s+1)} \tag{17.26} \]</span></p>
+<!-- OCR source: page-0636.md -->
+<p><a href="../images/page-0636-bbox_316_56_802_324.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="../images/page-0636-bbox_316_56_802_324.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption" id="fig-17-6">
+<p><strong>Figure 17.6.</strong> Bode diagram for Example 17.1.</p>
+</div>
+<p>From this diagram, we obtain the following critical pieces of information required for the Ziegler-Nichols design:</p>
+<p>• The crossover frequency: <span class="math inline">\(\omega_{co} = 0.55\)</span> radians/time</p>
+<p>• The magnitude ratio at this point: <span class="math inline">\(MR = AR/KK_{c} = 0.5\)</span></p>
+<p>From here, it is easy to see that the ultimate gain and period are given, respectively, by:</p>
+<p><span class="math display" id="eq-17-27a">\[ K_{u}=2 \tag{17.27a} \]</span></p>
+<p>and</p>
+<p><span class="math display" id="eq-17-27b">\[ P_{u}=11.43 \tag{17.27b} \]</span></p>
+<p>The Ziegler-Nichols recommended values for the PID controller parameters are now obtained as:</p>
+<p><span class="math display">\[ K_{c}=1.2;\qquad\tau_{I}=5.7;\qquad\tau_{D}=1.4 \]</span></p>
+<p>We will evaluate the performance of this controller shortly.</p>
+</section>
+</section>
+<section id="classical-techniques-cohen-and-coon-designs" class="level2">
+<h2 class="anchored" data-anchor-id="classical-techniques-cohen-and-coon-designs">Classical Techniques: Cohen and Coon Designs</h2>
+<p>It is also possible to use the Cohen and Coon process reaction curve technique for obtaining PID controller designs for inverse-response systems; again the procedure is the same as before:</p>
+<ol type="1">
+<li><p>Obtain the process reaction curve (PRC),</p></li>
+<li><p>Characterize the PRC with a steady-state gain, an effective time constant, and an effective time delay,</p></li>
+<li><p>Use the characterizing parameters in the Cohen and Coon PID controller parameter formulas of Chapter 15.</p></li>
+</ol>
+<p>Of all these steps, characterizing the PRC approximately as a first-order system with a time delay is typically the most difficult from a practical standpoint. Naturally, the difficulty lies in deciding on where to draw the tangent line in order to estimate both the effective time delay and the effective time constant. We recommend the following technique for taking the guesswork out of this step.</p>
+<!-- OCR source: page-0637.md -->
+<p>Recall that at the end of Chapter 8 we introduced Padé approximations for time-delay systems. We see that this particular approximation introduces a RHP zero element as well as a mirror image LHP pole into the transfer function as an approximation for the time-delay element.</p>
+<p>This suggests that, by reversing the Padé approximation, a RHP zero can also be approximated by a time-delay element and a mirror image LHP zero; i.e., if:</p>
+<p><span class="math display">\[ e^{-\alpha s}\approx\frac{1-\frac{\alpha}{2}s}{1+\frac{\alpha}{2}s} \]</span></p>
+<p>then, by the same token:</p>
+<p><span class="math display" id="eq-17-28">\[ 1-\eta s\approx(1+\eta s)e^{-2\eta s} \tag{17.28} \]</span></p>
+<p>Let us illustrate how to apply this procedure with the following example.</p>
+<section id="example-17.2-approximate-time-delay-model-for-an-inverse-response-system-using-a-reverse-padé-approximation" class="level3">
+<h3 class="anchored" data-anchor-id="example-17.2-approximate-time-delay-model-for-an-inverse-response-system-using-a-reverse-padé-approximation">Example 17.2 APPROXIMATE TIME-DELAY MODEL FOR AN INVERSE-RESPONSE SYSTEM USING A REVERSE PADÉ APPROXIMATION</h3>
+<p>Obtain an approximate time-delay model for the inverse-response system of Eq. (17.25) using the reverse Padé approximation and compare the unit step responses of both the inverse-response system and its time-delay approximation.</p>
+<p>Solution:</p>
+<p>Since the original system transfer-function model has a RHP zero for which <span class="math inline">\(\eta = 3\)</span>, then according to Eq. (17.28) using the reverse Padé approximation requires replacing this with: <span class="math inline">\((1 + 3s)e^{-6s}\)</span>. The approximate time-delay model is therefore given by:</p>
+<p><span class="math display" id="eq-17-29">\[ \widetilde{g}(s)\;=\;\frac{(1+3s)e^{-6s}}{(2s+1)(5s+1)} \tag{17.29} \]</span></p>
+<p>Figure 17.7 shows the unit step response of the original inverse-response system of Eq. (17.25) and the time-delay approximation Eq. (17.29), indicating quite reasonable agreement.</p>
+<p><a href="../images/page-0637-bbox_204_676_675_904.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="../images/page-0637-bbox_204_676_675_904.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption" id="fig-17-7">
+<p><strong>Figure 17.7.</strong> Comparison of the unit step responses of an inverse-response system and its time-delay approximation using a reverse Padé approximation.</p>
+</div>
+<!-- OCR source: page-0638.md -->
+<p>Let us now demonstrate the design of a PID controller by the Cohen and Coon process reaction method with the following example.</p>
+</section>
+<section id="example-17.3-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-cohen-and-coon-method" class="level3">
+<h3 class="anchored" data-anchor-id="example-17.3-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-cohen-and-coon-method">Example 17.3 DESIGN OF A CONVENTIONAL PID CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM BY THE COHEN AND COON METHOD</h3>
+<p>Design a PID controller for the inverse-response system of Example 17.1 (whose transfer function is given in Eq. (17.25)) using the process reaction curve method to obtain the Cohen and Coon controller parameter recommendations. Compare the behavior of the closed system in response to a unit step change in the set-point under this controller with the corresponding behavior under the Ziegler-Nichols PID controller.</p>
+</section>
+</section>
+<section id="solution" class="level2">
+<h2 class="anchored" data-anchor-id="solution">Solution:</h2>
+<p>Recall that the unit step response for this process and the approximate time-delay response is shown in Figure 17.7. From the figure the time delay and steady-state gain are directly available; the effective time constant is easily obtained by taking the slope of the approximate time-delay response at the origin. The values taken by these parameters are:</p>
+<p><span class="math display">\[ K=1;\quad\alpha=6;\quad\tau=4 \]</span></p>
+<p>The Cohen and Coon PID formula from Chapter 15 now recommends the following parameter values:</p>
+<p><span class="math display">\[ K_{c}=0.91;\quad\tau_{I}=9.84;\quad\tau_{D}=1.71 \]</span></p>
+<p>Figure 17.8 shows the closed-loop system response to a unit step change in the set-point under Cohen-Coon PID controller design and under the Ziegler-Nichols PID controller design of Example 17.1. Both controllers perform very well, with the Cohen-Coon PID controller being somewhat more conservative.</p>
+<p><a href="../images/page-0638-bbox_299_611_816_857.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="../images/page-0638-bbox_299_611_816_857.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption" id="fig-17-8">
+<p><strong>Figure 17.8.</strong> Comparison of closed-loop response of the inverse-response system under PID control. (Dashed line: Cohen-Coon controller; solid line: Ziegler-Nichols Controller; dotted line: inverse-response compensator).</p>
+</div>
+<!-- OCR source: page-0639.md -->
+<p>It should be mentioned that the observed conservative nature is actually not a reflection on the Cohen and Coon method which is known for producing less conservative controllers than the Ziegler-Nichols method. The conservative nature of the Cohen-Cohen PID controller in this case stems from the method by which the inverse-response reaction curve has been approximated. In general, the normal graphical tangent method will yield a time-delay factor that will be considerably less than that obtained using the reverse Padé approximation technique, with the net effect that the normal Cohen-Coon controller will be less conservative.</p>
+<section id="inverse-response-compensation" class="level3">
+<h3 class="anchored" data-anchor-id="inverse-response-compensation">17.3.3 Inverse-Response Compensation</h3>
+<p>The same principles behind the time-delay compensation technique discussed above have been extended to inverse-response systems by Linoya and Altpeter [6]. What we now present is a slightly different, and more general version of what is available in Ref. [6].</p>
+<p>Consider the block diagram shown in Figure 17.9 for the conventional feedback control of an inverse-response system with transfer-function representation <span class="math inline">\(g(s) = g^\circ(s)(1 - \eta s)\)</span>; where <span class="math inline">\(g^\circ(s)\)</span> represents that portion of the transfer function left after factoring out the problematic RHP zero element. For example, for the transfer function in Eq. (17.25):</p>
+<p><span class="math display" id="eq-17-30">\[ g^{\circ}(s)\;=\;\frac{1}{(2s+1)(5s+1)} \tag{17.30} \]</span></p>
+<p>Now consider the situation in Figure 17.10 in which a minor loop is introduced as shown, with the transfer function <span class="math inline">\(g'\)</span> given by:</p>
+<p><span class="math display" id="eq-17-31">\[ g^{\prime}(s)\;=\;g^{\circ}(s)\lambda s \tag{17.31} \]</span></p>
+<p>The objective here is to choose the quantity <span class="math inline">\(\lambda\)</span> such that the signal reaching the controller appears to be from a “normal” system; in this context, one which does not exhibit inverse response.</p>
+<p>Let us define the variable <span class="math inline">\(y'\)</span> according to:</p>
+<p><span class="math display" id="eq-17-32">\[ y^{\prime}(s)\;=\;g^{\prime}(s)u(s) \tag{17.32} \]</span></p>
+<p>and observe that this is the signal generated by the minor loop. As a result of this minor loop, the signal reaching the controller, designated as <span class="math inline">\(\varepsilon_{c}\)</span> in the diagram, is given by:</p>
+<p><span class="math display" id="eq-17-33a">\[ \varepsilon_{c}\;=\;y_{d}-y(s)-y^{\prime}(s) \tag{17.33a} \]</span></p>
+<p>or</p>
+<p><span class="math display" id="eq-17-33b">\[ \varepsilon_{c}\;=\;y_{d}-[g(s)+g^{\prime}(s)]\;u(s) \tag{17.33b} \]</span></p>
+<p><a href="../images/page-0639-bbox_147_819_756_898.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="../images/page-0639-bbox_147_819_756_898.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption" id="fig-17-9">
+<p><strong>Figure 17.9.</strong> Conventional feedback control of an inverse-response system.</p>
+</div>
+<!-- OCR source: page-0640.md -->
+<p><a href="../images/page-0640-bbox_251_54_854_160.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="../images/page-0640-bbox_251_54_854_160.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption" id="fig-17-10">
+<p><strong>Figure 17.10.</strong> Block diagram incorporating the inverse-response compensator.</p>
+</div>
+<p>Now, let:</p>
+<p><span class="math display" id="eq-17-34">\[ g^{*}(s)\;=\;g(s)+g^{\prime}(s) \tag{17.34} \]</span></p>
+<p>and</p>
+<p><span class="math display" id="eq-17-35">\[ y^{*}(s)\;=\;g^{*}(s)\;u(s) \tag{17.35} \]</span></p>
+<p>then Eq. (17.33b) becomes:</p>
+<p><span class="math display" id="eq-17-36">\[ \varepsilon_{c}=y_{d}-y^{*} \tag{17.36} \]</span></p>
+<p>As a result of Eq. (17.36), observe that we now have a situation in which, as far as the controller, <span class="math inline">\(g_c(s)\)</span>, is concerned, it thinks it is interfaced with the apparent process that generates the signal <span class="math inline">\(y^*\)</span>, and whose transfer function, <span class="math inline">\(g^*(s)\)</span>, is as given in Eq. (17.34).</p>
+<p>If we now introduce the expressions for g and <span class="math inline">\(g'\)</span> into Eq. (17.34), we obtain:</p>
+<p><span class="math display" id="eq-17-37">\[ g^{*}(s)\;=\;g^{\circ}(s)(1-\eta s)+g^{\circ}(s)\lambda s \tag{17.37} \]</span></p>
+<p>or</p>
+<p><span class="math display" id="eq-17-38">\[ g^{*}(s)\;=\;g^{\circ}(s)[1+(\lambda-\eta)s] \tag{17.38} \]</span></p>
+<p>Observe that if we now choose <span class="math inline">\(\lambda\)</span> such that:</p>
+<p><span class="math display" id="eq-17-39">\[ \lambda\geq\eta \tag{17.39} \]</span></p>
+<p>the transfer function of the apparent process generating <span class="math inline">\(y^{*}\)</span> no longer contains a RHP zero. Thus the minor loop provides a corrective signal that effectively eliminates the inverse response from the feedback loop. Owing to its similarity to the Smith predictor, the inverse-response compensator also suffers from the same sensitivity to model inaccuracies.</p>
+<p>There is some strategy in selecting the exact value of <span class="math inline">\(\lambda\)</span> satisfying Eq. (17.39). Choosing <span class="math inline">\(\lambda &gt; \eta\)</span> (as opposed to <span class="math inline">\(\lambda = \eta\)</span>) has some advantage in case of plant-model mismatch. However, one must be careful not to chose <span class="math inline">\(\lambda\)</span> too large because then <span class="math inline">\(g^{*}(s)\)</span> will have a much faster response than <span class="math inline">\(g^{\circ}(s)\)</span> (see discussion in Chapter 6) and the control loop will be sluggish. It can be shown that the choice:</p>
+<p><span class="math display" id="eq-17-40">\[ \lambda=2\eta \tag{17.40} \]</span></p>
+<p>is optimal, providing minimum mean square deviation of plant output from desired set-point.</p>
+<!-- OCR source: page-0641.md -->
+<p>Let us demonstrate the design of the inverse-response compensator and the influence on closed-loop system stability with the following examples.</p>
+</section>
+<section id="example-17.4-design-of-an-inverse-response-compensator" class="level3">
+<h3 class="anchored" data-anchor-id="example-17.4-design-of-an-inverse-response-compensator">Example 17.4 DESIGN OF AN INVERSE-RESPONSE COMPENSATOR</h3>
+<p>Design an inverse-response compensator for the inverse-response system of Eq. (17.25).</p>
+<p>Solution:</p>
+<p>The design of the inverse-response compensator boils down to obtaining the appropriate transfer function <span class="math inline">\(g'(s)\)</span> to use in the minor feedback loop in the block diagram shown in Figure 17.10.</p>
+<p>For the process given by Eq. (17.25), <span class="math inline">\(g^{\circ}(s)\)</span> is given by:</p>
+<p><span class="math display" id="eq-17-41">\[ g^{\circ}(s)\;=\;\frac{1}{(2s+1)(5s+1)} \tag{17.41} \]</span></p>
+<p>and therefore:</p>
+<p><span class="math display" id="eq-17-42">\[ g^{\prime}(s)\;=\;\frac{\lambda s}{(2s+1)(5s+1)} \tag{17.42} \]</span></p>
+<p>For this system <span class="math inline">\(\eta = 3\)</span>; thus according to Eq. (17.40) a good value of <span class="math inline">\(\lambda\)</span> to be used in Eq. (17.42) is <span class="math inline">\(\lambda = 6\)</span> so that:</p>
+<p><span class="math display" id="eq-17-43">\[ g^{\prime}(s)\;=\;\frac{6s}{(2s+1)(5s+1)} \tag{17.43} \]</span></p>
+<p>is the transfer function to use in the inverse-response compensator loop.</p>
+<p>Using this transfer function in the inverse-response compensator loop produces the effect of interfacing the controller with the apparent process whose transfer function is given by:</p>
+<p><span class="math display" id="eq-17-44">\[ g^{*}(s)\;=\;\frac{(3s+1)}{(2s+1)(5s+1)} \tag{17.44} \]</span></p>
+<p>which does not have a RHP zero.</p>
+<p>The influence that the inverse-response compensator has on the closed-loop system stability characteristics can be dramatic, as illustrated in the following example.</p>
+</section>
+<section id="example-17.5-closed-loop-stability-of-an-inverse-response-system-under-conventional-feedback-control-with-and-without-the-compensator" class="level3">
+<h3 class="anchored" data-anchor-id="example-17.5-closed-loop-stability-of-an-inverse-response-system-under-conventional-feedback-control-with-and-without-the-compensator">Example 17.5 CLOSED-LOOP STABILITY OF AN INVERSE-RESPONSE SYSTEM UNDER CONVENTIONAL FEEDBACK CONTROL WITH AND WITHOUT THE COMPENSATOR</h3>
+<p>Investigate the closed-loop stability properties of the inverse-response system of Eq. (17.25) under proportional-only feedback control, first without any compensation, and then with the inverse-response compensator designed in Example 17.4.</p>
+<p>Solution:</p>
+<p>Under conventional, proportional feedback control, the characteristic equation for the closed-loop system is:</p>
+<p><span class="math display" id="eq-17-45">\[ 1+\frac{K_{c}(1-3s)}{(2s+1)(5s+1)}=0 \tag{17.45} \]</span></p>
+<!-- OCR source: page-0642.md -->
+<p>which rearranges to:</p>
+<p><span class="math display" id="eq-17-46">\[ 10s^{2}+(7-3K_{c})s+(1+K_{c})=0 \tag{17.46} \]</span></p>
+<p>From here, we observe that the condition for stability is:</p>
+<p><span class="math display" id="eq-17-47">\[ K_{c}&lt;7/3 \tag{17.47} \]</span></p>
+<p>any value of <span class="math inline">\(K_{c}\)</span> higher than this will make the system unstable.</p>
+<p>With the inverse-response compensator, let us first obtain the overall closed-loop transfer function from the block diagram of Figure 17.10; we will then deduce the characteristic equation from here and use it to investigate the stability properties.</p>
+<p>Consolidating the block diagram, dealing first with the minor loop, gives:</p>
+<p><span class="math display" id="eq-17-48">\[ u\;=\;g_{c}^{*}\varepsilon \tag{17.48} \]</span></p>
+<p>where</p>
+<p><span class="math display" id="eq-17-49">\[ g_{c}^{*}=\frac{g_{c}}{1+g_{c}g^{\prime}} \tag{17.49} \]</span></p>
+<p>The overall closed-loop transfer function is now given by:</p>
+<p><span class="math display" id="eq-17-50">\[ y\;=\;\frac{g g_{c}^{*}}{1\;+\;g g_{c}^{*}}y_{d} \tag{17.50} \]</span></p>
+<p>and the characteristic equation is:</p>
+<p><span class="math display" id="eq-17-51">\[ 1+g g_{c}^{*}=0 \tag{17.51} \]</span></p>
+<p>Upon introducing into Eq. (17.51) all the appropriate expressions for the indicated transfer-function elements, and rearranging, the characteristic equation becomes:</p>
+<p><span class="math display" id="eq-17-52">\[ 10s^{2}+(7+3K_{c})s+(1+K_{c})=0 \tag{17.52} \]</span></p>
+<p>which is stable for all positive values of <span class="math inline">\(K_{c}\)</span>; clearly demonstrating the restrictive effect of the RHP zero on closed-loop system stability and the advantages of using the inverse-response compensator.</p>
+<p>To illustrate the performance of the inverse-response compensation compared to conventional PID control, the response to a unit set-point change with the inverse-response compensator combined with a PI controller ( <span class="math inline">\(K_c = 10, 1/\tau_l = 0.167\)</span>) is shown in Figure 17.8 together with two responses of conventional feedback controllers using PID control. Note that the inverse-response compensator produces the smallest negative deviation and a rapid response without overshoot.</p>
+<p>As with the time-delay compensator, the following is the design procedure for designing an inverse-response compensation scheme:</p>
+<ol type="1">
+<li>Design the inverse-response compensator loop</li>
+</ol>
+<p>As demonstrated in Example 17.4, this simply involves obtaining the appropriate transfer function <span class="math inline">\(g'(s)\)</span> to use in the minor feedback loop in the block diagram shown in Figure 17.10; it specifically entails finding <span class="math inline">\(\lambda\)</span> which satisfies the conditions in Eq. (17.39) and using this in the expression for <span class="math inline">\(g'(s)\)</span> in Eq. (17.31).</p>
+<!-- OCR source: page-0643.md -->
+<p>Once the compensator has been designed, its effect is to make the controller “think” it is interfaced to the process <span class="math inline">\(g^{*}(s)\)</span> which has no RHP zero. Again, as with the time-delay compensator, we now simply design the controller for <span class="math inline">\(g^{*}(s)\)</span>; and the absence of the RHP zero permits the use of higher controller gains than would otherwise be possible. However, because of process/model mismatch, one must be careful not to increase the controller gains too aggressively.</p>
+</section>
+</section>
+<section id="open-loop-unstable-systems" class="level2">
+<h2 class="anchored" data-anchor-id="open-loop-unstable-systems">17.4 OPEN-LOOP UNSTABLE SYSTEMS</h2>
+<p>The transfer function that describes the dynamic behavior of an open-loop unstable system has at least one RHP pole. The obvious problem with such a system is that, in its natural state, it is unstable, so that any upset in any direction will result in unstable response. This creates one of the most significant difficulties in control system design; i.e., one cannot use the standard process model identification procedures, but must keep the process under control while carrying out the modeling experiments. If one wishes to obtain only the critical controller gains, we can use the “auto tuning relay controller” of Chapter 15 to determine the upper bound on controller gain and then decrease the gain in closed-loop experiments until the lower bound is determined. If one wishes to obtain an explicit model, one can identify the model under feedback control with known controller parameters using a sequence of set-point changes and disturbances. The open-loop model can then be determined.</p>
+<p>This difficult model identification problem is balanced by the fact that a process which is unstable in the open loop can usually be controlled quite well by conventional feedback control if the controller parameters are carefully chosen. Let us illustrate with some examples.</p>
+<section id="example-17.6-stabilization-of-a-first-order-open-loop-unstable-system-by-proportional-feedback-control" class="level3">
+<h3 class="anchored" data-anchor-id="example-17.6-stabilization-of-a-first-order-open-loop-unstable-system-by-proportional-feedback-control">Example 17.6 STABILIZATION OF A FIRST-ORDER OPEN-LOOP UNSTABLE SYSTEM BY PROPORTIONAL FEEDBACK CONTROL</h3>
+<p>Obtain the range of <span class="math inline">\(K_{c}\)</span> values required to ensure that the closed-loop system involving the first-order system:</p>
+<p><span class="math display" id="eq-17-53">\[ g(s)\;=\;\frac{K}{\tau s-1} \tag{17.53} \]</span></p>
+<p>and a proportional controller is stable.</p>
+<p>Solution:</p>
+<p>The characteristic equation for this closed-loop system is:</p>
+<p><span class="math display" id="eq-17-54">\[ 1+\frac{KK_{c}}{\tau s-1}=0 \tag{17.54} \]</span></p>
+<p>which rearranges to give:</p>
+<p><span class="math display" id="eq-17-55">\[ \tau s-1+K K_{c}=0 \tag{17.55} \]</span></p>
+<!-- OCR source: page-0644.md -->
+<p>an equation with only one root located at:</p>
+<p><span class="math display" id="eq-17-56">\[ s\;=\;\frac{1-K K_{c}}{\tau} \tag{17.56} \]</span></p>
+<p>Thus, observe that this root will be negative (and the closed-loop system will be stable) as long as:</p>
+<p><span class="math display" id="eq-17-57">\[ K_{c}&gt;\frac{1}{K} \tag{17.57} \]</span></p>
+<p>with the immediate implication that any <span class="math inline">\(K_{c}\)</span> value which satisfies Eq. (17.57) will stabilize the otherwise open-loop unstable system.</p>
+<p>Beyond merely stabilizing the system, observe that we may go one step further and obtain the values of controller parameters that will not merely stabilize the closed-loop system, but which will place the closed-loop system poles in prespecified locations in the LHP.</p>
+<p>Let us demonstrate this with the following example.</p>
+</section>
+<section id="example-17.7-stabilization-of-an-open-loop-unstable-system-by-closed-loop-pole-placement" class="level3">
+<h3 class="anchored" data-anchor-id="example-17.7-stabilization-of-an-open-loop-unstable-system-by-closed-loop-pole-placement">Example 17.7 STABILIZATION OF AN OPEN-LOOP UNSTABLE SYSTEM BY CLOSED-LOOP POLE PLACEMENT</h3>
+<p>Design a PI controller for the system of Example 17.6 that will stabilize the closed-loop system with the closed-loop system poles located at s = -2, and at s = -4.</p>
+<p>Solution:</p>
+<p>The closed-loop characteristic equation in this case becomes, upon some elementary rearrangement:</p>
+<p><span class="math display" id="eq-17-58">\[ \tau\tau_{I}s^{2}+\left(K K_{c}-1\right)\tau_{I}s+K K_{c}=0 \tag{17.58} \]</span></p>
+<p>The roots of this quadratic are related to its coefficients by:</p>
+<p><span class="math display" id="eq-17-59">\[ -\left(r_{1}+r_{2}\right)=\frac{\left(K K_{c}-1\right)}{\tau} \tag{17.59} \]</span></p>
+<p>and</p>
+<p><span class="math display" id="eq-17-60">\[ r_{1}r_{2}\;=\;\frac{K K_{c}}{\tau\tau_{I}} \tag{17.60} \]</span></p>
+<p>Introducing the process parameters, <span class="math inline">\(K = 2\)</span>, <span class="math inline">\(\tau = 5\)</span> and solving these two equations simultaneously gives the required controller parameter values:</p>
+<p><span class="math display" id="eq-17-61">\[ K_{c}=15.5;\tau_{I}=0.775 \tag{17.61} \]</span></p>
+<p>It should be mentioned that not all open-loop unstable processes can be stabilized by P control or PI control. It is left as an exercise to the reader (also one of the problems at the end of the chapter) to establish that, using a P or a PI controller, it is impossible to stabilize the process whose open-loop transfer function is given as:</p>
+<p><span class="math display" id="eq-17-62">\[ g(s)\;=\;\frac{2}{(2s-1)(5s+1)} \tag{17.62} \]</span></p>
+<!-- OCR source: page-0645.md -->
+<p>Here either a PD or a PID controller is required for stabilization. This illustrates the fact that open-loop unstable systems can require special types of controllers to stabilize them.</p>
+<p>Open-loop unstable systems can also have conditional closed-loop stability, where there is only a range of controller gains, <span class="math inline">\(K_{c_l} &lt; K_c &lt; K_{c_u}\)</span>, which stabilize the process. This occurs whenever there is an upper limit in controller gain (e.g., when the open-loop phase angle is less than <span class="math inline">\(-180^\circ\)</span> for some frequency) combined with the lower threshold level of controller gain necessary for closed-loop stability of the open-loop unstable system. Let us illustrate with an example.</p>
+</section>
+<section id="example-17.8-conditional-closed-loop-stability-of-an-open-loop-unstable-system" class="level3">
+<h3 class="anchored" data-anchor-id="example-17.8-conditional-closed-loop-stability-of-an-open-loop-unstable-system">Example 17.8 CONDITIONAL CLOSED-LOOP STABILITY OF AN OPEN-LOOP UNSTABLE SYSTEM</h3>
+<p>Consider the open-loop unstable process given by:</p>
+<p><span class="math display" id="eq-17-63">\[ g(s)\;=\;\frac{2(-s+1)}{(4s-1)(2s+1)} \tag{17.63} \]</span></p>
+<p>under proportional feedback control. Determine the range of controller gains for which the closed-loop system is stable.</p>
+<p>Solution:</p>
+<p>The characteristic equation for the closed-loop system is given by:</p>
+<p><span class="math display" id="eq-17-64">\[ 8s^{2}+2(1-K_{c})s+(2K_{c}-1)\;=\;0 \tag{17.64} \]</span></p>
+<p>and by inspection, the stable range of controller gain is <span class="math inline">\(\frac{1}{2} &lt; K_c &lt; 1\)</span>. Thus the system exhibits conditional stability.</p>
+</section>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">17.5 SUMMARY</h2>
+<p>We have focused attention in this chapter on those processes that exhibit such dynamic behavior in the open loop as to make them quite difficult to control, for the most part, by conventional means. We have seen that there are three classes of such systems: time-delay systems, inverse-response systems, and open-loop unstable systems; we have also seen that they have something in common: they each have nonminimum phase elements. The presence of these nonminimum phase elements (the exponential term for the time-delay system; the RHP zero for the inverse-response system; and the RHP pole for the open-loop unstable system) constitutes the main source of difficulty in designing effective controllers for these systems.</p>
+<p>Particularly for the time-delay and the inverse-response systems, whenever the influence of the nonminimum phase element is not too strong, conventional feedback controllers can give acceptable results. However, compensators introduced as minor loops around the controllers are recommended when the nonminimum phase elements exert substantial influence; i.e., when the time delay is very large, and for the inverse-response system, when the negative lead time constant is large. Aside from their sensitivity to modeling errors, these compensators can be quite useful in that they enable the use of higher controller gains; thus improving the overall closed-loop performance. Explicit procedures for designing control systems that incorporate these compensators have been given.</p>
+<!-- OCR source: page-0646.md -->
+<p>The open-loop unstable system was shown to be a comparatively less demanding system to control; it seldom requires more than closed-loop stabilization by conventional feedback control. However, the design procedure can be difficult because the identification of the open-loop model is difficult and the conditional stability properties make controller tuning more complex.</p>
+</section>
+<section id="references-and-suggested-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</h2>
+<ol type="1">
+<li><p>Bode, H. W., Network Analysis and Feedback Amplifier Design, Von Nostrand, Princeton (1985)</p></li>
+<li><p>Morari, M. and E. Zafiriou, Robust Process Control, Prentice-Hall, Englewood Cliffs, NJ (1989)</p></li>
+<li><p>Smith, O. J. M., “Close Control of Loops with Dead Time,” Chem. Eng. Prog., 53, (5), 217 (1957)</p></li>
+<li><p>Smith, O. J. M., “A Controller to Overcome Deadtime,” ISA Journal, 6, (2), 28 (1959)</p></li>
+<li><p>Waller, K. and C. Nygardas, “On Inverse Response in Process Control,” I&amp;EC Fund., 14, 221 (1975)</p></li>
+<li><p>Iinoya, K. and R. J. Altpeter, “Inverse Response in Process Control,” I&amp;EC, 54, (7), 39 (1962)</p></li>
+</ol>
+</section>
+<section id="review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="review-questions">REVIEW QUESTIONS</h2>
+<ol type="1">
+<li><p>What are the three classes of processes with difficult dynamics discussed in this chapter, and how does the process transfer-function model indicate the presence of such difficult dynamic characteristics?</p></li>
+<li><p>What is a nonminimum phase system?</p></li>
+<li><p>Why are the time delay, the RHP zero, and the RHP pole considered nonminimum phase elements?</p></li>
+<li><p>In physical terms, how can the presence of a time delay cause problems in conventional feedback control?</p></li>
+<li><p>In terms of phase angle characteristics, how does the presence of a time delay cause problems in conventional feedback control?</p></li>
+<li><p>In applying conventional feedback control for time-delay systems, what is usually sacrificed, and why?</p></li>
+<li><p>When does it become inadvisable to apply conventional feedback control for a time-delay system?</p></li>
+<li><p>What is the Smith predictor, and why is it so called?</p></li>
+<li><p>What is the procedure for controller design incorporating a Smith predictor for a time-delay system?</p></li>
+<li><p>How is the minor loop of the Smith predictor scheme usually implemented?</p></li>
+</ol>
+<!-- OCR source: page-0647.md -->
+<ol start="11" type="1">
+<li><p>Why do you think the performance of the Smith predictor scheme will be sensitive to modeling errors?</p></li>
+<li><p>What is the main problem created by an inverse-response system under conventional feedback control?</p></li>
+<li><p>Of all the conventional feedback controllers, which kind has the potential of coping with the problems created by inverse response? Why is this controller type able to cope with this problem?</p></li>
+<li><p>How is a reverse Padé approximation useful in conventional feedback controller design for inverse-response systems?</p></li>
+<li><p>What is the main objective in the design of an inverse-response compensator?</p></li>
+<li><p>How is the inverse-response compensator similar to the Smith predictor?</p></li>
+<li><p>What is the procedure for controller design incorporating an inverse-response compensator for an inverse-response system?</p></li>
+<li><p>What poses the more significant challenge in dealing with an open-loop unstable system: model identification, or controller design?</p></li>
+<li><p>Why is it not possible to use standard process identification procedures for open-loop unstable processes?</p></li>
+<li><p>Can any process that is unstable in the open loop be stabilized by any conventional feedback controller?</p></li>
+</ol>
+</section>
+<section id="problems" class="level2">
+<h2 class="anchored" data-anchor-id="problems">PROBLEMS</h2>
+</section>
+<section id="for-the-time-delay-process-with-the-following-transfer-function-model" class="level2">
+<h2 class="anchored" data-anchor-id="for-the-time-delay-process-with-the-following-transfer-function-model">17.1 For the time-delay process with the following transfer-function model:</h2>
+<p><span class="math display" id="eq-p17-1">\[ y(s)\;=\;\frac{5.0e^{-10.0s}}{15.0s\;+\;1}u(s) \tag{P17.1} \]</span></p>
+<ol type="a">
+<li><p>Use the Cohen-Coon tuning rules to design a PI, and a PID, controller; implement each of these controllers and obtain the closed-loop system response to a unit step change in the set-point. Compare the performance of these two controllers.</p></li>
+<li><p>Repeat part (a) using the appropriate time integral tuning rules to design the PI and PID controllers. Compare this set of closed-loop responses with those obtained in part (a).</p></li>
+</ol>
+<p>17.2 (a) Design a Smith predictor for the time-delay process given in Problem 17.1. by specifying the transfer function to be implemented in the minor loop around the controller yet to designed.</p>
+<ol start="2" type="a">
+<li><p>Assuming the process model given in Eq. (P17.1) is perfect, implement the Smith predictor, using for <span class="math inline">\(g_{c}\)</span>, a PI controller with gain 0.3 and integral time constant 15.0. Obtain the overall response to a unit step change in the set-point.</p></li>
+<li><p>Investigate the effect of process gain errors on the performance of the Smith predictor by repeating part (b), retaining the same PI controller, but this time using as the “true” process model:</p></li>
+</ol>
+<p><span class="math display" id="eq-p17-2">\[ y(s)\;=\;\frac{5.5e^{-10.0s}}{15.0s\;+\;1}u(s) \tag{P17.2} \]</span></p>
+<!-- OCR source: page-0648.md -->
+<p>while using the model in Eq. (P17.1) in the Smith predictor’s minor loop. Compare this response with the “perfect” Smith predictor response.</p>
+<ol start="4" type="a">
+<li>Now investigate the effect of time-delay errors on the performance of the Smith predictor by repeating part (c), but this time using as the “true” process model:</li>
+</ol>
+<p><span class="math display" id="eq-p17-3">\[ y(s)\;=\;\frac{5.0e^{-11.0s}}{15.0s\;+\;1}u(s) \tag{P17.3} \]</span></p>
+<p>Compare this response with the “perfect” Smith predictor response, and with the response obtained in part (c) with the process gain errors.</p>
+<ol start="5" type="a">
+<li>Finally, investigate the effect of time constant errors on the performance of the Smith predictor by repeating part (c), but this time using as the “true” process model:</li>
+</ol>
+<p><span class="math display" id="eq-p17-4">\[ y(s)\;=\;\frac{5.0e^{-10.0s}}{16.5s\;+\;1}u(s) \tag{P17.4} \]</span></p>
+<p>Compare this response with the “perfect” Smith predictor response, and with the other responses obtained in parts (c) and (d).</p>
+<p>From this specific example, comment on which error causes the most significant performance degradation.</p>
+</section>
+<section id="it-is-required-to-control-a-certain-inverse-response-system-whose-transfer-function-model-is-given-as" class="level2">
+<h2 class="anchored" data-anchor-id="it-is-required-to-control-a-certain-inverse-response-system-whose-transfer-function-model-is-given-as">17.3 It is required to control a certain inverse-response system whose transfer-function model is given as:</h2>
+<p><span class="math display" id="eq-p17-5">\[ g(s)\;=\;\frac{2(1-4s)}{(2s+1)(5s+1)} \tag{P17.5} \]</span></p>
+<p>and several control strategies are to be investigated.</p>
+<ol type="a">
+<li><p>Under pure proportional control, what is the range of values that <span class="math inline">\(K_{c}\)</span> can take for the closed-loop system to be stable? (Assume there are no other elements in the feedback loop, just the process and the feedback controller.)</p></li>
+<li><p>When the system operates under pure proportional control with <span class="math inline">\(K_{c} = 0.5\)</span>, in response to a unit step change in set-point, what will the steady-state offset in the process output be?</p></li>
+<li><p>Using an inverse-response compensator in a minor loop around a pure proportional controller, if <span class="math inline">\(g'(s)\)</span>, the transfer function in this minor loop, is chosen to be:</p></li>
+</ol>
+<p><span class="math display" id="eq-p17-6">\[ g^{\prime}(s)\;=\;\frac{10s}{(2s+1)(5s+1)} \tag{P17.6} \]</span></p>
+<p>now find the range of values which <span class="math inline">\(K_{c}\)</span> can take for the overall system to be stable.</p>
+<ol start="4" type="a">
+<li><p>If the pure proportional controller and the inverse-response compensator in the minor loop around it are combined into one “apparent controller” block referred to as <span class="math inline">\(g_{c}^{*}\)</span>, show that in the limit as <span class="math inline">\(K_{c} \to \infty\)</span>, this apparent controller, <span class="math inline">\(g_{c}^{*}\)</span>, in fact tends to a PID controller. What are the values of <span class="math inline">\(K_{c}\)</span>, <span class="math inline">\(\tau_{p}\)</span> and <span class="math inline">\(\tau_{D}\)</span> for this controller?</p></li>
+<li><p>Implement the limiting PID controller derived in part (d) on the process model given in Eq. (P17.5) and obtain the closed-loop system response to a unit step change set-point.</p></li>
+</ol>
+<p>17.4 The dynamic behavior of a biological process which consists of two subprocesses in opposition is represented by the following transfer function:</p>
+<p><span class="math display" id="eq-p17-7">\[ g(s)\;=\;\frac{3}{(7s+1)}-\frac{3}{(s+1)(s+3)} \tag{P17.7} \]</span></p>
+<ol type="a">
+<li>Assume that the process is to be under proportional feedback control and obtain a root locus diagram for the closed-loop system, and from it determine the range of <span class="math inline">\(K_{c}\)</span> values required for closed-loop stability. What is the frequency of oscillation when the closed-loop system is on the verge of instability?</li>
+</ol>
+<!-- OCR source: page-0649.md -->
+<ol start="2" type="a">
+<li><p>Use this information to design a PI controller for the process. Implement this controller and obtain the closed-loop response to a unit step change in the set-point. Briefly comment on the control system performance vis-à-vis the nature of the process transfer function.</p></li>
+<li><p>For Extra Credit Only. Derive an inverse-response compensator for the class of systems with two right-half plane zeros, whose transfer functions are of the form:</p></li>
+</ol>
+<p><span class="math display" id="eq-p17-8">\[ g(s)=\frac{K(1-\eta_{1}s)(1-\eta_{2}s)}{(\tau_{1}s+1)(\tau_{2}s+1)(\tau_{3}s+1)} \tag{P17.8} \]</span></p>
+<p>17.5 (a) Find the range of <span class="math inline">\(K_{c}\)</span> values for which the inverse-response system with the following transfer function will remain stable under proportional feedback control:</p>
+<p><span class="math display" id="eq-p17-9">\[ y(s)\;=\;\frac{5(1-0.5s)}{(2s+1)(0.5s+1)}u(s) \tag{P17.9} \]</span></p>
+<ol start="2" type="a">
+<li>Consider now the situation in which the following unorthodox controller is utilized:</li>
+</ol>
+<p><span class="math display" id="eq-p17-10">\[ g_{c}(s)\;=\;K_{c}\frac{(\tau_{z}s+1)}{(\tau_{L}s+1)} \tag{P17.10} \]</span></p>
+<p>a proportional controller with a lead-lag element. If now <span class="math inline">\(\tau_z\)</span> is chosen to be 0.5, find the <span class="math inline">\(\tau_L\)</span> value required to obtain a stability range of <span class="math inline">\(0 &lt; K_c &lt; 4\)</span> for the proportional gain.</p>
+<ol start="3" type="a">
+<li>Determine whether or not the controller of Eq. (P17.10) will leave a steady-state offset.</li>
+</ol>
+</section>
+<section id="a-certain-process-whose-transfer-function-is-given-as" class="level2">
+<h2 class="anchored" data-anchor-id="a-certain-process-whose-transfer-function-is-given-as">17.6 A certain process whose transfer function is given as:</h2>
+<p><span class="math display" id="eq-p17-11">\[ g(s)\;=\;\frac{2.0}{(5s+1)(2s-1)} \tag{P17.11} \]</span></p>
+<p>has proved particularly difficult to control. After careful analysis, the following was discovered about the process:</p>
+<ol type="1">
+<li><p>If either P control or PI control is used on this process, then there are no values of <span class="math inline">\(K_{c}\)</span> or <span class="math inline">\(\tau_{I}\)</span> for which it can ever be stabilized.</p></li>
+<li><p>This process can only be stabilized with a PD or a PID controller.</p></li>
+<li><p>Furthermore, for the PID controller, the parameters must satisfy the following three conditions:</p></li>
+</ol>
+<ol type="a">
+<li></li>
+</ol>
+<p><span class="math display">\[ K_{c}&gt;\frac{1}{2} \]</span></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<p><span class="math display">\[ \tau_{D}&gt;\frac{3}{2K_{c}} \]</span></p>
+<ol start="3" type="a">
+<li></li>
+</ol>
+<p><span class="math display">\[ \tau_{I}&gt;\frac{20K_{c}}{(2K_{c}\tau_{D}-3)(2K_{c}-1)} \]</span></p>
+<p>Confirm or refute these statements.</p>
+<!-- OCR source: page-0650.md -->
+<p><span class="math display" id="eq-p17-12">\[ g(s)\;=\;\frac{2(-s+1)}{(2s+1)(5s-1)} \tag{P17.12} \]</span></p>
+<p>Choose <span class="math inline">\(K_{c}\)</span> in the middle of the stability range and obtain the closed-loop response to a unit step change in the set-point.</p>
+<ol start="2" type="a">
+<li>If the “true” process transfer function is now given as:</li>
+</ol>
+<p><span class="math display" id="eq-p17-13">\[ g(s)\;=\;\frac{2.5(-s+1)}{(3.0s+1)(4.5s-1)} \tag{P17.13} \]</span></p>
+<p>instead of Eq. (P17.12), investigate the effect of plant/model mismatch by implementing the controller designed in (a) on this “true” process. Comment on the effectiveness of the controller in the face of the modeling errors. What is the range of stable controller gains for the “true” process?</p>
+<p>17.8 Prove that when <span class="math inline">\(\lambda = 2\eta\)</span>, the inverse-response compensator is exactly the same as the Smith predictor with a first-order Padé approximation.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/17-design-of-more-complex-control-structures.html" class="pagination-link" aria-label="DESIGN OF MORE COMPLEX CONTROL STRUCTURES">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">DESIGN OF MORE COMPLEX CONTROL STRUCTURES</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/19-controller-design-for-nonlinear-systems.html" class="pagination-link" aria-label="CONTROLLER DESIGN FOR NONLINEAR SYSTEMS">
+        <span class="nav-page-text"><span class="chapter-title">CONTROLLER DESIGN FOR NONLINEAR SYSTEMS</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"openEffect":"zoom","closeEffect":"zoom","selector":".lightbox","descPosition":"bottom","loop":false});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
