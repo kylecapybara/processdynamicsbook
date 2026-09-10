@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.5.57">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Frequency-Response Analysis – Process dynamics, modeling, and control</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -38,16 +32,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <link href="../chapters/09-part-iii.html" rel="next">
 <link href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bf8541b1296accc9344c8d492b94c564.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -98,7 +91,7 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -111,7 +104,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -130,7 +123,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -519,13 +512,12 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-9-4b"></a> <span class="math display">\[ \phi\;=\;\arg\left(g(j\omega)\right),\mathrm{or}\angle g(j\omega) \tag{9.4b} \]</span></p>
 <p>where we recall from Chapter 4 that</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-9-4c"></a> <span class="math display">\[ g(j\omega)\;=\;g(s)\;\big|_{s=j\omega} \tag{9.4c} \]</span></p>
-<p>The relationship given in Eq. (9.4c) which allows <span class="math inline">\(g(j\omega)\)</span> (and thus the frequency response) to be obtained directly from <span class="math inline">\(g(s)\)</span> is a very powerful result, and establishing it requires deriving the frequency response for the general</p>
+<p>The relationship given in Eq. (9.4c) which allows <span class="math inline">\(g(j\omega)\)</span> (and thus the frequency response) to be obtained directly from <span class="math inline">\(g(s)\)</span> is a very powerful result, and establishing it requires deriving the frequency response for the general system whose transform-domain transfer function is given simply as <span class="math inline">\(g(s)\)</span>.</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-9-2"></a> <a href="../images/page-0303-bbox_331_726_579_890.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-0303-bbox_331_726_579_890.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 9.2.</strong> The complex number.</p>
 </div>
-<!-- OCR source: page-0304.md -->
-<p>system whose transform-domain transfer function is given simply as <span class="math inline">\(g(s)\)</span>. The reader willing to accept this result on faith can skip the somewhat lengthy derivation we are about to present.</p>
+<p>The reader willing to accept this result on faith can skip the somewhat lengthy derivation we are about to present.</p>
 </section>
 </section>
 <section id="sec-frequency-response-of-the-general-linear-system" class="level2">
@@ -713,7 +705,7 @@ window.Quarto = {
 <p>and</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-08-frequency-response-analysis-71"></a> <span class="math display">\[ \phi=\angle N(j\omega)-\angle D(j\omega)=-\tan^{-1}\left(\frac{2\zeta\omega\tau}{1-\omega^{2}\tau^{2}}\right) \]</span></p>
 <p>as in Eq. (9.27a,b).</p>
-<p>One important point to note from these examples is that applying the general frequency-response result greatly facilitates the determination of a</p>
+<p>One important point to note from these examples is that applying the general frequency-response result greatly facilitates the determination of a system’s frequency response.</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-9-3"></a> <a href="../images/page-0311-bbox_256_687_656_911.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-0311-bbox_256_687_656_911.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 9.3.</strong> Bode diagram for a first-order system.</p>
@@ -727,7 +719,7 @@ window.Quarto = {
 <div class="textbook-figure-caption">
 <p><strong>Figure 9.5.</strong> Nyquist plots of first- and second-order process <span class="math inline">\(g(j\omega)\)</span> given by Eqs. (9.23) and (9.26).</p>
 </div>
-<p>system’s frequency response. The method presented earlier, which involves first finding the complete sinusoidal response and then dropping off the transient terms, is clearly more tedious.</p>
+<p>The method presented earlier, which involves first finding the complete sinusoidal response and then dropping off the transient terms, is clearly more tedious.</p>
 <p>As we showed in earlier chapters, a natural way to display the frequency response graphically is through the use of a Bode plot in which we plot AR and <span class="math inline">\(\phi\)</span> vs.&nbsp;frequency as shown in Figure 9.3. These plots will be used throughout this book to display and analyze the frequency response of various types of model systems.</p>
 <p>There is also another plot which is often used to show the frequency response of a process — the Nyquist plot. The Nyquist plot is simply a graph of the real and imaginary parts of <span class="math inline">\(g(j\omega)\)</span> directly in the complex plane as a function of frequency, as shown in Figure 9.4. Note that the phase angle <span class="math inline">\(\phi\)</span> and amplitude ratio AR are simply the polar coordinate representation of <span class="math inline">\(g(j\omega)\)</span>. To illustrate, Figure 9.5 shows the Nyquist plots for the first- and second-order processes in Eqs. (9.25) and (9.26) respectively.</p>
 <p>We shall use both Bode and Nyquist plots in later chapters for the design of process control systems.</p>
@@ -1289,7 +1281,7 @@ window.Quarto = {
 <p>The principle of superposition also means that from the same initial steady-state conditions, the output change observed in response to a certain positive input change will be a perfect mirror image of the output observed in response to a negative input change of the same magnitude (see Figure 10.2). According to this property, the step response of a linear system, for example, is the same regardless of the actual initial value of the output or input variable, or, for that matter, the direction of the input change, the “step down” giving rise to a perfect mirror image of the “step up” response.</p>
 <p>It is because of these two characterizing properties that we have been able to use the linear transfer function representation for carrying out dynamic analysis in the last five chapters.</p>
 <p>A nonlinear system does not exhibit any of these properties; the response to a sum of inputs is not equal to a sum of the individual responses; the response to a step change of magnitude A is not equal to A times the unit step response; the magnitude and dynamic character of the step response are dependent on the initial steady-state operating conditions; a “step down” response is not a mirror image of a “step up” response; and what is true for the step input function is true</p>
-<p>Output</p>
+<p>Output for all the other input functions.</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-10-1"></a> <a href="../images/page-0338-bbox_279_791_777_906.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img src="../images/page-0338-bbox_279_791_777_906.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 10.1.</strong> Step response of a truly linear system at two different steady states.</p>
@@ -1299,7 +1291,7 @@ window.Quarto = {
 <div class="textbook-figure-caption">
 <p><strong>Figure 10.2.</strong> “Step down” and “step up” response of a linear system.</p>
 </div>
-<p>for all the other input functions. In particular, the ultimate response of the nonlinear system to a sinusoidal input function is not a perfect sinusoidal output function.</p>
+<p>In particular, the ultimate response of the nonlinear system to a sinusoidal input function is not a perfect sinusoidal output function.</p>
 <p>The model equations that will represent the dynamic behavior of such systems adequately must necessarily contain nonlinear terms; and immediately, the convenience of being able to completely characterize the system’s dynamic behavior by the linear transfer function is lost.</p>
 <p>That nonlinear dynamics are inevitable in most chemical processes is a fact that needs very little justification; one only has to call to mind, for example, the equations of chemical phase equilibria when Henry’s Law doesn’t apply; heat flux expressions for heat transfer by radiation; chemical kinetic rate expressions, especially the well-known Arrhenius expression, all of which are hardly linear. A survey discussing nonlinear processes that occur in the chemical industry may be found in Ref. [3].</p>
 <p>To buttress this point, we will now provide a sample of some very simple, very common process systems and their process models.</p>
@@ -1768,13 +1760,12 @@ window.Quarto = {
 <p>It can be shown (and we will do this later on) that there are two possible steady-state (equilibrium) positions for the pendulum. These are shown in Figure 11.2(a), where the pivot is above the bob, so that the pendulum is hanging straight down, and in Figure 11.3, where the bob is directly above the pivot.</p>
 <p>The nature of the pendulum is such that when disturbed from an equilibrium position, the bob will swing in a circular arc about the pivot. Its position at any time during this period is indicated by <span class="math inline">\(\theta\)</span>, the angle of deviation from the straight-down equilibrium position. The equilibrium position represented in Figure 11.2(a) therefore corresponds to <span class="math inline">\(\theta = 0\)</span>, while the one in Figure 11.3 corresponds to <span class="math inline">\(\theta = \pi\)</span>.</p>
 <p>Now, if in Figure 11.2(a) the bob is displaced to the left by an angle <span class="math inline">\(\theta\)</span>, as shown in Figure 11.2(b), and then released, we find that this disturbance causes the pendulum to swing back and forth for a while and eventually settle back to the initial equilibrium position. We will then consider Figure 11.2(a) to be a stable configuration for the pendulum system; the point <span class="math inline">\(\theta = 0\)</span> representing a stable equilibrium position or a stable steady state.</p>
-<p>In contrast, for the configuration in Figure 11.3 where the bob is above the pivot, it is easy to see that any perturbation in the position of the bob will cause a change in the pendulum position is such a way that the initial equilibrium position is no longer attainable. This configuration will then</p>
-<!-- OCR source: page-0361.md -->
+<p>In contrast, for the configuration in Figure 11.3 where the bob is above the pivot, it is easy to see that any perturbation in the position of the bob will cause a change in the pendulum position is such a way that the initial equilibrium position is no longer attainable. This configuration will then be considered as being unstable; that is, <span class="math inline">\(\theta = \pi\)</span> is an unstable steady state. <!-- OCR source: page-0361.md --></p>
 <p><a class="textbook-anchor figure-anchor" id="fig-11-2"></a> <a href="../images/page-0361-bbox_272_67_613_224.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-40"><img src="../images/page-0361-bbox_272_67_613_224.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 11.2.</strong> A stable configuration for the pendulum.</p>
 </div>
-<p>be considered as being unstable; that is, <span class="math inline">\(\theta = \pi\)</span> is an unstable steady state. Note that the upward pointing configuration is indeed a steady state because all the forces are balanced when <span class="math inline">\(\theta = \pi\)</span> exactly. However, this steady state is in fact unattainable by the system unless some external force is used to hold the pendulum in this position.</p>
+<p>Note that the upward pointing configuration is indeed a steady state because all the forces are balanced when <span class="math inline">\(\theta = \pi\)</span> exactly. However, this steady state is in fact unattainable by the system unless some external force is used to hold the pendulum in this position.</p>
 <section id="sec-11-1-1" class="level3">
 <h3 class="anchored" data-anchor-id="sec-11-1-1">11.1.1 Definitions of Stability</h3>
 <p>Although there are many slightly different mathematical definitions of the terms stable and unstable, we shall choose to use the concept of stability in the sense of Liapunov (see Refs. [1,2]). In this section we shall introduce several rather precise definitions that will aid in understanding the concepts of stability; we conclude this section with a more restricted definition of stability which is used most frequently in process control.</p>
@@ -2092,7 +2083,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="sec-11-4-2">11.4.2 Oscillatory Instability</h3>
 <p>When the open-loop-unstable system poles occur as complex conjugates having positive real parts, the step response will be sinusoidal with increasing amplitude; thus we have oscillatory instability, as distinct from exponential instability in which no oscillations are involved. We illustrate this phenomenon in Figure 11.10, with the unit step response of the system whose transfer function is given as:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-11-43"></a> <span class="math display">\[ g(s)=\frac{10}{(s^{2}-2s+629)} \tag{11.43} \]</span></p>
-<p>The retardation effect of an additional pole on the step response tends to reduce the amplitude of the oscillations somewhat, but it cannot completely</p>
+<p>The retardation effect of an additional pole on the step response tends to reduce the amplitude of the oscillations somewhat, but it cannot completely arrest the unstable behavior.</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-11-11"></a> <a href="../images/page-0377-bbox_219_631_683_874.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-49"><img src="../images/page-0377-bbox_219_631_683_874.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 11.11.</strong> Effect of an additional LHP pole on the unit step response of an open-loop-unstable system exhibiting oscillatory instability.</p>
@@ -2102,7 +2093,7 @@ window.Quarto = {
 <div class="textbook-figure-caption">
 <p><strong>Figure 11.12.</strong> Effect of an additional LHP zero on the unit step response of an open-loop-unstable system exhibiting oscillatory instability.</p>
 </div>
-<p>arrest the unstable behavior. This is illustrated in Figure 11.11 (in the solid line) by the response of the system:</p>
+<p>This is illustrated in Figure 11.11 (in the solid line) by the response of the system:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-11-44"></a> <span class="math display">\[ g(s)=\frac{10}{(s^{2}-2s+629)(s+1)} \tag{11.44} \]</span></p>
 <p>compared to the response of the system of Eq. (11.43) (dashed line).</p>
 <p>The unit step response of the system:</p>
@@ -2130,23 +2121,22 @@ window.Quarto = {
 <p>where <span class="math inline">\(K = K_{1} K_{2} K_{3}\)</span>. From Figure 11.13 we see that <span class="math inline">\(y_{3}\)</span> is measured and u is adjusted by the controller. Let us assume for the purpose of our example that each of the tanks is different, and:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-08-frequency-response-analysis-320"></a> <span class="math display">\[ \tau_{1}=2,\tau_{2}=4,\tau_{3}=6,K=6 \]</span></p>
 <!-- OCR source: page-0380.md -->
+<p>so that:</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-11-13"></a> <a href="../images/page-0380-bbox_316_61_746_248.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-51"><img src="../images/page-0380-bbox_316_61_746_248.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 11.13.</strong> Three noninteracting tanks in series with proportional feedback control.</p>
 </div>
-<p>so that:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-11-50"></a> <span class="math display">\[ g(s)=\frac{6}{(2s+1)(4s+1)(6s+1)} \tag{11.50} \]</span></p>
 <p>For the proportional controller with gain <span class="math inline">\(K_c\)</span>, i.e., <span class="math inline">\(u(s) = K_c(y_d(s) - y_3(s))\)</span> we can see in Figure 11.14 the effect of increasing the controller <span class="math inline">\(K_c\)</span> on the dynamic</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-11-14"></a> <a href="../images/page-0380-bbox_290_415_776_641.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-52"><img src="../images/page-0380-bbox_290_415_776_641.jpg" class="img-fluid"></a></p>
 <ol start="2" type="a">
-<li></li>
+<li>response for a unit step change in set point for <span class="math inline">\(y_{3}\)</span>.</li>
 </ol>
 <p><a href="../images/page-0380-bbox_293_649_781_879.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-53"><img src="../images/page-0380-bbox_293_649_781_879.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 11.14.</strong> Response of the three-tank system under proportional feedback control to a unit step change in set point; (a) <span class="math inline">\(K_c = 1.0\)</span>; (b) <span class="math inline">\(K_c = 1.67\)</span>.</p>
 </div>
-<!-- OCR source: page-0381.md -->
-<p>response for a unit step change in set point for <span class="math inline">\(y_{3}\)</span>. Note that for <span class="math inline">\(K_{c}=1.0\)</span>, the response is stable, while for <span class="math inline">\(K_{c}=1.67\)</span> the response is purely oscillatory because the system is at the transition between stability and instability. For <span class="math inline">\(K_{c}&gt;1.67\)</span> the process becomes unstable. This example clearly shows that it is possible for this process to become unstable as a result of overly aggressive control action (i.e., by having the controller gain too large).</p>
+<p>Note that for <span class="math inline">\(K_{c}=1.0\)</span>, the response is stable, while for <span class="math inline">\(K_{c}=1.67\)</span> the response is purely oscillatory because the system is at the transition between stability and instability. For <span class="math inline">\(K_{c}&gt;1.67\)</span> the process becomes unstable. This example clearly shows that it is possible for this process to become unstable as a result of overly aggressive control action (i.e., by having the controller gain too large).</p>
 <p>We note, finally, that just as it is possible for an inherently stable system to be made unstable by feedback control, it is also possible to stabilize an inherently unstable system by feedback control. We will discuss these issues further in Chapter 17.</p>
 </section>
 <section id="sec-11-6" class="level2">
@@ -2279,243 +2269,239 @@ window.Quarto = {
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
     }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
     }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
     });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
         }
       }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
     }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
     }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
-        }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
       } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
         }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
       }
     }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
           }
         } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
+          // See if we can fetch this
+          fetch(url.split('#')[0])
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
+            const note = htmlDoc.getElementById(id);
             if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
+              const html = processXRef(id, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -2523,161 +2509,185 @@ window.Quarto = {
             instance.show();
           });
         }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          let top = null;
-          let height = null;
-          let parent = null;
-          if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
-            }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
-            }
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
       } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
             }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
         });
       }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
     }
-  });
-  </script>
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="pagination-link" aria-label="Dynamic Behavior Of Linear Higher Order Systems">
@@ -2691,7 +2701,7 @@ window.Quarto = {
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+<script>var lightboxQuarto = GLightbox({"loop":false,"selector":".lightbox","descPosition":"bottom","closeEffect":"zoom","openEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
