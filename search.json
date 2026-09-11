@@ -4,17 +4,7 @@
     "href": "index.html",
     "title": "Process dynamics, modeling, and control",
     "section": "",
-    "text": "About this book\nThis searchable edition covers the scanned instructional content from Chapter 1 through the appendices and indexes. Title pages, publication data, contents, dedication, and preface are omitted.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Process dynamics, modeling, and control</span>"
-    ]
-  },
-  {
-    "objectID": "index.html#sec-read-this-digital-edition",
-    "href": "index.html#sec-read-this-digital-edition",
-    "title": "Process dynamics, modeling, and control",
-    "section": "Read this digital edition",
-    "text": "Read this digital edition\n\nThe scan remains the canonical source. The page OCR and figure handling are generated artifacts, and the deterministic post-processing records structural warnings for later review.\n\nThe page-level OCR keeps the original reading order and preserves visual regions as cropped images. Figure captions are separated by deterministic post-processing. Use the scan as the authority when an exact formula or statement matters.",
+    "text": "Start reading",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Process dynamics, modeling, and control</span>"
     ]
@@ -23,8 +13,8 @@
     "objectID": "index.html#sec-start-reading",
     "href": "index.html#sec-start-reading",
     "title": "Process dynamics, modeling, and control",
-    "section": "Start reading",
-    "text": "Start reading\n\nIntroduction\nIntroductory Concepts Of Process Control\nIntroduction To Control System Implementation\nBasic Elements Of Dynamic Analysis\nThe Process Model\nDynamic Behavior Of Linear Low-Order Systems\nDynamic Behavior Of Linear Higher Order Systems\nInverse-Response Systems\nTime-Delay Systems\nFrequency-Response Analysis\nNonlinear Systems\nStability\nPart III\nTheoretical Process Modeling\nProcess Identification: Empirical Process Modeling\nPart IV\nFeedback Control Systems\nConventional Feedback Controller Design\nDesign Of More Complex Control Structures\nController Design For Processes With Difficult Dynamics\nController Design For Nonlinear Systems\nModel-Based Control\nIntroduction To Multivariable Systems\nInteraction Analysis And Multiple Single-Loop Designs\nDesign Of Multivariable Controllers\nIntroduction To Sampled-Data Systems\nTools Of Discrete-Time Systems Analysis\nDynamic Analysis Of Discrete-Time Systems\nDesign Of Digital Controllers\nModel Predictive Control\nStatistical Process Control\nSelected Topics In Advanced Process Control\nProcess Control System Synthesis — Some Case Studies\nControl System Symbols Used In Process And Instrumentation Diagrams\nComplex Variables, Differential Equations, And Difference Equations\nReview Of Matrix Algebra\nComputer-Aided Control System Design\nAuthor Index\nSubject Index",
+    "section": "",
+    "text": "Introduction\nIntroductory Concepts Of Process Control\nIntroduction To Control System Implementation\nBasic Elements Of Dynamic Analysis\nThe Process Model\nDynamic Behavior Of Linear Low-Order Systems\nDynamic Behavior Of Linear Higher Order Systems\nInverse-Response Systems\nTime-Delay Systems\nFrequency-Response Analysis\nNonlinear Systems\nStability\nPart III\nTheoretical Process Modeling\nProcess Identification: Empirical Process Modeling\nPart IV\nFeedback Control Systems\nConventional Feedback Controller Design\nDesign Of More Complex Control Structures\nController Design For Processes With Difficult Dynamics\nController Design For Nonlinear Systems\nModel-Based Control\nIntroduction To Multivariable Systems\nInteraction Analysis And Multiple Single-Loop Designs\nDesign Of Multivariable Controllers\nIntroduction To Sampled-Data Systems\nTools Of Discrete-Time Systems Analysis\nDynamic Analysis Of Discrete-Time Systems\nDesign Of Digital Controllers\nModel Predictive Control\nStatistical Process Control\nSelected Topics In Advanced Process Control\nProcess Control System Synthesis — Some Case Studies\nControl System Symbols Used In Process And Instrumentation Diagrams\nComplex Variables, Differential Equations, And Difference Equations\nReview Of Matrix Algebra\nComputer-Aided Control System Design\nAuthor Index\nSubject Index",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Process dynamics, modeling, and control</span>"
     ]
