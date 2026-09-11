@@ -1,0 +1,58 @@
+# Part IV {#chapter-16-part-iv}
+
+<!-- OCR source: page-0484.md -->
+
+## PROCESS CONTROL {#sec-process-control}
+
+The fundamental premise of process control is that the natural response of all dynamic processes can be modified by the influence of a controller. The objective is therefore to design and implement the controller so that the dynamic response of the process is modified to some desired form. However, the extent to which the natural process response can be modified will usually be determined by our knowledge of the intrinsic process characteristics, by the versatility of the hardware elements available for implementing the controller, and by the nature of inherent process limitations.
+
+Providing the platform for understanding intrinsic process characteristics was the focus in the previous parts of this book; utilizing this knowledge in conjunction with design concepts for the rational design of process controllers is the focus here in Part IV. So that our discussions might proceed along clear lines demarcated on the one hand by intrinsic process characteristics, and on the other by controller hardware, Part IV is broken into three parts as follows:
+
+- Part IVA: Single-Loop Control introduces the topic of control system design by presenting design concepts and methods for systems characterized by a single manipulated variable and a single-output variable.
+
+- Part IVB: Multivariable Process Control extends controller design concepts to systems having multiple manipulated variables and multiple output variables that interact with each other.
+
+- Part IVC: Computer Process Control reconsiders controller design from the digital perspective where the digital computer is the controller hardware element that accepts measurements and provides control action only at discrete points in time.
+
+<!-- OCR source: page-0485.md -->
+
+## part IV {#sec-part-iv}
+
+
+ART IVA. SINGLE-LOOP CONTROL
+
+ART IVB. MULTIVARIABLE PROCESS CONTROL
+
+ART IVC. COMPUTER PROCESS CONTROL
+
+"...but I keep under my body and keep it under control: lest that by any chance when I have preached to others, I myself should be a castaway."
+
+St. Paul, I Corinthians 9:27
+
+<!-- OCR source: page-0486.md -->
+
+## part IVA {#sec-part-iva}
+
+SINGLE LOOP
+
+CONTROL
+
+
+
+
+
+
+
+"Before turning to those moral an
+
+mental aspects of the matt
+
+which present the greatest difficulties
+
+let the inquirer begin by masterin
+
+the more elementary problem
+
+Sherlock Holmes, A Study in Scarl
+
+(Sir Arthur Conan Doyle)

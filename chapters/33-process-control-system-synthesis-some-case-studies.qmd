@@ -1,0 +1,1569 @@
+# Process Control System Synthesis — Some Case Studies {#chapter-33-process-control-system-synthesis-some-case-studies}
+
+<!-- OCR source: page-1123.md -->
+
+Thus far in this book, we have focused our presentations on specific tools useful for understanding process dynamics, creating process models, and designing process control systems. In each chapter, we have presented relatively simple examples illustrating how the specific tool under discussion could be applied. However, up to this point there has been no treatment of the control synthesis problem for real processes, in which all of the steps in actual control system design and implementation are carried out, and the appropriate analysis and design tools are brought to bear simultaneously in solving a real problem. It is the goal of this final chapter to provide such a discussion of control system synthesis, where all the distracting practical details must be dealt with, and real practical difficulties with measurements, controller power, and process understanding must be surmounted in order to design and implement a control system which meets the goals of the project.
+
+Since every control system synthesis problem in real life has its own unique features, we present four case studies which have widely different control system goals and synthesis difficulties. We then conclude with a discussion of how to characterize industrial control problems in order to have guidelines on selecting appropriate tools for a particular problem. Through this mosaic we hope that the reader will appreciate the value of the great variety of tools learned earlier and the versatility and creativity required of a process control engineer in applying these tools successfully.
+
+## 30.1 THE CONTROL OF DISTILLATION COLUMNS {#sec-30-1}
+
+Because of the importance of chemical separations, distillation columns are widely used in the chemical process industry. For these units, the control of column energy consumption and product concentration variations has a large influence on the economics, ultimate product quality, and environmental impact of the entire process. Thus, having high-performance control systems for distillation columns is very important.
+
+1097
+
+<!-- OCR source: page-1124.md -->
+
+1098
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-30-1"></a>
+![](../images/page-1124-bbox_351_49_751_377.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.1.** A generic multicomponent, multiproduct distillation column.
+:::
+
+The sheer number and variety of distillation columns employed in industry means that there is almost an infinite variety of control system design problems. In the next few sections we shall try to describe the types of problems that arise and discuss some of the controller strategies that can be applied. Necessarily the discussion must be brief; however, the breadth and depth of this topic can be explored further by consulting the enormous literature in this field. Some good starting points are Refs. [2, 6, 11, 12, 16, 22].
+
+### 30.1.1 Goals of Distillation Control System Design {#sec-30-1-1}
+
+Because there are so many different types of distillation columns and economic situations, one must first clearly define the goal of the control system to be designed. To illustrate some of the possible goals one might have, consider the generic distillation column shown in Figure 30.1. The column may be multi-component with various product draw-off points and may have auxiliary heaters or coolers in order to achieve the desired temperature profile. Depending on the purpose of the column, the types of disturbances it experiences, the requirements for product purity, and the economics of the operation, one would have different goals for the control system indicated in what follows:
+
+### 1. Single-Product Stream Columns {#sec-1-single-product-stream-columns}
+
+If the column has only one product stream — for example, the overhead — which must meet tight specifications, then the other product streams could be feed material to downstream units or products with very loose specifications. In this case the control problem is relatively simple because only the overhead composition control loop needs to be tuned tightly to minimize variability. All other loops are able to tolerate the disturbances arising from column interactions. Simple SISO control methods usually work well here.
+
+<!-- OCR source: page-1125.md -->
+
+1099
+
+### 2. Multiproduct Stream Columns {#sec-2-multiproduct-stream-columns}
+
+When there are multiple product streams that must meet tight specifications, then the control problem is truly multivariable. With strong interactions between the different product streams, as is usually the case, then more sophisticated multivariable controllers are required to meet all of the product stream specifications simultaneously. The ideas of Chapters 20–22, 27, and 29 become important in this case.
+
+### 3. High-Purity Columns {#sec-3-high-purity-columns}
+
+When product purities required in any stream are not extremely high (e.g., below 95%), then linear models relating the product concentrations and the manipulated variables often work well. However, when one or more of the product purities are very high, then the steady-state gain and dynamic parameters in the process model become highly nonlinear as the composition varies. This greatly complicates the control system design because nonlinear models must be used.
+
+### 4. Energy Minimization Designs {#sec-4-energy-minimization-designs}
+
+For some very high or very low temperature columns having large throughputs, energy costs dominate the economics. Examples would include crude oil fractionators (heating costs) or cryogenic separation (refrigeration costs). In this case the goal of the control system would be to meet product specifications while minimizing energy costs. This is accomplished by minimizing the use of steam and coolant while taking the necessary control actions to achieve product purity.
+
+### 5. Disturbance Rejection versus Frequent Grade Changes {#sec-5-disturbance-rejection-versus-frequent-grade-changes}
+
+The expected tasks of the control system have a strong influence on the type of design selected. For example, if the column is to make only one set of products from one type of feed material and would rarely change its desired steady-state operating point, then the control system would be designed only to reject whatever disturbances might afflict the process. On the other hand, suppose that the column is designed to make five different sets of products every two weeks or to handle eight different types of feed materials every month. In this case the control scheme must be designed to operate over a wide range of operating conditions and to move quickly and economically from one operating point to another in order to avoid significant amounts of "off-spec" product. These two extremes of operation can require very different controller design strategies.
+
+### 6. Distillation Column Networks {#sec-6-distillation-column-networks}
+
+Often the purification train of a process requires multiple distillation columns in a network such as shown in Figure 30.2. In other cases the columns may be energy integrated which greatly increases interactions. In such cases the control system designer may wish to have multivariable cascade controllers which control the entire network as a hierarchical multivariable system.
+
+There are, of course, other situations which have not been mentioned. However, the reader has been given a taste of the issues involved in setting the goals of a distillation column control system.
+
+<!-- OCR source: page-1126.md -->
+
+1100
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-30-2"></a>
+![](../images/page-1126-bbox_287_49_793_264.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.2.** An example of a purification train for light hydrocarbons.
+:::
+
+### 30.1.2 Modeling Issues {#sec-30-1-2}
+
+As we saw from the distillation column models discussed in Sections 12.3 and 13.5, one may choose to represent the column by a tray-to-tray dynamic model or, alternatively, an approximate input/output model. The rigorous tray-to-tray model requires the solution of  $(N + 2)(M - 1)$ differential equations for a column having N trays and M chemical species. Thus for N = 80 and M = 4 the model would have 246 differential equations. For the second approach, the input/output models make use of low-order linear models (sometimes with time delays) to represent the dynamic relationships between process inputs (feed conditions, recycle ratio, bottoms boilup, sidestream draws, etc.) and process outputs (product stream composition, temperatures on specific trays, etc.). These input/output models are usually the most useful for control system design.
+
+If the input/output data show significant nonlinearities, then nonlinear input/output models may be used; alternatively, a set of linear models (one for each product grade) may be appropriate.
+
+### 30.1.3 Control System Design Strategies {#sec-30-1-3}
+
+The choice of control system design strategies depends strongly on the goals of the control system and the dynamic problems being addressed. The influence of control system goals was discussed in Section 30.1.1. Let us indicate the most common dynamic difficulties challenging the control system designer:
+
+1. The process has significant time delays. This usually results from the high-order tray-to-tray dynamics, which appear experimentally as low-order dynamics with time delays. In addition there may be some analysis delay. The most common solution is to implement some type of time-delay compensator in the feedback control scheme.
+
+2. The process has significant loop interactions. This arises from the fact that withdrawing more or less product, or adding or subtracting energy from the column, usually affects all product stream compositions simultaneously. The solution in this case is to implement some type of interaction compensator or other multivariable controller design.
+
+<!-- OCR source: page-1127.md -->
+
+1101
+
+3. The process does not have good sensors. It is a common problem that not all stream composition measurements are available on-line; in some cases samples must be sent to the laboratory so that there are long delays in receiving measurement results. The usual solution is to implement some type of inferential control scheme or one based on a composition estimator. The inferential control scheme involves cascade control in which a secondary on-line measurement (such as the temperature on a particular tray) is used as the output being controlled in the inner cascade loop. The outer cascade loop then resets the tray temperature set-point based on the slower stream composition measurements. An alternative scheme involves estimating the composition from other secondary measurements and the process model. Both strategies have been successful in practice.
+
+4. The process is nonlinear. As indicated above, distillation columns may exhibit nonlinear behavior if high purity is required or if there are many widely differing operating steady states corresponding to different product grades or different feed materials. In this case, the solution often can be as simple as incorporating a gain schedule into the controller or designing separate linear controllers for each region of operation. When the nonlinearities involve saturation of some of the manipulated variables, then override or other more complex control strategies may be required.
+
+<a class="textbook-anchor figure-anchor" id="fig-30-3"></a>
+![](../images/page-1127-bbox_89_465_811_889.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.3.** A 19-tray distillation column for the separation of ethanol and water.
+:::
+
+<!-- OCR source: page-1128.md -->
+
+1102
+
+SPECIAL CONTROL TOPICS
+
+### 30.1.4 An Example {#sec-30-1-4}
+
+As an illustration of a relatively straightforward distillation control system design problem, consider the 19-tray pilot scale distillation column used for the separation of ethanol/water discussed in Section 13.5. The column, shown in Figure 30.3, has overhead, sidestream, and bottoms products; however, for simplicity here, we are only interested in controlling the overhead and bottoms products. Close control of the overhead product is important because it is the feed to other higher purity columns, while control of the ethanol content in the bottoms is important because it is feed material to a final ethanol clean-up column. In order to avoid analysis delays, the overhead composition is measured with an on-line densitometer. Unfortunately, the bottoms composition is so low in ethanol that the densitometer has large relative errors. In this case the sensor is useless, and an inferential control scheme must be used. It is known that the ethanol content of the bottoms is accurately correlated to the temperature of the bottom tray (Tray #19) of the column as shown in Figure 30.4. Thus Tray 19 temperature is a surrogate for the bottoms composition variable.
+
+As discussed in Section 13.5, pulse testing data from the distillation column leads to a linear transfer function model of the form
+
+<a class="textbook-anchor equation-anchor" id="eq-30-1"></a>
+$$ \mathbf{y}(s)\;=\;\mathbf{G}(s)\;\mathbf{u}(s) \tag{30.1} $$
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-2"></a>
+$$ \mathbf{y}=\begin{bmatrix}y_{1}(s)\\ y_{2}(s)\end{bmatrix}=\begin{bmatrix}mole fraction ethanol in overhead\\ Tray 19 temperature-^{\circ}C\end{bmatrix} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-3"></a>
+$$ \mathbf{u}=\begin{bmatrix}u_{1}(s)\\ u_{2}(s)\end{bmatrix}=\begin{bmatrix}reflux flowrate-gpm\\ reboiler steam pressure-psig\end{bmatrix} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-30-4"></a>
+![](../images/page-1128-bbox_294_611_796_855.jpg){.lightbox}
+
+Bottoms Composition [% ethanol]
+
+::: {.textbook-figure-caption}
+**Figure 30.4.** The correlation between column bottoms composition and Tray #19 temperature.
+:::
+
+<!-- OCR source: page-1129.md -->
+
+1103
+
+<a class="textbook-anchor equation-anchor" id="eq-30-2"></a>
+$$ \mathbf{G}(s)=\left[\begin{array}{cc}\frac{0.66e^{-2.6s}}{6.7s+1}&\frac{-0.0049e^{-s}}{9.06s+1}\\\frac{-34.7e^{-9.2s}}{8.15s+1}&\frac{0.87\left(11.6s+1\right)e^{-s}}{\left(3.89s+1\right)\left(18.8s+1\right)}\end{array}\right] \tag{30.2} $$
+
+with the time delays and time constants in minutes. More details of the process, its modeling, and control system design are given in Refs. [8, 14].
+
+The control system design for this column must consider both multivariable interactions as well as multiple time delays; thus an advanced model-based control scheme will be applied to the column and compared with simple multiloop PI control. The basic control strategy, shown in Figure 30.5, is the multidelay compensator of Ogunnaike and Jerome [8, 14]. Here  $\mathbf{G}(s)$ represents the process,  $\mathbf{G}(s)$ the process model, and  $\mathbf{G}_{c}(s)$ a diagonal PI controller of the form
+
+<a class="textbook-anchor equation-anchor" id="eq-30-3"></a>
+$$ \mathbf{G}_{c}(s)=\left[\begin{array}{c c}{{{K_{c_{11}}\left(1+\frac{1}{\tau_{I_{11}}s}\right)}}}&{{{0}}} \\{{{0}}}&{{{K_{c_{22}}\left(1+\frac{1}{\tau_{I_{22}}s}\right)}}}\end{array}\right] \tag{30.3} $$
+
+The matrices  $G_{F}$ and D are design parameters for the process. The matrix D is the same as discussed in Chapter 22 where we must add delays to some of the inputs to ensure causality in our control system. Following the procedure outlined in Chapter 22, we see that
+
+<a class="textbook-anchor equation-anchor" id="eq-30-4"></a>
+$$ \mathbf{D}=\left[\begin{array}{cc}{{{1}}}&{{{0}}} \\{{{0}}}&{{{e^{-1.6s}}}}\end{array}\right] \tag{30.4} $$
+
+will ensure that the control system is causal. The design of the matrix  $G_{F}$ is determined by the type of multidelay compensator desired. For example, if we wish to ensure the best possible performance, then we would choose  $G_{F}$ to be the same as GD with the smallest delay in each row factored out (see Ref. [8] for design details). In this case, the result is
+
+<a class="textbook-anchor equation-anchor" id="eq-30-5"></a>
+$$ \mathbf{G}_{F}=\left[\begin{array}{cc}\frac{0.66}{6.7s+1}&\frac{-0.0049}{9.06s+1}\\\frac{-34.7e^{-6.6s}}{8.15s+1}&\frac{0.87\left(11.6s+1\right)}{\left(3.89s+1\right)\left(18.8s+1\right)}\end{array}\right] \tag{30.5} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-30-5"></a>
+![](../images/page-1129-bbox_247_751_669_867.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.5.** The multidelay compensator structure for the distillation column.
+:::
+
+<!-- OCR source: page-1130.md -->
+
+1104
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-30-6"></a>
+![](../images/page-1130-bbox_300_48_802_184.jpg){.lightbox}
+
+![](../images/page-1130-bbox_297_209_801_372.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.6.** Response of distillation column to a set-point change of -0.035 mole fraction ethanol in overhead composition. …… set-points; -- - PI control only; —— PI with multidelay compensator of Jerome [8].
+:::
+
+Implementation of this design can lead to extremely good results as shown by the simulation tests shown in Figure 30.6.
+
+Earlier versions of the multidelay compensator were tested experimentally on the actual distillation column of Figure 30.3 and showed excellent results compared to PI control. For example, if we let  $\mathbf{D} = \mathbf{I}$ (no delays added) and let  $\mathbf{G}_F$ be the same as  $\mathbf{G}$ with all delays removed, then the delays are completely removed from the closed-loop characteristic equation of the system. An
+
+<a class="textbook-anchor figure-anchor" id="fig-30-7"></a>
+![](../images/page-1130-bbox_289_601_792_702.jpg){.lightbox}
+
+![](../images/page-1130-bbox_290_717_793_832.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.7.** Experimental response to a set-point change in overhead composition. — with the delay compensator; …… with multiloop PI only.
+:::
+
+<!-- OCR source: page-1131.md -->
+
+1105
+
+example of the experimental results when a set-point change is made in the overhead composition is shown in Figure 30.7. Further experimental results may be found in Ref. [14].
+
+In this example we were required to deal with process time delays, loop interactions, and the lack of an on-line sensor for bottoms composition. However, these difficulties were overcome, and the final control system design gave excellent results [8, 14].
+
+We have only scratched the surface here in discussing distillation control problems. There are promising new strategies (e.g., [9, 26]) and a host of special situations which we have not been able to mention. However, the references cited here provide a starting point for further study.
+
+## 30.2 THE CONTROL OF CATALYTIC PACKED BED REACTORS {#sec-30-2}
+
+An important class of chemical processes is the catalytic packed bed reactor shown schematically in Figure 30.8. The catalyst is packed in a tube which may be heated or cooled with a fluid-filled jacket. With a strongly exothermic or endothermic reaction, there may be significant radial as well as axial temperature and concentration gradients. Alternatively, if the tube is adiabatic, then there may be only axial gradients. Sometimes the tube can be made sufficiently thin that radial gradients can be neglected. Since most catalytic processes in industry have multistep kinetics, close control of temperature and composition in the packed bed is essential to achieve the desired reactant conversion and selectivity.
+
+Note that packed bed processes are an example of distributed-parameter systems discussed in Chapter 29 and have the special feature that the inputs, states, and outputs can depend on spatial position as well as time. The full control theory for this class of processes is beyond the scope of this book; thus the designs we will discuss here are limited to some of the simpler strategies which are used in practice. For more advanced control system designs, the reader is referred to the references cited in Chapter 29.
+
+### 30.2.1 Adiabatic Reactors {#sec-30-2-1}
+
+There are many catalytic packed bed reactors which are operated adiabatically as shown in Figure 30.9. Examples include multistage adiabatic reactors for exothermic reactions (e.g., partial oxidation of  $SO_{2}$ to  $SO_{3}$ or ammonia synthesis) with interstage cooling. Alternatively, for endothermic reactions, multistage adiabatic reactors having interstage heating are used (e.g., for naptha reforming). In each case the process loses most of its distributed character because the manipulated variables are the feed temperatures ( $T_{f_{1}}, T_{f_{2}}, T_{f_{3}}$ in Figure 30.9) while the outputs are the exit temperatures ( $T_{1}, T_{2}, T_{3}$ in Figure 30.9) and compositions from each adiabatic bed. None of these variables depend on spatial position. Thus adiabatic packed bed reactors, while important, are relatively straightforward to control by conventional control system synthesis and will not be discussed here.
+
+<!-- OCR source: page-1132.md -->
+
+1106
+
+SPECIAL CONTROL TOPICS
+
+(a)
+
+<a class="textbook-anchor figure-anchor" id="fig-30-8"></a>
+![](../images/page-1132-bbox_189_72_885_226.jpg){.lightbox}
+
+(b)
+
+![](../images/page-1132-bbox_242_274_787_489.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.8.** The catalytic packed bed reactor: a) schematic; b) axial profiles measured at the tube centerline.
+:::
+
+Heat exchange
+
+Heat exchange
+
+<a class="textbook-anchor figure-anchor" id="fig-30-9"></a>
+![](../images/page-1132-bbox_181_631_891_724.jpg){.lightbox}
+
+Exothermic reactors
+
+![](../images/page-1132-bbox_221_757_836_906.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.9.** Multistage adiabatic reactors.
+:::
+
+<!-- OCR source: page-1133.md -->
+
+1107
+
+### 30.2.2 Wall-Cooled Reactors {#sec-30-2-2}
+
+More difficult to control are the jacketed, nonadiabatic reactors such as shown in Figure 30.8. If one considers  $c_{2}$ to be the concentration of the desired product in Figure 30.8(b), one sees that  $c_{2}$ passes through a maximum because of side reactions that are accelerated by higher temperatures. Thus by adjusting the feed and jacket conditions to control the packed bed temperature profile one might maximize the yield of  $c_{2}$ from the reactor. The input variables are  $T_{f}, c_{if}, F, T_{c}$ (all functions of time only) while the output measurements must come from sensors placed at the exit or within the bed. Some important issues for wall-cooled packed bed reactors are
+
+• The control of spatial concentration, temperature, and pressure profiles
+
+• The maximization of the yield of a desired product
+
+• The dearth of sensors and the best placement of the few available sensors
+
+Some possible design methodologies for the choice of manipulated variables, the choice of sensors and their location, the selection of a control strategy, etc., will become clear through the case study of the next section.
+
+### 30.2.3 Control of a Jacketed Packed Bed Reactor for the Conversion of Methanol to Formaldehyde {#sec-30-2-3}
+
+The conversion of methanol to formaldehyde in catalytic packed bed reactors is an important step in the production of high-performance engineering polymers based on formaldehyde. A widely used process operates near atmospheric pressure over a molybdenum oxide/iron oxide catalyst in a jacketed tubular reactor. In a plant reactor, the tubes are of relatively small (~2 cm) diameter and are usually in a bundle surrounded by the cooling jacket. On the surface of the catalyst, methanol reacts with excess air to form formaldehyde, the desired product. A complicating factor is that the formaldehyde may be further oxidized to carbon monoxide via an undesirable secondary reaction. The reactions are as follows:
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-8"></a>
+$$ 1.\ \mathrm{CH_{3}OH+1/2O_{2}\rightarrow HCHO+H_{2}O} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-9"></a>
+$$ 2.\ \mathrm{HCHO}+1/2\mathrm{O}_{2}\rightarrow\mathrm{CO}+\mathrm{H}_{2}\mathrm{O} $$
+
+These oxidation reactions are highly exothermic, thus a liquid jacket for cooling surrounds the tube wall. It is desired to maximize the yield of formaldehyde which is strongly dependent on the temperature profile in the reactor. Thus temperature profile control is a dominant issue.
+
+A pilot scale reactor consisting of a single tube (70 cm long) with a cooling jacket is depicted in Figure 30.10 (taken from the operator's console schematic). Air and methanol are mixed to the desired feed composition (0.05 mole fraction methanol) and heated to the feed temperature of approximately 250°C. The feedrate is 1.4 g/min, and the jacket temperature is about 250°C. Under these conditions the bed temperature and composition profiles at the centerline of the reactor are similar to those shown in Figure 30.11.
+
+<!-- OCR source: page-1134.md -->
+
+1108
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-30-10"></a>
+![](../images/page-1134-bbox_231_49_851_375.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.10.** A pilot plant reactor for formaldehyde production.
+:::
+
+As indicated above, the objective of the control system is to maximize the yield of the intermediate (formaldehyde) from a reaction mechanism of the form A → B → C. It is desired to complete the first reaction while keeping the extent of the second reaction low, thus maximizing the conversion of methanol to formaldehyde. This may be accomplished by maintaining a temperature profile in the reactor such that the reaction rate is fast in the first half of the reactor where reaction 1 is predominant, and the rate of reaction in the second half of the reactor is slow to minimize the effects of the second reaction which consumes formaldehyde (see Figure 30.11). The control of this packed bed reactor to achieve maximum formaldehyde yield cannot be accomplished by simply monitoring the formaldehyde composition of the product stream and using the maximum yield as a set-point in a control loop. This strategy is not useful for two reasons. First, the formaldehyde outlet concentration is at or near its maximum value at steady state, thus any process disturbances will cause negative deviations in the measured variable. Second, the formaldehyde and methanol concentration measurements are from gas chromatography with a 12.5 minute time delay between measurements. Since most system disturbances are damped out in considerably less time, the GC measurements are obviously unsatisfactory for simple feedback control.
+
+The approach to controlling the packed bed reactor is to maintain optimized steady-state temperature and carbon monoxide concentration profiles in the reactor (Figure 30.11), thus indirectly controlling the formaldehyde yield. To control these profiles, temperature and carbon monoxide concentration must be measured at select locations in the reactor. Temperature measurements may be made using thermocouples; carbon monoxide concentrations are determined using infrared spectroscopy. These measurements provide useful outputs since values are obtained without delays. The need to maintain entire profiles in the reactor using only a few measurements indicates the importance of carefully selecting sensor location.
+
+<!-- OCR source: page-1135.md -->
+
+1109
+
+In configuring the control system, more than just the maintenance of the set-points of exit variables must be considered. Rather, the effects of the control action on entire profiles must be considered, and the influence of these on the yield of formaldehyde must be understood.
+
+The first issue involves the choice of manipulated variables. From the available alternatives:
+
+$T_{f}$ - Feed temperature
+
+$T_{c}$ - Jacket temperature
+
+F - Feedrate
+
+$y_{mf}$ - Methanol feed mole fraction
+
+the best choice for inputs seem to be  $T_{c}$ and  $T_{f}$. Both feedrate F and feed composition  $y_{mf}$ affect production rate but are often constrained by upstream or downstream units. Thus we will consider them disturbance inputs.
+
+The choice of outputs must be made from the available sensors and sensor locations. For example, one might have the possibility of placing sensors at one or more of the seven positions denoted by 10 cm increments along the bed (cf. Figure 30.11). Thus with the analytical instrumentation noted above, the possible outputs could be
+
+$T(z_{i}^{*}, t)$ - bed temperature at one of seven sensor locations
+
+$y_{CO}$ - CO mole fraction (from the IR) at one of seven sensor locations
+
+$y_{F}$ - formaldehyde mole fraction (from the GC) at one of seven sensor locations, but with 12.5 min analysis delay
+
+PACKED BED REACTOR
+
+<a class="textbook-anchor figure-anchor" id="fig-30-11"></a>
+![](../images/page-1135-bbox_115_564_441_725.jpg){.lightbox}
+
+![](../images/page-1135-bbox_481_561_801_721.jpg){.lightbox}
+
+![](../images/page-1135-bbox_122_730_444_890.jpg){.lightbox}
+
+![](../images/page-1135-bbox_484_726_803_886.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.11.** Typical axial profiles of temperature and composition; sensors may be located at 10, 20, 30, 40, 50, 60, or 70 cm along the bed.
+:::
+
+<!-- OCR source: page-1136.md -->
+
+1110
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-30-12"></a>
+![](../images/page-1136-bbox_186_53_891_223.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.12.** Cascade control schemes for packed bed reactor control.
+:::
+
+Obviously this set consists of 21 possible output variables which must be related to two manipulated inputs  $(T_{c}, T_{f})$ and two disturbances  $(F, y_{mf})$. A full analysis would require developing 84 dynamic models between inputs and possible outputs. However, the use of engineering judgment can pare this task down to something more manageable as we see below.
+
+## Control System Synthesis {#sec-control-system-synthesis}
+
+A very sophisticated control scheme for this process has been reported by Windes et al. [24, 25, 27–29]; however, here we shall discuss only the most basic control system design. Following industrial practice, we shall employ multiple cascade control strategies as shown in Figure 30.12.
+
+Note that we choose to use the cooling jacket wall temperature as the primary manipulated variable. This is due to the fact that adjustments in the feed temperature  $T_{f}$ have the following undesirable effects:
+
+- The steady-state position of the “hot-spot”  $T_{max}$ moves depending on the value of  $T_{f}$.
+
+• Sensors placed downstream from the position of  $T_{max}$ exhibit an inverse response to changes in  $T_{f}$.
+
+Thus  $T_{f}$ is often a secondary manipulated variable in packed bed reactor control.
+
+<a class="textbook-anchor figure-anchor" id="fig-30-13"></a>
+![](../images/page-1136-bbox_337_672_737_866.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.13.** Steady-state formaldehyde yield as a function of hot spot temperature.
+:::
+
+<!-- OCR source: page-1137.md -->
+
+1111
+
+(a)
+
+<a class="textbook-anchor figure-anchor" id="fig-30-14"></a>
+![](../images/page-1137-bbox_163_73_446_296.jpg){.lightbox}
+
+(b)
+
+![](../images/page-1137-bbox_471_73_739_296.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.14.** Experimental response of cascade controller to set-point change in $T_{max}$
+:::
+
+The control scheme, shown in Figure 30.12, works as follows:
+
+1. A special controller, designed to maximize formaldehyde yield, is used to choose the desired hot-spot temperature  $T_{max}$ (cf. Ref. [29] for one such design). The design of this controller is complicated by the fact that  $y_{F}$ vs.  $T_{max}$ has a maximum (as shown in Figure 30.13) so that a simple feedback controller cannot be used.
+
+2. The desired  $T_{max}$ value,  $T_{max_{set}}$, is sent to a cascade controller that has as its output,  $T_{wall_{set}}$, the desired reactor jacket wall temperature.
+
+3. The value of  $T_{wall_{set}}$ is sent to a second controller whose output is the heating/cooling power to the reactor jacket. A jacket wall temperature measurement is used to close the inner loop.
+
+(a)
+
+<a class="textbook-anchor figure-anchor" id="fig-30-15"></a>
+![](../images/page-1137-bbox_166_651_453_875.jpg){.lightbox}
+
+(b)
+
+![](../images/page-1137-bbox_497_651_751_873.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.15.** Optimizing controller performance-response of $T_{max}$ and $T_{wall}$.
+:::
+
+<!-- OCR source: page-1138.md -->
+
+1112
+
+SPECIAL CONTROL TOPICS
+
+4. The outputs from the tubular reactor are undelayed measurements of temperature and CO concentration (from IR) at sensor positions  $z_{i}^{*}$;  $i = 1, 2, \ldots$. These are denoted by  $T(z_{i}^{*}, t)$,  $y_{CO}(z_{i}^{*}, t)$. There are also measurements of methanol concentration  $y_{m}(z_{i}^{*}, t_{k} - 12.5)$ available at discrete times  $t_{k}$, but with a 12.5 minute delay due to the elution time of methanol in the gas chromatograph. The control system designer must decide the number and location of the spatial sensor points  $z_{i}^{*}$ to be used for each type of measurement.
+
+5. In the present design, we shall use only exit concentrations of  $y_{m}$,  $y_{CO}$ every 12.5 minutes, but shall use all available temperature sensors sampled rapidly. The concentration samples will be fed to the special  $y_{F}$ controller in order to adjust the value of  $T_{wall_{set}}$ every 12.5 minutes. Since the time required to move from one reactor steady state to another is 6–8 min, the outer loop in Figure 30.12 is basically for steady-state control.
+
+6. The first inner loop controlling  $T_{max}$ makes use of more frequent temperature profile measurements, and these are used to estimate  $T_{max}$. This can be done by auctioneering control (cf. Chapter 16) or by simple polynomial interpolation between the measurements. Care must be taken not to tune this loop too tightly or it will run faster than the next inner control loop — poor practice for cascade control.
+
+(a)
+
+<a class="textbook-anchor figure-anchor" id="fig-30-16"></a>
+![](../images/page-1138-bbox_269_491_521_699.jpg){.lightbox}
+
+![](../images/page-1138-bbox_543_496_807_700.jpg){.lightbox}
+
+(b)
+
+![](../images/page-1138-bbox_264_711_521_912.jpg){.lightbox}
+
+![](../images/page-1138-bbox_546_716_807_914.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.16.** Optimizing controller performance in maximizing formaldehyde yield.
+:::
+
+<!-- OCR source: page-1139.md -->
+
+1113
+
+7. The last inner loop regulates the jacket wall temperature and is the fastest of the three loops. It is not instantaneous because of the thermal capacitance of the reactor externals and limited heating/cooling power.
+
+This control scheme has been applied to an experimental reactor (cf. Refs. [27–29]) and has performed quite well. To illustrate, Figure 30.14 shows how  $T_{max}$ and  $T_{wall}$ respond to a set-point change in  $T_{max}$. When the special optimizing controller was added (cf. Ref. [29]), Figures 30.15 and 30.16 show how the maximized yield of formaldehyde was achieved from cold startup in about 10 minutes.
+
+### 30.2.4 Concluding Remarks {#sec-30-2-4}
+
+Although we have been able to mention only some of the key issues in catalytic packed bed reactor control and provide one experimental example, it is hoped that the reader will have a glimpse of the challenges involved in designing control schemes for this class of processes. Much more can be found in the literature cited in Refs. [24, 25, 27–29] for those interested in reading further.
+
+## 30.3 CONTROL OF A SOLUTION POLYMERIZATION PROCESS {#sec-30-3}
+
+The production of synthetic polymers has grown to the extent that more than 100 million metric tons per year of polymers are now produced worldwide. These products range from low-volume, high-value specialty polymers at several thousand dollars per kg, to extremely high-volume materials which
+
+<a class="textbook-anchor figure-anchor" id="fig-30-17"></a>
+![](../images/page-1139-bbox_127_566_751_906.jpg){.lightbox}
+
+Polymer, Initiator, Transfer Agent
+
+::: {.textbook-figure-caption}
+**Figure 30.17.** Copolymerization reactor with recycle.
+:::
+
+<!-- OCR source: page-1140.md -->
+
+1114
+
+SPECIAL CONTROL TOPICS
+
+sell for around one dollar per kg. The macromolecular structure and the material properties of these products are largely determined by the kinetic mechanism and the operation of the polymerization reactor. Thus a detailed understanding and close control of these processes is the key to the efficient production of high-quality, tailored polymers with minimal operating problems. One of the most important tools in gaining this understanding and achieving good control of the process is the polymerization process model.
+
+The second essential element required for good polymerization process control is an adequate array of process sensors and good process monitoring algorithms. It is extremely difficult, even with good models, to have long-term, high-quality control system performance without adequate measurements and good process monitoring.
+
+The final element in achieving the safe and efficient operation of a process which yields uniform, high-quality product, is good control system design.
+
+A detailed discussion of the issues involved in creating these three essential elements may be found in Refs. [4, 18–21]. Here we shall only be able to discuss a particular case study of designing a feedforward/feedback control system for a solution copolymerization process.
+
+The process of interest, shown in Figure 30.17, consists of a continuous stirred tank reactor (CSTR) for the copolymerization of methylmethacrylate (MMA) and vinyl acetate (VA) coupled to a separator with recycle of unreacted monomer and solvent. Let us denote MMA as monomer A and VA as monomer B. Many of the details of this control system design are given in Ref. [4].
+
+The basic control problem is that a control system is required that performs well in rejecting feed or recycle disturbances and can quickly achieve set-point changes when there is a transition from one product grade to another. The process is nonlinear (see Ref. [4] for the details of the nonlinear model), but it is thought that approximate linear models may be adequate for control system design. The control strategy is to use feedforward control to adjust the fresh feedrates to ensure that disturbances in the recycle composition can be corrected
+
+### Table 1. Control System Design Methodology {#sec-table-1-control-system-design-methodology}
+
+Copolymerization Process Model
+
+• Develop a nonlinear process model
+
+• Select a steady-state operating point
+
+Feedforward Control of Recycle
+
+• Design feedforward controllers
+
+• Evaluate disturbance rejection
+
+Feedback Control of Polymer Properties and Rate
+
+• Obtain process and disturbance transfer functions
+
+• Analyze control structure/pairing using singular value decomposition and relative gain array
+
+• Obtain minimum realization linear state-space model
+
+• Tune PI controllers for set-point changes by integration of state-space model
+
+• Check set-point and disturbance rejection on nonlinear model
+
+<!-- OCR source: page-1141.md -->
+
+1115 before they enter the reactor.
+
+<a class="textbook-anchor figure-anchor" id="fig-30-18"></a>
+![](../images/page-1141-bbox_279_63_621_219.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.18.** Inputs and outputs of solution polymerization process.
+:::
+
+Other disturbances will be handled by feedback control. The overall control system design strategy is given in Table 1. In what follows, we will go through the steps of the design.
+
+The steady-state operating point was selected by the following procedure. The important reactor output variables for product quality control are the polymer production rate ( $G_{pi}$), mole fraction of monomer A in the polymer ( $Y_{ap}$), weight average molecular weight ( $M_{pw}$), and reactor temperature ( $T_{r}$). The inputs are the flowrate into the reactor of monomer A ( $G_{af}$), monomer B ( $G_{bf}$), initiator ( $G_{if}$), chain transfer agent ( $G_{tf}$), solvent ( $G_{sf}$), inhibitor ( $G_{zf}$), the temperature of the reactor jacket ( $T_{j}$), and the temperature of the reactor feed ( $T_{rf}$). These are shown in the open-loop block diagram of Figure 30.18. At startup the reactor, separator, and hold tank contained pure solvent preheated to 353.15 K. The inputs to the nonlinear model were then varied in order to
+
+Table 2. Steady-State Operating Conditions
+
+Inputs
+
+Monomer A (MMA) feedrate
+
+Monomer B (VAc) feedrate
+
+Initiator (AIBN) feedrate
+
+Solvent (Benzene) feedrate
+
+Chain transfer (Acetaldehyde) feedrate
+
+Inhibitor (m-DNB) feedrate
+
+Reactor jacket temperature
+
+Reactor feed temperature
+
+Purge ratio
+
+$G_{af} = 18 \, \text{kg/hr}$
+
+ $G_{bf} = 90 \, \text{kg/hr}$
+
+ $G_{if} = 0.18 \, \text{kg/hr}$
+
+ $G_{sf} = 36 \, \text{kg/hr}$
+
+ $G_{tf} = 2.7 \, \text{kg/hr}$
+
+ $G_{zf} = 0$
+
+ $T_j = 336.15 \, \text{K}$
+
+ $T_{rf} = 353.15 \, \text{K}$
+
+ $\xi = 0.05$
+
+Reactor Parameters
+
+Reactor volume
+
+Reactor heat transfer area
+
+$V_r = 1 \, m^3$
+
+ $S_r = 4.6 \, m^2$
+
+Outputs
+
+Polymer production rate
+
+Mole fraction of A in polymer
+
+Weight average molecular weight
+
+Reactor temperature
+
+$G_{pi} = 23.3 \, \text{kg/hr}$
+
+ $Y_{ap} = 0.56$
+
+ $M_{pw} = 35,000$
+
+ $T_r = 353.01 \, \text{K}$
+
+<!-- OCR source: page-1142.md -->
+
+1116
+
+SPECIAL CONTROL TOPICS
+
+obtain acceptable steady-state values for the output variables. The steady-state operating conditions are summarized in Table 2. Under these conditions, the reactor residence time is  $\theta_{r} = 6$ hr and the overall reactor monomer conversion is 20%. These operating conditions ensure that the viscosity of the reaction medium remains moderate. Table 2 also indicates that the reactor feed temperature  $T_{rf}$ is practically equal to the reactor temperature  $T_{r}$, because we have chosen to simulate reactor operation with a preheated feed where the sole source of heat removal is through the jacket.
+
+### 30.3.1 Feedforward Control of Recycle {#sec-30-3-1}
+
+In order to compensate for recycle disturbances, a feedforward controller is designed based on measurements of recycle monomer and solvent compositions (pt. ② in Figure 30.17) and adjustment of the fresh feed (pt. ① in Figure 30.17) of these materials so that the compositions at pt. ③ in Figure 30.17 remain constant. In the absence of such a feedforward scheme, the open-loop process response to a 5 min venting of the purge line is shown in Figure 30.19. For the simulations here, the time variable has been scaled and is represented by  $\tau$. With the addition of a static feedforward controller, the effects of this disturbance are largely eliminated. This demonstrates the fact that feedforward control can be used to compensate for recycle disturbances before feedback controller action is considered. The feedforward control scheme is shown in Figure 30.20, where we see that the mass flowrate of A, B and solvent in the recycle is subtracted from the desired flowrate in order to determine the fresh feedrate.
+
+<a class="textbook-anchor figure-anchor" id="fig-30-19"></a>
+![](../images/page-1142-bbox_147_492_539_696.jpg){.lightbox}
+
+![](../images/page-1142-bbox_541_495_936_695.jpg){.lightbox}
+
+Molecular Weight
+
+Reactor Temperature
+
+![](../images/page-1142-bbox_152_711_541_900.jpg){.lightbox}
+
+![](../images/page-1142-bbox_539_711_932_900.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.19.** Open-loop output variable response to a purge disturbance.
+:::
+
+<!-- OCR source: page-1143.md -->
+
+1117
+
+### 30.3.2 Feedback Controller Design {#sec-30-3-2}
+
+Recall from Figure 30.18 that there are six possible inputs. If we consider that one of these, the solvent flowrate, is determined by the total material balance, then we have a five input/four output system. By creating an approximate linear multivariable system model from step test data, one obtains the transfer function matrix (shown in Table 3) relating the four outputs to the five inputs. In order to determine the best loop pairing, we can use two analysis methods presented in the earlier chapters: the relative gain array (RGA) and singular value analysis. Here we will use the RGA and the condition number,  $\sigma_{\max}/\sigma_{\min}$, at steady state to suggest the best pairing for multiloop feedback control. Because scaling is important in evaluating the condition number, both the original scaling and "optimal" scaling was used. Table 5 summarizes the results for the best pairings. Note that the RGA and condition number together favor the CBDE configuration. This would pair the production rate with initiator flowrate, composition with the feedrate of monomer A, molecular weight with the flow of chain transfer agent, and reactor temperature with jacket coolant temperature. Obviously, this pairing makes good physical sense also.
+
+Through the use of engineering insight, it is possible to improve the feedback controller performance by adding ratio control. This has the effect of reducing loop interactions. For example, if one redefines the manipulated variables as shown in Figure 30.21, then the process transfer function would be as shown in Table 4. Note that column A is replaced by column F corresponding to a change in feedrate of B while all other ratios are kept constant. Applying RGA and singular value analysis to the transfer function in Table 4 produces the results in Table 5. Note that the RGA and condition number associated with the pairing FBDE are now better than those for the CBDE pairing. Thus we shall choose the FBDE pairing for our final control system design. This means that we choose the total flowrate of monomer B to control production rate, the ratio of flowrates of monomers A and B to control polymer composition, the ratio of chain transfer agent to monomer B flowrates to control molecular weight, and reactant coolant temperature to control reactor temperature. The other variables  $G_{if}/G_{bf}$ and  $G_{sf}$ are kept constant. Note that while the RGA and singular value analysis led us to the loop pairing employed, a physical understanding of the process would also suggest that this is a good pairing.
+
+<a class="textbook-anchor figure-anchor" id="fig-30-20"></a>
+![](../images/page-1143-bbox_184_691_723_885.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.20.** Solution polymerization process with feedforward control on recycle stream.
+:::
+
+<!-- OCR source: page-1144.md -->
+
+1118
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-30-21"></a>
+![](../images/page-1144-bbox_367_54_714_296.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.21.** Inputs and outputs of the solution polymerization process using ratio control.
+:::
+
+Table 3. Process Transfer Function for Flow Inputs
+
+<table border=1><tr><td colspan="5">$\begin{bmatrix} G_{pi}^{+} \\ Y_{ap}^{+} \\ M_{pw}^{+} \\ T_{r}^{+} \end{bmatrix} = [ABCDE] \begin{bmatrix} G_{bf}^{+} \\ G_{af}^{+} \\ G_{if}^{+} \\ T_{tf}^{+} \\ T_{j}^{+} \end{bmatrix}$</td></tr><tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr><tr><td>$\frac{0.34063}{0.84942s + 1}$</td><td>$\frac{0.20527}{0.4195s + 1}$</td><td>$\frac{0.49882(0.49849s + 1)}{0.12424s^{2} + 0.40242s + 1}$</td><td>0</td><td>$\frac{6.4595(0.89968s + 1)}{0.065739s^{2} + 0.29708s + 1}$</td></tr><tr><td>$\frac{-0.41613}{2.4127s + 1}$</td><td>$\frac{0.66018}{1.5098s + 1}$</td><td>$\frac{-0.29677}{1.4471s + 1}$</td><td>0</td><td>$\frac{-3.7235}{0.79590s + 1}$</td></tr><tr><td>$\frac{0.29682}{2.5447s + 1}$</td><td>$\frac{0.49084}{1.5443s + 1}$</td><td>$\frac{-0.71493}{1.3517s + 1}$</td><td>$\frac{-0.19626}{2.7110s + 1}$</td><td>$\frac{-4.7145}{0.075213s^{2} + 0.40798s + 1}$</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>$\frac{1.0252(0.22710s + 1)}{0.072732s^{2} + 0.30978s + 1}$</td></tr></table>
+
+<!-- OCR source: page-1145.md -->
+
+1119
+
+Table 4. Process Transfer Function for Ratio Inputs
+
+<table border=1><tr><td colspan="5">$\begin{bmatrix} G_{pi}^{+} \\ Y_{ap}^{+} \\ M_{pw}^{+} \\ T_{r}^{+} \end{bmatrix} = [FBCDE] \begin{bmatrix} G_{bf}^{+} \\ (G_{af}^{+}/G_{bf})^{+} \\ (G_{if}^{+}/G_{bf})^{+} \\ (G_{tf}^{+}/G_{bf})^{+} \\ T_{j}^{+} \end{bmatrix}$</td></tr><tr><td>F</td><td>B</td><td>C</td><td>D</td><td>E</td></tr><tr><td>$\frac{0.98711(0.12011s + 1)}{0.065948s^{2} + 0.36662 + 1}$</td><td>$\frac{0.20527}{0.4195s + 1}$</td><td>$\frac{0.49882(0.49849s + 1)}{0.12424s^{2} + 0.40242s + 1}$</td><td>0</td><td>$\frac{6.4595(0.89968s + 1)}{0.065739s^{2} + 0.29708s + 1}$</td></tr><tr><td>0</td><td>$\frac{0.66018}{1.5098s + 1}$</td><td>$\frac{-0.29677}{1.4471s + 1}$</td><td>0</td><td>$\frac{-3.7235}{0.79590s + 1}$</td></tr><tr><td>$\frac{-0.16099}{0.908165s + 1}$</td><td>$\frac{0.49084}{1.5443s + 1}$</td><td>$\frac{-0.71493}{1.3517s + 1}$</td><td>$\frac{-0.19626}{2.7110s + 1}$</td><td>$\frac{-4.7145}{0.075213s^{2} + 0.40798s + 1}$</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>$\frac{1.0252(0.22710s + 1)}{0.072732s^{2} + 0.30978s + 1}$</td></tr></table>
+
+Table 5. Analysis of Control Structure and Input/Output Pairings
+
+<table border=1><tr><td rowspan="2">Structure</td><td rowspan="2">Best diag (RGA)</td><td colspan="2">Original Scaling</td><td colspan="2">Optimal Scaling</td></tr><tr><td>$\sigma_{\text{min}}$</td><td>$\sigma_{\text{max}}/\sigma_{\text{min}}$</td><td>$\sigma_{\text{min}}$</td><td>$\sigma_{\text{max}}/\sigma_{\text{min}}$</td></tr><tr><td>ABCD</td><td>-</td><td>0.0</td><td>∞</td><td>0.0</td><td>∞</td></tr><tr><td>ABCE</td><td>(0.28, 0.66, 0.57, 1.0)</td><td>0.09673</td><td>92.37</td><td>0.442</td><td>5.57</td></tr><tr><td>ABDE</td><td>(0.72, 0.72, 1.0, 1.0)</td><td>0.01629</td><td>546.0</td><td>0.231</td><td>9.837</td></tr><tr><td>ACDE</td><td>(1.95, 1.95, 1.0, 1.0)</td><td>0.02575</td><td>346.0</td><td>0.1263</td><td>18.86</td></tr><tr><td>CBDE</td><td>(0.84, 0.84, 1.0, 1.0)</td><td>0.03765</td><td>237.3</td><td>0.3142</td><td>7.951</td></tr><tr><td>FBCD</td><td>-</td><td>0.0</td><td>∞</td><td>0.0</td><td>∞</td></tr><tr><td>FBCE</td><td>(1.24, 1.59, 1.79, 1.0)</td><td>0.1137</td><td>78.87</td><td>0.2983</td><td>8.321</td></tr><tr><td>FBDE</td><td>(1.0, 1.0, 1.0, 1.0)</td><td>0.09755</td><td>91.50</td><td>0.4796</td><td>4.777</td></tr><tr><td>FCDE</td><td>(1.0, 1.0, 1.0, 1.0)</td><td>0.03649</td><td>245.5</td><td>0.2890</td><td>8.455</td></tr></table>
+
+<!-- OCR source: page-1146.md -->
+
+1120
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-30-22"></a>
+![](../images/page-1146-bbox_214_49_882_476.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.22.** Overall feedforward/ratio/feedback control scheme.
+:::
+
+A block diagram of the overall control scheme is shown in Figure 30.22 where the feedback, ratio, and feedforward elements are clearly defined. The tuning parameters for the four PI controllers are given in Table 6. The performance of the control system when applied to a first principles nonlinear model of the process (cf. Ref. [4]) is shown in Figures 30.23 and 30.24. Figure 30.23 demonstrates good performance for a grade change in composition while Figure 30.24 shows the outstanding disturbance rejection capabilities for a significant step increase in inhibitor level in the feed. Thus the control scheme performs very well in simulation.
+
+Table 6. Tuning Constants for Selected Control Structure*
+
+<table border=1><tr><td>Manipulated</td><td>Output</td><td>K</td><td>1/τi</td></tr><tr><td>$G_{tf}^{+}$</td><td>$G_{pi}^{+}$</td><td>2</td><td>4</td></tr><tr><td>$(G_{af}/G_{bf})^{+}$</td><td>$Y_{ap}^{+}$</td><td>2</td><td>1</td></tr><tr><td>$(G_{tf}/G_{bf})^{+}$</td><td>$M_{pw}^{+}$</td><td>-6</td><td>1</td></tr><tr><td>$T_{j}^{+}$</td><td>$T_{r}^{+}$</td><td>0.2</td><td>6</td></tr></table>
+
+*Controller reset time $\tau_{i}$ is reported as a fraction of the reactor residence time.
+
+<!-- OCR source: page-1147.md -->
+
+1121
+
+<a class="textbook-anchor figure-anchor" id="fig-30-23"></a>
+![](../images/page-1147-bbox_64_70_451_255.jpg){.lightbox}
+
+![](../images/page-1147-bbox_461_67_830_251.jpg){.lightbox}
+
+![](../images/page-1147-bbox_81_267_453_450.jpg){.lightbox}
+
+![](../images/page-1147-bbox_454_266_824_449.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.23.** Response of output variables to composition set-point change. Feedforward and feedback control are "on:" —, output; ---, set-point.
+:::
+
+<a class="textbook-anchor figure-anchor" id="fig-30-24"></a>
+![](../images/page-1147-bbox_56_506_451_700.jpg){.lightbox}
+
+![](../images/page-1147-bbox_461_503_851_697.jpg){.lightbox}
+
+Molecular Weight
+
+Reactor Temperature
+
+![](../images/page-1147-bbox_62_714_454_895.jpg){.lightbox}
+
+![](../images/page-1147-bbox_461_711_853_891.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.24.** Response of output variables to inhibitor disturbance $\tau = 5$. Feedforward and feedback control "on:" —, output; ---, set-point.
+:::
+
+<!-- OCR source: page-1148.md -->
+
+1122
+
+SPECIAL CONTROL TOPICS
+
+It is important to realize that even though the control system evaluation carried out here involved model simulation studies, this provided the vehicle for testing a basic control strategy that later was applied successfully to several polymerization plants.
+
+## 30.4 CONTROL OF AN INDUSTRIAL TERPOLYMERIZATION REACTOR {#sec-30-4}
+
+Large-scale industrial polymer reactors, like any other industrial processing units, are typically multivariable, exhibit nonlinear characteristics, and often suffer from time delays. However, there are additional unique problems associated with the control of polymer reactors, primarily because polymers are made of macromolecules of nonuniform length — hence nonuniform molecular weight — and possibly nonuniform composition (when more than one monomer is involved). Polymer properties are therefore defined in terms of distributions of chain length, molecular weight, and composition. By altering any of these fundamental properties, it is possible to alter significantly the quality of end-use performance or processing characteristics of the polymer product. Unfortunately, these fundamental polymer properties are difficult to measure on-line; and their relationship to the end-use performance characteristics (typically available after long laboratory analysis) is not always easy to determine. Furthermore, the typical industrial polymer reactor is used to manufacture a variety of grades of the same basic product, necessitating frequent startups, shutdowns, or at least, frequent grade transitions.
+
+Thus, in addition to addressing the typical traditional process control issues, the effective industrial polymer reactor control scheme must, at the very least, also address the following issues:
+
+1. The unavailability of on-line measurements (either the fundamental polymer properties, or the end-use performance characteristics, or both).
+
+2. The frequent transitions, startups, and shutdowns.
+
+The first issue is clearly critical, since it is difficult to control what cannot be measured. Thus the development of reliable on-line sensors and analyzers for polymer reactors has been receiving much attention (cf., for example, Ref. [4], for a review). However, continuous on-line monitoring of polymer properties has not yet become a widely applicable, commercially viable option; to be effective, many real-time polymer reactor control strategies must still rely on fundamental models capable of predicting the required polymer properties online (cf. Refs. [1, 5, 9]). The remainder of this section is devoted to discussing the design, implementation, and performance of a control system developed for an industrial polymerization reactor.
+
+### 30.4.1 The Process {#sec-30-4-1}
+
+The specific process involved in this study is a large, evaporatively cooled, continuous stirred-tank reactor used to manufacture 10,000 to 25,000 lb/hr of the terpolymer P from three monomers A, B, and C in the presence of a catalyst. The same reactor is used to manufacture several different grades of the same
+
+<!-- OCR source: page-1149.md -->
+
+1123
+
+polymer P. In addition to the production rate, it is desired to maintain at specified values such product quality indicators as "melt" viscosity (a measure of the molecular weight distribution), and polymer composition (in terms of weight %A and %B in terpolymer). These product quality measurements are only available after approximately 30–45 min of laboratory analysis of samples taken every two hours; but reactant composition measurements are available by chromatographic analysis every 5 min. A time delay of approximately 15 minutes is known to be associated with the chromatographic analysis. The process variables that can be manipulated to achieve the desired product quality are the three monomer feedrates, as well as solvent, chain transfer, and catalyst feedrates. The standard operating conditions for the reactor are such that the reactor temperature is maintained constant and cannot be used as a manipulated variable.
+
+The fundamental control problems associated with this reactor are due to the following factors:
+
+• The usual complex, nonlinear, multivariable nature of such processes.
+
+• The 15 min of analysis delay associated with measuring reactant composition.
+
+• The lack of on-line measurements of relevant product quality indicators.
+
+Thus an effective control system will involve a synthesis of the different techniques available for dealing with each of these problems, e.g., a model-based control strategy with time-delay compensation capabilities to take care of problems 1 and 2, in conjunction with a modeling and estimation strategy to take care of problem 3. The additional considerations necessary for this specific reactor are considered in the next section.
+
+<a class="textbook-anchor figure-anchor" id="fig-30-25"></a>
+![](../images/page-1149-bbox_84_566_825_911.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.25.** The terpolymerization reactor strategy.
+:::
+
+<!-- OCR source: page-1150.md -->
+
+1124
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-30-26"></a>
+![](../images/page-1150-bbox_169_56_921_306.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.26.** Block diagrammatic representation of the terpolymerization reactor strategy.
+:::
+
+### 30.4.2 The Overall Control Strategy {#sec-30-4-2}
+
+Clearly the most significant barrier to good control is due to the fact that measurements of the very product release properties we wish to control are not available on-line. In this particular case, the reactor dynamics and the product quality demands are such that taking control action once every two hours — on the basis of information delayed by 30–45 minutes — will always be inadequate. However, “auxiliary” information in the form of reactant composition measurements is available on-line, and it is possible to exploit this fact for improving control system performance.
+
+The broad concept of the overall control scheme proposed for the process therefore involves a two-tier system in which the monomer, catalyst, solvent, and chain transfer agent flowrates into the reactor are used to regulate reactant composition in the reactor at the first tier level, every 5 minutes; at the second tier level, at a less frequent rate, set-points for the composition of the reactor contents are used to regulate final product properties.
+
+At the heart of the second tier will be an on-line, dynamic first principles model (cf. Chapter 12) running in parallel with the process, supplying estimates of these product properties in between the unacceptably infrequent two-hour samples. An on-line state estimator (cf. Chapter 29) is used to update the model predictions when laboratory measurements become available. This multirate (and multivariable) cascade-type scheme is represented in Figure 30.25; the corresponding block diagram (cf. Chapter 14) is shown in Figure 30.26. Thus, the scheme proposes to tackle the chronic problem of controlling polymer product release properties whose measurements are unavailable as follows:
+
+1. Indirectly by focusing first on controlling the more frequently measurable auxiliary variables, and then
+
+2. At a less frequent rate, adjusting the set-points for these auxiliary variables on the basis of intersample estimates of the product release properties provided by an on-line dynamic first principles model.
+
+<!-- OCR source: page-1151.md -->
+
+1125
+
+3. Because laboratory analysis results are 30–45 minutes behind by the time they become available, they are used primarily to update the model predictions and never directly to determine control action.
+
+### 30.4.3 Model Development and On-Line Implementation {#sec-30-4-3}
+
+The salient features of the first principles model and its development are now summarized. Full details are available in Ref. [13].
+
+1. Basic Dynamic Model: On the basis of a detailed kinetic scheme, the basic dynamic model was obtained by carrying out material balances on the reactor contents (three monomers, catalyst, cocatalyst, chain transfer agent, and inhibitors). Population balances on growing and dead polymer chains are manipulated in standard fashion to produce a set of moment equations (cf. Ref. [17]). Finally, the production rate and product properties — polymer composition, the number average molecular weight  $M_{n}$, and the weight average molecular weight  $M_{w}$ — are obtained directly in terms of the bulk moments and the molecular weights of the three monomers. The complete model consists of 29 ordinary differential equations (seven material balance equations for the reactor contents and 22 moment equations) and five algebraic equations for the polymer properties (cf. Ref. [13]).
+
+2. Empirical Correlations: The most important product release property is a certain "melt" viscosity indicator variable (MVIV) (which we shall represent as  $\eta$) obtained by laboratory analysis according to the polymer P industry standards; it is somehow related to the molecular weight and molecular weight distribution (MWD) but in no discernibly fundamental manner. Thus, to predict this MVIV from the kinetic model requires correlating MWD data obtained by gel permeation chromatographic analysis with corresponding MVIV data. A power-law relation of the type:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-6"></a>
+$$ \eta=a\left(M_{w}\right)^{b} \tag{30.6} $$
+
+was found to be adequate. Thus, estimates  $\hat{\eta}$ of the MVIV are obtained using only the kinetic model prediction of  $M_{w}$.
+
+3. Parameter Estimation: The set of unknown parameters contained in the model fall into the following categories:
+
+• 14 kinetic rate constants
+
+• two power-law viscosity-molecular weight correlation coefficients
+
+A small subset of the rate constants and some reactivity ratios were available in the open literature; the remaining rate constants, along with the other parameters, were estimated from plant startup data using standard principles of parameter estimation in differential equation models (cf. Chapter 12).
+
+Some of the actual off-line results indicating the match between the plant data (represented by the triangles) and the predictions obtained from the complete model (represented by the solid lines) are shown in Figure 30.27.
+
+<!-- OCR source: page-1152.md -->
+
+1126
+
+SPECIAL CONTROL TOPICS
+
+X105
+
+<a class="textbook-anchor figure-anchor" id="fig-30-27"></a>
+![](../images/page-1152-bbox_162_73_546_256.jpg){.lightbox}
+
+Time (hrs)
+
+![](../images/page-1152-bbox_575_72_938_256.jpg){.lightbox}
+
+Time (hrs)
+
+X105
+
+![](../images/page-1152-bbox_185_289_541_471.jpg){.lightbox}
+
+Time (hrs)
+
+![](../images/page-1152-bbox_551_291_934_471.jpg){.lightbox}
+
+Time (hrs)
+
+![](../images/page-1152-bbox_182_492_537_664.jpg){.lightbox}
+
+Time (hrs)
+
+![](../images/page-1152-bbox_551_494_909_664.jpg){.lightbox}
+
+Time (hrs)
+
+![](../images/page-1152-bbox_186_685_537_854.jpg){.lightbox}
+
+Time (hrs)
+
+![](../images/page-1152-bbox_571_687_909_854.jpg){.lightbox}
+
+Time (hrs)
+
+::: {.textbook-figure-caption}
+**Figure 30.27.** Comparison of the dynamic reactor model predictions with plant startup data for production rate and polymer composition.
+:::
+
+<!-- OCR source: page-1153.md -->
+
+1127
+
+4. On-line Implementation: By running the reactor model on a real-time process control computer in parallel with the plant, on-line plant input information is used to provide on-line estimates of production rate, polymer composition, molecular weight distribution (particularly  $M_{n}$ and  $M_{w}$) as well as  $\eta$, the MVIV, every minute. Recognizing that perfect prediction of plant behavior is an unattainable ideal, provision is made for updating model estimates on the basis of actual process measurements whenever these become available.
+
+However, once again, an otherwise standard problem is complicated by the peculiar characteristics of industrial polymer reactors: as a result of a varying laboratory analysis delay of between 30 and 45 minutes,  $t_{s}$ (the time at which the product sample was taken), and  $t_{k}$ (the time at which the process data actually become available) are not only different, but their difference,  $\tau = t_{k} - t_{s}$, is variable. Thus the innovation process in our state estimation scheme must be modified appropriately in order to accommodate this situation.
+
+As a result of these and other such considerations (cf. also, for example, Ref. [23]), the model equations implemented on-line take the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-7a"></a>
+$$ \frac{d\hat{\mathbf{x}}}{d t}=\mathbf{f}(\hat{\mathbf{x}},\mathbf{u},\mathbf{d})+\mathbf{K}^{*}(t)\big[\mathbf{y}(t_{s})-\hat{\mathbf{y}}(t_{k}-\hat{\mathbf{v}})\big] \tag{30.7a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-7b"></a>
+$$ \hat{\mathbf{y}}=\mathbf{h}(\hat{\mathbf{x}}) \tag{30.7b} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-30-28"></a>
+![](../images/page-1153-bbox_51_459_844_861.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.28.** Off-line comparison of on-line estimates and actual laboratory measurements: complete 5-day campaign data on MVIV.
+:::
+
+<!-- OCR source: page-1154.md -->
+
+1128
+
+SPECIAL CONTROL TOPICS
+
+where  $\mathbf{K}^{*}(t)$ is a matrix of correction gains defined such that the innovation portion of Eq. (30.7a) is active only when  $t = t_k$, i.e., when process data become available; the vector  $\hat{\mathbf{y}}$ represents estimates of the product properties (and production rate);  $\hat{\tau}$ is an estimate of  $t_k - t_s$.
+
+The  $\hat{\eta}$ estimates are particularly susceptible to modeling errors since they are estimates of nonfundamental properties based on empirical correlations; polymer composition estimates, on the other hand, are more accurate, being estimates of fundamental properties obtained solely from the kinetic model.
+
+<a class="textbook-anchor figure-anchor" id="fig-30-29"></a>
+![](../images/page-1154-bbox_166_201_924_494.jpg){.lightbox}
+
+Clock time
+
+![](../images/page-1154-bbox_156_536_931_851.jpg){.lightbox}
+
+Clock time
+
+::: {.textbook-figure-caption}
+**Figure 30.29.** (a) Comparison of estimates and actual laboratory measurements: "live" on-line snapshot of MVIV record at about 09:00 hrs.; (b) comparison of estimates and actual laboratory measurements: "live" on-line snapshot of MVIV record just before 10:30 hrs.
+:::
+
+<!-- OCR source: page-1155.md -->
+
+1129
+
+Figures 30.28 and 30.29 are indicative of typical on-line performance of the state estimator. It should be noted that with process trends captured on-line (as in Figures 30.29(a, b)) the estimates always lead the laboratory analysis results. Figure 30.28 demonstrates the close agreement between MVIV estimates (solid line) and actual laboratory data (represented by triangles connected by the dotted line).
+
+To illustrate another aspect of the model, Figure 30.29(a) shows an on-line process trend "snapshot" of the MVIV estimates and actual laboratory data, taken sometime after 09:00 hrs as seen on a typical operator console; Figure 30.29(b) shows the same trend 1 hr 15 min later. Apart from the general agreement between the actual laboratory results (the hatched line) and the estimates (the solid line), observe that what was estimated as the current MVIV value (in Figure 30.29(a) before the laboratory measurement was available) was confirmed as a very accurate estimate 1 hr 15 min later in Figure 30.29(b).
+
+### 30.4.4 Control Systems Design {#sec-30-4-4}
+
+In implementing the reactor control system shown in Figure 30.25, Tier 2 depends on Tier 1 which in turn depends on a lower level of field controllers (Level 0); thus control system design must proceed logically from Level 0 to Tier 1 and finally to Tier 2.
+
+Level 0: Activity at this level is primarily concerned with the tuning of local field controllers responsible for maintaining the various reactor feed flowrates. PI controllers were employed at this level, and the direct synthesis tuning technique discussed in Chapter 15 was employed in selecting the controller parameters (cf. Table 15.5). The Tier 1 control scheme actually sets the set-point for these local controllers. Tuning the reactor level and temperature controllers is also done at this level.
+
+Tier 1: The main characteristics of this first tier are:
+
+1. Multiple inputs (monomers, chain transfer, solvent, and catalyst flowrates) and multiple outputs (mole fraction of reactants in the reactor:  $X_{A}, X_{B}, X_{C}$ for the monomers,  $X_{T}$ for the chain transfer agent, and  $X_{cat}$ for the catalyst).
+
+2. The time delays introduced by chromatographic analysis.
+
+A model predictive control scheme (cf. Chapter 27) with the following features was therefore designed for this tier:
+
+1. A discrete control-action-implementation/output-sampling interval of 5 minutes (dictated both by the natural "process response time" and by the frequency of the chromatographic measurements).
+
+2. Explicit prediction of reactor content response over a 1-hr time horizon, as well as corrective control action sequence calculation based on a discrete, linear, parametric model of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-8"></a>
+$$ \hat{\mathbf{y}}(k+1)\;=\;\hat{\mathbf{A}}\hat{\mathbf{y}}(k)\;+\;\hat{\mathbf{B}}\;\mathbf{u}(k-m) \tag{30.8} $$
+
+<!-- OCR source: page-1156.md -->
+
+1130
+
+SPECIAL CONTROL TOPICS
+
+if we assume, for simplicity, that the time delays associated with each output are identical (a reasonable assumption since the time delay is primarily due to chromatographic analysis).
+
+3. Control structure based on standard MPC (model predictive control) principles with some slight modifications: because reactor dynamic characteristics differ — often significantly — at each of the different operating conditions for manufacturing the various grades, different sets of MPC tuning parameters were used for each grade.
+
+4. Provision for on-line reestimation of approximate linear model parameters according to the strategy outlined in Ref. [13] to accommodate changes in process characteristics during each campaign. (However, these parameters are never updated automatically; the process engineer still retains the responsibility of using his/her discretion in deciding at which point during the campaign to swap models.)
+
+The linear multivariable model in Eq. (30.8) was identified from several pulse test experiments. Pulses were implemented in the multiple inputs (monomers, chain transfer, solvent, and catalyst flowrates) and the responses of the mole fraction of the reactor contents were recorded. The techniques in Section 23.6 of Chapter 23 were used to identify the model parameters. A catalog of these approximate linear models was obtained by repeating this procedure for each different product grade.
+
+Tier 2: This tier has four outputs — production rate, %A, %B in polymer (%C, of course, is determined once these two are fixed), and  $\eta$, the MVIV — to be regulated by the Tier 1 set-points. The proposed model predictive control scheme at this level is somewhat unusual in that two distinct — and fundamentally different — models are involved: the full-scale, nonlinear first
+
+<a class="textbook-anchor figure-anchor" id="fig-30-30"></a>
+![](../images/page-1156-bbox_141_621_937_901.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.30.** Performance of Tier 1 control system: 24-hr trend of $X_{A}$ response.
+:::
+
+<!-- OCR source: page-1157.md -->
+
+1131
+
+principles model (Model 1), used solely as a surrogate for the reactor to provide estimates of plant output in between the 2-hr samples; the linear parametric model (Model 2) of the type in Eq. (30.8), used in MPC fashion to calculate control action using the Model 1 output in lieu of actual measurement. The proposed control action implementation frequency is once every 15 min, so that the Tier 1 control system operates at three times the rate of the Tier 2 control system.
+
+### 30.4.5 Some Further Results and Discussion {#sec-30-4-5}
+
+The typical performance obtained at the Tier 1 level is indicated in Figure 30.30. The hatched line represents the mole fraction  $X_{A}$; the corresponding control action is represented by the solid line. This plot shows an initial 9-hr period of manual control followed by 15 hr of computer control, using the control scheme in Figure 30.25. The side-by-side comparison provides a clear indication of the effectiveness of the computer control scheme.
+
+The typical performance obtained at the Tier 2 level is illustrated by the transient response shown in Figure 30.31. This 24-hr trend of a product campaign startup demonstrates two things simultaneously: (1) how well the kinetic model represents actual plant behavior, and (2) the effectiveness of the overall control strategy.
+
+The trend in Figure 30.31 shows the MVIV measurements, normalized so that the desired value is 1.0; the solid line represents the 1-minute estimates of  $\eta$, the MVIV, generated by the state estimator; the other line is the actual measured value (connected by straight lines). First, recalling that the estimates lead the actual measurements, we note that this plot indicates very good agreement between the state estimator and the plant. Furthermore the product MVIV attains the desired value in very reasonable time and is maintained within specifications for the rest of the 24-hr period. Without the
+
+<a class="textbook-anchor figure-anchor" id="fig-30-31"></a>
+![](../images/page-1157-bbox_66_603_802_891.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.31.** Performance of Tier 2 control system: 24-hr campaign startup trend of MVIV transient response.
+:::
+
+<!-- OCR source: page-1158.md -->
+
+1132
+
+SPECIAL CONTROL TOPICS
+
+application of the control system, such startups take almost three times as long to complete, and the MVIV is usually still difficult to maintain at the desired target value thereafter. Similar performance is obtained for the polymer composition as well as for production rate.
+
+### 30.4.6 Concluding Remarks {#sec-30-4-6}
+
+The strategy we have presented in this section for achieving good control of a multivariable, nonlinear terpolymerization reactor whose critical output variables are not available for measurement on-line hinges on two points:
+
+1. Being able to separate the reactor control problem into two parts, thereby taking advantage of the availability of some intermediate variable measurements on-line, and controlling these at a faster rate than is possible with the main process output variables which are unavailable for on-line measurements.
+
+2. Utilizing a mathematical model (in a state estimator) as a surrogate for the physical process, to provide on-line estimates of the infrequently available process measurements, and using these estimates to carry out control action at a rate which is slower than that of the first tier control system, but still much faster than if control were to be based only on the laboratory analysis.
+
+By holding the reactant composition in the reactor reasonably constant with the Tier 1 control system, the immediate consequence is a significant reduction in the polymer product property variability; the task of driving these product properties to within specification with the second tier control system is thereby simplified considerably. The result was a significant increase in the amount of "first-quality pounds" of polymer product made at the facility, and this translated into a commensurate increase in the profitability of the business.
+
+Even though the process is decidedly nonlinear, and the same reactor is used to manufacture several different grades of the same product, linear model predictive control proved effective in this case. The additional provision for cautious on-line linear model parameter reestimation, of course, provided some enhancement to the control system performance in the most difficult cases. Nevertheless, the plant process engineers attribute the effectiveness of linear MPC to the fact that the most severe nonlinear effects are associated with temperature variations; these were all but eliminated by the standard operating procedure of fixing the reactor temperature and not using it as a control variable.
+
+It should be noted, finally, that a full-scale nonlinear model predictive control scheme could have been employed; the most significant limitation was the computational facilities available at the plant site. This limitation therefore ultimately turned out to be a blessing in disguise since the full-scale nonlinear MPC scheme may be somewhat more difficult to maintain than the linear scheme.
+
+<!-- OCR source: page-1159.md -->
+
+1133
+
+## 30.5 GUIDELINES FOR CHARACTERIZING PROCESS CONTROL PROBLEMS {#sec-30-5}
+
+The four case studies we have just presented in this chapter illustrate the fact that the various control problems encountered in various chemical processes can indeed be solved by the many different controller design techniques now available, most of which were discussed in this book. These case studies also attest to the fact that some control strategies are more appropriate than others for certain problems. As a result, it is important for the practicing engineer, charged with the responsibility of designing and implementing industrial control systems, to have a means of matching controller design strategies to the specific problem at hand in a rational manner. In this section we wish to present some concepts to assist in this task.
+
+### 30.5.1 The Process Characterization Cube {#sec-30-5-1}
+
+As diverse as chemical processes and processing units are, it is well known that they possess certain characteristics by which they may be grouped into a number of recognizable classes exhibiting similar behavior. (For example, the level of a reboiler in a distillation column, and the exit temperature of certain exothermic tubular reactors, can both exhibit inverse response.) This, in fact, was the main premise of the study of process dynamics in Part II, using ideal process models. Such classifications are particularly useful for control system design since:
+
+The characteristics that distinguish one class of processes from another also provide information which, if properly interpreted, indicate how the control problems common to each class ought to be tackled appropriately.
+
+The appropriate controller design technique may then be selected in a rational fashion.
+
+Following the discussion in Ref. [15], as a possible starting point in the selection of a controller design technique, the process in question may be classified as shown in Figure 30.32, using the following three characteristics defined in the following manner:
+
+1. Degree of Nonlinearity: the extent to which the process behavior is not linear — from essentially linear systems on one extreme, to those that exhibit very strong and acute nonlinear behavior on the other extreme.
+
+2. Dynamic Character: the extent of complexity associated with the dynamic response — from simple systems exhibiting first-order, or other such low-order dynamic behavior, on the one extreme, to systems exhibiting such difficult dynamics as inverse response and time delays, on the other extreme.
+
+3. Degree of Interaction: the extent to which all the process variables interact with one another — from those systems whose variables are totally uncoupled, or only weakly coupled, on the one extreme, to those systems whose variables are strongly coupled on the other extreme.
+
+<!-- OCR source: page-1160.md -->
+
+1134
+
+SPECIAL CONTROL TOPICS
+
+By assessing chemical processes in terms of these three attributes, it is possible to "locate" each process in one of the eight "pigeon holes" in Figure 30.32: four on the "front face," and four on the "back face." For example, essentially linear processes (with low to mild degree of nonlinearity), having simple to moderate dynamic character, and whose variables do not interact significantly with one another, will be located the bottom left half "pigeon hole" (or subcube) on the "front face." With a knowledge of the characteristic problems typically associated with each "pigeon hole," and the controller design technique capable of handling each problem, it is possible to use this "characterization cube" as a guide in selecting candidate controller design techniques.
+
+We recognize of course that these three attributes may not capture all the possible features of importance in all the possible classes of chemical processes; nevertheless, they represent the most significant aspects of most processes, especially as regards the design of effective controllers.
+
+### 30.5.2 Characteristics of Process Control Problems and Control Scheme Selection {#sec-30-5-2}
+
+It is well established that effective control of the single-input, single-output (SISO) linear, first-order system requires no more than classical PID feedback control (even though more complicated controller design strategies may also be employed). Thus the need for more sophisticated controllers may be considered as arising primarily to compensate for (or at least to take into consideration) deviations from this "base case" SISO, linear, first-order characteristics; also, the "direction" — as well as the "magnitude" — of such deviation may now be considered as suggestive of the specific type, and extent, of sophistication which might be appropriate.
+
+The following is therefore a catalog of the eight "generic" categories of chemical processes (based on the characterization cube of Figure 30.32), their main problems, and what control schemes are suggested by these characteristics as potential candidates.
+
+<a class="textbook-anchor figure-anchor" id="fig-30-32"></a>
+![](../images/page-1160-bbox_277_614_844_869.jpg){.lightbox}
+
+Dynamic Character
+
+::: {.textbook-figure-caption}
+**Figure 30.32.** The process characterization cube.
+:::
+
+<!-- OCR source: page-1161.md -->
+
+1135
+
+## "Essentially Linear" Processes {#sec-essentially-linear-processes}
+
+(These processes are all located on the "front face" of the main cube.)
+
+### 1. CATEGORY I PROCESSES (Bottom, Left half, Front face cube) {#sec-1-category-i-processes-bottom-left-half-front-face-cube}
+
+Primary Attributes: Essentially linear processes, with no difficult dynamics, and with little or no interactions among the process variables.
+
+Main Problems: None.
+
+Suggested Techniques: Single-loop PID control, with appropriate loop pairing if process is multivariable (cf. Chapters 15 and 21).
+
+Typical Examples:
+
+• Most base case flow, level, and temperature loops.
+
+• Single-point temperature (or composition) control of medium-purity columns with no significant process time delays.
+
+• Single-temperature (or composition) control of mildly nonlinear chemical reactors.
+
+### 2. CATEGORY II PROCESSES (Bottom, Right half, Front face cube) {#sec-2-category-ii-processes-bottom-right-half-front-face-cube}
+
+Primary Attributes: Essentially linear processes, with difficult dynamics, but with little or no interactions among the process variables.
+
+Main Problems: Difficult dynamics (e.g., the presence of inverse response, or time delay, etc.).
+
+Suggested Techniques:
+
+• Single-loop PID control with compensation for the difficult dynamics, e.g., the Smith Predictor for time-delay systems (cf. Chapter 17).
+
+• Other model-based control techniques such as IMC, Direct Synthesis Control (cf. Chapter 19), or even MPC (cf. Chapter 27).
+
+Typical Examples:
+
+• Loops with significantly delayed measurements or other delays.
+
+• Exit temperature control of an exothermic tubular reactor having inverse response, or any other such loops with inverse response.
+
+### 3. CATEGORY III PROCESSES (Top, Left half, Front face cube) {#sec-3-category-iii-processes-top-left-half-front-face-cube}
+
+Primary Attributes: Essentially linear processes, with no difficult dynamics, but with significant interactions among the process variables.
+
+Main Problems: Significant Process Interactions.
+
+Suggested Techniques:
+
+• Single-loop PID control with compensation for the loop interactions, e.g., Decoupling, or SVD control (cf. Chapter 22).
+
+<!-- OCR source: page-1162.md -->
+
+1136
+
+SPECIAL CONTROL TOPICS
+
+Typical Examples:
+
+• Full-scale multivariable model-based control techniques such as MPC (cf. Chapter 27).
+
+• Two-point temperature (or composition) control of single, or coupled medium-purity columns with no significant time delays.
+
+• Simultaneous conversion and composition control of mildly nonlinear chemical reactors.
+
+### 4. CATEGORY IV PROCESSES (Top, Right half, Front face cube) {#sec-4-category-iv-processes-top-right-half-front-face-cube}
+
+Primary Attributes: Essentially linear processes, with difficult dynamics, in addition to significant interactions among the process variables.
+
+Main Problems: Combination of:
+
+• Difficult Dynamics and
+
+• Significant Process Interactions.
+
+Suggested Techniques:
+
+• Single-loop PID control with compensation for the loop interactions (e.g., Decoupling, or SVD control (cf. Chapter 22)) as well as for difficult dynamics.
+
+• Full-scale multivariable model-based control techniques such as MPC, with capabilities for handling difficult dynamics (cf. Chapter 27).
+
+Typical Examples:
+
+• Two-point composition control of single, or coupled, medium-purity columns with delayed measurements or other time delays.
+
+• Simultaneous conversion and composition control of mildly nonlinear chemical reactors with delayed composition measurements.
+
+• Most mildly nonlinear polymer reactors with multiple control objectives.
+
+## "Significantly Nonlinear "Processes {#sec-significantly-nonlinear-processes}
+
+(These processes are all located on the "back face" of the main cube.)
+
+### 5. CATEGORY V PROCESSES (Bottom, Left half, Back face cube) {#sec-5-category-v-processes-bottom-left-half-back-face-cube}
+
+Primary Attributes: Significantly nonlinear processes, with no difficult dynamics, and with little or no interactions among the process variables.
+
+Main Problems: Significant Nonlinearity.
+
+Suggested Techniques:
+
+• Single-loop nonlinear model-based techniques, such as Generic Model Control (cf. Chapter 19).
+
+• Custom-designed single-loop PID controllers with process knowledge incorporated, such as gain scheduling (cf. Chapter 18).
+
+Typical Examples:
+
+• Single-point temperature (or composition) control of very high-purity columns without significant time delays.
+
+• Single-temperature (or composition) control of most exothermic chemical reactors.
+
+<!-- OCR source: page-1163.md -->
+
+1137
+
+### 6. CATEGORY VI PROCESSES (Bottom, Right half, Back face cube) {#sec-6-category-vi-processes-bottom-right-half-back-face-cube}
+
+Primary Attributes: Significantly nonlinear processes, with difficult dynamics, but with little or no interactions among the process variables.
+
+Main Problems: Combination of:
+
+• Significant Nonlinearity, and
+
+• Difficult dynamics.
+
+Suggested Techniques:
+
+• Single-loop nonlinear model-based techniques, such as Generic Model Control (cf. Chapter 17) or nonlinear MPC (cf. Chapter 27).
+
+• Custom-designed single-loop PID controllers with process knowledge incorporated (cf. Chapter 18), and compensation for the difficult dynamics (e.g., time-delay compensation (cf. Chapter 17)).
+
+Typical Examples:
+
+• Any Category V process with significantly delayed measurements or other delays.
+
+• Exit temperature control of a highly exothermic reactors having inverse response.
+
+### 7. CATEGORY VII PROCESSES (Top, Left half, Back face cube) {#sec-7-category-vii-processes-top-left-half-back-face-cube}
+
+Primary Attributes: Significantly nonlinear processes, with no difficult dynamics, but with significant interactions among the process variables.
+
+Main Problems: Combination of:
+
+• Significant Nonlinearity, and
+
+• Significant Process Interactions.
+
+Suggested Techniques:
+
+• Full-scale multivariable nonlinear model-based control techniques such as Generic Model Control (cf. Chapter 19); or nonlinear MPC (cf. Chapter 27).
+
+Typical Examples:
+
+• Two-point temperature (or composition) control of single, or coupled, very high-purity columns without significant time delays.
+
+• Simultaneous conversion and composition control of very nonlinear chemical reactors.
+
+### 8. CATEGORY VIII PROCESSES (Top, Right half, Back face cube) {#sec-8-category-viii-processes-top-right-half-back-face-cube}
+
+Primary Attributes: Significantly nonlinear processes, with difficult dynamics, in addition to significant interactions among the process variables.
+
+Main Problems: Combination of:
+
+• Significant Nonlinearity, and
+
+• Difficult Dynamics, and
+
+• Significant Process Interactions.
+
+Suggested Techniques:
+
+• Full-scale multivariable, nonlinear, model-based control techniques with capabilities for handling difficult dynamics, such as Generic Model Control, and nonlinear MPC (cf. Chapter 27).
+
+<!-- OCR source: page-1164.md -->
+
+1138
+
+SPECIAL CONTROL TOPICS
+
+Typical Examples:
+
+• Two-point composition control of single, or coupled, very high-purity columns with delayed measurements or other delays.
+
+• Simultaneous conversion and composition control of very nonlinear chemical reactors with delayed composition measurements.
+
+• Some nonlinear polymer reactors with multiple control objectives.
+
+## Additional Considerations {#sec-additional-considerations}
+
+There are many situations of practical importance for which it might be necessary to take other factors into consideration in addition to the three attributes employed above. Some of these factors include:
+
+1. Constraints: requiring controller design techniques such as MPC with explicit and intelligent constraints handling capabilities (cf. Chapter 27).
+
+2. Frequent Disturbances: requiring special controller design techniques specifically for disturbance rejection, such as cascade or feedforward control (cf. Chapter 16).
+
+3. Ill-Conditioning: requiring specialized robust multivariable controller design techniques (cf. Chapter 29), since ill-conditioning makes standard multivariable model-based techniques particularly sensitive to the effect of plant/model mismatch, thereby placing limitations on the achievable performance of such schemes.
+
+4. Significant Inherent Variability in Process Outputs: requiring controller design techniques specifically for dealing explicitly with the stochastic nature of the measurements, such as the statistical process control schemes discussed in Chapter 28.
+
+### 30.5.3 Illustrative Example {#sec-30-5-3}
+
+To illustrate the issues raised in this section consider the following example. The process is a CSTR used to manufacture Cyclopentanol (which we shall represent by B) from Cyclopentadiene (represented by A). The kinetic scheme for this reaction is as follows:
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-14"></a>
+$$ \begin{array}{ccc} \text{A} & \xrightarrow{k_{1}} & \text{B} \quad \xrightarrow{k_{2}} \quad \text{C} \end{array} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-15"></a>
+$$ 2A\quad\xrightarrow{k_{3}}\quad D $$
+
+where C represents Cyclopentanediol, and D represents Dicyclopentadiene. The objective is to make the desired product, Cyclopentanol (B), from pure feed of A, maintaining constant reactor temperature, and a constant concentration  $c_{B}$ of the desired product in the reactor. The feedrate and the reactor jacket temperature are available as manipulated variables.
+
+The modeling equations for this process obtained by material and energy balances are given as follows:
+
+<!-- OCR source: page-1165.md -->
+
+1139
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-16"></a>
+$$ \frac{d x_{1}}{d t}=u_{1}\left(x_{10}-x_{1}\right)-k_{1}(x_{3})x_{1}-k_{3}(x_{3})x_{1}^{2} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-17"></a>
+$$ \frac{d x_{2}}{d t}=-x_{2}u_{1}+k_{1}(x_{3})x_{1}-k_{2}(x_{3})x_{2} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-18"></a>
+$$ \begin{aligned}\frac{d x_{3}}{d t}&=\frac{1}{\rho C_{p}}\left[k_{1}(x_{3})x_{1}\left(-\Delta H_{1}\right)+k_{2}(x_{3})x_{2}\left(-\Delta H_{2}\right)+k_{3}(x_{3})x_{1}^{2}\left(-\Delta H_{3}\right)\right]\\&\quad+u_{1}\left(u_{2}-x_{3}\right)+\frac{Q}{\rho C_{p}V_{R}}\end{aligned} $$
+
+along with the outputs given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-19"></a>
+$$ y_{1}=x_{2} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-33-process-control-system-synthesis-some-case-studies-20"></a>
+$$ y_{2}=x_{3} $$
+
+Here,  $x_{10}$ is the feed concentration of A,  $x_{1}$ is the concentration of A in the reactor,  $x_{2}$ is the concentration of B,  $x_{3}$ is the reactor temperature,  $V_{R}$ is the reactor volume,  $u_{1}$ is the dimensionless feedrate, and  $u_{2}$ is the reactor feed temperature.
+
+Using the process parameters reported in Ref. [7] the steady-state behavior of the reactor may be investigated as a function of the feedrate  $u_{1}$. The reactor jacket temperature  $u_{2}$ is fixed at  $130^{\circ}$C, and the feed concentration of A,  $x_{10}$, is fixed at 5.1 mole/liter.
+
+Figure 30.33 shows the steady-state behavior of  $x_{2}$, the concentration of B, as a function of the feedrate. The RGA parameter for this  $2 \times 2$ system, computed as a function of the feedrate, is shown in Figure 30.34. The corresponding steady behavior of  $x_{1}$, the reactor concentration of A, and  $x_{3}$, the reactor temperature, are shown in Figures 30.35 and 30.36.
+
+<a class="textbook-anchor figure-anchor" id="fig-30-33"></a>
+![](../images/page-1165-bbox_73_539_804_861.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.33.** Steady-state concentration of Cyclopentanol as a function of reactor feedrate.
+:::
+
+<!-- OCR source: page-1166.md -->
+
+1140
+
+SPECIAL CONTROL TOPICS
+
+## Characterizing Various Operating Regimes {#sec-characterizing-various-operating-regimes}
+
+By examining Figures 30.33 and 30.34 (and analyzing the linear transfer functions obtained by linearizing the dynamic model around the indicated steady-state operating regime) we see that this simple process shows six distinct operating regimes, listed below, each exhibiting radically different dynamic behavior in terms of the three attributes of Nonlinearity, Dynamic Character, and Degree of Interaction. Thus depending on the operating conditions, this reactor may be placed in six of the possible eight categories discussed above.
+
+Operating Regime A:  $(u_1 > 80 \text{ hr}^{-1}; y_1 (\text{or } x_2) \sim 1.1 \text{ moles/liter})$
+
+Primary Attributes: Fairly constant gain; Figure 30.33 indicates a fairly straight line in this region (~ Linear Behavior); Low-order, minimum phase (Simple Dynamics); RGA constant at ~ 1.1 (Virtually noninteracting).
+
+Characterization: Category I Process.
+
+Implication: 2 single-loop PI controllers should perform reasonably well in this operating regime.
+
+Operating Regime B:  $(u_1 \sim 45 \text{ hr}^{-1}; y_1 (\text{or } x_2) \sim 1.1 \text{ moles/liter})$
+
+Primary Attributes: Mild gain variations; Figure 30.33 shows only a slight curve in this region (~ Mildly nonlinear); Nonminimum phase (Difficult Dynamics); RGA ~ 0.9 (Virtually noninteracting).
+
+<a class="textbook-anchor figure-anchor" id="fig-30-34"></a>
+![](../images/page-1166-bbox_201_527_881_854.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.34.** Relative gain values for the process as a function of reactor feedrate.
+:::
+
+<!-- OCR source: page-1167.md -->
+
+1141
+
+<a class="textbook-anchor figure-anchor" id="fig-30-35"></a>
+![](../images/page-1167-bbox_59_57_816_395.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.35.** Steady-state concentration of Cyclopentadiene as a function of reactor feedrate.
+:::
+
+<a class="textbook-anchor figure-anchor" id="fig-30-36"></a>
+![](../images/page-1167-bbox_41_495_831_850.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.36.** Steady-state reactor temperature as a function of reactor feedrate.
+:::
+
+<!-- OCR source: page-1168.md -->
+
+1142
+
+SPECIAL CONTROL TOPICS
+
+Characterization: Category II Process.
+
+Implication: Achievable controller performance limited by Nonminimum phase behavior; inverse response compensation required; nonlinearities may further complicate things.
+
+Operating Regime C:  $(u_1 \sim 5 \text{ hr}^{-1}; y_1 (\text{or } x_2) \sim 0.9 \text{ moles/liter})$
+
+Primary Attributes: Fairly constant gain; Figure 30.33 indicates a fairly straight line in this region (~ Linear Behavior); Low-order, minimum phase (Simple Dynamics); RGA ~ -1 (Medium-to-High degree of interaction).
+
+Characterization: Category III Process.
+
+Implication: Multivariable Control will be helpful.
+
+Operating Regime D:  $(u_1 \sim 20 \text{ hr}^{-1}; y_1 (\text{or } x_2) \sim 0.9 \text{ moles/liter})$
+
+Primary Attributes: Very mild gain variations; Figure 30.33 shows a very slight curve in this region (~ Linear); Nonminimum phase (Difficult Dynamics); RGA ~ 0.5 (Severe interactions).
+
+Characterization: Category IV Process.
+
+Implication: Multivariable controller with capabilities for handling nonminimum phase behavior essential.
+
+Operating Regime E:  $(u_1 \sim 9 \text{ hr}^{-1}; y_1 (\text{or } x_2) \sim 0.82 \text{ moles/liter})$
+
+Primary Attributes: Gain undergoes sign change (Severely nonlinear); Both Minimum and Nonminimum phase (Difficult Dynamics); RGA ~ 0 (or 1) (Noninteracting).
+
+Characterization: Category VI Process.
+
+Implication: Nonlinear controller required to handle sign change in gain as well as the changes in the minimum phase characteristics. (No linear controller with integral action is able to stabilize such a system); Two single-loop controllers are acceptable, as long as they are nonlinear.
+
+Operating Regime F:  $(u_1 \sim 60 \text{ hr}^{-1}; y_1 (\text{or } x_2) \sim 1.12 \text{ moles/liter})$
+
+Primary Attributes: Gain undergoes sign change (Severely nonlinear); Both Minimum and Nonminimum phase (Difficult Dynamics); RGA ~ ± ∞ (Severe Interactions + Ill conditioning).
+
+Characterization: Category VIII Process.
+
+Implication: Nothing short of carefully designed multivariable nonlinear controllers will work well.
+
+<!-- OCR source: page-1169.md -->
+
+1143
+
+<a class="textbook-anchor figure-anchor" id="fig-30-37"></a>
+![](../images/page-1169-bbox_84_62_783_226.jpg){.lightbox}
+
+![](../images/page-1169-bbox_86_251_783_411.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.37.** Process response to 1° step change in reactor set-point (Regime A, two single-loop PI controllers).
+:::
+
+## Controller Performance Assessment {#sec-controller-performance-assessment}
+
+To confirm these analyses, the following is an assessment of several controllers designed for the process for operating regimes A, B, and F.
+
+Figure 30.37 shows the response of the control system to a step change of 1° in reactor temperature set-point while operating in the regime A ( $u_1 > 80 \, hr^{-1}$;  $y_1$ (or  $x_2$) ~ 1.1 moles/liter) with two single-loop PI controllers. Note that the behavior is essentially linear, and that the interaction effects are not significant. (The dynamic variations in the reactor concentration of Cyclopentanol are ~0.3% of the steady-state value.) This confirms that in this regime of operation, the reactor behaves essentially as a Category I process for which single-loop PI controllers are adequate.
+
+Figure 30.38 shows the system response to a step change of 1° in reactor temperature set-point while operating in the regime B ( $u_1 \sim 45 \, hr^{-1}$;  $y_1$ (or  $x_2$) ~ 1.1 moles/liter). The dotted line shows the response under two single-loop PI controllers, while the dashed line shows the response using two single-loop IMC controllers. Note the inverse response exhibited by the Cyclopentanol concentration, while the reactor temperature exhibits no such behavior. Because the reactor temperature has no inverse response, the performance of the PI temperature controller is indistinguishable from its IMC counterpart. However, the performance of the IMC concentration controller is somewhat better.
+
+<!-- OCR source: page-1170.md -->
+
+1144
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-30-38"></a>
+![](../images/page-1170-bbox_210_49_893_204.jpg){.lightbox}
+
+![](../images/page-1170-bbox_211_227_893_383.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.38.** Process response to 1° step change in reactor set-point (Regime B); —— two single-loop PI controllers; --- two single-loop IMC controllers.
+:::
+
+The very problematic behavior of the process when operating in the regime F is indicated in Figures 30.39 and 30.40. Figure 30.39 shows the response of the process to a step change of -0.01 mol/l in the Cyclopentanol concentration set-point under two single-loop PI controllers. Observe that the process is unable to attain this new steady-state value; in fact, the reactor proceeds to "washout,"
+
+<a class="textbook-anchor figure-anchor" id="fig-30-39"></a>
+![](../images/page-1170-bbox_209_552_884_705.jpg){.lightbox}
+
+![](../images/page-1170-bbox_211_727_884_879.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.39.** Process response to a step change of -0.01 mole/liter in Cyclopentanol concentration (Regime F, two single-loop PI controllers).
+:::
+
+<!-- OCR source: page-1171.md -->
+
+1145 and the actual (absolute) Cyclopentanol concentration goes to zero (the initial concentration was 1.1 mol/l).
+
+<a class="textbook-anchor figure-anchor" id="fig-30-40"></a>
+![](../images/page-1171-bbox_109_55_765_210.jpg){.lightbox}
+
+![](../images/page-1171-bbox_111_227_766_381.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 30.40.** Control action corresponding to process response of Figure 30.39.
+:::
+
+The corresponding control actions taken by each of the two single-loop controllers are shown in Figure 30.40. Note that the behavior of the first controller is essentially unstable.
+
+The reason for this behavior is that the process gain is close to zero at this particular steady state, becoming slightly positive for negative deviations from the steady-state flowrate, and changing signs to become slightly negative for positive flowrate deviations. Thus if the linear PI controller is designed for a positive process gain, the closed-loop system will become unstable when the actual process gain changes signs.
+
+## 30.6 SUMMARY {#sec-30-6}
+
+In this final chapter we have provided four different case studies of control system design applied to processes of industrial importance:
+
+1. For distillation column control, we discussed how the control system goals and the inherent dynamics of the column strongly influence the choice of the control system to be employed. An experimental example provided one illustration of advanced control system performance.
+
+2. The control of catalytic packed bed reactors introduced us to the task of controlling temperature and composition profiles in a process — one of the most common examples of distributed parameter systems control. The control system design tasks were illustrated by the application of state estimation, cascade control, and optimizing control to an experimental reactor.
+
+<!-- OCR source: page-1172.md -->
+
+1146
+
+SPECIAL CONTROL TOPICS
+
+3. The application of multivariable feedback/feedforward control to a solution polymerization process showed that model-based analysis of the multivariable process can often lead to simple multiloop control strategies that perform well in practice. In this case, feedforward control of recycle stream disturbances coupled to multiloop ratio controllers adequately compensated for disturbances and loop interactions and provided good control system performance.
+
+4. A more complex terpolymerization process was the next control system design challenge. On-line model-based state estimation and inferential control were successfully applied to a situation where the key product quality variables could not be measured except offline with a significant delay. The process control scheme showed excellent results when implemented in the plant.
+
+Taken together these four case studies illustrate the “art and science,” that is, the combination of engineering creativity and process control theory, that can be applied to provide high-performance control systems in practice.
+
+This chapter concluded with a guide for classifying the types of difficulties and specific challenges posed by a specific control problem and some recommendations for remedies to be employed. This guide can be used to provide a starting point for control system design.
+
+## REFERENCES AND SUGGESTED FURTHER READING {#sec-references-and-suggested-further-reading}
+
+1. Ardell, G. G. and B. Gumowski, "Model Prediction for Reactor Control," Chem. Eng. Prog., June (1983)
+
+2. Buckley, P. S., W. L. Luyben, and J. P. Shunta, Design of Distillation Column Control Systems, Instr. Soc. Amer., Research Triangle Park (1985)
+
+3. Chien, D. C. H. and A. Penlidis, "On-line Sensors for Polymerization Reactors," Rev. Macromol. Chem. Phys., C30, (1), 1–42 (1990)
+
+4. Congalidis, J. P., J. R. Richards, and W. H. Ray, "Feedforward and Feedback Control of a Solution Copolymerization Reactor," AIChEJ, 35, 891 (1989)
+
+5. Cozewith, C., "Transient Response of Continuous-flow Stirred-tank Polymerization Reactors," AIChEJ, 34, (2), 272 (1988)
+
+6. Deshpande, P. B., Distillation Dynamics and Control, Instr. Soc. Amer., Research Triangle Park (1985)
+
+7. Engell, S. and K.-U. Klatt, "Nonlinear Control of a Nonminimum Phase CSTR," Proceedings of the American Control Conference, 2941, San Francisco, June 1993
+
+8. Jerome, N. F. and W. H. Ray, "High-performance Multivariable Control Strategies for Systems Having Time Delays," AIChEJ, 32, 914 (1986)
+
+9. Kaspar, M. H. and W. H. Ray, "Chemometric Methods for Process Monitoring and High Performance Controller Design," AIChEJ, 38, 1593 (1992)
+
+10. McAuley, K. B. and J. F. MacGregor, "Optimal Grade Transitions in a Gas Phase Polyethylene Reactor," AIChEJ, 38 (10), 1564 (1992)
+
+11. McAvoy, T. J., Interaction Analysis, Instr. Soc. Amer., Research Triangle Park (1983)
+
+12. Nisenfeld, A. E. and R. C. Seemann, Distillation Columns, Instr. Soc. Amer., Research Triangle Park (1981)
+
+13. Ogunnaike, B.A., "On-line Modeling and Control of an Industrial Terpolymerization Reactor," Int. Journal of Control (in press) (1994)
+
+<!-- OCR source: page-1173.md -->
+
+1147
+
+14. Ogunnaike, B. A., J. P. Lemaire, M. Morari, and W. H. Ray, "Advanced Multivariable Control of a Pilot-plant Distillation Column," AIChEJ, 32, 914 (1986)
+
+15. Ogunnaike, B. A., R. K. Pearson, and F. J. Doyle, "Chemical Process Characterization: With Applications in the Rational Selection of Control Strategies," Proceedings of the 2nd European Control Conference, pp. 1067–1071, Groningen, Netherlands, June 1993
+
+16. Rademacher, O., J. E. Rijnsdorp, and A. Maarleveld, Dynamics and Control of Continuous Distillation Units, Elsevier, New York (1975)
+
+17. Ray, W. H., "On the Mathematical Modeling of Polymerization Reactors," J. Macromol. Sci. — Rev. Macromol. Chem., C8, (1), 1–56 (1972)
+
+18. Ray, W. H., "Modeling of Polymerization Phenomena," Ber. Bunsengesellschaft Phys. Chem., 90, 947 (1986)
+
+19. Ray, W. H., "Polymerization Reactor Control," IEEE Control Systems, 6 (4), 3 (1986)
+
+20. Ray, W. H., "Computer-aided Design, Monitoring, and Control of Polymerization Processes," in Polymer Reaction Eng. (H. Geisler and K. H. Reichert, Ed.), VCH Publ., 105 (1989)
+
+21. Ray, W. H., "Modeling and Control of Polymerization Reactors," in DYCORD '92 (T. J. McAvoy, Ed.), Pergammon Press, Oxford (1992)
+
+22. Shinskey, F. G., Distillation Control (2nd ed.), McGraw-Hill, New York (1984)
+
+23. Schuler, H. and S. Zhang, "Real-time Estimation of the Chain Length Distribution in a Polymerization Reactor," Chem. Eng. Sci., 40 (10), 1891–1904 (1985)
+
+24. Schwedock, M. J., L. C. Windes, and W. H. Ray, "Steady-state and Dynamic Modeling of a Packed Bed Reactor for the Partial Oxidation of Methanol to Formaldehyde. I. Model Development," Chem. Eng. Comm., 78, 1 (1989)
+
+25. Schwedock, M. J., L. C. Windes, and W. H. Ray, "Steady-state and Dynamic Modeling of a Packed Bed Reactor for the Partial Oxidation of Methanol to Formaldehyde. II. Experimental Results Compared with Model Predictions," Chem. Eng. Comm., 78, 45 (1989)
+
+26. Skogestad, S., "Dynamics and Control of Distillation Columns — A Critical Survey," Proceedings DYCORD 92+, College Park, Maryland (1992)
+
+27. Windes, L. C., A. Cinar, and W. H. Ray, "Dynamic Estimation of Temperature and Concentration Profiles in a Packed Bed Reactor," Chem. Eng. Sci., 44, 2087 (1989)
+
+28. Windes, L. C. and W. H. Ray, "A Control Scheme for Packed Bed Reactors Having a Changing Catalyst Activity Profile. I. On-line Parameter Estimation and Feedback Control," J. Proc. Cont., 2, 23 (1992)
+
+29. Windes, L. C. and W. H. Ray, "A Control Scheme for Packed Bed Reactors Having a Changing Catalyst Activity Profile. II. On-line Optimizing Control," J. Proc. Cont., 2, 43 (1992)
+
+<!-- OCR source: page-1174.md -->
+
+## part VI {#sec-part-vi}
+
+## APPENDICES {#sec-appendices}
+
+APPENDIX A. Control System Symbols Used in Process and Instrumentation Diagrams
+
+APPENDIX B. Complex Variables, Differential Equations, and Difference Equations
+
+APPENDIX C. Laplace and z-Transforms
+
+APPENDIX D. Review of Matrix Algebra
+
+APPENDIX E. Computer-Aided Control System Design
+
+"A man should keep his little brain attic stock with all the furniture that he is likely to and the rest he can put at in the lumber room of his library where he can get it if he want
+
+Sherlock Holmes, Five Orange
+
+(Sir Arthur Conan Do
+
+1148

@@ -1,0 +1,637 @@
+# Controller Design For Nonlinear Systems {#chapter-21-controller-design-for-nonlinear-systems}
+
+<!-- OCR source: page-0651.md -->
+
+It was in Chapter 10, after having devoted five chapters to the analysis of various classes of linear systems, that we first stated that virtually all physical systems are nonlinear in character. The implications of this statement of fact are just as serious now, after having devoted four chapters to various aspects of linear control systems design.
+
+Traditionally, chemical process control has focused, almost entirely, on the analysis and control of linear systems; and therefore most existing control systems design and analysis techniques are suitable only for linear systems. It is possible to justify this state of affairs by recognizing the fortunate circumstance that many processes are in fact only mildly nonlinear; and that all nonlinear processes take on approximately linear behavior as they approach steady state (see Chapter 10). Thus for such mildly nonlinear processes, and for close regulatory control of arbitrary nonlinear processes near steady state, it is entirely reasonable to use linear control system design methods. Nature has been kind in that the majority of real process control problems fall into these categories.
+
+Nevertheless, for those nonlinear processes whose nonlinearities are strong, and for sufficiently large excursions from steady state, linear controller design techniques often prove inadequate, and more effective alternatives must be considered. The objective in this chapter is to examine the main aspects of the rapidly developing subject of nonlinear process control, and to provide a summary of the various alternative techniques available for designing control systems, including those that explicitly recognize the nonlinearities of the process.
+
+## 18.1 NONLINEAR CONTROLLER DESIGN PHILOSOPHIES {#sec-18-1}
+
+Controller design may be carried out for nonlinear systems along the lines indicated by any of the following four schemes:
+
+<!-- OCR source: page-0652.md -->
+
+### 1. Local Linearization {#sec-1-local-linearization}
+
+This involves linearizing the modeling equations around a steady-state operating condition and applying linear control systems design results. It is obvious that the controller performance will deteriorate as the process moves further away from the steady state around which the model was linearized, but quite often, adequate controllers can be designed this way.
+
+### 2. Local Linearization with Adaptation {#sec-2-local-linearization-with-adaptation}
+
+This scheme seeks to improve on Scheme 1 by recognizing the presence of nonlinearities and consequently providing the controller a means for systematically adapting whenever the adequacy of the linear approximation becomes questionable.
+
+### 3. Exact Linearization by Variable Transformations {#sec-3-exact-linearization-by-variable-transformations}
+
+This is a scheme by which a system model that is nonlinear in its original variables is converted into one that is exactly linear in a different set of variables by the use of appropriate nonlinear transformations; controller design may then be carried out for the transformed system with greater facility since it is now linear.
+
+### 4. "Special Purpose" Procedures {#sec-4-special-purpose-procedures}
+
+These are usually custom made for specific processes, or specific types of nonlinearities.
+
+Some of the factors that typically determine which of these approach philosophies one adopts are now summarized below:
+
+- The specific nature of the nonlinear control problem at hand; the nature of the process, and the control system performance objectives,
+
+• The amount of time available for carrying out the design,
+
+• The type of hardware available for implementing the controller,
+
+• The availability and quality of the process model.
+
+We will now discuss these approaches in more detail.
+
+## 18.2 LINEARIZATION AND THE CLASSICAL APPROACH {#sec-18-2}
+
+It is always possible to obtain an approximate linear model for any nonlinear system, either by linearizing the nonlinear modeling equations (as discussed in Chapter 10), or by correlating input/output data, on the assumption that within the range covered by the experimental data, the process is approximately linear. Either way, the result is an approximate linear model, usually in the transfer function form.
+
+The classical approach to controller design for nonlinear systems involves using the approximate linear model as the basis for the design and applying standard linear control systems design strategies. The following example illustrates how this may be done when a nonlinear process model is available.
+
+<!-- OCR source: page-0653.md -->
+
+#### Example 18.1 PI CONTROLLER DESIGN FOR THE LIQUID LEVEL PROCESS OF EXAMPLE 10.2 {#sec-example-18-1-pi-controller-design-for-the-liquid-level-process-of-example-10-2}
+
+Design a PI controller for the liquid level system of Example 10.2 using an approximate linear model. Choose the controller parameters  $K_c$ and  $\tau_I$ such that the closed-loop poles for the approximate linear system are located at  $r_1, r_2 = -2 \pm 2j$.
+
+## Solution: {#sec-solution}
+
+A linear approximation for this system's nonlinear model was obtained earlier on in Example 10.3; it is the first-order transfer function model given below:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-1"></a>
+$$ y(s)=\frac{2h_{s}^{1/2}/c}{\left(A\frac{2h_{s}^{1/2}}{c}s\quad+\quad1\right)}u(s) \tag{18.1} $$
+
+Making use of the specific process parameters given in Example 10.2, the approximate model, for the indicated steady-state conditions, has an apparent steady-state gain  $K = 2.4 \, m^{-2} \, \text{min}$, and apparent time constant  $\tau = 0.6 \, \text{min}$.
+
+Using the results given in Chapter 15 on controller design by closed-loop pole specification (in particular, Eq. (15.28) for first-order systems under PI control), we obtain the following equations to be solved for the PI controller parameters required for placing the approximate system's closed-loop poles in the indicated positions:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-2"></a>
+$$ -\left(r_{1}+r_{2}\right)\;=\;4=\;\frac{1}{0.6}+\frac{K_{c}}{0.25} \tag{18.2} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-18-3"></a>
+$$ r_{1},r_{2}=8=\frac{K_{c}}{0.25\tau_{I}} \tag{18.3} $$
+
+which when solved simultaneously yield:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-4"></a>
+$$ K_{c}=0.58;\tau_{I}=0.29 $$
+
+When a nonlinear process model is not available, the identification methods of Chapter 13 may be applied. The magnitude of the test inputs used should span the range of expected process operation so that the approximate linear model is valid in the operating regime of interest.
+
+The classical approach of linearization and subsequent linear control systems design may therefore be used with success when:
+
+• The system is only mildly nonlinear,
+
+- The performance objectives are not too stringent, so that very tight control is not required,
+
+- Large deviations from nominal steady-state operating conditions (e.g., for regulatory control) are not expected.
+
+With strong linearities, the classical scheme should not be used for carrying out large set-point changes, which, by definition, require moving the nonlinear process from one steady state to another, quite different, steady state.
+
+<!-- OCR source: page-0654.md -->
+
+## 18.3 ADAPTIVE CONTROL PRINCIPLES {#sec-18-3}
+
+A controller designed for the system in Example 18.1 using the approximate transfer function model given in Eq. (18.1) will function acceptably as long as the level, h, is maintained at, or close to, the steady-state value  $h_{s}$. Under these conditions  $(h - h_{s})$ will be small enough to make the linear approximation adequate. However, if the level is required to change over a wide range, the farther away from  $h_{s}$ the level gets, the poorer the linear approximation.
+
+Observe also from the approximate transfer function model in Eq. (18.1) that the apparent steady-state gain and time constant are dependent on the steady state around which the linearization was carried out. This implies that in going from one steady state to the other, the approximate process parameters will change.
+
+The main problem with applying the classical approach under these circumstances is that it ignores the fact that the characteristics of the approximate model must change as the process moves away from  $h_{s}$, if the approximate model is to remain reasonably accurate. The immediate implication is that any controller designed on the basis of this changing approximate model must also have its parameters adjusted if it is to remain effective.
+
+In the adaptive control scheme, the controller parameters are adjusted (in an automatic fashion) to keep up with the changes in the process characteristics. We know intuitively that, if properly designed, this scheme will be a significant improvement over the classical scheme.
+
+There are various types of adaptive control schemes, differing mainly in the way the controller parameters are adjusted. The three most popular schemes are: scheduled adaptive control, model reference adaptive control, and self-tuning controllers. We shall discuss each of these in the following sections.
+
+### 18.3.1 Scheduled Adaptive Control {#sec-18-3-1}
+
+A scheduled adaptive control scheme is one in which, as a result of a priori knowledge and easy quantification of what is responsible for the changes in the process characteristics, the commensurate changes required in the controller parameters are programmed (or scheduled) ahead of time. This type of adaptive control, sometimes referred to as gain scheduling, is illustrated by the block diagram in Figure 18.1. As the input and output variables of the process change significantly, this information is sent to the controller, and its parameters are adjusted according to the preprogrammed adjustment schedule.
+
+<a class="textbook-anchor figure-anchor" id="fig-18-1"></a>
+![](../images/page-0654-bbox_222_726_877_896.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 18.1.** Scheduled adaptive control scheme.
+:::
+
+In practice this often reduces to a table look-up procedure.
+
+Let us illustrate scheduled adaptive control with an example.
+
+### Example 18.2 PROGRAMMED ADAPTIVE CONTROL OF A CATALYTIC REACTOR {#sec-example-18-2-programmed-adaptive-control-of-a-catalytic-reactor}
+
+Let us consider the situation in which the effect of catalyst decay on the dynamic behavior of a catalytic reactor control system is to change the effective steady-state gain of the entire process (including the measuring device, and final control element) according to the equation:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-4"></a>
+$$ K(t)\;=\;K_{0}f(t) \tag{18.4} $$
+
+where  $K_{0}$ is the process gain with fresh catalyst, t is the age of the catalyst in days, and  $f(t)$ is some unknown catalyst decay function.
+
+If  $K_c$ is the proportional gain of the feedback controller attached to this process, then the overall gain in the control loop will be  $KK_c$. If we now wish to keep this overall gain constant at its initial value of  $K_0K_{co}$ (since, for example, closed-loop stability analysis was carried out on this basis), then observe that this would require  $K_c$ to change according to:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-5"></a>
+$$ K_{c}(t)\;=\;\frac{K_{0}K_{co}}{K(t)} \tag{18.5} $$
+
+The actual process gain,  $K(t)$, can be determined at any time from measurements of  $u(t)$,  $y(t)$ as shown in Figure 18.1. Thus the controller parameter adjustment would involve calculating  $K(t)$ and using Eq. (18.5) to adjust  $K_c(t)$.
+
+Another common type of scheduled adaptive control involves predetermined a set of controller tuning parameters, and possibly a process model, for each region of operating space (e.g., as indicated by u and y) and then applying this schedule of appropriate controller parameters for each part of phase space. Such preprogrammed adaptive control schemes can be very effective when there is a large amount of prior knowledge about the process; however, in other situations in which the process is not so well known as to permit the use of scheduled adaptive control, there are more self-adaptive schemes, in which the measured value of the process inputs and outputs are used to deduce the required controller parameter adaptation by using some learning mechanism. These will be discussed next.
+
+### 18.3.2 Model Reference Adaptive Control {#sec-18-3-2}
+
+The first of these self-adaptive schemes is called the model reference adaptive controller (sometimes abbreviated MRAC) and is illustrated by the block diagram of Figure 18.2. The key component of the MRAC scheme is the reference model that consists of a reasonable closed-loop model of how the process should respond to a set-point change. This could be as simple as a reference trajectory, or it could be a more detailed closed-loop model. The reference model output is compared with the actual process output and the observed error  $\varepsilon_{m}$ is used to drive some adaptation scheme to cause the controller parameters to be adjusted so as to reduce  $\varepsilon_{m}$ to zero. The adaptation scheme could be some control parameter optimization algorithm that reduces the integral squared value of  $\varepsilon_{m}$ or some other procedure.
+<!-- OCR source: page-0656.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-18-2"></a>
+![](../images/page-0656-bbox_195_57_884_276.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 18.2.** The model reference adaptive control scheme.
+:::
+
+Let us illustrate a simple MRAC with the following example.
+
+Example 18.3
+
+MODEL REFERENCE ADAPTIVE CONTROL OF A CATALYTIC REACTOR.
+
+Let us revisit the reactor of Example 18.2 in which the catalyst decays in an unknown way over time. In this case we wish to design a very simple MRAC in order to maintain good control system response over the entire lifetime of the catalyst. Let us assume that we have a PI controller and wish to update the controller parameters by using an optimization algorithm to choose  $K_{c}, \tau_{l}$ in order to minimize:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-7"></a>
+$$ ISE=\int_{0}^{t_{f}}\varepsilon_{m}^{2}(t)dt $$
+
+for a fixed test sequence of small set-point changes. The test sequence is repeated with optimization until the ISE reaches a specific low level. As the catalyst decays, this optimization scheme is applied periodically to ensure that the desired control system response to the test sequence is maintained.
+
+A discussion of the great variety of methods for the design and implementation of MRAC schemes fall outside the intended scope of this book; such information may be found, for example, in Refs. [1, 2].
+
+### 18.3.3 Self-Tuning Adaptive Control {#sec-18-3-3}
+
+Self-tuning adaptive controllers such as the self-tuning regulator differ from the model-reference adaptive controller in basic principle. The self-tuning controller, illustrated by the block diagram in Figure 18.3, makes use of the process input and output to estimate recursively, on-line, the parameters of an approximate process model. Thus as the actual nonlinear process changes operating region or changes with time, an approximate linear model is continuously updated with new parameters. The updated model is then used in a prespecified control system design procedure to generate updated controller parameters. The controller could be a PID controller or some of the model-based controllers discussed in Chapter 16, 19, and 26.
+
+<!-- OCR source: page-0657.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-18-3"></a>
+![](../images/page-0657-bbox_71_67_811_293.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 18.3.** The self-tuning adaptive control scheme.
+:::
+
+Since the model estimated determines the effectiveness of the controller, the most essential feature of the self-tuning controller is reliable and robust model identification. This requires a good parameter estimation algorithm and procedures for ensuring adequate dynamic experimental design. More details on the design and implementation of self-tuning controllers may be found in Refs. [1, 3, 4].
+
+Let us illustrate the general principles with a simple example.
+
+### Example 18.4 SELF-TUNING CONTROL OF A CATALYTIC REACTOR {#sec-example-18-4-self-tuning-control-of-a-catalytic-reactor}
+
+Again, let us revisit the catalytic reactor of Example 18.2. In order to implement a self-tuning controller for the reactor, we would need to update our process model as the catalyst decays. Let us assume that we will use an approximate process model of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-6"></a>
+$$ g(s)\;=\;\frac{K e^{-\alpha s}}{\tau s\;+\;1} \tag{18.6} $$
+
+and we will implement a PI controller based on the minimum ITAE tuning rules of Table 15.4:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-7"></a>
+$$ K_{c}=\frac{0.586}{K}\bigg(\frac{\tau}{\alpha}\bigg)^{0.916};\qquad\frac{1}{\tau_{I}}=\frac{1.03-0.165\bigg(\frac{\alpha}{\tau}\bigg)}{\tau} \tag{18.7} $$
+
+Thus if we have good current estimates of the model parameters, the controller parameters are determined. The implementation would involve using a test sequence of small set-point changes to provide data on u and y in order to estimate K,  $\alpha$, and  $\tau$ in the process model, Eq. (18.6). This would provide the initial process model. The model parameters could be updated continuously if there is enough dynamic movement in u and y for proper estimation. Otherwise, the estimation should only be turned on periodically when the test sequence of small set-point changes is applied to update the model parameters. Leaving the estimator on without dynamic movement in u and y is very dangerous because the process model will degrade and the resulting controller based on Eq. (18.7) could be very bad.
+
+<!-- OCR source: page-0658.md -->
+
+### 18.3.4 A Comparison of Adaptive Controllers {#sec-18-3-4}
+
+There is clear differentiation in the philosophy behind each of the three adaptive controllers discussed above. Let us use an analogy to illustrate. When parents send a child off to college, they usually try to provide them with "adaptive controllers" to help them deal with the perils of unknown situations they will encounter out on their own. The reader will easily recognize the types of adaptive controllers in use:
+
+1. Scheduled Adaptive Control is used by parents who use a list of "if this occurs, do this" instances. This means they assume they can anticipate and enumerate all the situations that can occur and specify preprogrammed remedies. No thinking or decision making is expected of their children. Thus scheduled adaptive control will work when all the possibilities are known in advance.
+
+2. Model-Reference Adaptive Control is employed by parents when they have a good role model (such as an older sibling) available. They simply tell their child to emulate the behavior of the role model; i.e., "do whatever they do in the same situation." In this case there is some limited decision making on the part of the child, but it is constrained to deciding how best to emulate their role model. So long as such emulation is possible, then MRAC works well.
+
+3. Self-Tuning Adaptive Control is the strategy recommended by parents who have a little more confidence in the thinking ability of their children. While they do not recommend complete independence of action, they ask that the child carefully evaluate the situation based on the data at hand (model building) and then based on their judgment of the situation, take action based on fixed principles. Self-tuning adaptive control allows the most freedom to the controller and thus provides the broadest range of adaptation to unknown situations; however, it is also the most dangerous, potentially unstable, form of adaptive control because poor model identification (poor assessment of situations) can lead to unstable systems and process runaway.
+
+All of these types of adaptive controllers are commercially available and have enjoyed a certain level of industrial acceptance. By their very nature, adaptive controllers can be applied to any system for which the process parameters vary with time; they are also applicable to other systems for which these parameter variations are not due to nonlinearities per se, but to other physical phenomena such as fouling in heat exchangers, catalyst decay in catalytic reactors, etc. More information about the applications of adaptive control may be found in Ref. [5].
+
+## 18.4 VARIABLE TRANSFORMATIONS {#sec-18-4}
+
+As was briefly noted in Chapter 10, it is sometimes possible to find transformations that convert the nonlinear modeling equations of a process into one that is exactly linear; i.e., the process that is nonlinear in its original variables is transformed to one that is linear in a new set of variables.
+
+<!-- OCR source: page-0659.md -->
+
+The idea of variable transformation can be exploited for nonlinear controller design in the following manner:
+
+1. Obtain an equivalent linear system by variable transformation.
+
+2. Design a linear controller for the transformed system, in terms of the new variables.
+
+3. Implement the controller in terms of the original variables of the nonlinear system (such a controller will, of course, be nonlinear).
+
+Several different methods have been reported in the literature for carrying out such variable transformations for nonlinear systems and utilizing the result for controller design (see Refs. [6–10]). The following is a simple illustration of the general principles involved (cf. Ref. [6]).
+
+### 18.4.1 Transformation of Nonlinear Models {#sec-18-4-1}
+
+To illustrate the essential idea of transformation methods consider the SISO nonlinear system whose model is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-8"></a>
+$$ \frac{dx}{dt}=f(x,u) \tag{18.8} $$
+
+where  $f(\cdot, \cdot)$ is an arbitrary nonlinear function of x, the system state variable, and u the input (control) variable.
+
+Now, it is always possible to separate out the part of this function that is a function of x, and x alone; let this be, say,  $c_{1}f_{1}(x)$. Then  $f(x,u)$ may always be represented as:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-9"></a>
+$$ f(x,u)\;=\;c_{1}f_{1}(x)+c_{2}f_{2}(x,u) \tag{18.9} $$
+
+where  $c_{2}f_{2}(x,u)$ is what is left after separating out that portion of  $f(x,u)$ that is a function of x alone. Both  $f_{1}$ and  $f_{2}$ are taken to be nonlinear, and no restrictions are placed on their functional forms;  $c_{1}$ and  $c_{2}$ are constants.
+
+Thus the process model can be written as:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-10"></a>
+$$ \frac{dx}{dt}=c_{1}f_{1}(x)+c_{2}f_{2}(x,u) \tag{18.10} $$
+
+Now consider the transformation:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-11"></a>
+$$ z=g(x) \tag{18.11} $$
+
+where  $g(\cdot)$ is a function of x alone, to be determined such that the process model Eqs. (18.8) or (18.10), which is nonlinear in the original variables x and u, is transformed to, for example:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-12"></a>
+$$ \frac{dz}{dt}=az+bv \tag{18.12} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-18-13"></a>
+$$ \frac{dz}{dt}=a+bv \tag{18.13} $$
+
+models that are linear in z and v.
+
+<!-- OCR source: page-0660.md -->
+
+By differentiating Eq. (18.11) with respect to t, we obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-14"></a>
+$$ \frac{dz}{dt}=\frac{dz}{dx}\frac{dx}{dt} \tag{18.14} $$
+
+and introducing Eq. (18.10) into Eq. (18.14), we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-15"></a>
+$$ \frac{dz}{dt}=c_{1}f_{1}(x)\frac{dz}{dx}+c_{2}f_{2}(x,u)\frac{dz}{dx} \tag{18.15} $$
+
+Observe now that if the function  $z = g(x)$ were to be chosen such that:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-16"></a>
+$$ \frac{dz}{dx}=\frac{z}{f_{1}(x)} \tag{18.16} $$
+
+with
+
+<a class="textbook-anchor equation-anchor" id="eq-18-17"></a>
+$$ f_{2}(x,u)\frac{dz}{dx}=\nu \tag{18.17} $$
+
+then Eq. (18.15) will become identical to Eq. (18.12), with constants  $a = c_{1}$, and  $b = c_{2}$.
+
+The required transformation is therefore obtained from Eq. (18.16), i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-20"></a>
+$$ \frac{dz}{z}=\frac{dx}{f_{1}(x)} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-21"></a>
+$$ \ln z=\int\frac{dx}{f_{1}(x)} $$
+
+which finally gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-18"></a>
+$$ z=exp\left[\int\frac{dx}{f_{1}(x)}\right] \tag{18.18} $$
+
+an expression reminiscent of the integrating factor used in solving first-order, linear differential equations.
+
+The control equation relating the old variable u to the new v, is obtained from Eq. (18.17), which, with the aid of Eq. (18.16) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-19"></a>
+$$ f_{2}(x,u)\;=\;\frac{v f_{1}(x)}{z} \tag{18.19} $$
+
+To find an alternate transformation leading to a linear model, one may follow a similar procedure to establish that:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-20"></a>
+$$ z=\int\frac{dx}{f_{1}(x)} \tag{18.20} $$
+
+along with:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-21"></a>
+$$ f_{2}(x,u)\;=\;v f_{1}(x) \tag{18.21} $$
+
+will transform the nonlinear Eq. (18.15) to the linear Eq. (18.13) with constants  $a = c_{1}$, and  $b = c_{2}$.
+
+<!-- OCR source: page-0661.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-18-4"></a>
+![](../images/page-0661-bbox_239_69_719_231.jpg){.lightbox}
+
+q(·)
+
+Linear Pseudo System
+
+![](../images/page-0661-bbox_116_254_764_465.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 18.4.** (Top) Conceptual configuration of the transformation controller. (Bottom) Block diagram configuration of the nonlinear transformation controller (adapted from Ref. [6]).
+:::
+
+Once the specific forms of the indicated functions in Eqs. (18.19) or (18.21) are given, these equations can be solved for u (explicitly, or if necessary, numerically) as a function of x and v to obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-22"></a>
+$$ u=q(x,v) \tag{18.22} $$
+
+Figure 18.4 shows the conceptual configuration, and the block diagram of the control system based on these transformation ideas. The control system is implemented as follows:
+
+1. A conventional (e.g., a PI) controller is designed for the transformed system in Eqs. (18.12) or (18.13).
+
+2. As far as the controller is concerned, it is interfaced with a linear system whose state variable is z and whose input variable is v.
+
+3. The controller receives information about z (obtained by transforming the actual system variable x according to Eq. (18.11)) and its desired set-point, and calculates the input v required to adequately control this linear pseudo-system.
+
+4. The control action implemented on the real, nonlinear system is u, obtained from Eq. (18.22).
+
+The procedure will be made clearer by considering a specific application.
+
+<!-- OCR source: page-0662.md -->
+
+### 18.4.2 Application to Level Control in a Cylindrical Tank {#sec-18-4-2}
+
+The process model for this system, as obtained earlier (see Eq. (10.1)), is:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-23"></a>
+$$ A\frac{dh}{dt}=F_{i}-c\sqrt{h} \tag{18.23} $$
+
+which could be rewritten as:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-24"></a>
+$$ \frac{dx}{dt}=c_{1}x^{1/2}+c_{2}u \tag{18.24} $$
+
+where x and u have respectively replaced h and  $F_{i}$, and the constants are given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-29"></a>
+$$ c_{1}=-\frac{c}{A};c_{2}=\frac{1}{A} $$
+
+Thus in accordance with Eq. (18.9) we have, for this specific system that:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-25"></a>
+$$ f_{1}(x)\;=\;x^{1/2} \tag{18.25} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-18-26"></a>
+$$ f_{2}(x,u)\;=\;u \tag{18.26} $$
+
+If, for example, we wish to transform this system to the linear type shown in Eq. (18.13), then from Eq. (18.20) the new variable z is obtained from:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-32"></a>
+$$ z=\int\frac{dx}{x^{1/2}} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-18-27"></a>
+$$ z=2x^{1/2} \tag{18.27} $$
+
+and from Eq. (18.21) in conjunction with Eqs. (18.25) and (18.26), the control equation is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-18-28"></a>
+$$ u\;=\;\nu x^{1/2} \tag{18.28} $$
+
+## Controller Design and Simulation Results {#sec-controller-design-and-simulation-results}
+
+We now wish to apply these results to a specific flow system shown in Figure 18.5, a cylindrical pipe for which  $A = 22.062 \, cm^2$ (I.D. is 5.3 cm) and, from previous experimentation, it is known that the dependence of the outflowrate on the liquid level in the pipe is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-35"></a>
+$$ F_{o u t}=A\times0.1176\ h^{1/2}\ cm^{3}/s $$
+
+(These are actual specifications for a level control system used for instructional purposes in the Process Control laboratory at the University of Wisconsin–Madison.)
+
+<!-- OCR source: page-0663.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-18-5"></a>
+![](../images/page-0663-bbox_277_67_613_270.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 18.5.** The liquid level system.
+:::
+
+The control system is implemented as follows:
+
+1. Obtain the actual measurement x (in this case h) from the process.
+
+2. Calculate z from Eq. (18.27); i.e., take the square root, and multiply by 2 (the constant multiplication is actually unnecessary, as it merely scales the variable).
+
+3. From the same expression, given the desired value for x, obtain the desired value for z; i.e.,  $z_d = 2\sqrt{x_d}$.
+
+4. The PI controller (tuned for the linear, transformed system Eq. (18.13)) receives z and  $z_{d}$, and prescribes  $v(t)$, the control action required for the linear pseudo-system.
+
+5. The actual flowrate implemented on the real, nonlinear flow system is obtained from Eq. (18.28); a control law nonlinear in the original process variable x.
+
+It is interesting to note that the transformation controller bases the prescribed inflowrate on a product of the control action for the linear pseudo-system and the square root of the liquid level in the tank. The physical implications of this are particularly important: the nonlinearity in the flow system is caused by the fact that the outflow is proportional to the square root of the liquid level in the tank; the transformation controller is seen to take advantage of this fact by adopting the indicated strategy. The conventional PI control strategy will base the inlet flowrate on the actual liquid level in the tank; the transformation controller bases its action on the product of the output of a linear controller, and the square root of the liquid level.
+
+Using controller parameters  $K_c = 90$ and  $K_I = K_c / \tau_I = 0.2$ (for the PI controller tuned for the linear pseudo-system), the response of the example flow system to a set-point change in the liquid level from 40 to 75 cm, operating under the nonlinear transformation controller, is shown in the dashed line in Figure 18.6.
+
+A conventional PI controller using the same controller parameters resulted in an almost unstable system. Upon further reducing the controller settings to $K_{c}=9$ and  $K_{I}=K_{c}/\tau_{I}=1$, the system response to the same set-point change under conventional PI control (i.e., decisions on the inlet flowrate are taken using direct level measurements) is shown in the solid line.
+<!-- OCR source: page-0664.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-18-6"></a>
+![](../images/page-0664-bbox_247_59_852_311.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 18.6.** Flow system response to set-point change; dashed line: nonlinear controller; solid line: conventional PI controller.
+:::
+
+As we would expect, the transformation controller performs better than the conventional PI controller.
+
+Application of the nonlinear transformation strategy is restricted by the following considerations:
+
+• The nonlinear transformations are not always easy to find (see Refs. [8, 9] for some general approaches).
+
+• The success of the controller design is dependent on having a good nonlinear process model — something that is unusual in practice.
+
+Thus it is not a universally applicable control system design procedure.
+
+## 18.5 SUMMARY {#sec-18-5}
+
+What we have presented in this chapter is no more than a somewhat brief overview of what is available for designing more effective controllers for nonlinear processes. We have indicated the conditions under which the classical approach of linearization followed by linear controller design will yield acceptable behavior and provided strong reasons for why this approach is still very pervasive in practice despite the fact that virtually all process systems of interest are nonlinear.
+
+When the nonlinearities of a process are mild, the classical approach is recommended, as there is no real advantage in using any of the more complicated approaches. When the nonlinearities are more pronounced, the classical controller will not be as effective, and alternative approaches are called for. The various adaptive control schemes will usually work well under these conditions.
+
+The technique of variable transformations was also presented for those situations in which the nonlinearities in the process are to be recognized explicitly and taken into account in the design of effective controllers. Like most other model-based controller design techniques, it is expected to be susceptible to modeling errors.
+
+<!-- OCR source: page-0665.md -->
+
+Research in nonlinear process control is rapidly developing and useful results are continuing to appear. Thus in the future there will be more to be learned about nonlinear control system designs.
+
+## REFERENCES AND SUGGESTED FURTHER READING {#sec-references-and-suggested-further-reading}
+
+1. Sastry, S. and M. Bodson, Adaptive Control, Prentice-Hall, Englewood Cliffs, NJ (1989)
+
+2. Landau, I. D., Adaptive Control—The Model Reference Approach, Marcel-Dekker, New York (1979)
+
+3. Åström, K. J. and B. Wittenmark, Adaptive Control, Addison-Wesley, New York (1989)
+
+4. Åström, K. J. and B. Wittenmark, "On Self-Tuning Regulators," Automatica, 9, 185 (1973)
+
+5. Narendra, K. S. and R. V. Monopoli, Applications of Adaptive Control, Academic Press, New York (1980)
+
+6. Ogunnaike, B. A., "Controller Design for Nonlinear Processes via Variable Transformations," I.&EC Proc. Des. Dev., 25 (1), 241 (1986)
+
+7. Hoo, K. and J. C. Kantor, "An Exothermic Reactor is Feedback Equivalent to a Linear System," Chem. Eng. Comm., 37, 1 (1985)
+
+8. Hunt, L. R., R. Su, and G. Meyer, "Design for Multi-Input Nonlinear Systems," Differential Geometry Control Theory (R.W. Brockett, R.S. Millman, H.J. Sussmann, ed.), Birkhäuser (1983)
+
+9. Su, R., "On Linear Equivalents of Nonlinear Systems," Systems and Control Letters, 2(1), 48 (1982)
+
+10. Reboulet, C. and C. Champetier, "A New Method for Linearizing Nonlinear Systems: The Pseudolinearization," Int. J. Control, 40 (4), 631 (1984)
+
+## REVIEW QUESTIONS {#sec-review-questions}
+
+1. Why is it that despite the fact that virtually all physical systems are nonlinear in character, much of chemical process control focuses on linear systems?
+
+2. What are the different ways by which controller design may be carried out for nonlinear systems?
+
+3. What are some of the important factors to consider in deciding on which nonlinear controller design strategy to adopt?
+
+4. In dealing with nonlinear systems, when is it appropriate to use the popular classical approach of linearizing and subsequent linear controller design?
+
+5. When is it inadvisable to adopt the classical approach to nonlinear controller design?
+
+6. What are the three most popular adaptive control schemes, and what differentiates one from the other?
+
+7. What is required for a typical scheduled adaptive control scheme to be effective?
+
+8. What are the basic principles and the key components of model reference adaptive control?
+
+<!-- OCR source: page-0666.md -->
+
+9. What are the basic principles of self-tuning adaptive control?
+
+10. What is the single most essential feature of the self-tuning controller?
+
+11. What is the fundamental premise of the variable transformation approach to nonlinear controller design?
+
+12. Why is the variable transformation approach not always very practical?
+
+## PROBLEMS {#sec-problems}
+
+18.1 A reactor similar to the one discussed in Doyle, Ogunnaike, and Pearson (1992), $^{\dagger}$ used for the free-radical polymerization of methylmethacrylate (MMA) using azo-bis-isobutyronitrile (AIBN) as initiator, and toluene as solvent, is modeled by the following set of equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-1"></a>
+$$ \frac{d\xi_{1}}{d t}\;=\;3(6-\xi_{1})-1.4\xi_{1}\sqrt{\xi_{2}} \tag{P18.1} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-2"></a>
+$$ \frac{d\xi_{2}}{d t}\;=\;50\mu\;-\;3\xi_{2} \tag{P18.2} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-3"></a>
+$$ \frac{d\xi_{3}}{d t}\;=\;0.001\xi_{1}\sqrt{\xi_{2}}\;+\;0.035\;\xi_{2}\;-\;10\xi_{3} \tag{P18.3} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-4"></a>
+$$ \frac{d\xi_{4}}{d t}\;=\;130\xi_{1}\sqrt{\xi_{2}}\;-\;10\xi_{4} \tag{P18.4} $$
+
+along with:
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-5"></a>
+$$ \eta\;=\;\frac{\xi_{4}}{\xi_{3}} \tag{P18.5} $$
+
+As previously noted in Problem 10.9,  $\xi_{1}$,  $\xi_{2}$,  $\xi_{3}$, and  $\xi_{4}$, respectively represent the dimensionless monomer concentration, initiator concentration, bulk zeroth moment, and bulk first moment;  $\eta$ is the number average molecular weight; and  $\mu$ is the volumetric flowrate of the initiator.
+
+(a) Given an operating steady-state value,  $\mu^* = 0.02$, obtain from the modeling equations the corresponding steady-state values for  $\xi_1^*$,  $\xi_2^*$,  $\xi_3^*$,  $\xi_4^*$, and  $\eta^*$.
+
+(b) Starting from these steady-state conditions, obtain a process reaction curve directly from these nonlinear set of equations (using a differential equation solver), for a 25% increase in the nominal value of  $\mu$. Design a PID controller from this process reaction curve, using the time-integral tuning rules (for set-point changes), and design another PID controller using the Ziegler-Nichols tuning rules. Which controller is more conservative?
+
+(c) Evaluate the performance of the Ziegler-Nichols controller (on the nonlinear model equations) for a step change of 2,000 in the number average molecular weight set-point. Plot the closed-loop system response
+
+18.2 (a) Revisit Problem 18.1. This time, linearize the model equations around the steady-state values obtained in part (a), define the deviation variables  $x_1 = \xi_1 - \xi_1^*$,  $i = 1, 2, 3, 4$;  $y = \eta - \eta^*$;  $u = \mu - \mu^*$; and obtain an approximate transfer function model relating  $y$ to  $u$. Using the Bode stability criterion and the Ziegler-Nichols tuning
+
+† F. J. Doyle, III, B. A. Ogunnaike, and R. K. Pearson, "Nonlinear Model Predictive Control Using Second-Order Volterra Models," Preprints of the annual A.I.Ch.E. meeting, Miami Beach, FL, Nov. 1992.
+
+<!-- OCR source: page-0667.md -->
+
+rules, design a PID controller for the polymerization reactor with the aid of this approximate transfer function. Implement the controller and evaluate its performance for the same step change of 2,000 in the number average molecular weight set-point investigated in Problem 18.1(c); compare the performance of the two controllers.
+
+(b) If confronted with this polymer reactor control problem in practice, under what conditions would the controller design procedure illustrated in Problem 18.1 be preferable over the one used in part (a); and under what conditions will the preference be reversed?
+
+18.3 The dynamic behavior of the isothermal series/parallel Van de Vusse reaction taking place in a CSTR may be modeled by the following equations (cf. E. Hernandez (1992), Ph. D. thesis, Georgia Institute of Technology, Chapter 4):
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-6"></a>
+$$ \frac{d\xi_{1}}{d t}=-50\xi_{1}-10\xi_{1}^{2}+(10-\xi_{1})\mu \tag{P18.6} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-7"></a>
+$$ \frac{d\xi_{2}}{d t}=50\xi_{1}-100\xi_{2}-\xi_{2}\mu \tag{P18.7} $$
+
+along with:
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-8"></a>
+$$ \eta\;=\;\xi_{2} \tag{P18.8} $$
+
+where  $\xi_{1}, \xi_{2}$, are, respectively, the dimensionless reactant and product concentration in the reactor,  $\mu$ is the dimensionless dilution rate, and  $\eta$ is a measurement of the dimensionless product concentration.
+
+(a) Given an operating steady-state value of  $\mu^* = 17.5$ for the dilution rate, obtain from the modeling equations the corresponding steady-state values for  $\xi_1^*$,  $\xi_2^*$ (and hence  $\eta^*$). Linearize the model around this steady state, define the deviation variables  $x_1 = \xi_1 - \xi_1^*$;  $i = 1, 2$;  $y = \eta - \eta^*$;  $u = \mu - \mu^*$; and obtain an approximate transfer function model relating  $y$ to  $u$ for this process. What does the transfer function reveal about the character of this process at this particular steady state?
+
+(b) Using a nonlinear differential equation solver, obtain a simulation of the process response to a step change in dilution rate from 17.5 to 30.0. Obtain the commensurate step response using the linearized model derived in part (a). Compare these two responses and comment on whether or not the approximate linear model captures the qualitative process behavior adequately.
+
+(c) Using the Bode stability criterion and the Ziegler-Nichols tuning rules, design a PI controller for this process with the aid of the approximate transfer function. Implement this controller on the nonlinear process and evaluate its performance if a step change in the value of  $\xi_{2}$ from the initial steady-state value obtained in part (a) to a new value of 1.0 is desired.
+
+(d) Again, using the Bode stability criterion and the Ziegler-Nichols tuning rules, design a PID controller for the process and repeat part (c). Compare the performance of the PI and PID controllers. It is normally expected that for such processes as this, the PID controller should provide the superior performance. Why should this be the case, and does this particular PID controller live up to these expectations?
+
+18.4 Revisit Problem 18.3. With the aid of the approximate transfer function obtained in part (a), design an appropriate compensator for this process, and implement this along with the PI controller designed in part (c) on the nonlinear system. Evaluate the performance for the same step change investigated in Problem 18.3(c). Compare this performances first with that of the PI controller without the compensator, and then with the performance of the PID controller investigated in Problem 18.3(d).
+
+<!-- OCR source: page-0668.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-18-23-2"></a>
+$$ A\frac{dh}{dt}=F_{i}-c\sqrt{h} \tag{18.23} $$
+
+(a) Revisit Example 18.1, where, using the approximate transfer function given in Eq. (18.1), a static PI controller was designed for this process by pole placement. The process parameters taken from Example 10.2 are:  $A = 0.25 \, m^2$,  $c = 0.5 \, m^{5/2}/min$,  $h_s = 0.36 \, m$. Implement this controller on the nonlinear system, and evaluate its performance for a step change in the level set-point from 0.36 to 0.5 m. Plot this response.
+
+(b) Design a scheduled adaptive PI controller for this process if, with the controller used in part (a) as the basis, the objective is to maintain constant the product of the controller gain and the apparent process gain. Write an explicit expression for how the controller gain should change with the level in the tank. Implement this scheduled adaptive PI controller on the nonlinear process, using the same static integral time constant as in part (a), and evaluate the performance for the same step change in the level set-point. Compare the responses.
+
+## 18.6 The mathematical model for the level of gasoline in a hemispherical storage tank was given in Problem 10.4 as: {#sec-18-6}
+
+<a class="textbook-anchor equation-anchor" id="eq-p10-9"></a>
+$$ \frac{dh}{dt}=\frac{1}{\pi}\frac{1}{(2Rh-h^{2})}\left(F_{i}-ch^{1/2}\right) \tag{P10.9} $$
+
+where R is the radius of the hemispherical tank, and  $F_{i}$ is the flowrate of gasoline into the storage tank. Follow the procedure of Section 18.4.1 and derive the expressions for the transformations required to convert this model to the form given in Eq. (18.12):
+
+<a class="textbook-anchor equation-anchor" id="eq-18-12-2"></a>
+$$ \frac{dz}{dt}=az+bv \tag{18.12} $$
+
+If instead it is desired to convert the model to the form in Eq. (18.13):
+
+<a class="textbook-anchor equation-anchor" id="eq-18-13-2"></a>
+$$ \frac{dz}{dt}=a+bv \tag{18.13} $$
+
+what nonlinear transformation will be required?
+
+18.7 A mathematical model for the isolated population dynamics of a typical autoregenerative biological system is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-9"></a>
+$$ \frac{d\xi}{d t}=\alpha\xi\left(\mu-\xi\right) \tag{P18.9} $$
+
+where
+
+$\xi$ is the instantaneous population variable
+
+ $\alpha$ is a characteristic constant of the biological system
+
+ $\mu$ is the independent "source" term
+
+(a) For any given constant value  $\mu = \mu^*$, solve the model Eq. (P18.9) explicitly, given the initial population  $\xi_0$ at  $t = 0$, and show that the time behavior of  $\xi$ is given by:
+
+<!-- OCR source: page-0669.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-10"></a>
+$$ \xi=\frac{\mu^{*}}{1+\left(\frac{\mu^{*}}{\xi_{0}}-1\right)e^{-\alpha\mu^{*}t}} \tag{P18.10} $$
+
+and hence establish that at steady state, as  $t \to \infty$,  $\xi \to \mu^*$. Also establish from the nonlinear model in Eq. (P18.9) the steady-state relationship between the nontrivial equilibrium points  $\xi^*$ and  $\mu^*$. What does this indicate about the process steady-state gain?
+
+(b) Linearize this model around an arbitrarily specified equilibrium point indicated by  $\xi^*$ and  $\mu^*$, define the deviation variables  $x = \xi - \xi^*$ and  $u = \mu - \mu^*$, obtain an approximate transfer function relating  $x$ to  $u$, and show that the steady-state gain indicated by this approximate transfer function is in fact entirely independent of the actual equilibrium point around which the model was linearized. What is the indicated apparent time constant?
+
+(c) For a particular system with characteristic constant  $\alpha = 2.5$, and an initial population variable  $\xi_0 = 2$, obtain the response to a change in the source term from its initial value to  $\mu = 5.0$ using the nonlinear model. Obtain the commensurate response using the approximate transfer function. Plot and compare these two responses.
+
+(d) Given that the population variable  $\xi$ can only be measured with a device that introduces a time delay of 5 units, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-p18-11"></a>
+$$ \eta\;=\;\xi(t-5) \tag{P18.11} $$
+
+introduce the deviation variable,  $y = \eta - \eta^*$, and obtain the transfer function relating y to u. With the aid of this transfer function, design a PID controller for the process using the time integral tuning criteria (for set-point changes). Implement this controller on the nonlinear process and evaluate its performance for a unit step change in the desired set-point of the measured value of  $\xi$ from its initial value of 2. Plot this response and comment on the controller performance.
+
+<!-- OCR source: page-0670.md -->

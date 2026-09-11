@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Tools Of Discrete-Time Systems Analysis – Process dynamics, modeling, and control</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" rel="next">
+<link href="../chapters/26-introduction-to-sampled-data-systems.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/27-tools-of-discrete-time-systems-analysis.html"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introductory Concepts Of Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Control System Implementation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Process Model</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Inverse-Response Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Time-Delay Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Frequency-Response Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nonlinear Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Stability</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Theoretical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Identification: Empirical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feedback Control Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conventional Feedback Controller Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of More Complex Control Structures</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Nonlinear Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model-Based Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Multivariable Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Multivariable Controllers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Sampled-Data Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Digital Controllers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Predictive Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Statistical Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selected Topics In Advanced Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review Of Matrix Algebra</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Computer-Aided Control System Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Author Index</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Subject Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-24-1" id="toc-sec-24-1" class="nav-link active" data-scroll-target="#sec-24-1">24.1 INTRODUCTION</a></li>
+  <li><a href="#sec-24-2" id="toc-sec-24-2" class="nav-link" data-scroll-target="#sec-24-2">24.2 THE BASIC CONCEPTS OF z-TRANSFORMS</a>
+  <ul class="collapse">
+  <li><a href="#sec-24-2-1" id="toc-sec-24-2-1" class="nav-link" data-scroll-target="#sec-24-2-1">24.2.1 Notation</a></li>
+  <li><a href="#sec-24-2-2" id="toc-sec-24-2-2" class="nav-link" data-scroll-target="#sec-24-2-2">24.2.2 Definition</a></li>
+  </ul></li>
+  <li><a href="#sec-remarks" id="toc-sec-remarks" class="nav-link" data-scroll-target="#sec-remarks">Remarks</a>
+  <ul class="collapse">
+  <li><a href="#sec-24-2-3" id="toc-sec-24-2-3" class="nav-link" data-scroll-target="#sec-24-2-3">24.2.3 Some Properties of the z-Transform</a></li>
+  </ul></li>
+  <li><a href="#sec-z-transformable-functions" id="toc-sec-z-transformable-functions" class="nav-link" data-scroll-target="#sec-z-transformable-functions">z-Transformable Functions</a></li>
+  <li><a href="#sec-uniqueness-of-transform-pairs" id="toc-sec-uniqueness-of-transform-pairs" class="nav-link" data-scroll-target="#sec-uniqueness-of-transform-pairs">Uniqueness of Transform Pairs</a></li>
+  <li><a href="#sec-nonunique-relation-with-sampled-continuous-functions" id="toc-sec-nonunique-relation-with-sampled-continuous-functions" class="nav-link" data-scroll-target="#sec-nonunique-relation-with-sampled-continuous-functions">Nonunique Relation with Sampled Continuous Functions</a></li>
+  <li><a href="#sec-linearity" id="toc-sec-linearity" class="nav-link" data-scroll-target="#sec-linearity">Linearity</a></li>
+  <li><a href="#sec-convolution" id="toc-sec-convolution" class="nav-link" data-scroll-target="#sec-convolution">Convolution</a>
+  <ul class="collapse">
+  <li><a href="#sec-24-2-4" id="toc-sec-24-2-4" class="nav-link" data-scroll-target="#sec-24-2-4">24.2.4 Additional Useful Results</a></li>
+  </ul></li>
+  <li><a href="#sec-the-inverse-transformation" id="toc-sec-the-inverse-transformation" class="nav-link" data-scroll-target="#sec-the-inverse-transformation">The Inverse Transformation</a></li>
+  <li><a href="#sec-the-transform-of-derivatives-and-integrals" id="toc-sec-the-transform-of-derivatives-and-integrals" class="nav-link" data-scroll-target="#sec-the-transform-of-derivatives-and-integrals">The Transform of Derivatives and Integrals</a></li>
+  <li><a href="#sec-shift-or-translation-properties-of-the-z-transform" id="toc-sec-shift-or-translation-properties-of-the-z-transform" class="nav-link" data-scroll-target="#sec-shift-or-translation-properties-of-the-z-transform">Shift (or Translation) Properties of the z-Transform</a></li>
+  <li><a href="#sec-shift-in-time-real-translation" id="toc-sec-shift-in-time-real-translation" class="nav-link" data-scroll-target="#sec-shift-in-time-real-translation">Shift in Time (Real Translation)</a></li>
+  <li><a href="#sec-scale-shift-in-z-complex-translation" id="toc-sec-scale-shift-in-z-complex-translation" class="nav-link" data-scroll-target="#sec-scale-shift-in-z-complex-translation">Scale “Shift” in z (Complex Translation)</a>
+  <ul class="collapse">
+  <li><a href="#sec-example-24-3-z-transform-of-the-sampled-damped-sine-function" id="toc-sec-example-24-3-z-transform-of-the-sampled-damped-sine-function" class="nav-link" data-scroll-target="#sec-example-24-3-z-transform-of-the-sampled-damped-sine-function">Example 24.3 z-TRANSFORM OF THE SAMPLED, DAMPED SINE FUNCTION</a></li>
+  </ul></li>
+  <li><a href="#sec-effect-of-sampling-time-on-z-transforms" id="toc-sec-effect-of-sampling-time-on-z-transforms" class="nav-link" data-scroll-target="#sec-effect-of-sampling-time-on-z-transforms">Effect of Sampling Time on z-Transforms</a></li>
+  <li><a href="#sec-the-initial-value-theorem" id="toc-sec-the-initial-value-theorem" class="nav-link" data-scroll-target="#sec-the-initial-value-theorem">The Initial-Value Theorem</a></li>
+  <li><a href="#sec-the-final-value-theorem" id="toc-sec-the-final-value-theorem" class="nav-link" data-scroll-target="#sec-the-final-value-theorem">The Final-Value Theorem</a>
+  <ul class="collapse">
+  <li><a href="#sec-24-2-5" id="toc-sec-24-2-5" class="nav-link" data-scroll-target="#sec-24-2-5">24.2.5 Application of z-Transforms to Discrete-Time Process Control</a></li>
+  </ul></li>
+  <li><a href="#sec-24-3" id="toc-sec-24-3" class="nav-link" data-scroll-target="#sec-24-3">24.3 INVERTING z-TRANSFORMS</a>
+  <ul class="collapse">
+  <li><a href="#sec-24-3-1" id="toc-sec-24-3-1" class="nav-link" data-scroll-target="#sec-24-3-1">24.3.1 Using Tables of z-Transforms</a></li>
+  <li><a href="#sec-24-3-2" id="toc-sec-24-3-2" class="nav-link" data-scroll-target="#sec-24-3-2">24.3.2 Inversion through Infinite Series Expansion (Long Division)</a></li>
+  </ul></li>
+  <li><a href="#sec-power-series-expansion-for-arbitrary-f-z" id="toc-sec-power-series-expansion-for-arbitrary-f-z" class="nav-link" data-scroll-target="#sec-power-series-expansion-for-arbitrary-f-z">Power Series Expansion for Arbitrary <span class="math inline">\(f(z)\)</span></a>
+  <ul class="collapse">
+  <li><a href="#sec-example-24-4-inverting-a-z-transform-by-infinite-series-expansion" id="toc-sec-example-24-4-inverting-a-z-transform-by-infinite-series-expansion" class="nav-link" data-scroll-target="#sec-example-24-4-inverting-a-z-transform-by-infinite-series-expansion">Example 24.4 INVERTING A z-TRANSFORM BY INFINITE SERIES EXPANSION</a></li>
+  <li><a href="#sec-24-3-3" id="toc-sec-24-3-3" class="nav-link" data-scroll-target="#sec-24-3-3">24.3.3 Inversion Through Partial Fraction Expansion</a></li>
+  <li><a href="#sec-example-24-5-inverting-a-z-transform-by-partial-fraction-expansion" id="toc-sec-example-24-5-inverting-a-z-transform-by-partial-fraction-expansion" class="nav-link" data-scroll-target="#sec-example-24-5-inverting-a-z-transform-by-partial-fraction-expansion">Example 24.5 INVERTING A z-TRANSFORM BY PARTIAL FRACTION EXPANSION</a></li>
+  </ul></li>
+  <li><a href="#sec-24-4" id="toc-sec-24-4" class="nav-link" data-scroll-target="#sec-24-4">24.4 PULSE TRANSFER FUNCTIONS</a>
+  <ul class="collapse">
+  <li><a href="#sec-24-4-1" id="toc-sec-24-4-1" class="nav-link" data-scroll-target="#sec-24-4-1">24.4.1 Definition</a></li>
+  <li><a href="#sec-24-4-2" id="toc-sec-24-4-2" class="nav-link" data-scroll-target="#sec-24-4-2">24.4.2 Relationship to <span class="math inline">\(g(s)\)</span></a></li>
+  <li><a href="#sec-24-4-3" id="toc-sec-24-4-3" class="nav-link" data-scroll-target="#sec-24-4-3">24.4.3 The Zero-Order Hold Element</a></li>
+  </ul></li>
+  <li><a href="#sec-the-pulse-transfer-function-g-z" id="toc-sec-the-pulse-transfer-function-g-z" class="nav-link" data-scroll-target="#sec-the-pulse-transfer-function-g-z">The Pulse Transfer Function <span class="math inline">\(g(z)\)</span></a>
+  <ul class="collapse">
+  <li><a href="#sec-example-24-7-pulse-transfer-function-of-a-first-order-sampled-data-process-including-a-zero-order-hold" id="toc-sec-example-24-7-pulse-transfer-function-of-a-first-order-sampled-data-process-including-a-zero-order-hold" class="nav-link" data-scroll-target="#sec-example-24-7-pulse-transfer-function-of-a-first-order-sampled-data-process-including-a-zero-order-hold">Example 24.7 PULSE TRANSFER FUNCTION OF A FIRST-ORDER SAMPLED-DATA PROCESS INCLUDING A ZERO-ORDER HOLD</a></li>
+  <li><a href="#sec-24-4-4" id="toc-sec-24-4-4" class="nav-link" data-scroll-target="#sec-24-4-4">24.4.4 Difference Equations and Pulse Transfer Functions</a></li>
+  </ul></li>
+  <li><a href="#sec-from-difference-equations-to-pulse-transfer-functions" id="toc-sec-from-difference-equations-to-pulse-transfer-functions" class="nav-link" data-scroll-target="#sec-from-difference-equations-to-pulse-transfer-functions">From Difference Equations to Pulse Transfer Functions</a>
+  <ul class="collapse">
+  <li><a href="#sec-example-24-8-pulse-transfer-function-model-from-a-first-order-difference-equation-model" id="toc-sec-example-24-8-pulse-transfer-function-model-from-a-first-order-difference-equation-model" class="nav-link" data-scroll-target="#sec-example-24-8-pulse-transfer-function-model-from-a-first-order-difference-equation-model">Example 24.8 PULSE TRANSFER FUNCTION MODEL FROM A FIRST-ORDER DIFFERENCE EQUATION MODEL</a></li>
+  </ul></li>
+  <li><a href="#sec-from-pulse-transfer-functions-to-difference-equations" id="toc-sec-from-pulse-transfer-functions-to-difference-equations" class="nav-link" data-scroll-target="#sec-from-pulse-transfer-functions-to-difference-equations">From Pulse Transfer Functions to Difference Equations</a>
+  <ul class="collapse">
+  <li><a href="#sec-example-24-9-difference-equation-model-from-a-pulse-transfer-function-model" id="toc-sec-example-24-9-difference-equation-model-from-a-pulse-transfer-function-model" class="nav-link" data-scroll-target="#sec-example-24-9-difference-equation-model-from-a-pulse-transfer-function-model">Example 24.9 DIFFERENCE EQUATION MODEL FROM A PULSE TRANSFER FUNCTION MODEL</a></li>
+  </ul></li>
+  <li><a href="#sec-24-5" id="toc-sec-24-5" class="nav-link" data-scroll-target="#sec-24-5">24.5 SUMMARY</a></li>
+  <li><a href="#sec-references-and-suggested-further-reading" id="toc-sec-references-and-suggested-further-reading" class="nav-link" data-scroll-target="#sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</a></li>
+  <li><a href="#sec-review-questions" id="toc-sec-review-questions" class="nav-link" data-scroll-target="#sec-review-questions">REVIEW QUESTIONS</a></li>
+  <li><a href="#sec-problems" id="toc-sec-problems" class="nav-link" data-scroll-target="#sec-problems">PROBLEMS</a></li>
+  <li><a href="#sec-24-2-2" id="toc-sec-24-2-2" class="nav-link" data-scroll-target="#sec-24-2-2">24.2 For a system whose continuous Laplace domain transfer function is given as:</a></li>
+  <li><a href="#sec-24-3-2" id="toc-sec-24-3-2" class="nav-link" data-scroll-target="#sec-24-3-2">24.3 Given the inverse-response process with the continuous Laplace domain transfer function:</a></li>
+  <li><a href="#sec-24-6" id="toc-sec-24-6" class="nav-link" data-scroll-target="#sec-24-6">24.6 In Example 20.3, the nonlinear model for the stirred mixing process of Figure 20.1 was obtained as:</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="chapter-27-tools-of-discrete-time-systems-analysis" class="quarto-section-identifier"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-0873.md -->
+<p>In Chapter 23 we introduced the key concepts of discrete-time systems and the types of models employed; in addition we described how discrete-time models can be obtained from first-principles continuous models or directly from experimental data. In Chapter 25 we will begin a detailed discussion of the dynamic behavior of discrete-time systems and how these dynamics can be analyzed. However, first we must introduce some basic tools needed for that discussion. These tools, primarily the z-transform and the pulse transfer function, are direct analogs of the previously encountered tools of continuous-time systems analysis, the Laplace transform, and the Laplace domain transfer function. This analogy will be exploited in our presentation.</p>
+<section id="sec-24-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-24-1">24.1 INTRODUCTION</h2>
+<p>Although we can carry out numerical simulation studies of the difference equations and impulse-response models introduced in the last chapter, such studies are only illustrative and provide no general results. Hence, analytical approaches are required to develop general principles of discrete-time analysis. Recall that in continuous-time systems analysis, we found the Laplace transform to be particularly useful; it provided us with the compact and convenient transfer function representation, from which the indispensable block diagram arose as a natural consequence. In discrete time, the z-transform plays a similar role, providing the pulse transfer function (the analog of the Laplace domain transfer function) from which the z-domain block diagrams are built.</p>
+<p>Thus, the most important analytical tools for discrete-time systems analysis are:</p>
+<p>• The z-transform</p>
+<p>• The pulse transfer function</p>
+<p>• Linear difference equations</p>
+<!-- OCR source: page-0874.md -->
+<p>This chapter is devoted to studying the z-transform and the pulse transfer function in the context of their application to discrete systems analysis. We treat linear difference equations and their solution in Appendix B.</p>
+<p>It is important to remember that these analytical tools are applicable only when the process model is linear with constant coefficients; for nonlinear process models, dynamic analysis must be carried out numerically, or else approximate linear models will have to be substituted for the nonlinear ones.</p>
+</section>
+<section id="sec-24-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-24-2">24.2 THE BASIC CONCEPTS OF z-TRANSFORMS</h2>
+<p>Like the Laplace transform, the z-transform is a purely mathematical device with its own self-contained body of theory, and just as the Laplace transform is a useful device in the analysis of continuous systems, the z-transform finds valuable application in the analysis of discrete-time systems. What follows is therefore intended to be no more than a brief introduction to those aspects of the z-transform that will be useful for our specific purposes: analyzing the dynamic behavior of discrete-time systems.</p>
+<section id="sec-24-2-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-2-1">24.2.1 Notation</h3>
+<p>In recognition of what could be potentially confusing subject matter, we find it necessary, before delving into z-transforms proper, to present first a summary of the notation we will employ.</p>
+<p>The Time Arguments</p>
+<p><span class="math inline">\(t \equiv \text{measure of continuous time, } t \in [0, \infty)\)</span></p>
+<p><span class="math inline">\(t_k \equiv\)</span> a specific, discrete point in time; in particular, the kth sampling point</p>
+<p><span class="math inline">\(\Delta t \equiv\)</span> amount of time in between samples, i.e., from <span class="math inline">\(t = t_{k-1}\)</span> to <span class="math inline">\(t = t_k\)</span> is precisely <span class="math inline">\(\Delta t\)</span> units with the usual convention that the “starting” time is <span class="math inline">\(t_0 = 0\)</span>, then for a uniform sample time, <span class="math inline">\(\Delta t\)</span>, <span class="math inline">\(t_k = k\Delta t\)</span></p>
+<p>The Functions</p>
+<p><span class="math inline">\(f(t) \equiv\)</span> the continuous function</p>
+<p><span class="math inline">\(f^{*}(t) \equiv\)</span> the sampled (discretized) version of the continuous function, <span class="math inline">\(f(t)\)</span>; a compact representation of the entire sequence of “spikes” at the various sample points <span class="math inline">\(t = t_{0}, t_{1}, \ldots, t_{k}\)</span></p>
+<p><span class="math inline">\(f^{*}(t_{k}) \equiv\)</span> the specific value of <span class="math inline">\(f^{*}(t)\)</span> at the kth sample point, <span class="math inline">\(t = t_{k}\)</span></p>
+<p><span class="math inline">\(f(t_k) \equiv\)</span> the specific value of <span class="math inline">\(f(t)\)</span> at <span class="math inline">\(t = t_k\)</span>;</p>
+<p>by definition of <span class="math inline">\(f(t)\)</span> and <span class="math inline">\(f^{*}(t)\)</span>, it is clear</p>
+<p>that in numerical value, <span class="math inline">\(f(t_k) = f^{*}(t_k)\)</span></p>
+<!-- OCR source: page-0875.md -->
+<p><span class="math inline">\(f(k\Delta t) \equiv\)</span> the value of <span class="math inline">\(f(t)\)</span> at the kth sample point <span class="math inline">\(t = k\Delta t\)</span>; same as <span class="math inline">\(f(t_k)\)</span></p>
+<p><span class="math inline">\(f(k) \equiv\)</span> a simpler representation for <span class="math inline">\(f(k\Delta t)\)</span>, where it is understood that <span class="math inline">\(\Delta t\)</span>, the sampling interval, assumed uniform, need not be explicitly indicated</p>
+<p><span class="math inline">\(f(z) \equiv\)</span> the z-transform of the discrete signal <span class="math inline">\(f^{*}(t)\)</span></p>
+<p>The z-Transform Arguments</p>
+<p>z <span class="math inline">\(\equiv\)</span> the complex z-domain argument; the equivalent of the complex s variable in Laplace transforms</p>
+<p><span class="math inline">\(z^{-1} \equiv\)</span> the reciprocal of the variable z</p>
+<p>The z-Transform Operators</p>
+<p><span class="math inline">\(Z\{.\}\)</span> <span class="math inline">\(\equiv\)</span> the z-transform operator</p>
+<p><span class="math inline">\(Z^{-1}\{.\}\)</span> <span class="math inline">\(\equiv\)</span> the inverse z-transform operator</p>
+</section>
+<section id="sec-24-2-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-2-2">24.2.2 Definition</h3>
+<p>The z-transform of the discrete signal <span class="math inline">\(f^{*}(t)\)</span> made up of the sequence of impulses <span class="math inline">\(f(k\Delta t)\)</span> for <span class="math inline">\(k = 1, 2, \ldots\)</span>, is defined as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-1a"></a> <span class="math display">\[ f(z)\;=\;\mathcal{Z}\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}f(k\Delta t)z^{-k} \tag{24.1a} \]</span></p>
+<p>or, simplifying by dropping the <span class="math inline">\(\Delta t\)</span> in the argument:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-1b"></a> <span class="math display">\[ f(z)\;=\;\mathcal{Z}\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}f(k)z^{-k} \tag{24.1b} \]</span></p>
+<p>Thus, the z-transform computes a function of z, designated <span class="math inline">\(f(z)\)</span>, from a discrete sequence in k, designated <span class="math inline">\(f(k)\)</span>. In computer process control applications, k is the sample time index, and <span class="math inline">\(f^{*}(t)\)</span> is the compact, functional representation of the discrete sequence, <span class="math inline">\(f(k)\)</span>, <span class="math inline">\(k = 0, 1, 2, \ldots, \infty\)</span>.</p>
+</section>
+</section>
+<section id="sec-remarks" class="level2">
+<h2 class="anchored" data-anchor-id="sec-remarks">Remarks</h2>
+<ol type="1">
+<li>It is important to restate that <span class="math inline">\(f(z)\)</span> is the z-transform of the discrete function <span class="math inline">\(f^{*}(t)\)</span> (equivalently, the discrete sequence <span class="math inline">\(f(k)\)</span>). It is incorrect to consider <span class="math inline">\(f(z)\)</span> as the z-transform of the continuous function <span class="math inline">\(f(t)\)</span>; only discrete functions possess z-transforms.</li>
+</ol>
+<!-- OCR source: page-0876.md -->
+<ol start="2" type="1">
+<li>That the z-transform is a discrete analog of the Laplace transform becomes immediately obvious by recalling the definition of the Laplace transform given in Chapter 3:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-1"></a> <span class="math display">\[ f(s)=\int_{0}^{\infty}e^{-st}f(t)dt \tag{3.1} \]</span></p>
+<p>and comparing it with Eq. (24.1).</p>
+<ol start="3" type="1">
+<li>Beyond this broad analogy, it is possible to establish a deeper relationship between the z-transform and the Laplace transform as follows:</li>
+</ol>
+<p>Recall from Eq. (23.5) that <span class="math inline">\(f^{*}(t)\)</span> can be represented as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-2"></a> <span class="math display">\[ f^{*}(t)\;=\;\sum_{k=0}^{\infty}f(k\Delta t)\;\delta(t-k\Delta t) \tag{24.2} \]</span></p>
+<p>It is now possible to obtain <span class="math inline">\(L\{f^{*}(t)\}\)</span>, the Laplace transform of <span class="math inline">\(f^{*}(t)\)</span>; all we need to do is recall that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-5"></a> <span class="math display">\[ L\{\delta(t)\}\;=\;1 \]</span></p>
+<p>and also that with the time translation result:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-6"></a> <span class="math display">\[ L\{\delta(t-k\Delta t)\}\;=\;e^{-k s\Delta t} \]</span></p>
+<p>With these two results, taking the Laplace transform of Eq. (24.2) gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-3"></a> <span class="math display">\[ f^{*}(s)\;=\;L\{f^{*}(t)\}=\sum_{k=0}^{\infty}f(k\Delta t)\;e^{-k s\Delta t} \tag{24.3} \]</span></p>
+<p>from where we now see that by defining:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-4"></a> <span class="math display">\[ z\equiv e^{s\Delta t} \tag{24.4} \]</span></p>
+<p>we are able to exactly recover the z-transform defined in Eq. (24.1) from the Laplace transform in Eq. (24.3). Thus:</p>
+<p>The z-transform is a special case of the Laplace transform in which the variable transformation indicated in Eq. (24.4) has been carried out.</p>
+<ol start="4" type="1">
+<li>Observe from Eq. (24.3) that it would be possible to use Laplace transforms such as <span class="math inline">\(f^{*}(s)\)</span> for discrete-time systems analysis. However, the results would be very awkward and cumbersome; as it turns out, the z-transform is far more convenient.</li>
+</ol>
+<p>Before proceeding farther, let us illustrate how to use Eq. (24.1) to obtain z-transforms with the following examples.</p>
+<!-- OCR source: page-0877.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-24-1"></a> <a href="../images/page-0877-bbox_136_79_413_198.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-0877-bbox_136_79_413_198.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-0877-bbox_437_62_694_197.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-0877-bbox_437_62_694_197.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.1.</strong> The continuous and the discretized unit step function.</p>
+</div>
+<p>Example 24.1 z-TRANSFORM OF THE DISCRETE UNIT STEP FUNCTION.</p>
+<p>Find the z-transform of the discrete function <span class="math inline">\(f^{*}(t)\)</span> obtained by sampling the continuous, unit step function <span class="math inline">\(f(t) = 1\)</span> (for <span class="math inline">\(t \geq 0\)</span>) at intervals of <span class="math inline">\(\Delta t\)</span> time units.</p>
+<p>Solution:</p>
+<p>The discrete sequence obtained from the simple, unit step function is clearly given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-5"></a> <span class="math display">\[ f(k)\;=\;f(k\Delta t)\;=\;1;\;k=0,1,2,\ldots \tag{24.5} \]</span></p>
+<p>obtained by evaluating the continuous function <span class="math inline">\(f(t)\)</span> at the discrete-time points <span class="math inline">\(t = k\Delta t\)</span>. The discrete step function may now be represented as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-6"></a> <span class="math display">\[ f^{*}(t)\;=\;\sum_{k=0}^{\infty}1\;\delta(t-k\Delta t) \tag{24.6} \]</span></p>
+<p>By definition of the z-transform, using Eq. (24.5) in Eq. (24.1b) gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-7"></a> <span class="math display">\[ \begin{align*}f(z)=\mathcal{Z}\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}1\;z^{-k}\\=\;1+z^{-1}+z^{-2}+\ldots\end{align*} \tag{24.7} \]</span></p>
+<p>an infinite series which, for <span class="math inline">\(|z^{-1}| &lt; 1\)</span> converges to give:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-8"></a> <span class="math display">\[ f(z)\;=\;\frac{1}{1-z^{-1}} \tag{24.8} \]</span></p>
+<p>Example 24.2 z-TRANSFORM OF THE DISCRETE EXPONENTIAL FUNCTION.</p>
+<p>Find the z-transform of the discrete function <span class="math inline">\(f^{*}(t)\)</span> obtained by sampling the continuous, exponential function <span class="math inline">\(f(t) = e^{-at}\)</span> at intervals of <span class="math inline">\(\Delta t\)</span> time units.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-24-2"></a> <a href="../images/page-0877-bbox_147_797_395_917.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-0877-bbox_147_797_395_917.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-0877-bbox_443_795_690_914.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-0877-bbox_443_795_690_914.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.2.</strong> The continuous and the discretized exponential function.</p>
+</div>
+<!-- OCR source: page-0878.md -->
+<p>Solution:</p>
+<p>By evaluating the continuous function <span class="math inline">\(f(t)\)</span> at the discrete-time points <span class="math inline">\(t = k\Delta t\)</span>, we obtain the discrete sequence:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-9"></a> <span class="math display">\[ f(k)\;=\;f(k\Delta t)\;=\;e^{-a k\Delta t}\;;\;k=0,1,2,\ldots \tag{24.9} \]</span></p>
+<p>and if we let:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-10"></a> <span class="math display">\[ r=e^{a\Delta t} \tag{24.10} \]</span></p>
+<p>a constant whose value depends on the sampling interval <span class="math inline">\(\Delta t\)</span>, then we have the discrete exponential function, made up of the discrete sequence:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-11a"></a> <span class="math display">\[ f(k)\;=\;f(k\Delta t)\;=\;r^{-k}\;;\;k=0,1,2,\ldots \tag{24.11a} \]</span></p>
+<p>Alternatively this can be written:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-11b"></a> <span class="math display">\[ f^{*}(t)\;=\;\sum_{k=0}^{\infty}r^{-k}\;\delta(t-k\Delta t) \tag{24.11b} \]</span></p>
+<p>Taking the required z-transform we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-12"></a> <span class="math display">\[ f(z)=\mathcal{Z}\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}r^{-k}z^{-k} \tag{24.12} \]</span></p>
+<p>which, by comparison with Eq. (24.7), is seen to converge to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-13"></a> <span class="math display">\[ f(z)\;=\;\frac{1}{1-(rz)^{-1}} \tag{24.13} \]</span></p>
+<p>provided that <span class="math inline">\(|(rz)^{-1}| &lt; 1\)</span>.</p>
+<p>Note that the z-transform in Eq. (24.13) is a function of the variable r, which depends on <span class="math inline">\(\Delta t\)</span>, the sample time. This illustrates a fundamental fact about z-transforms:</p>
+<p>With the exception of “uniform” functions such as the unit step function, the z-transform of a sampled signal always depends on the sample time <span class="math inline">\(\Delta t\)</span>.</p>
+<p>In principle, the z-transform of any discrete function — provided it is z-transformable — can be obtained as illustrated in these examples. In practice, however, it is customary to consult tables of various functions and their corresponding z-transforms, just as one would do with Laplace transforms. (See Appendix C for such a table of z-transforms.)</p>
+<section id="sec-24-2-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-2-3">24.2.3 Some Properties of the z-Transform</h3>
+<p>As with the Laplace transform, the z-transform possesses certain properties that make it particularly useful in computer process control applications.</p>
+</section>
+</section>
+<section id="sec-z-transformable-functions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-z-transformable-functions">z-Transformable Functions</h2>
+<p>Not all discrete functions, <span class="math inline">\(f^{*}(t)\)</span>, possess z-transforms; the z-transform exists only for those functions — and those values of the complex variable z — for which the infinite sum in Eq. (24.1) exists and is finite. Fortunately, all the functions of practical interest in computer process control are such that they possess z-transforms.</p>
+<!-- OCR source: page-0879.md -->
+</section>
+<section id="sec-uniqueness-of-transform-pairs" class="level2">
+<h2 class="anchored" data-anchor-id="sec-uniqueness-of-transform-pairs">Uniqueness of Transform Pairs</h2>
+<p>The discrete function, <span class="math inline">\(f^{*}(t)\)</span>, and its corresponding transform, <span class="math inline">\(f(z)\)</span>, form a unique transform pair, in precisely the same sense that the continuous function, <span class="math inline">\(f(t)\)</span>, and its Laplace transform, <span class="math inline">\(f(s)\)</span>, form a unique transform pair. This property is useful in moving back and forth between the discrete-time domain and the z-domain.</p>
+</section>
+<section id="sec-nonunique-relation-with-sampled-continuous-functions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-nonunique-relation-with-sampled-continuous-functions">Nonunique Relation with Sampled Continuous Functions</h2>
+<p>When the discrete function, <span class="math inline">\(f^{*}(t)\)</span>, is obtained by sampling a continuous function, <span class="math inline">\(f(t)\)</span>, the unique correspondence between <span class="math inline">\(f^{*}(t)\)</span> and <span class="math inline">\(f(z)\)</span> does not necessarily extend to the continuous function <span class="math inline">\(f(t)\)</span> from which <span class="math inline">\(f^{*}(t)\)</span> was generated, i.e., given an <span class="math inline">\(f(z)\)</span>, there is a unique, corresponding <span class="math inline">\(f^{*}(t)\)</span>, but there may not be a unique corresponding continuous <span class="math inline">\(f(t)\)</span>. This situation arises because there is no unique relationship between a continuous function and its sampled version. Observe that depending on how the sampling is done, it is possible to obtain several different discretized functions, <span class="math inline">\(f^{*}(t)\)</span>, from the same <span class="math inline">\(f(t)\)</span> (see Figure 23.4); by the same token, it is also possible to reconstruct many different continuous functions from the same discrete function <span class="math inline">\(f^{*}(t)\)</span>. This is the problem of aliasing introduced in Chapter 23.</p>
+<p>This crucial point serves as further warning against committing the blunder of attempting to obtain the z-transform of a continuous function; it is only possible to obtain the z-transform of discretized versions of the continuous function.</p>
+</section>
+<section id="sec-linearity" class="level2">
+<h2 class="anchored" data-anchor-id="sec-linearity">Linearity</h2>
+<p>As with Laplace transforms, the z-transform operation is linear, i.e., given two constants <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> and two (z-transformable) discrete functions <span class="math inline">\(f^*_1(t)\)</span> and <span class="math inline">\(f^*_2(t)\)</span>, then:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-14a"></a> <span class="math display">\[ \mathcal{Z}\{c_{1}f^{*}_{1}(t)+c_{2}f^{*}_{2}(t)\}=c_{1}\mathcal{Z}\{f^{*}_{1}(t)\}+c_{2}\mathcal{Z}\{f^{*}_{2}(t)\} \tag{24.14a} \]</span></p>
+<p>The validity of this assertion is easily proved from the definition in Eq. (24.1).</p>
+<p>It can also be shown that the inverse z-transform operation too is linear, so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-14b"></a> <span class="math display">\[ \mathcal{Z}^{-1}\{c_{1}f_{1}(z)+c_{2}f_{2}(z)\}=c_{1}\mathcal{Z}^{-1}\{f_{1}(z)\}+c_{2}\mathcal{Z}^{-1}\{f_{2}(z)\} \tag{24.14b} \]</span></p>
+<p>Virtually all z-transform-based discrete-time systems analysis makes use of both aspects of this linearity property.</p>
+</section>
+<section id="sec-convolution" class="level2">
+<h2 class="anchored" data-anchor-id="sec-convolution">Convolution</h2>
+<p>If <span class="math inline">\(f_1(k)\)</span> and <span class="math inline">\(f_2(k)\)</span> are two discrete sequences in <span class="math inline">\(k\)</span>, which respectively make up the discrete functions <span class="math inline">\(f_1^*(t)\)</span> and <span class="math inline">\(f_2^*(t)\)</span>, and if:</p>
+<!-- OCR source: page-0880.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-24-15a"></a> <span class="math display">\[ \mathcal{Z}\{f_{1}^{*}(t)\}\;=\;f_{1}\left(z\right) \tag{24.15a} \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-15b"></a> <span class="math display">\[ \mathcal{Z}\{f_{2}^{*}(t)\}\;=\;f_{2}\left(z\right) \tag{24.15b} \]</span></p>
+<p>are their corresponding z-transforms, then:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-16"></a> <span class="math display">\[ \mathcal{Z}\left\{\sum_{i=0}^{\infty}f_{1}(i)f_{2}(k-i)\right\}=f_{1}(z)f_{2}(z) \tag{24.16} \]</span></p>
+<p>This property is particularly useful for analysis involving transfer functions.</p>
+<section id="sec-24-2-4" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-2-4">24.2.4 Additional Useful Results</h3>
+<p>In addition to the properties listed above, the following results are very useful in linear discrete-time systems analysis.</p>
+</section>
+</section>
+<section id="sec-the-inverse-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-inverse-transformation">The Inverse Transformation</h2>
+<p>By drawing on our experience with how the Laplace transform was used for continuous-time systems analysis, it is not difficult to anticipate that the utility of the z-transform in discrete-time systems analysis will also hinge on being able to recover the discrete function <span class="math inline">\(f^{*}(t)\)</span> (or the corresponding discrete sequence, <span class="math inline">\(f(k)\)</span>) given only its z-transform, <span class="math inline">\(f(z)\)</span>.</p>
+<p>The inverse z-transform, which, in principle, provides the means of reversing the process indicated in Eq. (24.1), is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-17"></a> <span class="math display">\[ f(k)\;=\;\mathcal{Z}^{-1}\{f(z)\}\;=\;\frac{1}{2\pi j}\int_{C}f(z)z^{k}\;\frac{d z}{z} \tag{24.17} \]</span></p>
+<p>a closed complex integral which, not surprisingly, is reminiscent of Eq. (3.10), the inverse of the Laplace transform.</p>
+<p>Of course as with the Laplace transform, this inversion formula is hardly ever used in practice. More practical methods for inverting z-transforms will be investigated in the upcoming Section 24.3. However, two very important points must be noted from the expression in Eq. (24.17):</p>
+<ol type="1">
+<li><p>The z-transform inverse produces only the discrete sequence <span class="math inline">\(f(k)\)</span>; it is incapable of providing information about the original continuous function, <span class="math inline">\(f(t)\)</span>, from which the sequence could have come.</p></li>
+<li><p>The inverse provides no information about the sampling interval, <span class="math inline">\(\Delta t\)</span>, for the discrete sequence <span class="math inline">\(f(k)\)</span>.</p></li>
+</ol>
+</section>
+<section id="sec-the-transform-of-derivatives-and-integrals" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-transform-of-derivatives-and-integrals">The Transform of Derivatives and Integrals</h2>
+<p>For the z-transform, no unique expressions exist for the transform of derivatives and integrals. This is because:</p>
+<!-- OCR source: page-0881.md -->
+<ol type="1">
+<li><p>These are continuous-time operations, which, in the strictest possible sense, have no meaning in discrete time.</p></li>
+<li><p>If, however, we were to revert to the discrete-time analogs (or more appropriately, discrete-time approximations) of these operations (namely, the finite difference for the derivative, and the finite sum for the integral) observe carefully that these discrete-time analogs can be obtained in several different ways: the finite difference approximation for a derivative will vary depending on the discretization step; the integral could be approximated by the trapezoidal rule, Simpson’s rule, or a host of other rules. Each discrete representation will give rise to a different z-transform.</p></li>
+</ol>
+</section>
+<section id="sec-shift-or-translation-properties-of-the-z-transform" class="level2">
+<h2 class="anchored" data-anchor-id="sec-shift-or-translation-properties-of-the-z-transform">Shift (or Translation) Properties of the z-Transform</h2>
+</section>
+<section id="sec-shift-in-time-real-translation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-shift-in-time-real-translation">Shift in Time (Real Translation)</h2>
+<p>If <span class="math inline">\(\mathcal{Z}\{f(k)\}\)</span>, the z-transform of a discrete sequence, <span class="math inline">\(f(k)\)</span>, is <span class="math inline">\(f(z)\)</span>, then:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-18"></a> <span class="math display">\[ \mathcal{Z}\{f(k-m)\}\;=\;z^{-m}f(z) \tag{24.18} \]</span></p>
+<p>is the z-transform of the sequence delayed by m sampling periods, a result directly analogous to Eq. (3.24) for the Laplace transform.</p>
+<p>It is easy to establish Eq. (24.18) from the definition in Eq. (24.1) as follows:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-19"></a> <span class="math display">\[ \mathcal{Z}\{f(k-m)\}\;=\;\sum_{k=0}^{\infty}f(k-m)z^{-k} \tag{24.19} \]</span></p>
+<p>and by applying the change of variable: <span class="math inline">\(i = k - m\)</span>, we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-20"></a> <span class="math display">\[ \mathcal{Z}\{f(k-m)\}\;=\;\sum_{i=-m}^{\infty}f(i)z^{-i-m} \tag{24.20} \]</span></p>
+<p>For causal functions, <span class="math inline">\(f(i) = 0\)</span> for <span class="math inline">\(i &lt; 0\)</span>, hence, Eq. (24.20) simplifies to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-21"></a> <span class="math display">\[ \begin{align*}\mathcal{Z}\{f(k-m)\}\;=\;\sum_{i=0}^{\infty}\left[f(i)\;z^{-i}\right]z^{-m}\\=\;z^{-m}\sum_{i=0}^{\infty}\left[f(i)\;z^{-i}\right]\\=\;z^{-m}f(z)\end{align*} \tag{24.21} \]</span></p>
+<p>as required.</p>
+<p>This result could also be presented in terms of a discretized continuous function as follows:</p>
+<p>If <span class="math inline">\(f^{*}(t)\)</span> is the discrete function obtained by sampling the continuous function <span class="math inline">\(f(t)\)</span> at intervals of <span class="math inline">\(\Delta t\)</span> time units, and <span class="math inline">\(\mathcal{Z}\{f^{*}(t)\} = f(z)\)</span>, then in the presence of a time delay <span class="math inline">\(\alpha\)</span> (assumed to be an integer multiple of the sample time <span class="math inline">\(\Delta t\)</span>, i.e., <span class="math inline">\(\alpha = m \Delta t\)</span>), <span class="math inline">\(\mathcal{Z}\{f^{*}(t - \alpha)\}\)</span> is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-22"></a> <span class="math display">\[ \mathcal{Z}\{f^{*}(t-\alpha)\}\;=\;\mathcal{Z}\{f^{*}(t-m\Delta t)\}\;=\;z^{-m}f(z) \tag{24.22} \]</span></p>
+<!-- OCR source: page-0882.md -->
+<p>The assumption that the time delay is an integer multiple of the sampling time may not always hold. Under such circumstances, it is possible to make use of the so-called modified z-transform (see Refs. [1-3]). However, we will not discuss this in detail here.</p>
+</section>
+<section id="sec-scale-shift-in-z-complex-translation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-scale-shift-in-z-complex-translation">Scale “Shift” in z (Complex Translation)</h2>
+<p>Recall the complex translation theorem of Laplace transforms, which states that if <span class="math inline">\(f(s)\)</span> is the Laplace transform of the continuous function <span class="math inline">\(f(t)\)</span>, then:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-23"></a> <span class="math display">\[ L\{e^{-a t}f(t)\}\;=\;f(s+a) \tag{24.23} \]</span></p>
+<p>The z-transform equivalent for the discrete sequence <span class="math inline">\(f(k)\)</span> states that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-24"></a> <span class="math display">\[ \mathcal{Z}\{r^{-k}f(k)\}\;=\;f(r z) \tag{24.24} \]</span></p>
+<p>In terms of the discretized version of a continuous function, the same result could be presented as follows:</p>
+<p>If <span class="math inline">\(f^{*}(t)\)</span> is the sampled version of the continuous function <span class="math inline">\(f(t)\)</span>, with <span class="math inline">\(\mathcal{Z}\{f^{*}(t)\}\)</span> given as <span class="math inline">\(f(z)\)</span>, then:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-25"></a> <span class="math display">\[ \mathcal{Z}\left\{\left[e^{-a t}f(t)\right]^{*}\right\}=f\left(e^{a\Delta t}z\right) \tag{24.25} \]</span></p>
+<p>where <span class="math inline">\([.]^{*}\)</span> indicates the discrete version of the included function. Introducing <span class="math inline">\(r = e^{a\Delta t}\)</span>, gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-26"></a> <span class="math display">\[ \mathcal{Z}\left\{\left[e^{-a t}f(t)\right]^{*}\right\}=f(r z) \tag{24.26} \]</span></p>
+<p>Let us illustrate the application of this result with the following example.</p>
+<section id="sec-example-24-3-z-transform-of-the-sampled-damped-sine-function" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-24-3-z-transform-of-the-sampled-damped-sine-function">Example 24.3 z-TRANSFORM OF THE SAMPLED, DAMPED SINE FUNCTION</h3>
+<p>Find the z-transform of the discrete function <span class="math inline">\(f^{*}(t)\)</span> obtained by sampling the continuous, damped sine function <span class="math inline">\(f(t) = e^{-at} \sin \omega t\)</span> ( <span class="math inline">\(t \geq 0\)</span>) at intervals of <span class="math inline">\(\Delta t\)</span> time units.</p>
+<p>Solution:</p>
+<p>The solution strategy is first to find the z-transform of the sampled sine function, and then to apply the complex translation result.</p>
+<p>Thus, we first let:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-27"></a> <span class="math display">\[ f_{1}(t)\;=\;\sin\omega t \tag{24.27} \]</span></p>
+<p>then, recalling Eq. (24.2), the sampled sine function will be given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-28"></a> <span class="math display">\[ f^{*}_{1}(t)\;=\;\sum_{k=0}^{\infty}\sin\left(\omega k\Delta t\right)\;\delta(t-k\Delta t) \tag{24.28} \]</span></p>
+<!-- OCR source: page-0883.md -->
+<p>and the z-transform is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-29"></a> <span class="math display">\[ f_{1}(z)~=~Z\big\{f_{1}^{*}(t)\big\}~=~\sum_{k=0}^{\infty}\sin~(\omega k\Delta t)~z^{-k} \tag{24.29} \]</span></p>
+<p>The indicated sum is easier to evaluate if we introduce the Euler identity:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-30"></a> <span class="math display">\[ \sin\theta=\frac{e^{j\theta}-e^{-j\theta}}{2j} \tag{24.30} \]</span></p>
+<p>so that Eq. (24.29) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-31"></a> <span class="math display">\[ f_{1}(z)~=~\frac{1}{2j}\sum_{k=0}^{\infty}\left[e^{(j\omega k\Delta t)}-e^{(-j\omega k\Delta t)}\right]z^{-k} \tag{24.31} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-39"></a> <span class="math display">\[ f_{1}(z)~=~\frac{1}{2j}\left[\sum_{k=0}^{\infty}\left(e^{(j\omega\Delta t)}z^{-1}\right)^{k}~-~\sum_{k=0}^{\infty}\left(e^{(-j\omega\Delta t)}z^{-1}\right)^{k}\right] \]</span></p>
+<p>which, as in Examples 24.1 and 24.2 simplifies to give:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-32"></a> <span class="math display">\[ f_{1}(z)~=~\frac{1}{2j}\left(\frac{1}{1-e^{j\omega\Delta t}z^{-1}}-\frac{1}{1-e^{-j\omega\Delta t}z^{-1}}\right) \tag{24.32} \]</span></p>
+<p>Upon further rearrangement, using Eq. (24.30) and the cosine counterpart:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-41"></a> <span class="math display">\[ \cos\theta=\frac{e^{j\theta}+e^{-j\theta}}{2} \]</span></p>
+<p>Eq. (24.32) simplifies to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-33"></a> <span class="math display">\[ f_{1}(z)~=~\frac{z^{-1}\sin\left(\omega\Delta t\right)}{1-2z^{-1}\cos\left(\omega\Delta t\right)+z^{-2}} \tag{24.33} \]</span></p>
+<p>We now observe that the desired z-transform, <span class="math inline">\(f(z)\)</span>, for the sampled damped sine function may now be obtained from Eq. (24.33) by invoking the complex translation result Eq. (24.26): the result is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-34"></a> <span class="math display">\[ f(z)~=~\frac{\left(z e^{a\Delta t}\right)^{-1}\sin\left(\omega\Delta t\right)}{1-2\left(z e^{a\Delta t}\right)^{-1}\cos\left(\omega\Delta t\right)+\left(z e^{a\Delta t}\right)^{-2}} \tag{24.34} \]</span></p>
+</section>
+</section>
+<section id="sec-effect-of-sampling-time-on-z-transforms" class="level2">
+<h2 class="anchored" data-anchor-id="sec-effect-of-sampling-time-on-z-transforms">Effect of Sampling Time on z-Transforms</h2>
+<p>It is clear that the z-transform of the discrete signal obtained by sampling a continuous signal depends on the specific sample time used. However, as we now illustrate with a specific example, this effect could be quite dramatic in certain situations.</p>
+<p>By following the procedure of Example 24.3, (see also Problem 24.1) it is possible to deduce that the z-transform of discrete function <span class="math inline">\(f^{*}(t)\)</span> generated by sampling the cosine function <span class="math inline">\(f(t) = \cos(\omega t)\)</span>, with a sample time <span class="math inline">\(\Delta t\)</span>, is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-35"></a> <span class="math display">\[ f(z)~=~\frac{1-z^{-1}\cos\left(\omega\Delta t\right)}{1-2z^{-1}\cos\left(\omega\Delta t\right)+z^{-2}} \tag{24.35} \]</span></p>
+<!-- OCR source: page-0884.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-24-3"></a> <a href="../images/page-0884-bbox_309_45_833_234.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-0884-bbox_309_45_833_234.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.3.</strong> Sampling the cosine function with period <span class="math inline">\(\Delta t=2\pi/\omega\)</span>; comparison with the unit step function.</p>
+</div>
+<p>If we now choose the sample time such that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-36"></a> <span class="math display">\[ \Delta t\;=\;\frac{2n\pi}{\omega} \tag{24.36} \]</span></p>
+<p>for any nonzero integer value for n, i.e., <span class="math inline">\(n = 1, 2, 3, \ldots\)</span> observe that Eq. (24.35) immediately reduces to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-46"></a> <span class="math display">\[ f(z)\;=\;\frac{1-z^{-1}}{1-2z^{-1}+z^{-2}} \]</span></p>
+<p>which, provided <span class="math inline">\(z^{-1} \neq 1\)</span>, simplifies to give:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-37"></a> <span class="math display">\[ f(z)\;=\;\frac{1}{1-z^{-1}} \tag{24.37} \]</span></p>
+<p>and this, we recall from Example 24.1, is identical to the z-transform for the sampled unit step function.</p>
+<p>Let us note therefore:</p>
+<ol type="1">
+<li><p>That as a result of the influence of the sample time, <span class="math inline">\(\Delta t\)</span>, it is possible for the sampled versions of radically different continuous functions (such as the unit step function and the cosine function in this example) to have identical z-transforms.</p></li>
+<li><p>Under such circumstances, the sampled functions will obviously be identical in appearance. In this specific case, sampling the cosine function according to Eq. (24.36) (i.e., using a sampling period identical to the natural period of the cosine wave) results in a sampled function that takes the value of 1 at every sample point, a function that is entirely indistinguishable from a sampled, unit step function.</p></li>
+</ol>
+</section>
+<section id="sec-the-initial-value-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-initial-value-theorem">The Initial-Value Theorem</h2>
+<p>Given <span class="math inline">\(f(z)\)</span>, the z-transform of a discrete function <span class="math inline">\(f^{*}(t)\)</span> (made up of the discrete sequence <span class="math inline">\(f(k)\)</span>), the initial value of this function can be evaluated using of the following result:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-38"></a> <span class="math display">\[ \lim_{t\to0}\left[f^{*}(t)\right]=\lim_{k\to0}\left[f(k)\right]=\lim_{z\to\infty}\left[f(z)\right] \tag{24.38} \]</span></p>
+<!-- OCR source: page-0885.md -->
+<p>This result is easily established from the definition in Eq. (24.1) and is left as an exercise to the reader.</p>
+</section>
+<section id="sec-the-final-value-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-final-value-theorem">The Final-Value Theorem</h2>
+<p>Provided the “final” value taken by the discrete function <span class="math inline">\(f^{*}(t)\)</span> (or, equivalently, the “final” value in the discrete sequence <span class="math inline">\(f(k)\)</span>) is finite, it can be deduced directly from the z-transform <span class="math inline">\(f(z)\)</span> using the following result:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-39"></a> <span class="math display">\[ \lim_{t\to\infty}\left[f^{*}(t)\right]=\lim_{k\to\infty}\left[f(k)\right]=\lim_{z\to1}\left[(1-z^{-1})f(z)\right] \tag{24.39} \]</span></p>
+<section id="sec-24-2-5" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-2-5">24.2.5 Application of z-Transforms to Discrete-Time Process Control</h3>
+<p>The application of z-transforms to discrete-time control systems analysis and design is analogous to the Laplace transform applications in continuous time. The broad concepts involved are summarized as follows and illustrated in Figure 24.4:</p>
+<ol type="1">
+<li><p>The original problem, formulated in the continuous-time domain (or in the Laplace domain) is first discretized with sample time <span class="math inline">\(\Delta t\)</span>.</p></li>
+<li><p>The discretized problem is transformed to the z-domain.</p></li>
+<li><p>The transformed problem is analyzed in the z-domain to produce the desired result in terms of z-transforms.</p></li>
+<li><p>The desired time domain results are recovered in discrete form from the z-domain solution, through the inverse z-transform operation.</p></li>
+</ol>
+<p>Several examples below will illustrate the details of this procedure. The first two steps in the procedure described above require more detailed discussion. Figure 24.5 illustrates the possible paths one may take in proceeding from a continuous-time formulation to the z-transform. More importantly, the figure also shows:</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-24-4"></a> <a href="../images/page-0885-bbox_142_634_703_863.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../images/page-0885-bbox_142_634_703_863.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.4.</strong> Conceptual representation of the application of z-transforms in discrete-time process control.</p>
+</div>
+<!-- OCR source: page-0886.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-24-5"></a> <a href="../images/page-0886-bbox_162_47_956_406.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../images/page-0886-bbox_162_47_956_406.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.5.</strong> Paths relating the continuous domain to the z-domain via the discrete domain.</p>
+</div>
+<ol type="1">
+<li><p>The interrelationships between the various functions that can be derived from the original continuous function, <span class="math inline">\(f(t)\)</span>, (i.e., <span class="math inline">\(f(s)\)</span>, its Laplace transform; <span class="math inline">\(f^{*}(t)\)</span>, its sampled version, whose own Laplace transform and z-transform are, respectively, <span class="math inline">\(f^{*}(s)\)</span>, and <span class="math inline">\(f(z)\)</span>).</p></li>
+<li><p>That all paths from the continuous formulation to the z-transform must involve the irreversible operation of discretization, making it easy to see why it is impossible to recover the original continuous function from the z-transform of its discretized version.</p></li>
+</ol>
+<p>We have already discussed the actual mechanics involved in performing the operations indicated in Figure 24.5 with the exception of inverting the z-transforms; this is the subject of the next section.</p>
+</section>
+</section>
+<section id="sec-24-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-24-3">24.3 INVERTING z-TRANSFORMS</h2>
+<p>The process of recovering the discrete function, <span class="math inline">\(f^{*}(t)\)</span> — or, equivalently, the discrete sequence, <span class="math inline">\(f(k)\)</span> — from the z-transform, <span class="math inline">\(f(z)\)</span>, is known as inverting a z-transform, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-40a"></a> <span class="math display">\[ \mathcal{Z}^{-1}\{f(z)\}\;=\;f^{*}(t) \tag{24.40a} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-40b"></a> <span class="math display">\[ \mathcal{Z}^{-1}\{f(z)\}\;=\;f(k)\;;\;k=1,2,\ldots,\infty \tag{24.40b} \]</span></p>
+<!-- OCR source: page-0887.md -->
+<p>It is important to stress once more that the inversion of a z-transform will always yield a discrete function of time. Thus even if the discrete function <span class="math inline">\(f^{*}(t)\)</span> originally resulted from sampling a continuous function, <span class="math inline">\(f(t)\)</span>, inverting the z-transform of the discretized function will allow us to recover only <span class="math inline">\(f^{*}(t)\)</span>; the original continuous function cannot be recovered.</p>
+<p>The standard formula for inverting a z-transform is the closed, complex integral given in Eq. (24.17); however, it is not the most practical means of obtaining z-transform inverses. It is more customary, in practice, to invert a z-transform by one of the following means:</p>
+<p>• From tables of z-tranforms</p>
+<p>• Expansion in an infinite series (long division)</p>
+<p>• Partial fraction expansion</p>
+<p>Let us discuss each of these techniques in more detail.</p>
+<section id="sec-24-3-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-3-1">24.3.1 Using Tables of z-Transforms</h3>
+<p>If the z-transform to be inverted is simple enough, it may be found as an entry in a table of z-transforms, in which case, the process of inversion involves no more than locating the z-transform and its corresponding discrete-time inverse in the table.</p>
+<p>For example, given:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-41"></a> <span class="math display">\[ f(z)=\frac{3}{1-0.5z^{-1}} \tag{24.41} \]</span></p>
+<p>we easily find, from any table of z-transforms (such as the one in Appendix C), or from Example 24.2, that this is the z-transform of the discrete exponential function, <span class="math inline">\(f(k) = r^{-k}\)</span>, with <span class="math inline">\(r = e^{a\Delta t}\)</span>, for which:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-42"></a> <span class="math display">\[ \mathcal{Z}\{f(k)\}=\mathcal{Z}\{r^{-k}\}=\frac{1}{1-(r z)^{-1}} \tag{24.42} \]</span></p>
+<p>Thus, by inspection, we immediately observe that the inverse of Eq. (24.41) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-43a"></a> <span class="math display">\[ \begin{aligned}f(k)&amp;=\mathcal{Z}^{-1}\left\{\frac{3}{1-(2z)^{-1}}\right\}&amp;=3(2)^{-k};k=1,2,\ldots,\infty\\ &amp;=3(0.5)^{k};k=1,2,\ldots,\infty\\ \end{aligned} \tag{24.43a} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-43b"></a> <span class="math display">\[ =3e^{-0.693k};k=1,2,\ldots,\infty \tag{24.43b} \]</span></p>
+<p>since</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-56"></a> <span class="math display">\[ e^{-0.693}=0.5. \]</span></p>
+<ol type="1">
+<li>It will be mere speculation on our part to conclude that the continuous function whose sampled version is represented in Eq. (24.43) is in fact an exponential function. Note that this discrete function could equally well have arisen, for example, from sampling a damped cosine function whose natural frequency coincides with the sampling frequency.</li>
+</ol>
+<!-- OCR source: page-0888.md -->
+<ol start="2" type="1">
+<li>Even if the true identity of the continuous function were somehow to be determined independently, observe that Eq. (24.43) gives no information regarding <span class="math inline">\(\Delta t\)</span>, the sampling time.</li>
+</ol>
+<p>The most obvious drawback of this method of obtaining z-transform inverses is this: transforms encountered in realistic problems may not always be so simple as to be part of any table of transforms, no matter how extensive. However, there is the prospect of being able to break any complicated z-transform up into a sum of simpler constituents whose inverse transforms may be found in tables. The method of partial fraction expansion to be discussed in Section 24.3.3 is based on precisely such a strategy.</p>
+</section>
+<section id="sec-24-3-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-3-2">24.3.2 Inversion through Infinite Series Expansion (Long Division)</h3>
+<p>From the definition of the z-transform in Eq. 24.1 one may write out <span class="math inline">\(f(z)\)</span> as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-44"></a> <span class="math display">\[ f(z)\;=\;f(0)+f(1)z^{-1}+f(2)z^{-2}+f(3)z^{-3}+\ldots \tag{24.44} \]</span></p>
+<p>recognizable as an infinite series in the variable <span class="math inline">\(z^{-1}\)</span>. Thus for any z-transform, <span class="math inline">\(f(z)\)</span>, expanded as an infinite series in <span class="math inline">\(z^{-1}\)</span>, say:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-45"></a> <span class="math display">\[ f(z)\;=\;\gamma_{0}+\gamma_{1}z^{-1}+\gamma_{2}z^{-2}+\gamma_{3}z^{-3}+\ldots \tag{24.45} \]</span></p>
+<p>its inverse, the discrete sequence, <span class="math inline">\(f(k)\)</span>, is easily recovered by comparison of the coefficients of powers of <span class="math inline">\(z^{-1}\)</span> in Eqs. (22.44) and (22.45) to yield</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-46"></a> <span class="math display">\[ f(k)\;=\;\gamma_{k}\;;\;k=1,2,\ldots \tag{24.46} \]</span></p>
+<p>Thus to obtain <span class="math inline">\(f(k)\)</span>, we need to show how any arbitrary z-transform can be represented as a power series in <span class="math inline">\(z^{-1}\)</span>.</p>
+</section>
+</section>
+<section id="sec-power-series-expansion-for-arbitrary-f-z" class="level2">
+<h2 class="anchored" data-anchor-id="sec-power-series-expansion-for-arbitrary-f-z">Power Series Expansion for Arbitrary <span class="math inline">\(f(z)\)</span></h2>
+<p>In general, the z-transform is usually expressed as a ratio of two polynomials in <span class="math inline">\(z^{-1}\)</span>, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-47"></a> <span class="math display">\[ f(z)\;=\;\frac{B(z^{-1})}{A(z^{-1})} \tag{24.47} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-48"></a> <span class="math display">\[ f(z)=\frac{b_{0}+b_{1}z^{-1}+b_{2}z^{-2}+\ldots+b_{m}z^{-m}}{a_{0}+a_{1}z^{-1}+a_{2}z^{-2}+\ldots+a_{n}z^{-n}} \tag{24.48} \]</span></p>
+<p>Observe that had the transform been expressed instead in terms of polynomials in z, the form in Eq. (24.48) is obtained easily by dividing both numerator and denominator by the appropriate power of z.</p>
+<p>In principle, it is possible to carry out explicit “long division” of the numerator polynomial by the denominator polynomial, as indicated in Eq. (24.48); the result will be an infinite series as in Eq. (24.45), with the possibility, of course, that some coefficients will be zero. Obviously, this procedure is tedious.</p>
+<!-- OCR source: page-0889.md -->
+<p>A less tedious, entirely equivalent procedure is the following: The objective is to represent Eq. (24.48) as in Eq. (24.45); thus if:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-62"></a> <span class="math display">\[ \begin{array}{r l r}{\varGamma(z^{-1})}&amp;{=}&amp;{\gamma_{0}+\gamma_{1}z^{-1}+\gamma_{2}z^{-2}+\gamma_{3}z^{-3}+\ldots}\end{array} \]</span></p>
+<p>then the required <span class="math inline">\(\gamma_{k}\)</span> sequence must satisfy the equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-49"></a> <span class="math display">\[ \varGamma(z^{-1})=\frac{B(z^{-1})}{A(z^{-1})} \tag{24.49} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-50"></a> <span class="math display">\[ \varGamma(z^{-1})A(z^{-1})=B(z^{-1}) \tag{24.50} \]</span></p>
+<p>which may be expanded to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-51"></a> <span class="math display">\[ \begin{aligned}\Big(\gamma_{0}+\gamma_{1}z^{-1}+\gamma_{2}z^{-2}+\gamma_{3}z^{-3}+\ldots\Big)\Big(a_{0}+a_{1}z^{-1}+a_{2}z^{-2}+\ldots+a_{n}z^{-n}\Big)\\ =b_{0}+b_{1}z^{-1}+b_{2}z^{-2}+\ldots+b_{m}z^{-m}\end{aligned} \tag{24.51} \]</span></p>
+<p>By carrying out the multiplication indicated on the LHS, collecting like terms, and comparing coefficients of powers of <span class="math inline">\(z^{-1}\)</span>, we obtain the following expressions that can be used recursively to obtain <span class="math inline">\(\gamma_k\)</span> for <span class="math inline">\(k = 0, 1, 2, \ldots\)</span>:</p>
+<p>For the constant term:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-52a"></a> <span class="math display">\[ a_{0}\gamma_{0}=b_{0} \tag{24.52a} \]</span></p>
+<p>giving</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-52b"></a> <span class="math display">\[ \gamma_{0}=\frac{b_{0}}{a_{0}} \tag{24.52b} \]</span></p>
+<p>For the coefficient of <span class="math inline">\(z^{-1}\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-53a"></a> <span class="math display">\[ a_{1}\gamma_{0}+a_{0}\gamma_{1}=b_{1} \tag{24.53a} \]</span></p>
+<p>so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-53b"></a> <span class="math display">\[ \gamma_{1}=\frac{b_{1}}{a_{0}}-\frac{a_{1}}{a_{0}}\gamma_{0} \tag{24.53b} \]</span></p>
+<p>For the coefficient of <span class="math inline">\(z^{-2}\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-54a"></a> <span class="math display">\[ a_{2}\gamma_{0}+a_{1}\gamma_{1}+a_{0}\gamma_{2}=b_{2} \tag{24.54a} \]</span></p>
+<p>so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-54b"></a> <span class="math display">\[ \gamma_{2}=\frac{b_{2}}{a_{0}}-\frac{a_{1}}{a_{0}}\gamma_{1}-\frac{a_{2}}{a_{0}}\gamma_{0} \tag{24.54b} \]</span></p>
+<!-- OCR source: page-0890.md -->
+<p>and upon recognizing the emerging pattern, we obtain, for the general expression for finding <span class="math inline">\(\gamma_{k}\)</span> given <span class="math inline">\(a_{k}\)</span>, and <span class="math inline">\(b_{k}\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-55"></a> <span class="math display">\[ \gamma_{k}=\frac{1}{a_{0}}\left[b_{k}\quad-\quad\sum_{i=1}^{k}a_{i}\gamma_{k-i}\right] \tag{24.55} \]</span></p>
+<p>which can be used recursively with Eq. (24.52b) as the initial condition.</p>
+<p>In summary, to invert a z-transform by infinite series expansion:</p>
+<ol type="1">
+<li><p>Represent <span class="math inline">\(f(z)\)</span> as a ratio of polynomials in <span class="math inline">\(z^{-1}\)</span> as indicated in Eq. (24.48); extract the coefficients <span class="math inline">\(a_{0}, a_{1}, a_{2}, \ldots, a_{n}\)</span>, and <span class="math inline">\(b_{0}, b_{1}, b_{2}, \ldots, b_{m}\)</span>.</p></li>
+<li><p>With the initial condition <span class="math inline">\(\gamma_{0}=b_{0}/a_{0}\)</span>, use the general expression in Eq. (24.55) recursively to obtain <span class="math inline">\(\gamma_{1},\gamma_{2},\gamma_{3},\ldots\)</span></p></li>
+<li><p>From Eq. (24.46) and the immediately preceding discussion, we know that the inverse z-transform is given by <span class="math inline">\(f(k) = \gamma_k, k = 1, 2, \ldots\)</span></p></li>
+</ol>
+<p>Let us now illustrate this procedure with an example.</p>
+<section id="sec-example-24-4-inverting-a-z-transform-by-infinite-series-expansion" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-24-4-inverting-a-z-transform-by-infinite-series-expansion">Example 24.4 INVERTING A z-TRANSFORM BY INFINITE SERIES EXPANSION</h3>
+<p>Using the technique of infinite series expansion, find the inverse z-transform of</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-56"></a> <span class="math display">\[ f(z)\;=\;\frac{C}{1-\phi z^{-1}} \tag{24.56} \]</span></p>
+<p>Solution:</p>
+<p>As <span class="math inline">\(f(z)\)</span> is already in the form required by Eq. (24.48), we simply note that the coefficients are given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-57a"></a> <span class="math display">\[ b_{0}\;=\;C \tag{24.57a} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-57b"></a> <span class="math display">\[ b_{k}\;=\;0\;;\;k=1,2,\ldots \tag{24.57b} \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-58a"></a> <span class="math display">\[ a_{0}\;=\;1 \tag{24.58a} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-58b"></a> <span class="math display">\[ a_{1}\;=\;-\phi \tag{24.58b} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-58c"></a> <span class="math display">\[ a_{k}\;=\;0\;;\;k=2,3,\ldots \tag{24.58c} \]</span></p>
+<p>From here we easily obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-59"></a> <span class="math display">\[ \gamma_{0}\;=\;C \tag{24.59} \]</span></p>
+<p>and, from Eq. (24.55) for <span class="math inline">\(k = 1\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-80"></a> <span class="math display">\[ \gamma_{1}\;=\;\frac{1}{a_{0}}\Big(b_{1}-a_{1}\gamma_{0}\;\Big) \]</span></p>
+<p>and since <span class="math inline">\(b_{1}=0\)</span>, and <span class="math inline">\(a_{1}=-\phi\)</span>, we immediately have:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-60"></a> <span class="math display">\[ \gamma_{1}\;=\;C\phi \tag{24.60} \]</span></p>
+<!-- OCR source: page-0891.md -->
+<p>Using both Eqs. (24.59) and (24.60) now in Eq. (24.55) for <span class="math inline">\(k = 2\)</span>, remembering that both <span class="math inline">\(b_{2}\)</span> and <span class="math inline">\(a_{2}\)</span> are zero, we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-82"></a> <span class="math display">\[ \gamma_{2}\;=\;C\phi^{2} \]</span></p>
+<p>one more such application of Eq. (24.55) gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-83"></a> <span class="math display">\[ \gamma_{3}\;=\;C\phi^{3} \]</span></p>
+<p>and we finally see that Eq. (24.55) in this case gives rise to a recursive relation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-61"></a> <span class="math display">\[ \gamma_{k}\;=\;-a_{1}\gamma_{k-1} \tag{24.61} \]</span></p>
+<p>or, that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-62"></a> <span class="math display">\[ \gamma_{k}\;=\;C\phi^{k} \tag{24.62} \]</span></p>
+<p>Thus, we now have that the given <span class="math inline">\(f(z)\)</span> may be expressed as the following infinite series:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-86"></a> <span class="math display">\[ f(z)\;=\;C\left\{1+\phi z^{-1}+\phi^{2}z^{-2}+\phi^{3}z^{-3}+\ldots\right\} \]</span></p>
+<p>which is, of course, recognizable as the z-transform of the sequence:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-63"></a> <span class="math display">\[ f(k)\;=\;C\phi^{k} \tag{24.63} \]</span></p>
+<p>The same conclusion could have been arrived at immediately from Eq. (24.62), by equating the <span class="math inline">\(\gamma_{k}\)</span> and the <span class="math inline">\(f(k)\)</span> sequences.</p>
+<p>Note that this sequence also represents the discrete exponential function, with <span class="math inline">\(\phi = 1/r\)</span>, or <span class="math inline">\(\phi = e^{-a\Delta t}\)</span></p>
+</section>
+<section id="sec-24-3-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-3-3">24.3.3 Inversion Through Partial Fraction Expansion</h3>
+<p>In a manner completely analogous to the procedure for obtaining Laplace transform inversions by partial fraction expansion, we will invert a complex z-transform through a two-step procedure:</p>
+<ol type="1">
+<li>Recast a complicated z-transform, <span class="math inline">\(f(z)\)</span>, in terms of a finite sum of simpler functions, <span class="math inline">\(f_1(z)\)</span>, <span class="math inline">\(f_2(z)\)</span>, …, <span class="math inline">\(f_n(z)\)</span>, whose inverse transforms are easily recognizable, i.e.:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-64"></a> <span class="math display">\[ f(z)\;=\;f_{1}(z)\;+\;f_{2}(z)\;+\;\ldots+f_{n}(z) \tag{24.64} \]</span></p>
+<ol start="2" type="1">
+<li>Use the linearity property of the inverse z-transform to recover <span class="math inline">\(f(z)\)</span> from</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-65"></a> <span class="math display">\[ \mathcal{Z}^{-1}\{f(z)\}\;=\;\mathcal{Z}^{-1}\{f_{1}(z)\}\;+\;\mathcal{Z}^{-1}\{f_{2}(z)\}\;+\;\ldots\;+\;\mathcal{Z}^{-1}\{f_{n}(z)\} \tag{24.65} \]</span></p>
+<p>The procedure for breaking the function <span class="math inline">\(f(z)\)</span> up into its simpler partial fractions is now outlined:</p>
+<ol type="1">
+<li>The z-transform to be inverted is represented in the form shown in Eqs. (24.47) and (24.48), as a ratio of two polynomials in <span class="math inline">\(z^{-1}\)</span> of orders m in the numerator, and n in the denominator.</li>
+</ol>
+<!-- OCR source: page-0892.md -->
+<ol start="2" type="1">
+<li>Assuming that the denominator polynomial has <span class="math inline">\(n\)</span> distinct, real roots, <span class="math inline">\(z^{-1}=p_{i}^{-1}\)</span> (or, equivalently <span class="math inline">\(z=p_{i}\)</span>); <span class="math inline">\(i=1,2,\ldots,n\)</span>, then upon factoring <span class="math inline">\(A(z^{-1})\)</span> into these roots we would have:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-66"></a> <span class="math display">\[ f(z)=\frac{B(z^{-1})}{a_{0}\left(1-p_{1}z^{-1}\right)\left(1-p_{2}z^{-1}\right)\cdots\left(1-p_{n}z^{-1}\right)} \tag{24.66} \]</span></p>
+<ol start="3" type="1">
+<li>By using the methods of partial fraction expansion discussed in Appendix C, Eq. (24.66) is expanded to give:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-67"></a> <span class="math display">\[ f(z)=\left(\frac{C_{1}}{1-p_{1}z^{-1}}\right)+\left(\frac{C_{2}}{1-p_{2}z^{-1}}\right)+\cdots+\left(\frac{C_{n}}{1-p_{n}z^{-1}}\right) \tag{24.67} \]</span></p>
+<p>so that each of the partial fractions is of the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-68"></a> <span class="math display">\[ f_{i}(z)=\frac{C_{i}}{1-p_{i}z^{-1}};\ i=1,2,\ldots,n \tag{24.68} \]</span></p>
+<p>which is simple enough that its inverse may be obtained directly from z-transform tables. Alternatively we may recall that this is precisely the z-transform we inverted in Example 24.4; thus, we have that for each partial fraction in Eq. (24.67):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-93"></a> <span class="math display">\[ \mathcal{Z}^{-1}\{f_{i}(z)\}\;=\;\mathcal{Z}^{-1}\left\{\frac{C_{i}}{1-p_{i}z^{-1}}\right\} \]</span></p>
+<p>or, that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-69"></a> <span class="math display">\[ f_{i}(k)\;=\;C_{i}\left(p_{i}\right)^{k} \tag{24.69} \]</span></p>
+<ol start="4" type="1">
+<li>We may now take the inverse z-transform in Eq. (24.67), recalling Eq. (24.65) and using Eq. (24.69) to finally obtain:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-70"></a> <span class="math display">\[ f(k)\;=\;C_{1}\left(p_{1}\right)^{k}\;+\;C_{2}\left(p_{2}\right)^{k}\;+\;\ldots+C_{n}\left(p_{n}\right)^{k} \tag{24.70} \]</span></p>
+<ol start="5" type="1">
+<li>If sample time is known, and if for each root, <span class="math inline">\(p_i \geq 0\)</span> so that <span class="math inline">\(\ln p_i\)</span> exists, we may relate each partial fraction inverse to the sampled exponential function by letting:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-71a"></a> <span class="math display">\[ p_{i}=e^{-q_{i}\Delta t} \tag{24.71a} \]</span></p>
+<p>this expression can be used to obtain <span class="math inline">\(q_{i}\)</span> in terms of the roots <span class="math inline">\(p_{i}\)</span> as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-71b"></a> <span class="math display">\[ q_{i}=-\frac{1}{\Delta t}\ln p_{i} \tag{24.71b} \]</span></p>
+<p>with the result that Eq. (24.70) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-72"></a> <span class="math display">\[ f(k)\;=\;C_{1}\;e^{-q_{1}k\Delta t}\;+\;C_{2}\;e^{-q_{2}k\Delta t}\;+\;\ldots+C_{n}\;e^{-q_{n}k\Delta t} \tag{24.72} \]</span></p>
+<!-- OCR source: page-0893.md -->
+<p>Let us illustrate this procedure with an example.</p>
+</section>
+<section id="sec-example-24-5-inverting-a-z-transform-by-partial-fraction-expansion" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-24-5-inverting-a-z-transform-by-partial-fraction-expansion">Example 24.5 INVERTING A z-TRANSFORM BY PARTIAL FRACTION EXPANSION</h3>
+<p>Find the inverse z-transform of:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-73"></a> <span class="math display">\[ f(z)=\frac{0.8z^{2}-0.3z}{z^{2}-1.5z+0.5} \tag{24.73} \]</span></p>
+<p>by the technique of partial fraction expansion.</p>
+<p>Solution:</p>
+<p>Observe first that <span class="math inline">\(f(z)\)</span> is given in terms of polynomials in z and not in terms of polynomials in <span class="math inline">\(z^{-1}\)</span>. It is important to note that nothing is inherently wrong with dealing with z-transforms presented in this form; however, it is quite often more convenient to deal with polynomials in <span class="math inline">\(z^{-1}\)</span>.</p>
+<p>By dividing through by <span class="math inline">\(z^{2}\)</span>, <span class="math inline">\(f(z)\)</span> is easily converted to the desired form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-74"></a> <span class="math display">\[ f(z)=\frac{0.8-0.3z^{-1}}{1-1.5z^{-1}+0.5z^{-2}} \tag{24.74} \]</span></p>
+<p>from whence we factor the denominator into its two roots to obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-75"></a> <span class="math display">\[ f(z)=\frac{0.8-0.3z^{-1}}{\left(1-z^{-1}\right)\left(1-0.5z^{-1}\right)} \tag{24.75} \]</span></p>
+<p>Upon partial fraction expansion, we see that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-76"></a> <span class="math display">\[ f(z)=\frac{1}{1-z^{-1}}-\frac{0.2}{1-0.5z^{-1}} \tag{24.76} \]</span></p>
+<p>The inverse transform is now easily obtained from Eq. (24.69) as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-77"></a> <span class="math display">\[ f(k)\;=\;1-0.2\;(0.5)^{k} \tag{24.77} \]</span></p>
+<p>or, in terms of the discrete exponential function:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-78"></a> <span class="math display">\[ f(k)\;=\;1-0.2\;e^{-0.693k} \tag{24.78} \]</span></p>
+</section>
+</section>
+<section id="sec-24-4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-24-4">24.4 PULSE TRANSFER FUNCTIONS</h2>
+<section id="sec-24-4-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-4-1">24.4.1 Definition</h3>
+<p>Analogous to the Laplace domain transfer function, we define a new transfer function, <span class="math inline">\(g(z)\)</span>, which relates <span class="math inline">\(u(z)\)</span>, the z-transform of a sampled (or “pulsed”) input signal, <span class="math inline">\(u^{*}(t)\)</span>, to <span class="math inline">\(y(z)\)</span>, the z-transform of a sampled (or “pulsed”) output signal, <span class="math inline">\(y^{*}(t)\)</span>, according to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-79"></a> <span class="math display">\[ y(z)\;=\;g(z)\;u(z) \tag{24.79} \]</span></p>
+<p>with one important restriction:</p>
+<p>The input and output signals must be sampled synchronously (i.e., at the same time) and also at the same rate.</p>
+<!-- OCR source: page-0894.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-24-6"></a> <a href="../images/page-0894-bbox_355_46_764_105.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="../images/page-0894-bbox_355_46_764_105.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.6.</strong> The concept of a pulse transfer function.</p>
+</div>
+<p>Such a transfer function, represented diagramatically in Figure 24.6, is called a pulse transfer function.</p>
+</section>
+<section id="sec-24-4-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-4-2">24.4.2 Relationship to <span class="math inline">\(g(s)\)</span></h3>
+<p>As we might expect, the role of the pulse transfer function in sampled-data systems analysis is related to that of the Laplace domain transfer function in classical control systems analysis.</p>
+<p>It is important, however, to note the fact that most chemical processes are considered to be inherently continuous, so that process models often occur more naturally in the continuous-time framework, as differential equations, or in the form of the classical transfer functions. One of the main issues of concern for discrete-time systems is therefore how to relate the classical transfer function, <span class="math inline">\(g(s)\)</span>, to the pulse transfer function, <span class="math inline">\(g(z)\)</span>.</p>
+<p>Recall that the impulse response of a continuous system, <span class="math inline">\(g(t)\)</span>, represents the inverse Laplace transform of the classical transfer function <span class="math inline">\(g(s)\)</span>, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-80"></a> <span class="math display">\[ g(t)\;=\;L^{-1}\{g(s)\} \tag{24.80} \]</span></p>
+<p>If we sample <span class="math inline">\(g(t)\)</span> with sample time <span class="math inline">\(\Delta t\)</span>, then from the definition of the z-transform (Eq. (24.1)), we obtain the pulse transfer function for the sampled process without a hold:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-81"></a> <span class="math display">\[ g_{N H}(z)\;=\;\sum_{k=0}^{\infty}g(k\Delta t)z^{-k} \tag{24.81} \]</span></p>
+<p>The pulse transfer function, <span class="math inline">\(g(z)\)</span>, of a sampled-data process without a hold is the z-transform of the sampled version of the impulse-response function, <span class="math inline">\(g(t)\)</span>, of the continuous process.</p>
+<p>This provides a procedure for generating a pulse transfer function <span class="math inline">\(g_{NH}(z)\)</span> from the classical transfer function <span class="math inline">\(g(s)\)</span> as follows:</p>
+<ol type="1">
+<li><p>Obtain the impulse-response function, <span class="math inline">\(g(t)\)</span>, by taking inverse Laplace transforms of <span class="math inline">\(g(s)\)</span>.</p></li>
+<li><p>Given a sampling time <span class="math inline">\(\Delta t\)</span>, discretize <span class="math inline">\(g(t)\)</span> to obtain the discrete sequence <span class="math inline">\(g(k\Delta t)\)</span> (or, more simply, <span class="math inline">\(g(k)\)</span>).</p></li>
+<li><p>The z-transform of this discrete sequence is the required pulse transfer function.</p></li>
+</ol>
+<p>Let us illustrate with the following example.</p>
+<p>Example 24.6 PULSE TRANSFER FUNCTION OF A SAMPLED FIRST-ORDER PROCESS WITHOUT A ZERO-ORDER HOLD.</p>
+<p>Find the pulse transfer function for the sampled-data process consisting of a standard first-order process whose inputs and outputs are synchronously sampled at regular intervals of <span class="math inline">\(\Delta t\)</span> time units. The transfer function for the continuous process without a zero-order hold is given as:</p>
+<!-- OCR source: page-0895.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-24-82"></a> <span class="math display">\[ g(s)\;=\;\frac{K}{\tau s\;+\;1} \tag{24.82} \]</span></p>
+<p>Solution:</p>
+<p>Since:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-83"></a> <span class="math display">\[ L^{-1}\{g(s)\}\;=\;g(t)\;=\;\frac{K}{\tau}e^{-t/\tau} \tag{24.83} \]</span></p>
+<p>it follows immediately that the pulse transfer function of the first-order process without a zero-order hold, <span class="math inline">\(g_{NH}(z)\)</span>, is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-84"></a> <span class="math display">\[ g_{N H}(z)\;=\;\frac{K}{\tau}\sum_{k=0}^{\infty}e^{-k\Delta t/\tau}z^{-k} \tag{24.84} \]</span></p>
+<p>which simplifies to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-85"></a> <span class="math display">\[ g_{N H}(z)\;=\;\frac{K}{\tau}\left(\frac{1}{1-e^{-\Delta t/\tau}z^{-1}}\right) \tag{24.85} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-86"></a> <span class="math display">\[ g_{N H}(z)\;=\;\frac{K}{\tau}\left(\frac{1}{1-\phi z^{-1}}\right) \tag{24.86} \]</span></p>
+<p>where</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-87"></a> <span class="math display">\[ \phi\;=\;e^{-\Delta t/\tau} \tag{24.87} \]</span></p>
+<p>This is the pulse transfer function of a first-order sampled-data process with sampling time <span class="math inline">\(\Delta t\)</span> and no zero-order hold.</p>
+</section>
+<section id="sec-24-4-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-4-3">24.4.3 The Zero-Order Hold Element</h3>
+<p>We might be tempted to assume that in comparing a continuous process system with its sampled-data version that the equivalence indicated in Figure 24.7 applies. Here the continuous process is a composite of a final control element such as a control valve, <span class="math inline">\(g_v(s)\)</span>, the process itself, <span class="math inline">\(g_p(s)\)</span>, and an output measurement device, <span class="math inline">\(h(s)\)</span>, so that <span class="math inline">\(g(s) = g_v(s) g_p(s) h(s)\)</span>. The control valve, <span class="math inline">\(g_v(s)\)</span> is expecting a continuous input signal <span class="math inline">\(u(t)\)</span> such as shown in Figure 23.2(b).</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-24-7"></a> <a href="../images/page-0895-bbox_110_816_737_896.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="../images/page-0895-bbox_110_816_737_896.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.7.</strong> A wrong assumption of equivalence between a continuous system and its sampled-data version.</p>
+</div>
+<!-- OCR source: page-0896.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-24-8"></a> <a href="../images/page-0896-bbox_237_49_891_234.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="../images/page-0896-bbox_237_49_891_234.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.8.</strong> Proper equivalence between continuous system and its sampled-data version achieved with the inclusion of a hold element.</p>
+</div>
+<p>One might think the transfer function <span class="math inline">\(g_{NH}(z)\)</span>, such as derived in Example 24.6 for a first-order process, would be the appropriate equivalent transfer function for the discrete-time process. However, this assumption would be wrong! As represented in Figure 24.7, the inputs received by the sampled-data system are pulses of the type indicated in Figure 23.2(a) in Chapter 23; they take the values <span class="math inline">\(u(k\Delta t)\)</span> at the sample point but promptly return to zero thereafter. Thus, as we saw in Chapter 23, the equivalent discrete-time process requires one additional piece of hardware — the zero-order hold, <span class="math inline">\(H(s)\)</span>, which acts on the series of spikes of the sampled input, <span class="math inline">\(u(t_k)\)</span> so that it appears as a series of steps. Without this zero-order hold, the discrete-time process cannot function any better than if it had no final control element or any other essential part of the process. Since the pulse transfer function <span class="math inline">\(g_{NH}(z)\)</span> in Eq. (24.86) contains no zero-order hold, it is not very useful for dynamic analysis because it does not represent the true process.</p>
+<p>Thus the correctly configured sampled-data system is the one that incorporates a hold element as indicated in Figure 24.8. Note that one first uses the sampled version of <span class="math inline">\(u(s)\)</span>, denoted by <span class="math inline">\(u^{*}(s)\)</span>, and sends that to the transfer function <span class="math inline">\(H(s)g(s)\)</span> which includes the zero-order hold element, <span class="math inline">\(H(s)\)</span>. This can then be converted to the appropriate pulse transfer function, <span class="math inline">\(g(z)\)</span>. Since the zero-order hold is incorporated into essentially all digital control systems, it will be assumed to be present in all of the analysis to follow.</p>
+</section>
+</section>
+<section id="sec-the-pulse-transfer-function-g-z" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-pulse-transfer-function-g-z">The Pulse Transfer Function <span class="math inline">\(g(z)\)</span></h2>
+<p>Let us now derive the expression for the pulse transfer function resulting from a combination of the process transfer function and the ZOH element as shown in Figure 24.8. First, we observe that the operation of the ZOH is to hold whatever value it receives constant over the sampling period <span class="math inline">\(\Delta t\)</span>; this is precisely the same as “operating” on the pulsed input by a function that takes on a value of 1 at the beginning of the sampling period, and remains at this value over the interval <span class="math inline">\(\Delta t\)</span>. Such a function is shown in Figure 24.9.</p>
+<p>Observe, now, that if <span class="math inline">\(H(t)\)</span> represents the ZOH operation, and if <span class="math inline">\(\mathcal{H}(t)\)</span> is the unit step function, then:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-88"></a> <span class="math display">\[ H(t)\;=\;\mathcal{H}(t)-\mathcal{H}(t-\Delta t) \tag{24.88} \]</span></p>
+<!-- OCR source: page-0897.md -->
+<p>with the Laplace transform easily obtained as:</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-24-9"></a> <a href="../images/page-0897-bbox_306_63_513_194.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="../images/page-0897-bbox_306_63_513_194.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.9.</strong> A functional representation of the operation of the ZOH element.</p>
+</div>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-89"></a> <span class="math display">\[ H(s)\;=\;\frac{1}{s}\;-\;\frac{e^{-s\Delta t}}{s} \tag{24.89} \]</span></p>
+<p>In the Laplace domain, the transfer function of a ZOH element in conjunction with a process with transfer function <span class="math inline">\(g(s)\)</span> is the product <span class="math inline">\(H(s)g(s)\)</span>, and from Eq. (24.89) we have:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-90"></a> <span class="math display">\[ H(s)g(s)\;=\;\left(\frac{1}{s}\;-\;\frac{e^{-s\Delta t}}{s}\right)g(s) \tag{24.90} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-91"></a> <span class="math display">\[ H(s)g(s)\;=\;\left(1-e^{-s\Delta t}\right)\frac{g(s)}{s} \tag{24.91} \]</span></p>
+<p>Since z-transforms are more convenient for discrete-time analysis, what we really seek then is the pulse transfer function in the z-domain, rather than the s-domain expression in Eq. (24.91).</p>
+<p>Using the expression in Eq. (24.91), <span class="math inline">\(g(z)\)</span> may be found as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-92"></a> <span class="math display">\[ g(z)\;=\;{\mathcal{Z}}\{[H(s)g(s)]^{*}\}\;=\;{\mathcal{Z}}\Biggl[\Biggl[(1-e^{-s\Delta t})\;\frac{g(s)}{s}\Biggr]^{*}\Biggr\} \tag{24.92} \]</span></p>
+<p>where the notation <span class="math inline">\([.]^{*}\)</span> is introduced to serve as a reminder that the z-transform operation is performed not on the Laplace domain function but on the discrete version of whatever continuous function gave rise to the indicated function of s.</p>
+<p>The rightmost part of Eq. (24.92) may be simplified further if we regard the indicated operation as that of converting a discrete Laplace transform to the corresponding z-transform. Recalling Eq. (24.4) therefore, and applying it to the exponential term, we have:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-93"></a> <span class="math display">\[ g(z)\;=\;\left(1-z^{-1}\right)\mathcal{Z}\Biggl\{\Biggl[\frac{g(s)}{s}\Biggr]^{*}\Biggr\} \tag{24.93} \]</span></p>
+<p>The procedure for obtaining the pulse transfer function of a sampled-data process with a ZOH element may now be outlined as follows:</p>
+<!-- OCR source: page-0898.md -->
+<ol type="1">
+<li><p>Take the inverse Laplace transform to obtain the continuous-time function corresponding to <span class="math inline">\(g(s)/s\)</span>; let this function be <span class="math inline">\(\widetilde{g}(t)\)</span>.</p></li>
+<li><p>Discretize the function <span class="math inline">\(\widetilde{g}(t)\)</span> with sample time <span class="math inline">\(\Delta t\)</span> to yield <span class="math inline">\(\widetilde{g}(k\Delta t)\)</span> and then obtain the z-transform <span class="math inline">\(\widetilde{g}(z)\)</span>.</p></li>
+<li><p>Multiply by <span class="math inline">\(1 - z^{-1}\)</span> as indicated in Eq. (24.93) to obtain <span class="math inline">\(g(z)\)</span>, i.e.:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-94"></a> <span class="math display">\[ g(z)\;=\;\left(1-z^{-1}\right)\widetilde{g}(z) \tag{24.94} \]</span></p>
+<p>Let us now illustrate the procedure with an example.</p>
+<section id="sec-example-24-7-pulse-transfer-function-of-a-first-order-sampled-data-process-including-a-zero-order-hold" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-24-7-pulse-transfer-function-of-a-first-order-sampled-data-process-including-a-zero-order-hold">Example 24.7 PULSE TRANSFER FUNCTION OF A FIRST-ORDER SAMPLED-DATA PROCESS INCLUDING A ZERO-ORDER HOLD</h3>
+<p>Find the pulse transfer function for a first-order sampled-data process with a ZOH element, given that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-95"></a> <span class="math display">\[ g(s)\;=\;\frac{K}{(\tau s\;+\;1)} \tag{24.95} \]</span></p>
+<p>Assume that the inputs and outputs are synchronously sampled at regular intervals of <span class="math inline">\(\Delta t\)</span> time units.</p>
+<p>Solution:</p>
+<p>From Eq. (24.94) we have:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-96"></a> <span class="math display">\[ \frac{g(s)}{s}=\frac{K}{s\left(\tau s+1\right)} \tag{24.96} \]</span></p>
+<p>and either by recognizing this as the unit step response of a first-order system, or by going through the actual mechanics of partial fraction expansion followed by Laplace inversion, we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-97"></a> <span class="math display">\[ \widetilde{g}(t)\;=\;K\big(1-e^{-t/\tau}\big) \tag{24.97} \]</span></p>
+<p>Substituting <span class="math inline">\(t = k\Delta t\)</span> and taking the z-transform of this function yields:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-98"></a> <span class="math display">\[ \widetilde{g}(z)\;=\;K\left(\frac{1}{1-z^{-1}}-\frac{1}{1-e^{-\Delta t/\tau}z^{-1}}\right) \tag{24.98} \]</span></p>
+<p>and from Eq. (24.93) or Eq. (24.94), we have finally:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-125"></a> <span class="math display">\[ g(z)\;=\;K\left[\left(1-z^{-1}\right)\left(\frac{1}{1-z^{-1}}-\frac{1}{1-e^{-\Delta t/\tau}z^{-1}}\right)\right] \]</span></p>
+<p>which simplifies to give the final desired expression:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-99"></a> <span class="math display">\[ g(z)\;=\;\frac{K\left(1-e^{-\Delta t/\tau}\right)z^{-1}}{1-e^{-\Delta t/\tau}z^{-1}} \tag{24.99} \]</span></p>
+<!-- OCR source: page-0899.md -->
+<p>If we let:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-100"></a> <span class="math display">\[ \phi\;=\;e^{-\Delta t/\tau} \tag{24.100} \]</span></p>
+<p>then Eq. (24.99) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-101"></a> <span class="math display">\[ g(z)\;=\;\frac{K\;(1-\phi)z^{-1}}{1-\phi z^{-1}} \tag{24.101} \]</span></p>
+<p>A table of some common pulse transfer functions for various sampled continuous processes with ZOH elements can be found in Appendix C.</p>
+<p>Let us note in closing that it is tempting to presume that since <span class="math inline">\(g_{NH}(z)\)</span> is relatively easy to obtain from <span class="math inline">\(g(s)\)</span>, it should be possible to obtain <span class="math inline">\(g(z)\)</span> by taking the product of <span class="math inline">\(H(z)\)</span>, the z-transform of the hold element, and <span class="math inline">\(g_{NH}(z)\)</span>. However, this would be wrong, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-102"></a> <span class="math display">\[ g(z)\neq H(z)g_{N H}(z) \tag{24.102} \]</span></p>
+<p>To establish this inequality, we first obtain <span class="math inline">\(H(z)\)</span>, say, from Eq. (24.88) as follows:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-103"></a> <span class="math display">\[ H(z)\;=\;Z\{U^{*}(t)\}-Z\{U^{*}(t-\Delta t)\} \tag{24.103} \]</span></p>
+<p>Recalling the expressions obtained earlier for the discrete unit step function, and also recalling the time-shift result in Eq. (24.18), Eq. (24.103) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-104"></a> <span class="math display">\[ H(z)\;=\;\frac{1}{1-z^{-1}}-z^{-1}\left(\frac{1}{1-z^{-1}}\right)=\;1 \tag{24.104} \]</span></p>
+<p>and hence:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-105"></a> <span class="math display">\[ H(z)g_{N H}(z)\;=\;g_{N H}(z) \tag{24.105} \]</span></p>
+<p>which merely reproduces our original isolated process pulse transfer function. Thus one must always deal with <span class="math inline">\(g(z)\)</span> rather than <span class="math inline">\(g_{NH}(z)\)</span>.</p>
+</section>
+<section id="sec-24-4-4" class="level3">
+<h3 class="anchored" data-anchor-id="sec-24-4-4">24.4.4 Difference Equations and Pulse Transfer Functions</h3>
+<p>In Section 4.7 of Chapter 4, we discussed the relationships between various forms of continuous time-based models. Of particular interest throughout most of Part II was the relationship between the differential equation model and the classical transfer function <span class="math inline">\(g(s)\)</span>. We will now address the parallel issue in discrete-time analysis, involving difference equations and pulse transfer functions.</p>
+</section>
+</section>
+<section id="sec-from-difference-equations-to-pulse-transfer-functions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-from-difference-equations-to-pulse-transfer-functions">From Difference Equations to Pulse Transfer Functions</h2>
+<p>The general difference equation model for the linear, single-input, single-output process has the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-106"></a> <span class="math display">\[ \begin{aligned}y(k)+a_{1}y(k-1)+a_{2}y(k-2)+\ldots+a_{n}y(k-n)&amp;=b_{0}u(k)+b_{1}u(k-1)+\\b_{2}u(k-2)+\ldots+b_{m}u(k-m)\end{aligned} \tag{24.106} \]</span></p>
+<!-- OCR source: page-0900.md -->
+<p>Just as <span class="math inline">\(g(s)\)</span> was obtained in continuous-time analysis by taking Laplace transforms of the differential equation, the pulse transfer function model corresponding to the difference equation model in Eq. (24.106) will be obtained by taking z-transforms.</p>
+<p>By invoking the linearity property of the z-transform, as well as recalling the time-shift result of Eq. (24.18), we have for all i:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-107"></a> <span class="math display">\[ Z\{y(k-i)\}\;=\;z^{-i}y(z) \tag{24.107} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-108"></a> <span class="math display">\[ Z\{u(k-i)\}\;=\;z^{-i}u(z) \tag{24.108} \]</span></p>
+<p>so that taking z-transforms in Eq. (24.106) yields:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-109"></a> <span class="math display">\[ \begin{align*}\Big(1+a_{1}z^{-1}+a_{2}z^{-2}+\ldots+a_{n}z^{-n}\Big)y(z)\\=\Big(b_{0}+b_{1}z^{-1}+b_{2}z^{-2}+\ldots+b_{m}z^{-m}\Big)u(z)\end{align*} \tag{24.109} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-110"></a> <span class="math display">\[ y(z)=\left(\frac{b_{0}+b_{1}z^{-1}+b_{2}z^{-2}+\ldots+b_{m}z^{-m}}{1+a_{1}z^{-1}+a_{2}z^{-2}+\ldots+a_{n}z^{-n}}\right)u(z) \tag{24.110} \]</span></p>
+<p>Thus, for this process, the pulse transfer function is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-111"></a> <span class="math display">\[ g(z)=\frac{b_{0}+b_{1}z^{-1}+b_{2}z^{-2}+\ldots+b_{m}z^{-m}}{1+a_{1}z^{-1}+a_{2}z^{-2}+\ldots+a_{n}z^{-n}} \tag{24.111} \]</span></p>
+<p>Observe that the original difference equation already assumes that the input sequence <span class="math inline">\(u(k)\)</span> is piecewise constant, i.e., the input takes a constant value <span class="math inline">\(u(k)\)</span> over the interval <span class="math inline">\(k\Delta t\)</span> and <span class="math inline">\((k+1)\Delta t\)</span> indicating that the ZOH element is already incorporated; thus the z-transform automatically produces <span class="math inline">\(g(z)\)</span>.</p>
+<p>The procedure for converting any difference equation model to a corresponding pulse transfer function model is thus quite straightforward:</p>
+<ol type="1">
+<li>Take z-transforms of the difference equation, remembering that for any function <span class="math inline">\(f(k-i)\)</span>:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-112"></a> <span class="math display">\[ Z\{f(k-i)\}\;=\;z^{-i}f(z) \tag{24.112} \]</span></p>
+<ol start="2" type="1">
+<li>Collect and separate terms involving <span class="math inline">\(y(z)\)</span> and <span class="math inline">\(u(z)\)</span> as in Eq. (24.109); rearrange as in Eq. (24.110) to obtain the pulse transfer function.</li>
+</ol>
+<p>The next example illustrates these principles.</p>
+<section id="sec-example-24-8-pulse-transfer-function-model-from-a-first-order-difference-equation-model" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-24-8-pulse-transfer-function-model-from-a-first-order-difference-equation-model">Example 24.8 PULSE TRANSFER FUNCTION MODEL FROM A FIRST-ORDER DIFFERENCE EQUATION MODEL</h3>
+<p>Find the pulse transfer function for the process whose discrete-time model is the following first-order difference equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-113"></a> <span class="math display">\[ y(k)\;=\;0.5\;y(k-1)+0.2u(k-1) \tag{24.113} \]</span></p>
+<!-- OCR source: page-0901.md -->
+<p>Solution:</p>
+<p>By taking z-transforms we find that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-141"></a> <span class="math display">\[ y(z)\;=\;0.5\;z^{-1}y(z)+0.2\;z^{-1}u(z) \]</span></p>
+<p>which rearranges to give:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-114"></a> <span class="math display">\[ y(z)=\left(\frac{0.2\ z^{-1}}{1-0.5\ z^{-1}}\right)u(z) \tag{24.114} \]</span></p>
+<p>as the pulse transfer function model corresponding to the example first-order difference equation model. Thus the pulse transfer function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-115"></a> <span class="math display">\[ g(z)=\left(\frac{0.2\ z^{-1}}{1-0.5\ z^{-1}}\right) \tag{24.115} \]</span></p>
+<p>which may now be compared with Eqs. (24.99) or (24.101).</p>
+</section>
+</section>
+<section id="sec-from-pulse-transfer-functions-to-difference-equations" class="level2">
+<h2 class="anchored" data-anchor-id="sec-from-pulse-transfer-functions-to-difference-equations">From Pulse Transfer Functions to Difference Equations</h2>
+<p>The reverse process of obtaining a corresponding difference equation from a pulse transfer function model (i.e., the discrete-time realization problem) is also quite straightforward:</p>
+<ol type="1">
+<li>Express the given pulse transfer function, <span class="math inline">\(g(z)\)</span> as a ratio of two polynomials in <span class="math inline">\(z^{-1}\)</span>:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-116"></a> <span class="math display">\[ g(z)=\frac{B(z^{-1})}{A(z^{-1})} \tag{24.116} \]</span></p>
+<p>so that the pulse transfer function model will be:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-117"></a> <span class="math display">\[ y(z)=\frac{B(z^{-1})}{A(z^{-1})}u(z) \tag{24.117} \]</span></p>
+<p>(Note that if the pulse transfer function model happens to be given in terms of z instead of the more convenient <span class="math inline">\(z^{-1}\)</span>, the desired form may be obtained by dividing numerator and denominator by the appropriate power of z.)</p>
+<ol start="2" type="1">
+<li>Rearrange Eq. (24.117) to give:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-118"></a> <span class="math display">\[ A(z^{-1})y(z)\;=\;B(z^{-1})u(z) \tag{24.118} \]</span></p>
+<ol start="3" type="1">
+<li>To recover the difference equation model, take inverse z-transforms term by term noting that for <span class="math inline">\(f = y\)</span> or <span class="math inline">\(f = u\)</span>:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-119"></a> <span class="math display">\[ \mathcal{Z}^{-1}\left\{\left(z^{-i}\right)f(z)\right\}\;=\;f(k-i) \tag{24.119} \]</span></p>
+<p>Let us illustrate once again with an example.</p>
+<!-- OCR source: page-0902.md -->
+<section id="sec-example-24-9-difference-equation-model-from-a-pulse-transfer-function-model" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-24-9-difference-equation-model-from-a-pulse-transfer-function-model">Example 24.9 DIFFERENCE EQUATION MODEL FROM A PULSE TRANSFER FUNCTION MODEL</h3>
+<p>Given the pulse transfer function model:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-120"></a> <span class="math display">\[ y(z)=\left[\frac{K\left(1-e^{-\Delta t/\tau}\right)z^{-1}}{1-e^{-\Delta t/\tau}z^{-1}}\right]u(z) \tag{24.120} \]</span></p>
+<p>find the corresponding difference equation model.</p>
+<p>Solution:</p>
+<p>Note that the model is in the form required by Eq. (24.117) and further rearrangement gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-121"></a> <span class="math display">\[ \left(1-e^{-\Delta t/\tau}z^{-1}\right)y(z)=\left[K\left(1-e^{-\Delta t/\tau}\right)z^{-1}\right]u(z) \tag{24.121} \]</span></p>
+<p>If we now take the inverse z-transforms using Eq. (24.119) we immediately obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-150"></a> <span class="math display">\[ y(k)-\left(e^{-\Delta t/\tau}\right)y(k-1)\;=\;K\left(1-e^{-\Delta t/\tau}\right)u(k-1) \]</span></p>
+<p>which rearranges to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-24-122"></a> <span class="math display">\[ y(k)\;=\;\left(e^{-\Delta t/\tau}\right)y(k-1)+K\left(1-e^{-\Delta t/\tau}\right)u(k-1) \tag{24.122} \]</span></p>
+<p>This equation is recognizable as the difference equation model for a first-order system obtained in Table 23.1 by exact discretization of a first-order, differential equation model, when the input is taken to be piecewise constant over the sampling interval.</p>
+<p>The interrelationships between the most common continuous-time and discrete-time model forms for processes are summarized in Figure 24.10. By following the paths shown one can move from the continuous to the discrete domain and obtain either time- or transform-domain models as desired.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-24-10"></a> <a href="../images/page-0902-bbox_241_616_864_887.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="../images/page-0902-bbox_241_616_864_887.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 24.10.</strong> Interrelationships between continuous-time and discrete-time process models.</p>
+</div>
+<!-- OCR source: page-0903.md -->
+</section>
+</section>
+<section id="sec-24-5" class="level2">
+<h2 class="anchored" data-anchor-id="sec-24-5">24.5 SUMMARY</h2>
+<p>This chapter has been concerned primarily with presenting the z-transform and the pulse transfer function as the basic tools of discrete systems analysis. These may be derived from familiar continuous analogs, but the analysis requires great care because the transition from continuous-time to discrete time is fraught with potential pitfalls which the reader can avoid by keeping the essentials in mind:</p>
+<ol type="1">
+<li><p>The z-transform does not exist for a continuous function; it exists only for its discretized version.</p></li>
+<li><p>The inverse z-transform provides only the discrete function; the original, continuous function cannot be recovered from the inverse z-transform.</p></li>
+<li><p>The appropriate pulse transfer function, <span class="math inline">\(g(z)\)</span>, for a sampled-data system must include a hold element along with the process transfer function.</p></li>
+<li><p>Particular care must be taken in obtaining <span class="math inline">\(g(z)\)</span>; it cannot be obtained directly from <span class="math inline">\(g_{NH}(z)\)</span>, the isolated process pulse transfer function; it must be obtained as indicated in Figure 24.10, either from a difference equation model, or through <span class="math inline">\(\widetilde{g}(t)\)</span>, the inverse Laplace transform of <span class="math inline">\(g(s)/s\)</span>.</p></li>
+</ol>
+<p>The next logical step in our discussions of computer control systems is that of employing the tools of this chapter to analyze the dynamic behavior of discrete-time systems; this is the subject of the next chapter.</p>
+</section>
+<section id="sec-references-and-suggested-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</h2>
+<p>Detailed treatment of additional issues involved with digital control systems in general are available, for example, in the following books devoted entirely to this subject matter:</p>
+<ol type="1">
+<li><p>Franklin, G. F. and J. D. Powell, Digital Control of Dynamic Systems, Addison-Wesley, Reading, MA (1980)</p></li>
+<li><p>Ogata, K., Discrete-Time Control Systems, Prentice-Hall, Englewood Cliffs, NJ (1981)</p></li>
+<li><p>Åström, K. J. and B. Wittenmark, Computer Controlled Systems, (2nd ed.) Prentice-Hall, Englewood Cliffs, NJ (1992)</p></li>
+</ol>
+</section>
+<section id="sec-review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-review-questions">REVIEW QUESTIONS</h2>
+<ol type="1">
+<li><p>What is the z-transform?</p></li>
+<li><p>Why is the z-transform particularly useful in analyzing the behavior of discrete-time systems?</p></li>
+<li><p>In what way is the z-transform a special case of the Laplace transform?</p></li>
+</ol>
+<!-- OCR source: page-0904.md -->
+<ol start="4" type="1">
+<li><p>Why is it incorrect to assume that one can obtain the z-transform of a continuous function?</p></li>
+<li><p>What are the broad concepts involved in the application of z-transforms to discrete-time control systems analysis?</p></li>
+<li><p>What are the various means by which z-transform inverses can be obtained?</p></li>
+<li><p>What is a pulse transfer function?</p></li>
+<li><p>In relating the transfer function of a continuous process to the corresponding sampled-data version, why is it necessary to include the dynamics of a zero-order hold element?</p></li>
+<li><p>What is the actual procedure for obtaining the pulse transfer function of a sampled-data process with a ZOH element, given its Laplace domain transfer function?</p></li>
+<li><p>What is the procedure for converting a difference equation model to a pulse transfer function model?</p></li>
+<li><p>Why does the pulse transfer function derived from a difference equation process model occur naturally with the ZOH element already incorporated?</p></li>
+<li><p>What is the procedure for obtaining a difference equation model from a pulse transfer function model?</p></li>
+</ol>
+</section>
+<section id="sec-problems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-problems">PROBLEMS</h2>
+<p>24.1 Establish that the z-transform of the discrete function <span class="math inline">\(f^{*}(t)\)</span> generated by sampling the cosine function <span class="math inline">\(f(t) = \cos(\omega t)\)</span> with a sample time <span class="math inline">\(\Delta t\)</span> is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-1"></a> <span class="math display">\[ f(z)\;=\;\frac{1-z^{-1}\cos\left(\omega\Delta t\right)}{1-2z^{-1}\cos\left(\omega\Delta t\right)+z^{-2}} \tag{P24.1} \]</span></p>
+</section>
+<section id="sec-24-2-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-24-2-2">24.2 For a system whose continuous Laplace domain transfer function is given as:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-2"></a> <span class="math display">\[ g(s)\;=\;\frac{K(\xi s+1)}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{P24.2} \]</span></p>
+<p>show that the pulse transfer function, <span class="math inline">\(g(z)\)</span>, for the sampled process (with sample time <span class="math inline">\(\Delta t\)</span>) incorporating a zero-order hold (ZOH) element, is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-3"></a> <span class="math display">\[ g(z)\;=\;\frac{b_{1}z^{-1}+b_{2}z^{-2}}{1+a_{1}z^{-1}+a_{2}z^{-2}} \tag{P24.3} \]</span></p>
+<p>where, if we define:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-4a"></a> <span class="math display">\[ \phi_{1}\;=\;e^{-\Delta t/\tau_{1}};\;\phi_{2}=e^{-\Delta t/\tau_{2}} \tag{P24.4a} \]</span></p>
+<p>then the indicated coefficients are given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-4b"></a> <span class="math display">\[ a_{1}\;=\;-\left(\phi_{1}\;+\;\phi_{2}\right) \tag{P24.4b} \]</span></p>
+<!-- OCR source: page-0905.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-4c"></a> <span class="math display">\[ a_{2}=\phi_{1}\phi_{2} \tag{P24.4c} \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-4d"></a> <span class="math display">\[ b_{1}=K\left[1-\left(\frac{\tau_{1}-\xi}{\tau_{1}-\tau_{2}}\right)\phi_{1}-\left(\frac{\tau_{2}-\xi}{\tau_{2}-\tau_{1}}\right)\phi_{2}\right] \tag{P24.4d} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-4e"></a> <span class="math display">\[ b_{2}=K\left[\phi_{1}\phi_{2}-\left(\frac{\tau_{1}-\xi}{\tau_{1}-\tau_{2}}\right)\phi_{2}-\left(\frac{\tau_{2}-\xi}{\tau_{2}-\tau_{1}}\right)\phi_{1}\right] \tag{P24.4e} \]</span></p>
+</section>
+<section id="sec-24-3-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-24-3-2">24.3 Given the inverse-response process with the continuous Laplace domain transfer function:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-5"></a> <span class="math display">\[ g(s)\;=\;\frac{2.0(-3s+1)}{(2s+1)(5s+1)} \tag{P24.5} \]</span></p>
+<p>with time constants in minutes:</p>
+<ol type="a">
+<li><p>Use the result of Problem 24.2 to obtain a pulse transfer function, <span class="math inline">\(g(z)\)</span>, for the sampled process incorporating a zero-order hold (ZOH) element, when the sample time is specified as <span class="math inline">\(\Delta t = 1\)</span> min.</p></li>
+<li><p>Repeat part (a) for <span class="math inline">\(\Delta t = 7\)</span> min.</p></li>
+<li><p>From the two pulse transfer functions obtained in parts (a) and (b), derive the corresponding difference equation models for the sampled process operating under the two different sample times; plot the unit step response obtained from each model. In light of what you know about inverse-response systems, comment on the nature of the two responses and the effect of sampling on the perceived behavior of continuous processes.</p></li>
+</ol>
+<p>24.4 By linearizing the first-principles model for a CSTR in which a first-order exothermic reaction is taking place, the resulting approximate model for the reactor temperature response to changes in jacket cooling water flowrate is given by the following continuous Laplace domain transfer function:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-6"></a> <span class="math display">\[ g(s)\;=\;\frac{-0.55\;(\mathrm{^{\circ}F/gpm})}{(5s-1)(2s+1)} \tag{P24.6} \]</span></p>
+<p>The time constants are in minutes. Obtain the corresponding pulse transfer function for the sampled process incorporating a ZOH element given that the sample time <span class="math inline">\(\Delta t = 0.5\)</span> min.</p>
+<p>24.5 From an open-loop identification experiment, the transfer function model for the level in a thermosiphon reboiler in response to steam rate changes has been obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p24-7"></a> <span class="math display">\[ y(s)\;=\;\frac{0.9\;(0.3s-1)}{s\;(2.5s+1)}u(s) \tag{P24.7} \]</span></p>
+<p>The time constants are in minutes; and the input and output variables are, respectively, the normalized steam rate, and normalized level, defined in terms of nominal steady-state operating conditions, <span class="math inline">\(h^{*}\)</span> (in), and <span class="math inline">\(F_{s}^{*}\)</span> (lb/hr), as:</p>
+<!-- OCR source: page-0906.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-163"></a> <span class="math display">\[ u\;=\;\left[\frac{\left(F_{s}-F_{s}*\right)\left(\mathrm{l b}/\mathrm{h r}\right)}{F_{s}*\left(\mathrm{l b}/\mathrm{h r}\right)}\right] \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-164"></a> <span class="math display">\[ y\;=\;\left[\frac{\left(h-h^{*}\right)\left(\mathrm{i n}\right)}{h^{*}\left(\mathrm{i n}\right)}\right] \]</span></p>
+<p>This model is to be used for the design of a digital controller with a sample rate of <span class="math inline">\(\Delta t = 0.1\)</span> min; obtain the required pulse transfer function model for the sampled process incorporating a ZOH element.</p>
+</section>
+<section id="sec-24-6" class="level2">
+<h2 class="anchored" data-anchor-id="sec-24-6">24.6 In Example 20.3, the nonlinear model for the stirred mixing process of Figure 20.1 was obtained as:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-20-16"></a> <span class="math display">\[ A_{c}\frac{d h}{d t}=F_{H}+F_{C}+F_{d}-K\sqrt{h} \tag{20.16} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-20-17"></a> <span class="math display">\[ \rho C_{p}A_{c}\frac{d(hT)}{dt}=\rho C_{p}\Big(F_{H}T_{H}+F_{C}T_{C}+F_{d}T_{d}-K\sqrt{hT}\Big) \tag{20.17} \]</span></p>
+<p>This model was linearized around the steady-state operating point, <span class="math inline">\(h_{s}\)</span>, <span class="math inline">\(T_{s}\)</span> in Examples 20.4, and by defining the following deviation variables:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-167"></a> <span class="math display">\[ \begin{array}{l}y_{1}=x_{1}=h-h_{s};\quad y_{2}=x_{2}=T-T_{s}\\u_{1}=F_{H}-F_{Hs};\quad u_{2}=F_{C}-F_{Cs}\\d_{1}=F_{d}-F_{ds};\quad d_{2}=T_{d}-T_{ds}\end{array} \]</span></p>
+<p>The equivalent Laplace domain transfer function matrix model was obtained in Example 20.5 as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-168"></a> <span class="math display">\[ \mathbf{y}(s)\;=\;\mathbf{G}(s)\;\mathbf{u}(s)\;+\;\mathbf{G}_{d}(s)\;\mathbf{d}(s) \]</span></p>
+<p>where</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-20-23"></a> <span class="math display">\[ \mathbf{G}(s)=\left[\begin{array}{cc}\frac{1}{A_{c}\left(s+a_{11}\right)}&amp;\frac{1}{A_{c}\left(s+a_{11}\right)}\\\frac{\left(T_{H}-T_{s}\right)}{A_{c}h_{s}\left(s+a_{22}\right)}&amp;\frac{\left(T_{C}-T_{s}\right)}{A_{c}h_{s}\left(s+a_{22}\right)}\end{array}\right] \tag{20.23} \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-20-25"></a> <span class="math display">\[ \mathbf{G}_{d}(s)=\left[\begin{array}{cc}{{{\frac{1}{A_{c}\left(s+a_{11}\right)}}}}&amp;{{{0}}} \\{{{\frac{\left(T_{ds}-T_{s}\right)}{A_{c}h_{s}\left(s+a_{22}\right)}}}}&amp;{{{\frac{F_{ds}}{A_{c}h_{s}\left(s+a_{22}\right)}}}}\end{array}\right] \tag{20.25} \]</span></p>
+<p>with</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-20-24a"></a> <span class="math display">\[ a_{11}=\frac{K}{2A_{c}\sqrt{h_{s}}}=\frac{\beta}{A_{c}} \tag{20.24a} \]</span></p>
+<!-- OCR source: page-0907.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-20-24b"></a> <span class="math display">\[ a_{22}=\frac{K}{A_{c}\sqrt{h_{s}}}=2a_{11} \tag{20.24b} \]</span></p>
+<ol type="a">
+<li>If a specific process whose physical parameters are given below is sampled with <span class="math inline">\(\Delta t = 10\)</span> sec, obtain the pulse transfer function matrix for the sampled process, assuming a ZOH element:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-173"></a> <span class="math display">\[ A_{c}=531.7\ cm^{2} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-174"></a> <span class="math display">\[ h_{s}=15\mathrm{c m} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-175"></a> <span class="math display">\[ \beta=\frac{K}{2\sqrt{h_{s}}}=3.25 \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-176"></a> <span class="math display">\[ T_{C}=17^{\circ}\mathrm{C} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-177"></a> <span class="math display">\[ T_{H}=72^{\circ}\mathrm{C} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-178"></a> <span class="math display">\[ T_{d}=35^{\circ}\mathrm{C} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-179"></a> <span class="math display">\[ T_{s}=28^{\circ}\mathrm{C} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-180"></a> <span class="math display">\[ F_{s}=103\mathrm{~c c/s} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-27-tools-of-discrete-time-systems-analysis-181"></a> <span class="math display">\[ F_{d s}=10.3\mathrm{~c c/s} \]</span></p>
+<ol start="2" type="a">
+<li>If, as a result of a transportation lag through the water pipes, a time delay of 60 seconds is known to be associated with the effect of the flowrate changes on temperature, how should the pulse transfer function matrix be modified to reflect this fact?</li>
+</ol>
+<!-- OCR source: page-0908.md -->
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="pagination-link" aria-label="Introduction To Sampled-Data Systems">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Introduction To Sampled-Data Systems</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="pagination-link" aria-label="Dynamic Analysis Of Discrete-Time Systems">
+        <span class="nav-page-text"><span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"selector":".lightbox","loop":false,"openEffect":"zoom","descPosition":"bottom","closeEffect":"zoom"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

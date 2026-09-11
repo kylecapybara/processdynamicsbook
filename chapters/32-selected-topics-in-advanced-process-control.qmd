@@ -1,0 +1,951 @@
+# Selected Topics In Advanced Process Control {#chapter-32-selected-topics-in-advanced-process-control}
+
+<!-- OCR source: page-1089.md -->
+
+Even after devoting individual chapters to Model Predictive Control and Statistical Process Control here in Part V, there is still a vast array of important advanced process control topics that we have not yet discussed. However, almost all new processes, and many existing processes, are equipped with Distributed Computer Systems (DCS) so that digital computer data logging and control are an integral part of the plant environment. As a consequence, Advanced Process Control methods are now being implemented broadly throughout the process industries. While the engineers designing these advanced control systems usually have advanced degrees and special training, all engineers involved in plant operations must understand the basic concepts behind these methods. Thus in this chapter, we will introduce the jargon and qualitative ideas associated with some of the advanced process control methods being installed in today's plants.
+
+Essentially all of the methods of advanced process control involve the use of quantitative process knowledge (e.g., a detailed process model) in order to solve a difficult process control problem. For example, this process knowledge can be used to overcome the lack of on-line measurements, to deal with the problem of processes whose dynamic characteristics change with time, to provide control systems for processes with spatial profiles, to allow optimal economic performance, and to maintain safe process operation in case of failure of a key component of the control system (e.g., pump, valve, sensor). In each of the sections of this chapter, we shall describe a different advanced control method and the special problem it is designed to solve. We conclude with a brief discussion of some emerging process control technologies.
+
+## 29.1 CONTROL IN THE ABSENCE OF GOOD ON-LINE MEASUREMENTS — STATE ESTIMATION {#sec-29-1}
+
+It is very often the case in the process industry that there are key process variables that cannot be measured on-line at frequent time intervals. It is even possible that no measurements at all are available on a routine basis.
+
+1063
+
+<!-- OCR source: page-1090.md -->
+
+1064
+
+SPECIAL CONTROL TOPICS
+
+Sometimes these measurements can be taken only very infrequently (as in the case of on-line gas chromatography with long elution times) or perhaps samples must be sent to the lab for analysis. In both these cases the measurement result is known only after a significant delay. For these very common situations, the process time constants may be short relative to the time between measurements, and in addition, the measurement result is delayed, indicating the state of the process some time in the past. Hence, direct feedback control based on these measurements is impractical. In such situations, a State Estimator may be designed to estimate the values of these process variables between measurements. This state estimator is used to "observe" the values of unmeasured variables and is often called an "observer."
+
+Another type of problem that arises less frequently in process control is a situation where the process variable is measured on-line, but there is a high level of noise in the measurement signal. If the frequency of the noise is widely separated from the frequency of the process measurement itself (as in the case of 60 cycle noise superimposed on slowly varying temperature measurements), then simple filters such as described in Chapter 2 may be used. However, if there is significant overlap of frequencies in the noise signal and in the process measurement, then more sophisticated model-based filtering may be used as part of the state estimator. The most common of these filters is based on the work of Kalman in 1960 [cf. Refs. 1–3] and is termed a Kalman Filter.
+
+### 29.1.1 State Estimator Structure {#sec-29-1-1}
+
+The general structure of a state estimator is shown in Figure 29.1. The components of the estimator are
+
+1. A dynamic model for the states of the system x having dimension n:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-1"></a>
+$$ \frac{d\mathbf{x}}{dt}=\mathbf{f}(\mathbf{x},\mathbf{u},\alpha)+\xi(t) \tag{29.1} $$
+
+where  $\xi(t)$ is some model error. The model depends on a knowledge of the process inputs u and model parameters  $\alpha$.
+
+2. Initial conditions:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-2"></a>
+$$ \mathbf{x}(0)\;=\;\mathbf{x}_{0}\;+\;\xi_{0} \tag{29.2} $$
+
+where  $\xi_{0}$ represents initial condition error.
+
+3. Measurement devices producing an l vector of signals y:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-3"></a>
+$$ \mathbf{y}=\mathbf{h}(\mathbf{x},\mathbf{u},\beta)+\eta \tag{29.3} $$
+
+where  $\eta$ represents measurement error. Usually there are fewer measurements than states  $(l < n)$. Here the model for the measurement devices  $\mathbf{h}(\mathbf{x}, \mathbf{u}, \beta,)$ depends on a set of parameters  $\beta$. The actual data y and the model  $\mathbf{h}(\mathbf{x}, \mathbf{u}, \beta)$ differ by the error term  $\eta$.
+
+<!-- OCR source: page-1091.md -->
+
+1065
+
+When on-line measurements are available continuously (as in the case of a temperature, level, or pressure measurement), these components may combine into a state estimator of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-4"></a>
+$$ \frac{d\hat{\mathbf{x}}}{d t}=\mathbf{f}(\hat{\mathbf{x}},\mathbf{u},\alpha)+\mathbf{K}(t)[\mathbf{y}(t)-\mathbf{h}(\hat{\mathbf{x}},\mathbf{u},\beta)] \tag{29.4} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-29-5"></a>
+$$ \hat{\mathbf{x}}(0)\;=\;\mathbf{x}_{0} \tag{29.5} $$
+
+where  $\mathbf{K}(t)$ is an  $n \times l$ dimensional correction gain matrix and  $\hat{\mathbf{x}}$ denotes an estimate of the true state  $\mathbf{x}$. Note that the last term in the state estimator equation provides a correction to the process model based on the difference between the actual measurement,  $\mathbf{y}(t)$, and the value of the measurement signal predicted by the model,  $\mathbf{h}(\hat{\mathbf{x}}, \mathbf{u}, \beta)$. Figure 29.2(a) illustrates a typical state estimator trajectory in the case when  $y(t)$ is continuous and is the measured value of  $x(t)$. When some of the measurements are available only at discrete time intervals  $t_1, t_2, t_3, \ldots, t_k$ and may arrive with some significant delay, then the state estimator consists of two parts. The first part has the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-6"></a>
+$$ \frac{d\hat{\mathbf{x}}}{d t}=\mathbf{f}(\hat{\mathbf{x}},\mathbf{u},\alpha)+\mathbf{K}_{1}(t)[\mathbf{y}_{1}(t)-\mathbf{h}_{1}(\hat{\mathbf{x}},\mathbf{u},\beta)] \tag{29.6} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-29-1"></a>
+![](../images/page-1091-bbox_73_451_825_701.jpg){.lightbox}
+
+Known:
+
+To be estimated optimally:
+
+1. Model with uncertain initial condition.
+
+1. Process states  $\mathbf{x}(t)$.
+
+2. Mean and covariance of model errors ( $\xi(t)$,  $\xi_{0}$).
+
+3. Mean and covariance of output errors ( $\eta(t)$).
+
+4. Inputs,  $\mathbf{u}(t)$, and outputs,  $\mathbf{y}(t)$.
+
+::: {.textbook-figure-caption}
+**Figure 29.1.** The structure of a state estimator.
+:::
+
+<!-- OCR source: page-1092.md -->
+
+1066
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-29-2"></a>
+![](../images/page-1092-bbox_341_43_723_200.jpg){.lightbox}
+
+(a) Continuous data
+
+![](../images/page-1092-bbox_341_229_722_399.jpg){.lightbox}
+
+(b) Discrete data
+
+::: {.textbook-figure-caption}
+**Figure 29.2.** Typical state estimator trajectories for (a) continuous data, and (b) discrete data.
+:::
+
+and provides estimates for the time between discrete samples  $t_{k-1} < t < t_k$. Here  $\mathbf{y}_1(t)$ represents those measurements that are continuous. The second part of the estimator is activated when discrete measurement results becomes known at  $t = t_k$ to provide an instantaneous correction according to:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-7"></a>
+$$ \hat{\mathbf{x}}(t_{k}^{+})\;=\;\hat{\mathbf{x}}(t_{k}^{-})\;+\;\mathbf{K}_{2}(t_{k})[\mathbf{y}_{2}(t_{k})-\mathbf{h}_{2}(\hat{\mathbf{x}},\mathbf{u},\beta)] \tag{29.7} $$
+
+Here  $\mathbf{y}_2(t_k)$ denotes discrete measurements available at  $t = t_k$. The correction gains  $\mathbf{K}_1(t)$,  $\mathbf{K}_2(t_k)$ may be defined according to the type of estimator one employs. Figure 29.2(b) shows a typical state estimation trajectory for the case of no continuous measurements and only discrete data when  $y(t_k)$ is a measured value of  $x(t)$.
+
+### 29.1.2 Applications of the State Estimator {#sec-29-1-2}
+
+As indicated in the last section, there are two principal functions that can be performed by a state estimator:
+
+1. Observation of unmeasured process states, and
+
+2. Extraction of the process states from noisy measurements.
+
+The first task requires that certain “observability conditions” be satisfied in order for the unmeasured state to be capable of observation. For example, if we have a closed pressure vessel, and we can measure only the temperature history of the gas inside the vessel, can we also estimate the pressure history inside the vessel? This ought to be possible because of an equation of state such as:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-8"></a>
+$$ PV=nRT \tag{29.8} $$
+
+<!-- OCR source: page-1093.md -->
+
+1067
+
+Thus, by knowing that the volume and quantity of gas in the vessel are fixed, and by measuring the temperature, we may also observe the pressure. In this case the observability condition is satisfied. However, if we also allowed gas flow into the vessel in an unknown way, then the pressure in the vessel could not be estimated based on a temperature measurement because the observability condition is not satisfied. The lesson here is that for successful observation of an unmeasured state, the model must contain enough information to uniquely define that unmeasured state. Many types of observers, as well as Kalman Filters, have been used for observation of unmeasured states. The reader is referred to Refs. [1–3] for further discussion.
+
+To be successful in using a state estimator to extract process states from noisy data requires detailed information about the statistics of the process. For example, one would require the mean and covariance for all relevant quantities such as process modeling error,  $\xi(t)$; initial condition error,  $\xi_{0}$; and measurement error,  $\eta(t)$. This information would be provided to statistical evolution equations used in the calculation of  $\mathbf{K}(t)$ in Eq. (29.4). Through optimal choices of  $\mathbf{K}(t)$, the optimal estimates of  $\hat{\mathbf{x}}(t)$ can be extracted from the data  $\mathbf{y}(t)$. The particular state estimator used for this task usually involves some form of Kalman Filter (see Refs. [1–3]).
+
+#### Example 29.1 A CONTINUOUS STIRRED TANK REACTOR (ADAPTED FROM REF. [1]) {#sec-example-29-1-a-continuous-stirred-tank-reactor-adapted-from-ref-1}
+
+Let us consider an isothermal continuous stirred tank reactor (CSTR) for the reactions:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-9"></a>
+$$ A\quad\xrightarrow{r_{1}}\quad B\quad\xrightarrow{r_{2}}\quad C $$
+
+The rates for each of the reactions are given in terms of the concentrations  $c_{A}$,  $c_{B}$ in the reactor:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-10"></a>
+$$ r_{1}\;=\;k_{1}c_{A} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-11"></a>
+$$ r_{2}\;=\;k_{2}c_{B} $$
+
+where  $k_{1}, k_{2}$ are rate constants. The modeling equations for the reactor take the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-12"></a>
+$$ \dot{V}\frac{d c_{A}}{d t^{\prime}}=F(c_{A f}-c_{A})-V k_{1}c_{A}\ c_{A}(0)=c_{A0} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-13"></a>
+$$ V\frac{d c_{B}}{d t}=F(c_{B f}-c_{B})+V(k_{1}c_{A}-k_{2}c_{B})c_{B}(0)=c_{B0} $$
+
+Here  $c_{Af}$,  $c_{Bf}$ are the feed concentrations of A and B respectively and  $c_{A0}$,  $c_{B0}$ are the initial concentrations in the reactor at start-up. Now suppose that it is possible to measure the concentration of species B continuously on-line, but we cannot measure the concentration of A even though it is important to know its value. Thus we wish to estimate the concentration of species A using a state estimator.
+
+First let us simplify the equations by noting that  $c_{Bf} = 0$ and the quantities  $V, F, c_{Af}, k_1, k_2$ are all constant. Then we can define the dimensionless parameters:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-14"></a>
+$$ D a_{1}=\frac{k_{1}V}{F};\qquad D a_{2}=\frac{k_{2}V}{F};\qquad t=\frac{t^{\prime}V}{F} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-15"></a>
+$$ x_{1}=\frac{c_{A}}{c_{Aref}};\qquad x_{2}=\frac{c_{B}}{c_{Aref}};\qquad u=\frac{c_{Af}}{c_{Aref}} $$
+
+<!-- OCR source: page-1094.md -->
+
+1068
+
+SPECIAL CONTROL TOPICS
+
+where  $c_{Aref}$ is the nominal initial charge of species A to the reactor.
+
+With these definitions the model becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-16"></a>
+$$ \frac{dx_{1}}{dt}=-(1+Da_{1})x_{1}+u $$
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-17"></a>
+$$ x_{1}(0)=x_{10} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-18"></a>
+$$ \frac{dx_{2}}{dt}=Da_{1}x_{1}-(1+Da_{2})x_{2} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-19"></a>
+$$ x_{2}(0)=x_{20} $$
+
+If we have a continuous measurement of species B, then our sensor model is:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-20"></a>
+$$ y(t)\;=\;x_{2}(t)+\;\eta(t) $$
+
+where  $\eta(t)$ is the measurement error.
+
+Then going to Eqs. (29.4) and (29.5) for our state estimator equation, we obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-21"></a>
+$$ \frac{d\hat{x}_{1}}{dt}=-(1+Da_{1})\hat{x}_{1}+u+k_{11}\left[y(t)-\hat{x}_{2}(t)\right]\qquad\hat{x}_{1}(0)=x_{10} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-22"></a>
+$$ \frac{d\hat{x}_{2}}{dt}=Da_{1}\hat{x}_{1}-(1+Da_{2})\hat{x}_{2}+k_{21}[y(t)-\hat{x}_{2}(t)]\qquad\hat{x}_{2}(0)=x_{20} $$
+
+To illustrate the performance of this state estimator, numerical computations were carried out for the parameters  $Da_1 = 3.0$,  $Da_2 = 1.0$,  $t_f = 2.0$, true initial conditions  $x_{10} = 1.0$,  $x_{20} = 0$; and inlet feed concentration  $u = 0$. The state estimator was given erroneous initial conditions  $\hat{x}_1 = 0.85$,  $\hat{x}_2 = 0.15$. The values of  $k_{11}$,  $k_{21}$ were determined from Kalman filter equations [1]. Gaussian measurement errors having zero mean and standard deviation  $\sigma = 0.05$ were simulated by a random number generator and added to the  $x_2$ values to produce the sensor signals,  $y(t)$. The state estimates  $\hat{x}_1$,  $\hat{x}_2$ are shown in Figure 29.3 along with the "true" values  $x_1$,  $x_2$. Note how the unmeasured and measured states both converge to the "true" values with time.
+
+Measurement error  $\sigma = 0.05$
+
+<a class="textbook-anchor figure-anchor" id="fig-29-3"></a>
+![](../images/page-1094-bbox_349_564_725_631.jpg){.lightbox}
+
+![](../images/page-1094-bbox_344_639_683_849.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.3.** Comparison of "true" states and state estimator estimates for continuous data. $\eta(t)$ is the actual measurement error used ( $\sigma = 0.05$).
+:::
+
+<!-- OCR source: page-1095.md -->
+
+1069
+
+<a class="textbook-anchor figure-anchor" id="fig-29-4"></a>
+![](../images/page-1095-bbox_84_67_811_200.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.4.** Feedback control loop in which a state estimator is used to provide "measurements" to the controller.
+:::
+
+#### 29.1.3 Use of State Estimation in Feedback Control {#sec-29-1-3}
+
+Now that we understand how to generate state estimates, we may use these estimates in a feedback control loop. For example, suppose that we have the chemical reactor of the last section and we wish to configure a control loop to keep the concentration of species A at its set-point. However, since we cannot measure species A directly, we must use a state estimator to provide these "measurements" to the controller. The control loop is shown in Figure 29.4. Obviously one must have great confidence in the state estimator in order to implement such a control scheme. However, plant experience has shown that with good models, careful instrument calibration and regular control system maintenance, state estimators can be successfully used to improve product quality and control system performance.
+
+## 29.2 CONTROL IN THE FACE OF PROCESS VARIABILITY AND PLANT/MODEL MISMATCH — ROBUST CONTROLLER DESIGN {#sec-29-2}
+
+One of the issues that has always arisen in control system design is how sensitive the controlled system is to expected variations in the process parameters. For example, if we have tuned a PI controller for a particular loop, how will this control loop behave if the process gain changes by 20% or the time delay changes by 30%? This is a question of process sensitivity and the robustness of the control system design. New design methods have been developed for addressing this issue, and we shall discuss some of them in this section.
+
+### 29.2.1 SISO Sensitivity and Robust Controller Design {#sec-29-2-1}
+
+Let us begin our discussion with SISO systems because we can readily illustrate the important concepts. To have a specific example in mind, suppose that we consider the conventional control loop shown in Figure 29.5. If we were to apply classical tuning of a proportional controller to the loop, we would construct a Bode plot of  $g(s)$ and determine the process gain at the crossover frequency  $\omega_{c}$ (i.e., when the phase lag is  $180^{\circ}$), as shown in Figure 29.6. The critical process gain takes the value A, and a proportional controller gain of  $K_{cu} = 1/A$, would bring the control loop to the verge of instability. Thus, depending on the
+
+<!-- OCR source: page-1096.md -->
+
+1070
+
+SPECIAL CONTROL TOPICS particular controller tuning strategy selected, we use various phase margin and gain margin rules to select the proportional gain.
+
+<a class="textbook-anchor figure-anchor" id="fig-29-5"></a>
+![](../images/page-1096-bbox_324_49_743_123.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.5.** A conventional SISO control loop.
+:::
+
+For example, Ziegler-Nichols tuning would call for a gain margin of 2, so that a proportional gain of  $K_{c} = 1/2A$ is recommended. Note that many of our tuning rules involve determining the controller gain which causes the process to go unstable and then reducing the gain by some factor to provide a margin of safety. These time-tested design rules recognize the simple fact that there is always a trade-off between control system performance, and robustness to instability (usually termed robust stability). Higher controller gains to favor control system performance always reduce the margin of safety for stability so that robustness decreases. As shown in Figure 29.7, one must always seek the proper balance between these two factors for the problem at hand.
+
+In order to determine the best margin of safety for robustness, one would like to know the uncertainty and expected variability in  $g(s)$. Suppose the true process can be represented exactly by:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-9"></a>
+$$ g(s)\;=\;\frac{K e^{-\alpha s}}{\tau s\;+\;1} \tag{29.9} $$
+
+then we have a process gain K, a time constant  $\tau$, and a time delay  $\alpha$, which can vary. Variations in process gain K will cause the entire curve  $|g(s)|$ in Figure 29.6 to move up or down by the same factor; variations in the time constant  $\tau$ will cause  $|g(s)|$ to vary at high frequencies and  $\angle g(s)$ to vary at medium frequencies; finally, variations in the time delay  $\alpha$ will have no effect on  $|g(s)|$ and will cause the curve  $\angle g(s)$ to vary at higher frequencies. This illustrates the sensitivity of the Bode plot to variations in the process parameters. Note that loop stability is threatened only by changes at higher frequency around the crossover frequency. Thus robust stability tends to be determined by process variability at higher frequencies. This means that for the transfer function in Eq. (29.9), variations in the time delay and process gain are most critical, while variations in the time constant are not so important.
+
+There are two practical situations that lead to problems with robustness. Both could be said to lead to plant/model mismatch and arise as a consequence of the following situations:
+
+1. Process Variability: in which an otherwise adequate model no longer matches the observed plant behavior because the process itself has changed. Catalyst decay and heat exchanger fouling are two examples of mechanisms underlying such process variability.
+
+2. Inadequate Modeling: in which the model is an inadequate representation of true plant behavior. This may be because the model structure is a fundamentally poor approximation (as is the case, for example, when a linear model is used to represent a severely nonlinear process), or it may be because of poor estimates of the model parameters in an otherwise adequate model structure.
+
+<!-- OCR source: page-1097.md -->
+
+1071
+
+<a class="textbook-anchor figure-anchor" id="fig-29-6"></a>
+![](../images/page-1097-bbox_166_61_731_356.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.6.** Bode plot for $g(s)$.
+:::
+
+## Process Variability {#sec-process-variability}
+
+Suppose that through trial and error experiment, or the use of a good model, a loop is tuned well with a certain margin of robust stability and put into service. Then, over time, some change occurs in the process to threaten instability. In this case, the changes could be in the process gain (e.g., catalyst decay, heat exchanger surface fouling, etc.), in the time constant, or in the time delay (change in feed pipe diameter, feed flowrate, etc.) In this case let us assume that variations in  $\tau$ are insignificant but that the variations  $\Delta K$,  $\Delta \alpha$ are significant so that the true process  $g(s)$ lies in a fuzzy region given by the bounds on the transfer function
+
+<a class="textbook-anchor equation-anchor" id="eq-29-10"></a>
+$$ g(s)\;=\;\frac{(K+\Delta K)e^{-(\alpha+\Delta\alpha)s}}{\tau s\;+\;1} \tag{29.10} $$
+
+We will assume that the parameter variations  $\Delta K$,  $\Delta \alpha$ can be of either sign, and vary between:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-25"></a>
+$$ \begin{aligned}&-\left|\Delta K_{\max}\right|\leq\Delta K\leq\left|\Delta K_{\max}\right|\\ &-\left|\Delta\alpha_{\max}\right|\leq\Delta\alpha\leq\left|\Delta\alpha_{\max}\right|\\ \end{aligned} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-29-7"></a>
+![](../images/page-1097-bbox_227_729_672_899.jpg){.lightbox}
+
+Robustness to instability
+
+::: {.textbook-figure-caption}
+**Figure 29.7.** The ever-present balance between control system performance and robust stability in control system design.
+:::
+
+<!-- OCR source: page-1098.md -->
+
+1072
+
+SPECIAL CONTROL TOPICS
+
+The bounds of this fuzzy region can be seen in Figure 29.6. The curve for  $|g(s)|$ has possible variability  $\pm \left| \Delta K_{\max} \right|$, while the curve for  $\angle g(s)$ has possible variability  $\pm \omega \left| \Delta \alpha_{\max} \right|$. Note the large potential variability in the crossover frequency  $\omega_c$ and corresponding critical gain,  $1/A$, caused by the variability in  $K$ and  $\alpha$.
+
+It would be useful to have a transfer function for the bounds on this region of variability. Let us call this transfer function the variability factor,  $\psi(s)$. Then we could say that the true process,  $g(s)$, varies from the nominal process,  $g_m(s)$, by:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-11"></a>
+$$ g(s)\;=\;g_{m}(s)\psi(s) \tag{29.11} $$
+
+Hence for our example here:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-12"></a>
+$$ \psi(s)\;=\;\frac{K+\Delta K}{K}\;e^{-\Delta\alpha s} \tag{29.12} $$
+
+Thus, the nominal process when  $\Delta K = \Delta \alpha = 0$ has a variability factor of unity. We may view the Bode plot of this variability factor for  $\Delta K = \pm \left| \Delta K_{\max} \right|$,  $\Delta \alpha = \pm \left| \Delta \alpha_{\max} \right|$ to see how it influences the frequency response of the nominal process,  $g_m(s)$ (cf. Figure 29.8).
+
+If one were to convert the Bode plot in Figure 29.6 into a Nyquist diagram (see Figure 29.9), then we can see the uncertainty in gain and phase angle in the same graph. Notice that the variability factor  $\psi(s)$ causes the possible domain of  $g(s)$ to appear as wedge-shaped regions of uncertainty around  $g_m(j\omega)$ when there is variability in only K and  $\alpha$. For example, see the wedge formed around the point  $g(j\omega_1)$ as a result of the uncertainty in the actual values of  $\angle g(j\omega_1)$
+
+<a class="textbook-anchor figure-anchor" id="fig-29-8"></a>
+![](../images/page-1098-bbox_201_519_887_684.jpg){.lightbox}
+
+![](../images/page-1098-bbox_201_709_887_875.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.8.** Bode plot for the variability factor $\psi(s)$ given by Eq. (29.12); $\Delta K = \pm 1$, $\Delta \alpha = \pm 2$, $K = \tau = \alpha = 5$.
+:::
+
+<!-- OCR source: page-1099.md -->
+
+1073 and  $|g(j\omega_1)|$.
+
+<a class="textbook-anchor figure-anchor" id="fig-29-9"></a>
+![](../images/page-1099-bbox_142_65_759_369.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.9.** Nyquist diagram for $g(s)$, $g_{m}(s)$ given by Eqs. (29.11) and (29.12).
+:::
+
+The envelope of all these regions is the band given by  $K \pm |\Delta K_{\max}|$ shown in the figure. Notice that tuning rules involving phase margin and gain margin are designed to make sure that no part of the possible domain of  $g(s)$ encompasses the point -1 in the Nyquist diagram. The gain margin rules ensure that the gain variations  $K \pm |\Delta K_{\max}|$ do not cause  $g(s)$ to include -1 when  $\omega = \omega_c$; the phase margin rules on the other hand ensure that variations in phase lag due to time-delay variability  $(\alpha \pm |\Delta \alpha_{\max}|) \omega$ do not cause  $g(s)$ to encompass -1 for some  $\omega < \omega_c$ in the figure. Thus one can see how PID controller tuning rules address the question of robust stability in the face of process variations.
+
+## Inadequate Modeling {#sec-inadequate-modeling}
+
+Suppose that a linear process model,  $g_{m}(s)$, was developed from a set of experimental data such as step test or pulse test data. However, there are always inadequacies in such experimental data sets. This could be due to unmodeled nonlinearities, poor experimental design, or measurement noise problems that prevent the model from representing all features of the process. In normal process identification experiments it is the high-frequency part of the model which is usually in greatest error. This is the process/model mismatch problem. In this situation, the robust stability of a control system depends on how sensitive the control system design is to model inadequacy.
+
+In practice, one finds that the variability factor  $\psi(s)$ resulting from process identification experiments has the general shape shown in Figure 29.10. Note that the variability factor is close to unity until the failure frequency  $\omega_f$ is reached. Above this frequency, the experimental data are inadequate to identify reliable model parameters. If this failure frequency is well beyond the crossover frequency  $\omega_f >> \omega_c$, then obviously the model will be adequate for conventional control system design; however, if the failure frequency is close to  $\omega_c$, then control systems designed using the model may lead to serious stability problems. We shall discuss some possible remedies for this problem below.
+
+<!-- OCR source: page-1100.md -->
+
+1074
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-29-10"></a>
+![](../images/page-1100-bbox_347_46_753_187.jpg){.lightbox}
+
+![](../images/page-1100-bbox_345_202_751_345.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.10.** Typical frequency dependence of the variability factor, $\Psi(s)$, resulting from process identification experiments. Here $\omega_{f}$ represents the failure frequency beyond which the identification experiments are inadequate.
+:::
+
+For the analysis of more complex systems, it is sometimes useful to neglect the specific shape of the variability region  $g(j\omega)$ in Figure 29.9 and to approximate them with a circular disk with radius  $\overline{l}_{a}(\omega)$ defined by:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-13"></a>
+$$ \left|g(j\omega)-g_{m}(j\omega)\right|\leq\overline{l}_{a}(\omega) \tag{29.13} $$
+
+Thus we choose the radius  $\overline{l}_{a}(\omega)$ large enough to encompass the exact shape  $g(j\omega)$. Note that for the expected variations in  $g(s)$ shown in Figures 29.9 and 29.10, the radius  $\overline{l}_{a}(\omega)$ as a fraction of  $|g_{m}|$ should be relatively small at low frequencies and increase dramatically at larger frequencies. Hence:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-14"></a>
+$$ \overline{{l}}_{m}(\omega)\equiv\frac{\overline{{l}}_{a}(\omega)}{\left|g_{m}(j\omega)\right|} \tag{29.14} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-29-11"></a>
+![](../images/page-1100-bbox_251_679_834_836.jpg){.lightbox}
+
+ω
+
+::: {.textbook-figure-caption}
+**Figure 29.11.** Frequency dependence of the encompassing disk size $\overline{l}_{a}(\omega)$ as a fraction of the nominal process $|g_{m}(j\omega)|$.
+:::
+
+<!-- OCR source: page-1101.md -->
+
+1075
+
+should have the frequency-dependent behavior shown in Figure 29.11. Note from Eqs. (29.13) and (29.14) that in terms of the variability factor  $\psi(j\omega)$,  $\overline{l}_{m}(\omega)$ must satisfy:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-15"></a>
+$$ \overline{{l}}_{m}(\omega)\geq|\psi(j\omega)-1| \tag{29.15} $$
+
+## Robust Controller Design {#sec-robust-controller-design}
+
+With this background on the effects of process variability and of model uncertainty, we are now in a position to consider how one designs a controller THAT provides good performance and robust stability. From Figure 29.7, we recall that increasing the proportional controller gain to improve the performance reduces the robustness to instability. However, there is one factor that allows us to improve this trade-off somewhat. Generally, good control system performance requires high controller gains at low frequencies only. Conversely, the question of stability is determined by the controller gain near the crossover frequency. Thus, if we could shape the frequency response of our controller so as to provide high controller gains at low frequencies and a sharp reduction in controller gain as the crossover frequency is approached, we could then guarantee both high performance and robust stability from our controller. This would correspond to the curved balance beam in Figure 29.12.
+
+To illustrate this point, let us design a robust PI controller for the system given by Eq. (29.9) with the variability factor  $\psi(s)$ given by Eq. (29.12). Let us introduce a frequency-dependent weighting function  $W(s)$ in the controller so that:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-16"></a>
+$$ g_{c}(s)\;=\;K_{c}\left(1\;+\frac{1}{\tau_{P}s}\right)W(s) \tag{29.16} $$
+
+We would like  $W(s)$ to reduce the controller gain at high frequency in order to guarantee stability under the worst parameter variations  $\Delta K, \Delta \alpha$. This means that ideally  $W(s)$ should have a Bode plot of the type shown in Figure 29.13, so that the gain drops off and the phase angle increases at high frequencies.
+
+<a class="textbook-anchor figure-anchor" id="fig-29-12"></a>
+![](../images/page-1101-bbox_195_677_704_846.jpg){.lightbox}
+
+Robustness to instability
+
+::: {.textbook-figure-caption}
+**Figure 29.12.** Altering the balance between control system performance and robust stability by designing the controller to have the proper frequency dependence.
+:::
+
+<!-- OCR source: page-1102.md -->
+
+1076
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-29-13"></a>
+![](../images/page-1102-bbox_367_50_724_154.jpg){.lightbox}
+
+![](../images/page-1102-bbox_363_183_724_291.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.13.** Ideal form of controller weighting to achieve high performance at low frequencies and robust stability at high frequencies.
+:::
+
+There are difficulties in implementing this ideal controller weighting because simple forms such as:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-17"></a>
+$$ W(s)\;=\;\frac{e^{\beta_{w}s}}{(\tau_{w}s+1)^{n}} \tag{29.17} $$
+
+whose Bode plots have the desired shape, are not causal. However, there are convenient approximations such as:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-18a"></a>
+$$ W(s)\;=\;\frac{\beta_{w}s}{(\tau_{w}s+1)^{n}\;(1-e^{-\beta_{w}s})} \tag{29.18a} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-29-18b"></a>
+$$ W(s)\;=\;\frac{(\tau_{w}s+1)^{n}}{(\tau_{w}s+1)^{n}\;+\;K_{w}(1-e^{-\beta_{w}s})} \tag{29.18b} $$
+
+which may be used. Let us illustrate with a particular numerical example.
+
+<a class="textbook-anchor figure-anchor" id="fig-29-14"></a>
+![](../images/page-1102-bbox_299_611_782_751.jpg){.lightbox}
+
+![](../images/page-1102-bbox_299_765_782_901.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.14.** Bode plots for the control weightings $W(s)$ given by Eq. (29.19).
+:::
+
+<!-- OCR source: page-1103.md -->
+
+1077
+
+### Example 29.2 ROBUST CONTROLLER DESIGN FOR A PROCESS WITH TIME DELAYS {#sec-example-29-2-robust-controller-design-for-a-process-with-time-delays}
+
+Let us suppose that  $K = 5$,  $\tau = 5$, and  $\alpha = 5$ in the process given by Eq. (29.9). If we allow  $\Delta K = \pm 1$ and  $\Delta \alpha = \pm 2$, then the process variability has already been plotted in Figures 29.6, 29.8, and 29.9. It can be shown that if we choose  $W(s)$ to be of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-19"></a>
+$$ W(s)=\frac{5s+1}{5s+1+2(1-e^{-5s})} \tag{29.19} $$
+
+then  $W(s)$ will have the frequency response shown in Figure 29.14. This is similar to the ideal form in Figure 29.13 for frequencies  $w < 0.5$.
+
+The overall control scheme for the robust controller is represented in Figure 29.15. The actual process is given by the model  $g_{m}(s)$ combined with the variability factor as in Eq. (29.11). In a similar way, the controller is a combination of a PI controller and the input weighting function  $W(s)$ as in Eq. (29.16).
+
+For the  $W(s)$ chosen (Eq. (29.19)), the Bode plot shown in Figure 29.14 is not as effective in decreasing amplitude and increasing phase lag at high frequencies as the idealized form in Figure 29.13. Nevertheless, as we shall see, it does decrease the process gain and phase lag in the region close to the critical frequency that aids both performance and stability.
+
+To see the loop shaping effect, the nominal  $(\psi(s) = 1)$ “effective” process  $g_m(s) W(s)$ seen by the PI controller has the Bode plot shown in Figure 29.16 for  $W(s) = 1$ and for  $W(s)$ given by Eq. (29.17). Note how much the amplitude ratio has decreased at  $\omega_c$. In fact, the gain margin has gone from 0.45 for the uncompensated plant to 1.18 for the compensated plant. This should allow the PI controller gain to be much lower for the same performance or the gain to be increased to improve performance with no deterioration in robust stability.
+
+To illustrate the control system performance the closed-loop step response of the nominal plant, Eq. (29.9), with uncompensated PI controller ( $W(s) = 1$) tuned optimally to minimize Integral Time Squared Error (ITSE) for  $g_m(s)$ is shown in Figure 29.17(a). The corresponding step responses are shown in Figure 29.17(b) for the PI controller tuned “manually” when the plant is  $g_m(s)$  $W(s)$ with  $W(s)$ given by Eq. (29.19). Note that for this “nominal” plant with no parameter variations, compensation with  $W(s)$ given by Eq. (29.19) gives much better performance as expected. However, one must test the effect of parameter variations on the control system.
+
+<a class="textbook-anchor figure-anchor" id="fig-29-15"></a>
+![](../images/page-1103-bbox_50_661_841_864.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.15.** Block diagram for a robust controller $g_c(s)$ consisting of a PI controller and input weighting, $W(s)$. The process consists of the nominal process, $g_m(s)$, and the variability factor $\Psi(s)$.
+:::
+
+<!-- OCR source: page-1104.md -->
+
+1078
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-29-16"></a>
+![](../images/page-1104-bbox_201_47_906_216.jpg){.lightbox}
+
+![](../images/page-1104-bbox_201_234_906_409.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.16.** Bode plots of the compensated and uncompensated open-loop frequency response of the nominal plot, $W(s) g_{m}(s)$.
+:::
+
+<a class="textbook-anchor figure-anchor" id="fig-29-17"></a>
+![](../images/page-1104-bbox_251_494_887_814.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.17.** Closed-loop step response for the process in Eq. (29.9) under PI control with no parameter variations: (a) uncompensated controller tuned to be ITSE optimal for $W(s) = 1(K_c = 0.184, 1/\tau_I = 0.126)$; (b) compensated controller tuned “manually” for good response when $W(s)$ is given by Eq. (29.19) ( $K_c = 0.45, 1/\tau_I = 0.06$).
+:::
+
+<!-- OCR source: page-1105.md -->
+
+1079
+
+<a class="textbook-anchor figure-anchor" id="fig-29-18"></a>
+![](../images/page-1105-bbox_91_65_806_394.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.18.** Closed-loop step response for the process in Eq. (29.9) under PI control with parameter variations $\Delta K = 1$, $\Delta \alpha = 2$; tuning as in Figures 29.17(a) and (b).
+:::
+
+<a class="textbook-anchor figure-anchor" id="fig-29-19"></a>
+![](../images/page-1105-bbox_111_494_796_854.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.19.** Closed-loop step response of the process in Eq. (29.9) under PI control with parameter variations $\Delta K = -1$, $\Delta \alpha = -2$; tuning as in Figures 29.17(a) and (b).
+:::
+
+<!-- OCR source: page-1106.md -->
+
+1080
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-29-20"></a>
+![](../images/page-1106-bbox_197_50_913_219.jpg){.lightbox}
+
+ω
+
+![](../images/page-1106-bbox_197_237_913_411.jpg){.lightbox}
+
+ω
+
+::: {.textbook-figure-caption}
+**Figure 29.20.** Open-loop frequency response of the compensated plant for various process parameter variations.
+:::
+
+For parameter variations that cause the plant to be less stable ( $\Delta K = 1$,  $\Delta \alpha = 2$), the two closed-loop step responses are shown in Figure 29.18. By contrast, parameter variations that cause the plant to be more sluggish ( $\Delta K = -1$,  $\Delta \alpha = -2$) are applied and the two closed-loop responses shown in Figure 29.19. Observe that the performance of the compensated PI controller is noticeably better for all parameter variations. Thus the compensator chosen has indeed improved both performance and robust stability when the process gain varies by 20% and the process time delay changes by 40%. The reason can be seen from the Bode plots of the compensated process shown in Figure 29.20. In addition to the fact that the amplitude ratio is reduced by the compensator close to the critical frequency  $\omega_c$ there is another valuable feature. Close to the critical frequency  $\omega_c$ there is some significant variation in phase lag with parameter variations, but the amplitude ratio is relatively flat. Thus there is robust stability for reasonably large process parameter variations.
+
+Although there are many possible choices for weighting functions  $W(s)$ and optimization methods can be used to find good ones, the choice we made in Eq. (29.19) was found by using the equations for a Smith Predictor linked to a proportional controller. This turns out to have the very nice properties noted above.
+
+There is a broad literature describing various approaches for synthesis of robust controllers for specific types of set-point changes or disturbances and for specific forms of model uncertainty,  $\overline{l}_{m}(\omega)$. Those wishing more details can begin with Refs. [4–7].
+
+### 29.2.2 MIMO Robust Controller Design {#sec-29-2-2}
+
+When we consider the design of multiple input/multiple output (MIMO) systems, it is much more difficult to characterize the uncertainty in the process
+
+<!-- OCR source: page-1107.md -->
+
+1081
+
+and to design robust controllers. To understand the reasons for this, consider the  $2 \times 2$ MIMO system with process model:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-36"></a>
+$$ \mathbf{y}=\mathbf{G}(s)\mathbf{u} $$
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-37"></a>
+$$ \mathbf{y}=\begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix},\quad\mathbf{u}=\begin{bmatrix}u_{1}\\ u_{2}\end{bmatrix} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-29-20"></a>
+$$ \mathbf{G}(s)=\begin{bmatrix}\frac{K_{11}e^{-\alpha_{11}s}}{\tau_{11}s+1}&\frac{K_{12}e^{-\alpha_{12}s}}{\tau_{12}s+1}\\ \frac{K_{21}e^{-\alpha_{21}s}}{\tau_{21}s+1}&\frac{K_{22}e^{-\alpha_{22}s}}{\tau_{22}s+1}\end{bmatrix} \tag{29.20} $$
+
+As compared with the SISO system in Eq. (29.9), where everything could be represented by a Bode or Nyquist plot, this MIMO system has four elements  $g_{ij}(s)$, each one with a different frequency response. Thus, in order to design a MIMO controller  $G_{c}$ (as shown in Figure 29.21) that will achieve good performance and robust stability for this system, more complex methods must be applied.
+
+In keeping with the concept of shaping the frequency response of the control  $G_{c}$, Doyle and Stein [5] proposed the use of the singular values to construct a Bode-like plot for a MIMO system. Recall from Chapter 22 and Appendix D that the singular values of a matrix may be defined as the positive square root of the eigenvalues of the product  $G^{H}G$ where  $G^{H}$ is the complex conjugate transpose of G — termed the Hermitian of G. That is:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-21"></a>
+$$ \sigma_{i}(s)\;=\;\sqrt{\lambda_{i}(\mathbf{G}^{H}(s)\mathbf{G}(s))};\;i=1,2,...,N \tag{29.21} $$
+
+Thus there are N singular values for an  $N \times N$ matrix, and the largest and smallest of the singular values provide norms for the matrix  $\mathbf{G}(s)$:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-22"></a>
+$$ \sigma_{\max}(s)=\|\mathbf{G}(s)\|_{2} \tag{29.22} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-29-23"></a>
+$$ \sigma_{\min}(s)=\frac{1}{\|\mathbf{G}(s)^{-1}\|_{2}} \tag{29.23} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-29-21"></a>
+![](../images/page-1107-bbox_215_819_672_900.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.21.** A conventional block diagram for a MIMO control system.
+:::
+
+<!-- OCR source: page-1108.md -->
+
+1082
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-29-22"></a>
+![](../images/page-1108-bbox_266_51_824_254.jpg){.lightbox}
+
+ω
+
+::: {.textbook-figure-caption}
+**Figure 29.22.** Use of $\sigma_{\min}, \sigma_{\max}$ to construct a fuzzy "Bode plot" for $\|y\|_2 / \|u\|_2$.
+:::
+
+It can therefore be shown that the “Amplitude Ratios” for this multivariable system may be bounded by:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-24"></a>
+$$ \sigma_{\min}(s)\leq\frac{\|\mathbf{y}\|_{2}}{\|\mathbf{u}\|_{2}}\leq\sigma_{\max}(s) \tag{29.24} $$
+
+Here  $\|y\|_2$,  $\|u\|_2$ denote the  $L_2$ norms of the vectors y and u.
+
+If we plot Eq. (29.24) as if it were the top half of a Bode plot (see Figure 29.22), we see that the “Amplitude Ratio” of the MIMO system lies between  $\sigma_{\max}$ and  $\sigma_{\min}$ so that we can view the frequency response of  $\|y\|_2/\|u\|_2$ as the shaded region between  $\sigma_{\max}$ and  $\sigma_{\min}$. Doyle and Stein [5] have worked out a design procedure for MIMO systems that shapes the frequency response of the controller  $G_c$ to guarantee that the product  $GG_c$ has sufficiently high gains at low frequency for good performance and sufficiently low gains at high frequency to guarantee robust stability for the range of model uncertainty expected. To do this, Doyle and Stein construct a singular value plot for  $\|(\mathbf{G}\mathbf{G}_c)\|_2$ (see Figure 29.23). To achieve the proper controller design,  $\sigma_{\min}$ at low frequencies must be sufficiently large, and  $\sigma_{\max}$ at high frequencies must be sufficiently small. Although Doyle and Stein prove that this design is sufficient for robust
+
+<a class="textbook-anchor figure-anchor" id="fig-29-23"></a>
+![](../images/page-1108-bbox_256_659_831_855.jpg){.lightbox}
+
+ω
+
+::: {.textbook-figure-caption}
+**Figure 29.23.** Use of the singular values of $GG_c$ to construct a fuzzy "Bode plot" for $\|G G_c\|_2$.
+:::
+
+<!-- OCR source: page-1109.md -->
+
+1083
+
+stability, it is often too conservative because of all the approximations that are made — this results in controller designs that often give poorer performance than one would want. Obviously, this is even more of a problem the larger the fuzzy region between  $\sigma_{\max}$ and  $\sigma_{\min}$ for  $\mathbf{G}(s)$. Because of this, the ratio of  $\sigma_{\max}$ and  $\sigma_{\min}$ for  $\mathbf{G}(s)$, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-25"></a>
+$$ \kappa=\frac{\sigma_{\max}}{\sigma_{\min}} \tag{29.25} $$
+
+known as the condition number, is often used as a measure of the sensitivity of the process to uncertainty. In fact, when evaluating possible control structures for MIMO systems,  $\kappa$ can be used as a screening variable to eliminate highly sensitive structures.
+
+To overcome some of the conservatism of the singular value analysis that averages the model uncertainty over all elements of  $\mathbf{G}(s)$ (even, for example, when  $g_{11}(s)$ might be known very precisely and  $g_{12}(s)$ perhaps very poorly), Doyle [6, 7] proposed the use of the “structured uncertainty” and the concept of “structured singular values.” Designs using these as well as other ideas are discussed in detail by Morari and Zafiriou [4]. Unfortunately, the current approaches for robust controller design for MIMO systems still produce rather conservative results in many cases so that controller performance is not the best. Thus, important research remains to be done in order to bring sharper analysis to the problem so that phase lag information and more details of structure can be used in the controller design.
+
+## 29.3 CONTROL OF SPATIAL PROFILES — DISTRIBUTED PARAMETER CONTROLLERS {#sec-29-3}
+
+Throughout our discussion of control problems to this point, we have assumed that all states, inputs, and measurements were only functions of time. However, there are process control problems for which the process variables are functions of position in space as well as time. For example, in metallurgical processing operations for steel, aluminum, or other types of metal slabs and sheets there are furnaces for creating the proper temperature profile in the metal. Figure 29.24 shows a typical 3-zone furnace in which a desired longitudinal temperature profile is to be imposed on the slab by manipulation of the firing rates in the individual zones of the furnace. In some operations the slab is motionless, and in some cases it is a continuous strip moving through the furnace with velocity v. Note that there are continuous optical pyrometer measurements of temperature at five fixed positions in the furnace. Figure 29.25 illustrates the desired set-point temperature profile and an actual temperature profile history that could arise through application of a good controller.
+
+For this problem, the appropriate model for the process would be in the form of partial differential equations of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-26"></a>
+$$ \frac{\partial x(z,t)}{\partial t}=\alpha\frac{\partial^{2}x(z,t)}{\partial z^{2}}+\upsilon\frac{\partial x(z,t)}{\partial z}+\beta x(z,t)+u(z,t);0\leq z\leq L \tag{29.26} $$
+
+with boundary conditions:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-27"></a>
+$$ \frac{\partial x(0,t)}{\partial z}=\frac{\partial x(L,t)}{\partial z}=0 \tag{29.27} $$
+
+<!-- OCR source: page-1110.md -->
+
+1084
+
+SPECIAL CONTROL TOPICS
+
+3 Furnace Heating Zones
+
+<a class="textbook-anchor figure-anchor" id="fig-29-24"></a>
+![](../images/page-1110-bbox_339_74_776_206.jpg){.lightbox}
+
+5 Optical Temperature Sensors
+
+::: {.textbook-figure-caption}
+**Figure 29.24.** Heating of a metal slab in a 3-zone furnace having 5 temperature sensors.
+:::
+
+Here  $\alpha$ is a thermal conduction parameter, u is the velocity of the slab through the furnace,  $\beta$ represents the convective cooling heat transfer coefficient, and  $u(z,t)$ is the radiant heat flux from the three zones of the furnace. The boundary conditions Eq. (29.27) indicate that there is negligible heat transfer from the ends of the slab. The measurements are taken at five points  $z_{i}$ where the optical sensors are located:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-28"></a>
+$$ y_{i}(t)\;=\;x(z_{i}^{*},t)\quad i\;=\;1,2,3,4,5 \tag{29.28} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-29-25"></a>
+![](../images/page-1110-bbox_181_446_931_797.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.25.** Control of the temperature profile of a slab moving through the 3-zone furnace. Start-up from a cold slab.
+:::
+
+<!-- OCR source: page-1111.md -->
+
+1085
+
+Note that  $u(z,t)$ has the special form:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-29"></a>
+$$ u(z,t)=\left\{\begin{aligned}u_{1}(t);&0\leq z\leq\frac{L}{3}\\ u_{2}(t);&\frac{L}{3}\leq z\leq\frac{2L}{3}\\ u_{3}(t);&\frac{2L}{3}\leq z\leq L\end{aligned}\right. \tag{29.29} $$
+
+where we can manipulate  $u_{1}(t), u_{2}(t), u_{3}(t)$.
+
+The task of the distributed parameter controller could be posed in two ways:
+
+1. The simple-minded approach: Forget that there are spatial profiles and simply design a MIMO controller that adjusts  $u_{1}, u_{2}, u_{3}$ in order to bring the five measurements,  $y_{i}(t)$, to their set-point. This approach will work for some problems, but will not in general give the best results because so much information about the spatial structure is neglected.
+
+2. The more enlightened approach: Plan to use all the information at hand to design a distributed parameter controller that will control spatial profiles. There are several ways in which this may be done (see Ref. [1] for a discussion). If the model equation and parameters (such as Eqs. (29.26 – 29.29)) are known, then the first principles PDE model may be used to design the controller (see Ref. [1] for some examples). Alternatively, if the model equations are unknown, then a spatially distributed transfer function model of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-48"></a>
+$$ x(z,s)=\sum_{i=1}^{N}w_{i}(z,s)\sigma_{i}(s)\int_{0}^{L}\overline{v}_{i}(\zeta,s)u(\zeta,s)d\zeta $$
+
+(where  $\sigma_{i}(s)$ is the singular value and  $w_{i}, v_{i}$ are right and left singular functions) may be obtained from experiment. Recent work (Refs. [8, 9]) has shown how this approach to modeling captures all of the spatial structure of the distributed system and allows high-quality control systems to be designed after a few process identification experiments. To illustrate the performance of such an approach, the start-up of a slab furnace was carried out with a controller of this type, and the results are shown in Figure 29.25.
+
+Another case where the control of spatial profiles is important is the control of concentration and temperature profiles in a tubular reactor. This singular function approach has been shown to perform well in this case also (cf. Ref. [9])
+
+<!-- OCR source: page-1112.md -->
+
+1086
+
+SPECIAL CONTROL TOPICS
+
+## 29.4 CONTROL IN A CHANGING ECONOMIC ENVIRONMENT — ON-LINE OPTIMIZATION {#sec-29-4}
+
+So far in our discussions of control, we have focused on the individual control loops of a multivariable process unit. In practice, of course, the objective of any process operation is to make a profit for the organization. This requires many levels of process scheduling, optimization, and control. To illustrate this in the context of an oil refining company, let us consider Figure 29.26.
+
+The activities at the different levels are as follows:
+
+Level I: At the highest level, the parameters and goals of a multirefinery operation are defined. This could include the expected total production of each product (gasoline, jet fuel, home heating oil, etc.) based on market forecasts, the availability of a variety of crude oils, the capacity of each refinery, operating cost parameters, etc.
+
+Level II: At the second level, mid- and long-term (e.g., 1 month, 3 month, 6 month, 1 year) economic scheduling is carried out using optimization and optimal scheduling algorithms. This scheduling uses geographic market
+
+<a class="textbook-anchor figure-anchor" id="fig-29-26"></a>
+![](../images/page-1112-bbox_251_407_921_811.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.26.** The multilevel nature of process operations for an oil refining company (adapted from Ref. [10]).
+:::
+
+<!-- OCR source: page-1113.md -->
+
+1087
+
+forecasts, weather predictions, refinery models, cost parameters, crude oil shipments, etc., to set production schedules for each of the refineries for varying time periods into the future. For example, these schedules would call for higher gasoline production rates in the summer and higher home heating oil production in the winter while optimally allocating the manufacture of these products among the various refineries. In this way, an optimal production schedule for each refinery is generated. Because parameters such as crude oil prices and availability, market forecasts, and refinery parameters change frequently, these schedules have to be revised on a weekly to monthly basis.
+
+Level III: At this level, one begins to use detailed steady-state and dynamic process models to optimize the operation of individual process units based on the parameters and production requirements coming from Level II.
+
+Thus, multiproduct pipestills, catalytic reforming units subject to catalyst deactivation, and catalytic cracking operations are all optimized so as to meet the production schedules in the most efficient way. This produces the set-points for each process unit during the scheduling cycle.
+
+Level IV: With the optimization completed in Levels I–III, Level IV is used to implement the more sophisticated advanced process control schemes including multivariable control. These provide set-points to the lower level loops.
+
+Level V: At this level, individual control loops are tuned and maintained. These loops may be implemented via a distributed control system or through individual analog or digital controller hardware. It is at this level that an understanding of SISO control system design is essential.
+
+Level VI: The final interface with the plant (Level VII) consists of the instruments for measuring process variables and actuators such as valves, motors, etc., for carrying out control action.
+
+From this overall picture of process operation, we have only discussed Levels V and VI in any depth in this book; however, we have presented a few examples of advanced process control strategies that would normally be implemented at Level IV.
+
+The process optimization carried out at Level III can be done off-line and must only provide updates to Level IV from time to time, or alternatively can be implemented in real time with a timescale of hours to days for significant changes in set-points to Level IV. A wide variety of optimization methods are used, including linear programming, various forms of nonlinear programming, peak seeking algorithms, and dynamic optimization methods. A survey of such methods may be found in Refs. [11–13].
+
+The economic scheduling tasks of Level II often involve mixed Linear, Integer, and Nonlinear Programs. These are implemented off-line and then provide updated parameters to the lower levels. These appear to the control system as “economic” disturbances that the control system design must accommodate. An overview of these ideas may be found in Refs. [13–14].
+
+<!-- OCR source: page-1114.md -->
+
+1088
+
+SPECIAL CONTROL TOPICS
+
+## 29.5 CONTROL IN THE FACE OF COMPONENT FAILURE — ABNORMALITY DETECTION, ALARM INTERPRETATION, AND CRISIS MANAGEMENT {#sec-29-5}
+
+In all of our discussions of control system design, we have assumed that all sensors worked, actuators did not fail, and electric power outages did not cause pumps and compressors to stop, i.e., we designed our control systems for normal operation. However, an increasingly important aspect of control system design is to design control strategies for contingencies such as sensor failure, sticking valves, burnt-out motors, electric power outages, and other possible but rare occurrences. The principal goals of such crisis control schemes are to maintain safe process operation, to minimize the risk of environmental pollution, to take short-term measures to mitigate the effects of the failure, and to identify those steps necessary to restore normal operation.
+
+From the accounts of badly managed crises in the past, we are all aware of the catastrophic consequences of a major explosion and fire, and the impact of the release of toxic or polluting materials into the environment. However, even a minor event not felt outside the process unit can damage a process so severely as to put it out of operation for many months. Thus proper response to only one such event can save lives, jobs, and the economic health of the organization. Clearly, crisis control schemes are an important part of process control system design.
+
+Some aspects of a crisis control scheme would be:
+
+1. Detection of Abnormal Operation: Some types of abnormal operation do not produce alarms and are difficult to detect. For example, a serious reactor explosion could be traced to the fact that the heat exchange surface had become fouled by solid material over the course of a few hours. The feedback controller on the coolant flowrate had compensated for this for several hours before the coolant flowrate reached its maximum and the reactor temperature began to rise rapidly. By this time it was too late to take any corrective action, and the reactor exploded. Had the control scheme been designed to detect abnormally high-coolant flowrates and raise an alarm, the problem could have been recognized in time and the explosion prevented.
+
+2. Interpretation of Alarm Signals: When there is a crisis, there are usually many alarms that go off cascading one upon the other. For example, a reactor coolant pump failure causes high reactor temperature alarms, high reactor pressure alarms, low reactor feedrate alarms, reactor feedpump failure alarms, cooling jacket pressure alarms, etc. If the plant operators have seen this alarm structure before, then they can identify the primary source of the problem and take the proper corrective action. However, if the situation is new or too complex, the operators might attack a symptom of the problem rather than the source. For example they might try to restart the reactor feedrate pump instead of dealing with the coolant pump failure. Thus, an advisory system to help operators interpret the alarms signals would be a key part of a crisis control system.
+
+<!-- OCR source: page-1115.md -->
+
+1089
+
+3. Recommendation and Implementation of Control Measures: After the source of the problem has been identified, there is the need to offer the operators recommendations of possible countermeasures and even take some actions automatically. For example, in our runaway reactor, an automatic countermeasure might be to inject a large dose of catalyst poison or reaction inhibitor into the reactor to stop the chemical reaction. Often this must be done quickly to prevent an explosion. Thus the control scheme could implement this countermeasure automatically above a specified reactor temperature.
+
+Obviously, the design and implementation of such crisis control schemes require a good knowledge of the process so as to be able to determine all possible combinations of failures, their detection and alarm structure, and the appropriate countermeasures in each case. The development of the methodology and software for these control systems is a subject of current research and development in the field of Artificial Intelligence. See Refs. [15, 16] for an overview.
+
+## 29.6 SOME EMERGING TECHNOLOGIES FOR ADVANCED PROCESS CONTROL {#sec-29-6}
+
+Although there have been powerful tools at hand for applying advanced process control for more than 30 years, the pace of technology is advancing at an accelerating rate, especially in terms of bringing new developments quickly from the research laboratory into industrial practice. In this section, we will briefly introduce some recent and emerging technological developments and indicate how they are being applied in process control.
+
+### 29.6.1 Dynamic Flowsheet Simulation {#sec-29-6-1}
+
+For more than 20 years, students in process design courses and engineers involved in process design have had as a major tool steady-state simulation programs such as FLOWTRAN™, ASPENT™, PROCESS™, HYSIM™, etc. This has removed the drudgery of routine simulation calculations and allowed process designers to test potential designs through flowsheet simulation. Unfortunately, until recently, there was nothing comparable available for dynamic flowsheet simulation. Individual companies have built ad hoc dynamic flowsheet simulators that have been applied to specific processes to great benefit, but nothing very general was commercially available. More recently, several new packages for dynamic flowsheet simulation have become available. These are listed in Table 29.1 together with some of their key attributes. Undoubtedly in the years ahead, others will join this list.
+
+Such dynamic simulation packages are essential tools for configuring control schemes that span several units in a flowsheet (e.g., measuring a variable in Unit 3 and manipulating a variable in Unit 1), for studying the propagation of upsets and disturbances through a process, for testing control strategies for transition between product grades in a multiproduct plant, and for designing crisis control schemes for handling alarm situations. Clearly dynamic flowsheet simulation will play an important role in the design of future control systems. A survey of current simulators and some important issues in dynamic simulation may be found in Ref. [17].
+
+<!-- OCR source: page-1116.md -->
+
+1090
+
+SPECIAL CONTROL TOPICS
+
+TABLE 29.1
+SOME DYNAMIC FLOWSHEET
+SIMULATION PACKAGES
+
+<table border=1><tr><td>Package Name</td><td>Principal Features</td><td>Contact</td></tr><tr><td>DIVA</td><td>Preconfigured modules include distillation columns, packed bed reactors, CSTR, etc.Successful applications in real time for operator training</td><td>Prof. E. D. GillesInstitut für Systemdynamik und RegelungstechnikUniversität StuttgartPfaffenwaldring 970550 StuttgartGermany</td></tr><tr><td>HYSYS</td><td>Preconfigured modules include most unit operationsIn use by a number of companies</td><td>Hyptrotech Ltd.300 Hyprotech Centre1110 Centre Street North Calgary, Alberta T2E 2R2Canada</td></tr><tr><td>PROTISS</td><td>Preconfigured modules include many unit operationsIn use by a number of companies</td><td>Simulation Sciences Inc.601 S. Valencia AvenueBrea, CA 92261U. S. A.</td></tr><tr><td>POLYRED</td><td>Preconfigured modules include all polymerization kinetics and most types of reactors, distillation, flash separation, etc.Handles solids and particle size distribution for many types of polymerization processesSuccessfully compared to experimental data from many types of polymerization processesIn use by a number of companies</td><td>Prof. W. H. RayChemical Engineering Dept.University of Wisconsin1415 Johnson DriveMadison, WI 53706U. S. A.</td></tr><tr><td>SPEEDUP</td><td>Equations entered interactivelyResults compiled into executable codeIn use by a number of companies</td><td>AspenTech Inc.Ten Canal ParkCambridge, MA 02141U. S. A.</td></tr></table>
+
+<!-- OCR source: page-1117.md -->
+
+1091
+
+### 29.6.2 Artificial Intelligence {#sec-29-6-2}
+
+There has been an explosion of media attention, hype, and optimistic discussion of Artificial Intelligence (AI) regarding its role in technologies of the future. However, at the same time there has been serious research and development in AI directed towards many fields of application. Fortunately, process control is one area where there has been a large amount of recent R&D work so that there are many new applications of AI methods to process control problems. We shall discuss some of these below.
+
+## Expert Systems {#sec-expert-systems}
+
+Perhaps the most mature area of AI applications is that of expert systems. An expert system is a computer program with a user-friendly interface, a knowledge base, and a logic system. These combine to allow the program to provide advice and information, and to answer questions based on the knowledge database and logical rules preprogrammed into the system. Today expert systems can be rapidly configured using powerful development tools which aid the creation of the knowledge base and the rules. In process control, expert systems are being used to provide assistance in control system design (cf. Ref. [20]), as well as in guiding data interpretation, alarm handling, failure detection, and controller action in real time (cf. Refs. [15, 21, 22]).
+
+## Neural Networks {#sec-neural-networks}
+
+A quite different area of AI is that of neural networks. Based on the idea of emulating the human brain, the neural network is a network of input nodes, hidden layers, and output nodes with weighted inputs to each node in the hidden layers (see Figure 29.29(a)). The equation representing the output from a hidden layer is:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-30"></a>
+$$ y_{i}=f\left(\sum_{j=1}^{n}w_{ij}u_{j}\right)\quad i=1,2,...,n \tag{29.30} $$
+
+Here the function  $f(\cdot)$ is called the "squashing" function and usually has a very simple form such as:
+
+<a class="textbook-anchor equation-anchor" id="eq-29-31"></a>
+$$ f(x)=\frac{1}{1+e^{-\alpha x}} \tag{29.31} $$
+
+sketched in Figure 29.27(b). The  $w_{ij}$ are the input weights. Through the use of an appropriate number of nodes in each hidden layer, one may model anything with these neural networks. In contrast to normal modeling equations that may involve a specific algebraic form with parameters, neural network models have no fixed functional form. One simply specifies the structure of the network and then fits the input weights as parameters. This has the advantage that if one chooses a sufficiently general neural network structure, the model may be better in some cases than if a conventional algebraic functional form were to be used as a model. See Refs. [23–24] for further details. Neural networks have been applied to process control in many ways. One of the most successful has been in interpreting spectra and other data from on-line instrumentation (cf. Ref. [24]).
+
+<!-- OCR source: page-1118.md -->
+
+1092
+
+SPECIAL CONTROL TOPICS
+
+(a)
+
+<a class="textbook-anchor figure-anchor" id="fig-29-27"></a>
+![](../images/page-1118-bbox_389_51_657_231.jpg){.lightbox}
+
+(b)
+
+![](../images/page-1118-bbox_373_259_727_391.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 29.27.** (a) A neural network; (b) a typical squashing function.
+:::
+
+Other applications include dynamic modeling, the use of neural networks as controllers, and in-process fault diagnosis (cf. Refs. [25–29]). Fortunately, there is a wide variety of software available to configure neural nets, so that applications are easy to develop.
+
+## Learning Algorithms {#sec-learning-algorithms}
+
+Perhaps the most exciting aspect of AI methods is the ability of these computer programs to learn. Learning (or "training") is a fundamental part of a neural net. The net is presented with data sets and "trained" by adjusting the weights  $w_{ij}$ so as to fit the training data set. Then the net is prepared to recognize the characteristics of new input data and provide appropriate outputs. For example, it is possible to train a neural net to recognize a set of IR spectra for specific compounds and their mixtures. Then the net could be asked to identify the composition of an unknown mixture of these compounds from a new IR spectra (see Ref. [24]). There are many different approaches to training neural nets, but the central feature is that the net is trained to interpret information in a certain way.
+
+Expert systems can also be endowed with learning capabilities. For example, an expert system for control system design could be configured with some basic knowledge and a fundamental set of rules for designing control systems. However, by “training” the expert system on known successful control system designs, it is possible to add information to the knowledge base and add new rules for decision making. Furthermore, in cases where more than one possible design rule might apply, it is possible to adjust the weights for the most successful rules in order to improve the success of the expert system. Again there are many different algorithms for allowing the expert system to learn. See Refs. [22, 30] for a discussion of these.
+
+<!-- OCR source: page-1119.md -->
+
+1093
+
+### 29.6.3 Parallel Computing {#sec-29-6-3}
+
+Although process control systems have frequently involved distributed computer architecture with many different CPU's throughout the plant assigned different process control tasks, the communication links have generally required relatively infrequent information transfer. In addition, the tasks allocated to the different CPU's have been well defined and self-contained. More recently, there have been rapid new developments in the field of parallel computing for simple tasks. There are several commercial machines available that allow a network of very fast CPU chips in a single box to be under the control of a single program. The computer architecture can take various forms (see Figure 29.28), but the ideas are the same: the computations for a particular task are divided among the many CPUs operating in parallel and then combined for the final answer. The goal is to increase the speed of the computations by efficient allocation of the subtasks among the various CPU's. In the process control context, this has the possibility of bringing much higher performance computers into the control room so that all the imaginable real-time tasks can be carried out even for processes with very fast dynamics. With the advent of sophisticated expert systems, real-time dynamic process simulation, state estimation, parameter estimation, etc., as part of the control system, large increases in real-time computing power are essential. The natural division of these real-time tasks makes a parallel architecture particularly attractive. For a projection into the future of real-time parallel computing, see Ref. [31].
+
+<a class="textbook-anchor figure-anchor" id="fig-29-28"></a>
+![](../images/page-1119-bbox_169_521_731_666.jpg){.lightbox}
+
+(a)
+
+![](../images/page-1119-bbox_171_699_745_856.jpg){.lightbox}
+
+(b)
+
+::: {.textbook-figure-caption}
+**Figure 29.28.** Parallel computing architecture [29]. Two multiprocessor structures: (a) all memory and I/O are remote and shared; (b) all memory and I/O are local and private.
+:::
+
+<!-- OCR source: page-1120.md -->
+
+1094
+
+SPECIAL CONTROL TOPICS
+
+## 29.7 CONCLUDING REMARKS {#sec-29-7}
+
+In this chapter we have only scratched the surface in providing brief introductions to some areas of advanced process control. It is hoped that the reader will be intrigued and excited by the potential of these methods and will probe deeper into the subject either through individual study or through pursuing advanced study in process control. There is still much to be done in applications, and there are many unsolved research problems as fare for the creative mind.
+
+## REFERENCES AND SUGGESTED FURTHER READING {#sec-references-and-suggested-further-reading}
+
+1. Ray, W. H., Advanced Process Control, Butterworth, Boston (1989)
+
+2. Bryson, A. E. and Y. C. Ho, Applied Optimal Control, Halsted Press, (1976)
+
+3. Jazwinski, A. H., Stochastic Processes and Filtering Theory, Academic Press, New York (1970)
+
+4. Morari, M. and E. Zafiriou, Robust Process Control, Prentice-Hall, Englewood Cliffs, NJ (1989)
+
+5. Doyle, J. C. and G. Stein, "Multivariable Feedback Design: Concepts for a Classical/Modern Synthesis," IEEE Trans. Auto. Control, AC-26, 4 (1981)
+
+6. Doyle, J. C., "Analysis of Control Systems with Structured Uncertainty," IEE Proc., Part D, 129, 242 (1982)
+
+7. Doyle, J. C., "Structured Uncertainty in Control System Design," Process IEEE Conf. on Decision & Control, Ft. Lauderdale (1985)
+
+8. Gay, D. H. and W. H. Ray, "Identification of Control Linear Distributed Parameter Systems through the Use of Experimentally Determined Singular Functions," in Control of Distributed Parameter Systems (H.E. Rauch, Ed.), Pergamon (1987)
+
+9. Gay, D. H. and W. H. Ray, "Application of Singular Function Methods for Identification and Model-based Control of Distributed Parameter Systems," in Model Based Control Workshop, (Y. Arkun and T.J. McAvoy, Ed.), Pergamon (1989)
+
+10. Garcia, C. E. and D.M. Prett, "Design Methodology Based on the Fundamental Control Problem Formulation," in The Shell Process Control Workshop, (D. M. Prett and M. Morari, Ed.), Butterworths, Boston (1987)
+
+11. Biegler, L. T., "Optimization Strategies for Complex Process Models," Advances in ChE, 18, (1992)
+
+12. Hillier, F. T. and G.J. Lieberman, Operations Research, Holden-Day, San Francisco (1974)
+
+13. Grossmann, I., "MINLP Optimization Strategies and Algorithms for Process Synthesis," Foundations of Computer - aided Process Design, FOCAPD – 89, 105 (1989)
+
+14. Lasdon, L. S. and T. E. Baker, "The Integration of Planning, Scheduling, and Process Control," in Chemical Process Control III, (M. Morari, T. J. McAvoy, Ed.), Elsevier, 579 (1986)
+
+15. Moore, R. L. and M. A. Kramer, "Expert System in On-line Process Control," in Chemical Process Control III, (M. Morari, T. J. McAvoy, Ed.), Elsevier, 839 (1986)
+
+16. Proceedings IFAC Symposium on On-Line Fault Detection and Supervision in Chemical Process Industries, Newark, April 1992
+
+17. Marquardt, W., "Dynamic Process Stimulation — Recent Progress and Future Challenges," in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)
+
+18. Taylor, J. H., "Expert Systems for Computer-aided Control Engineering," in Chemical Process Control III, (M. Morari and T.J. McAvoy, Ed.), Elsevier, 807 (1986)
+
+19. Niida, K. and T. Umeda, "Process Control System Synthesis by an Expert System," in Chemical Process Control III, (M. Morari and T.J. McAvoy, Ed.), Elsevier, 869 (1986)
+
+<!-- OCR source: page-1121.md -->
+
+1095
+
+20. Smith, R. E. and W. H. Ray, "CONSYDEX — An Expert System for Control System Design," (in press)
+
+21. Morris, A. J., G. A. Montague, and M.T.Tham, "Towards Improved Process Supervision — Algorithms and Knowledge-based Systems," in Chemical Process Control IV, (Y. Arkun and W.H. Ray, Ed.), AIChE (1991)
+
+22. Stephanopoulos, G., "Towards the Intelligent Controller — Formal Integration of Pattern Recognition with Control Theory, in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)
+
+23. Hopfield, J., "Neural Networks — Overview, Programming, and Adoption," in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)
+
+24. Piovoso, M. and A. Owen, "Application of Neural Nets to Sensors and Data Analysis," in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)
+
+25. Bhat, N. and T. J. McAvoy, "Use of Neural Nets for Dynamic Modelling and Control of Chemical Process Systems," Comp. Ch.E., 14, 573 (1990)
+
+26. Qin, S. J. and T. J. McAvoy, "A Data-based Process Modeling Approach and its Applications," Proceedings 3rd IFAC Symposium Dynamics and Control of Chemical Reactors, Distillation Columns and Batch Processes (DYCORD 92), 321 (1992)
+
+27. Scott, G. M. and W. H. Ray, "Creating Efficient Nonlinear Neural Network Process Models that Allow Model Interpretation," J. Process Control, 3 (1993)
+
+28. Scott, G. M. and W. H. Ray, "Experiences with Model-based Controllers Based on Neural Network Process Models," J. Process Control, 3 (1993)
+
+29. Venkatsubramanian, V., "A Neural Network Methodology for Process Fault Diagnosis," in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)
+
+30. Michalski, R. S., J. G. Carbonell, and T. M. Mitchell, Machine Learning, Margen-Kaufman Publishers, New York (1983)
+
+31. Stone, H. S., High Performance Computer Architecture, Addison-Wesley (1989)
+
+<!-- OCR source: page-1122.md -->

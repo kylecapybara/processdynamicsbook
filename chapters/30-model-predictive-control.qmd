@@ -1,0 +1,1462 @@
+# Model Predictive Control {#chapter-30-model-predictive-control}
+
+<!-- OCR source: page-1017.md -->
+
+In many areas of scientific endeavor, the development of new technology is quite often motivated by practical need. This is certainly true of classical automatic process control where the emergence of the chemical process industries, with its large production volume, and complex interconnection of several unit operations, created the need for automation, which, in turn motivated the development of automatic process control technology. Furthermore, in process control technology within the field of process control itself, we find that significant advances have also been motivated mostly by practical need. This is particularly so with the model-based control techniques already introduced in Chapters 19, 22, and 26.
+
+In the chemical and allied industries, the universal drive for more consistent attainment of high product quality, more efficient use of energy, and an increasing awareness of environmental responsibility have all combined to impose far stricter demands on control systems than can be met by traditional techniques alone. The industry's response to these challenges led to the development of the industrially successful Dynamic Matrix Control (DMC) technique [14 – 18, 56] and Model Algorithmic Control (MAC) [45, 46, 60, 62 – 65], better known by the name of the commercial computer software used for its implementation — IDCOM. These two control strategies (and subsequent ones of a similar structure) are classified as Model Predictive Control (MPC) schemes for reasons we shall soon discuss.
+
+Our primary objective in this chapter is to provide an overview of the principles and practice of Model Predictive Control as a family of control schemes; and in this regard we will focus our discussion on its basic principles, some relevant aspects of the underlying theory, and the various commercially available MPC packages. Also, even though the first MPC schemes were developed in industry, insight into the fundamentals of the theory, implementation details, and limitations of MPC have resulted primarily from academic contributions; we will therefore review such contributions and how they have extended the frontier and scope-of-influence of MPC, paying particular attention to the emergence of nonlinear MPC as a distinct and important subject matter in its own right.
+
+<!-- OCR source: page-1018.md -->
+
+## 27.1 INTRODUCTION {#sec-27-1}
+
+Model Predictive Control is an appropriately descriptive name for a class of computer control schemes that utilize a process model for two central tasks:
+
+1. Explicit prediction of future plant behavior, and
+
+2. Computation of appropriate corrective control action required to drive the predicted output as close as possible to the desired target value.
+
+As a class of control schemes, MPC has enjoyed such remarkable industrial success and popularity that according to recent reviews [28, 78] it is currently the most widely utilized of all advanced control methodologies in industrial applications.
+
+Before delving into a full-scale discussion of the principles and practice of MPC, we find it instructive first to place this industrial success and popularity in perspective. We will do this by examining the nature of contemporary industrial processes, and the typical associated control problems; we will then see that MPC in fact addresses a significant number of these problems in a manner that is direct, efficient, and easily understood.
+
+### 27.1.1 Contemporary Industrial Processes and Associated Control Problems {#sec-27-1-1}
+
+The typical industrial process is usually complex, having several input, output, and disturbance variables, and processing large volumes of raw materials in continuous, semibatch, or batch mode. Furthermore, the current economic/environmental climate dictates that such processes must operate under conditions of very stringent demands on:
+
+• Product quality
+
+• Energy utilization
+
+• Safety and environmental accountability
+
+In most cases, the key product quality variables by which the product is sold are not available for on-line measurement, and in some cases, even the key indicators of the basic process conditions are not available for measurement frequently enough. In addition, when the same processing units are used to manufacture several different grades of the same basic product, the plant will undergo frequent transitions or start-ups and shutdowns.
+
+## Contemporary Industrial Control Problems {#sec-contemporary-industrial-control-problems}
+
+As a result of the foregoing, the typical industrial process has associated with it the following control problems:
+
+1. It is almost always multivariable, typically with significant interactions between the process variables:
+
+• Several process variables  $(y_{1}, y_{2}, \ldots, y_{n})$ to be controlled
+
+• Several manipulated variables  $(u_{1}, u_{2}, \ldots, u_{m})$ available for control
+
+• Several disturbance variables  $(d_{1}, d_{2}, \ldots, d_{k})$, some measurable, some not, over which we have little or no control
+
+<!-- OCR source: page-1019.md -->
+
+2. Difficult dynamic behavior:
+
+• Time delays caused by transportation lag through pipes, long measurement and analysis delay, approximations to high-order systems, etc.
+
+• Inverse-response behavior
+
+• Occasional open-loop instability
+
+3. Inherent nonlinearities (since all chemical processes are nonlinear to varying degrees of severity).
+
+4. Constraints of all kinds, typically as itemized below:
+
+• Constraints on the absolute values of the input and output variables
+
+• Constraints on the rates of change of the inputs
+
+• Other equality and inequality constraints
+
+• Hard and soft constraints
+
+### 27.1.2 Anatomy of an "Ideal Controller" and MPC Capabilities {#sec-27-1-2}
+
+We may now observe that the “ideal controller” required for optimal operation of the contemporary industrial process must have the following attributes:
+
+1. It should be able to handle multivariable process interactions, time delays, and other problematic dynamic behavior, input/output constraints, disturbances (measurable and otherwise), and complications resulting from nonlinear behavior.
+
+2. It should do all the above while optimizing the use of control effort.
+
+3. It should perform well with the barest minimum set of measurements from the plants (i.e., it must have a means of inferring critical, but unavailable, plant information from whatever is available).
+
+4. It should remain robust in the face of modeling errors and measurement noise.
+
+5. It should maintain all these attributes during start-ups and shutdowns, as well as during steady-state operation.
+
+While it is clear that no such "ideal" controller exists, it is instructive to summarize now the typical capabilities of model predictive controllers and to compare these with the ideal requirements noted above.
+
+## Typical MPC Capabilities {#sec-typical-mpc-capabilities}
+
+As we will show subsequently, the typical MPC scheme:
+
+1. Is particularly easy to use for multivariable systems and handles process interactions with ease.
+
+2. Handles time delays, inverse response, as well as other difficult process dynamics with ease.
+
+<!-- OCR source: page-1020.md -->
+
+3. Utilizes a process model, but no rigid model form is required (the original MPC schemes are based on so-called "nonparametric" step or impulse-response models).
+
+4. Compensates for the effect of measurable and unmeasurable disturbances (the former directly in a feedforward fashion, the latter by inference in a feedback fashion).
+
+5. Is posed as an optimization problem and is therefore capable of meeting the control objectives by optimizing control effort (if the problem is so posed), and at the same time is capable of handling constraints of all kinds.
+
+Observe now that when these MPC capabilities are compared with the noted "ideal" controller attributes, it is easy to appreciate the industrial success of this class of controllers where others have failed. Let us now give a historical perspective of the evolution of MPC.
+
+### 27.1.3 A Historical Overview of Model Predictive Control {#sec-27-1-3}
+
+Even though the current industrial and academic interest in MPC was primarily generated by the 1978 paper of Richalet et al. [65], and by the 1979 Shell publications [14, 56], what have since become recognized as the central MPC concepts actually predate these first reports of application by some twenty years.
+
+The textbooks by Newton et al. [52], and Horowitz [32], the original dead time compensator (the Smith predictor) [73, 74] discussed in Chapters 17 and 26, and the linear programming approach to optimal control presented by Zadeh and Whalen [83], all contain the essence of the MPC concept.
+
+Apparently, the first publication to introduce, explicitly, the now standard MPC concept of the finite moving prediction horizon seems to be Propoi [59] (cf. Garcia et al. [28]). The classic text by Box and Jenkins [6] also contains the fundamental concepts of MPC, complete with a statistical theory for optimal handling of measurement and process noise.
+
+Nevertheless, according to Mehra [45, 46], Model Algorithmic Control (MAC), as the forerunner of the scheme now commercially marketed under the name of IDCOM, was in fact originally conceived in the late 1960s by Adersa/Gerbios, subsequently developed, and successfully applied to several multivariable industrial processes (cf. Richalet et al. [62–65]). With the availability of more powerful digital computers in the 1970s, it became more practical and economical to apply MAC to more industrial processes; this led to its evolution into the computer control algorithm now marketed as IDCOM.
+
+The Dynamic Matrix Control (DMC) technique first appeared in the open literature in 1979 (after having been applied with notable success on several Shell processes for a number of years), when Cutler and Ramaker, and Prett and Gillette reported its application to a fluid catalytic cracking unit [14, 56]. A reformulation of the original DMC problem as a quadratic program by Garcia and Morshedi [27] subsequently led to the development of its most popular variation to date: Quadratic Dynamic Matrix Control (QDMC).
+
+The first attempt to put MPC (primarily as embodied by DMC and MAC) within the same framework as the so-called “classical control schemes” was by
+
+<!-- OCR source: page-1021.md -->
+
+Garcia and Morari [23], in which the Internal Model Control (IMC) paradigm was proposed. They showed that the IMC structure (in which, as noted in Chapter 19, an internal model of the plant operates in parallel with the plant, and in which the controller is some appropriate inverse of this plant model) is inherent in all MPC schemes. This and subsequent publications by Morari and coworkers provided insight into the stability, robustness and performance of MPC schemes [25, 26, 70].
+
+It should be noted in this regard that the IMC structure popularized by Garcia and Morari in 1982 [23] was in fact already a central part of the 1974 monograph by Frank [22]. In addition Youla et al. [80, 81] and Zames [85] developed the same type of problem formulation. However, the unification of all these concepts and the consolidation of the various structures into the one now known as the IMC structure is due to Garcia and Morari [23]. Several additional MPC techniques have since been developed, and some have become commercial products; these will be reviewed in Section 27.5.
+
+The theory and practice of MPC has since been the principal subject of at least three books [47, 49, 57], two workshops [43, 58], and several sessions at the Fourth Chemical Process Control Conference [1].
+
+Finally, we note that since the publication of the pioneering papers, both IDCOM and DMC as well as other MPC schemes have been applied to many industrial processes. A sample of such processes with the appropriate references is provided in the next section.
+
+### 27.1.4 A Sample List of Documented MPC Applications {#sec-27-1-4}
+
+The following list is a representative sample of applications of various MPC schemes that have appeared in the open literature since 1975:
+
+1. Aircraft flight control, jet engine control [45, 60]
+
+2. Superheater, steam generators, utility boiler [34, 75]
+
+3. Transonic wind tunnel [50]
+
+4. Fluid catalytic cracking units [18, 31, 40, 56]
+
+5. Batch reactor [24]
+
+6. Several processes in the pulp and paper industry [41, 67]
+
+7. Hydrocracker reactor [9, 16, 17]
+
+8. Distillation columns [29]
+
+9. Polymer extruder [77]
+
+10. Olefins plant [9, 30]
+
+### 27.1.5 Process Characteristics and Applicability of MPC {#sec-27-1-5}
+
+To be sure, not all processes require MPC for effective performance (cf., for example, Ref. [30]). Thus, it is important to identify which processes require MPC for effective control and what characterizes such processes.
+
+A careful study of the published applications of MPC indicates that processes with constrained, multivariable control problems involving difficult dynamics have traditionally benefitted the most from this control methodology. Thus the conventional consensus among the industrial practitioners, as well as both industrial and academic researchers, is that MPC is typically best suited to processes with any combination of the following characteristics:
+
+<!-- OCR source: page-1022.md -->
+
+1. Multiple input and output variables with significant interactions between SISO loops.
+
+2. Either equal or unequal number of inputs and outputs.
+
+3. Complex and unusually problematic dynamics (such as long time delays, and inverse response, or even unusually large time constants).
+
+4. Constraints in inputs and/or output variables.
+
+## 27.2 GENERAL PRINCIPLES OF MODEL PREDICTIVE CONTROL {#sec-27-2}
+
+Chemical processes often have slow dynamics so that, quite often, it takes a substantial amount of time for the full effect of each single control action to be completely manifested in the observable process output. The immediate implication is that it is not possible to obtain the "full picture" of the consequences of previously applied control action from only the current process output measurement. In deciding what control action to take at the current time instant therefore, it is useful:
+
+1. To consider first how the process output will behave in the future if no further control action is taken,
+
+2. To target control action towards rectifying what remains to be corrected after the full effects of the previously implemented control action have been completely manifested.
+
+This is the fundamental motivation behind Model Predictive Control as a controller design methodology.
+
+## Basic Elements of MPC {#sec-basic-elements-of-mpc}
+
+The fundamental framework of Model Predictive Control consists of four elements shared in common by all such schemes; what differentiates one specific scheme from the other is the strategy and philosophy underlying how each element is actually implemented. These elements (illustrated in Figure 27.1) may be defined as follows:
+
+### 1. Reference Trajectory Specification {#sec-1-reference-trajectory-specification}
+
+The first element of MPC is the definition of a desired target trajectory for the process output,  $y^{*}(k)$. This can simply be a step to the new set-point value or more commonly, it can be a desired reference trajectory that is less abrupt than a step.
+
+### 2. Process Output Prediction {#sec-2-process-output-prediction}
+
+Some appropriate model, M, is used to predict the process output over a predetermined, extended time horizon (with the current time as the prediction origin) in the absence of further control action. For discrete-time models this means predicting  $\hat{\mathbf{y}}(k+1)$,  $\hat{\mathbf{y}}(k+2),\ldots\hat{\mathbf{y}}(k+i)$ for i sample times into the future based on all actual past control inputs  $\mathbf{u}(k)$,  $\mathbf{u}(k-1),\ldots\mathbf{u}(k-j)$.
+
+<!-- OCR source: page-1023.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-27-1"></a>
+![](../images/page-1023-bbox_81_59_779_375.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 27.1.** Example of elements in model predictive control: ×—×: reference trajectory, $y^{*}$; o----o: predicted output, $\hat{y}$; $\Delta$—— $\Delta$: measured output, $y_{m}$; ———: control action, u.
+:::
+
+### 3. Control Action Sequence Computation {#sec-3-control-action-sequence-computation}
+
+The same model, M, is used to calculate a sequence of control moves that will satisfy some specified optimization objective such as:
+
+• Minimizing the predicted deviation of the process output from target over the prediction horizon,
+
+• Minimizing the expenditure of control effort in driving the process output to target,
+
+subject to prespecified operating constraints. This is conceptually equivalent to constructing and utilizing a suitable model inverse,  $\mathbf{M}^{*}$, which is capable of predicting the control input sequence  $\mathbf{u}(k), \ldots, \mathbf{u}(k+m-1)$ required for achieving the prespecified output behavior p time steps into the future.
+
+### 4. Error Prediction Update {#sec-4-error-prediction-update}
+
+In recognition of the fact that no model can constitute a perfect representation of reality, plant measurement,  $\mathbf{y}_{m}(k)$, is compared with the model prediction,  $\hat{\mathbf{y}}(k)$, and the prediction error,  $\varepsilon(k) = \mathbf{y}_{m}(k) - \hat{\mathbf{y}}(k)$, thus obtained is used to update future predictions.
+
+Having defined the basic elements of MPC, let us discuss how the underlying process model is developed and applied.
+
+## Model Forms for MPC {#sec-model-forms-for-mpc}
+
+We note first that standard (conventional) MPC, the main subject of this chapter, utilizes only linear models; incorporating nonlinear models of any form within the MPC framework is a relatively recent innovation which will be discussed in Section 27.7. Also, since most MPC schemes are implemented on the digital computer, the discrete, rather than the continuous, model forms are more natural. Thus the three most popular model forms for conventional MPC schemes are the linear, discrete versions of the finite convolution (or impulse-response), the state-space, and the transform-domain transfer function models, each of which has been encountered previously in a more general context in Chapters 4, 23, and 24; we will now reexamine these models more closely below in the MPC context.
+
+<!-- OCR source: page-1024.md -->
+
+### 1. Finite Convolution Models {#sec-1-finite-convolution-models}
+
+There are two entirely equivalent forms of this model type:
+
+The Impulse-Response Model Form:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-1"></a>
+$$ y(k)=\sum_{i=0}^{k}g(i)u(k-i) \tag{27.1} $$
+
+with the "parameters"  $g(i)$ known as the process impulse response function.
+
+The Step-Response Model Form:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-2"></a>
+$$ y(k)=\sum_{i=0}^{k}\beta\left(i\right)\Delta u(k-i) \tag{27.2} $$
+
+with the “parameters”  $\beta(i)$ known as the process step-response function; and  $\Delta u(k) = u(k) - u(k-1)$.
+
+As we had noted earlier in Chapter 4, it is easily established that the step- and impulse-response functions are related according to:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-3"></a>
+$$ g(i)=\beta(i)-\beta(i-1) $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-4"></a>
+$$ \beta(i)=\sum_{j=1}^{i}g(j) $$
+
+It should also be noted that for all real, causal systems, both  $g(0)$ and  $\beta(0)$ are equal to zero; hence, all realistic discrete-time systems exhibit the mandatory one-step delay.
+
+The impulse (or step) response coefficients are typically obtained either directly from plant data (e.g., Cutler and Yocum [18]), provided the data are reasonably noise free, or they are deduced from other so-called parametric model forms such as the other two listed below.
+
+### 2. Discrete State-Space Models {#sec-2-discrete-state-space-models}
+
+These models may be represented by:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-3"></a>
+$$ y(k)=\sum_{i=0}^{k}a(i)y(k-i)+\sum_{i=0}^{k}b(i)u(k-i-m) \tag{27.3} $$
+
+<!-- OCR source: page-1025.md -->
+
+These are also known as ARMAX (for AutoRegressive, Moving Average with eXogenous inputs) because of the similarity in structure with the time series autoregressive, moving average (ARMA) models of Box and Jenkins [6].
+
+The model parameters such as the delay m, and the coefficients  $a(i)$,  $b(i)$ usually must be obtained by fitting the model to plant data. Again by reason of causality,  $a(0) = b(0) = 0$.
+
+### 3. Discrete Transfer Function Models {#sec-3-discrete-transfer-function-models}
+
+These are models from:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-4"></a>
+$$ y(z)\;=\;\frac{z^{-m}B(z^{-1})}{A(z^{-1})}u(z) \tag{27.4} $$
+
+where the indicated transfer function has been represented as a ratio of two polynomials in the z-transform variable,  $B(z^{-1})$ and  $A(z^{-1})$, along with the associated delay of m sample times (see Chapters 24 and 25 for more discussion of these model forms). The parameters of the transfer function must also be determined from experimental data via process identification.
+
+Other discussions of the various model forms for standard MPC may be found, for example, in Refs. [57, 69]. It is important to remember that it is possible to convert from one model form to another, even though some conversions are more straightforward than others. The details of how to convert one model form to another has been discussed in Chapters 4, 23, and 24; such details may also be found, for example, in Ref. [49].
+
+## Obtaining the Model Inverse {#sec-obtaining-the-model-inverse}
+
+In most practical situations, the process of obtaining the “model inverse” is carried out numerically, as the solution of a (possibly constrained) optimization problem. In the unconstrained optimization case, it can be shown (and we shall do so shortly) that the resulting inverses are typically generalized (left, or right) inverses of the mathematical operator that constitutes the plant model.
+
+## Updating Model Predictions {#sec-updating-model-predictions}
+
+Many factors contribute to whatever discrepancy is observed between actual plant measurements and model prediction: the effect of unmodeled, unmeasured disturbances, fundamental errors in the model structure, or errors in the model parameter estimates. As it is often impossible to isolate one cause from another, the standard MPC strategy is simply to attribute the discrepancy entirely to unmeasured disturbances, assume this value will remain constant for all future times over the prediction horizon, and update the model predictions accordingly. The strategy is realized therefore by simply adding the currently observed discrepancy to all the future predictions.
+
+Let us now examine in the next two sections how these general principles are applied specifically in the basic formulation of DMC and MAC, the two schemes considered as the pioneers of the MPC methodology.
+
+<!-- OCR source: page-1026.md -->
+
+1000
+
+SPECIAL CONTROL TOPICS
+
+## 27.3 DYNAMIC MATRIX CONTROL {#sec-27-3}
+
+### 27.3.1 Process Representation {#sec-27-3-1}
+
+Let  $\beta = [\beta(1), \beta(2), \beta(3), \ldots, \beta(n)]^T$ represent the unit step-response function obtained for a process, i.e., as illustrated in Figure 27.2, the elements of the vector  $\beta$ represent the change observed in the process output at  $n$, consecutive, equally spaced, discrete-time instants after implementing a unit change in the input variable.
+
+Also, let the current time instant be k, and control action has been taken at time k - 1; let us further assume that, in the absence of further control action, it is predicted that the output of the process in question will take the values:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-7"></a>
+$$ \hat{y}^{0}(k+1),\hat{y}^{0}(k+2),...,\hat{y}^{0}(k+p) $$
+
+over the p-time step horizon whose origin is the current time instant k. Let this vector be represented as  $\mathbf{y}^{0}(k)$, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-8"></a>
+$$ \begin{array}{r l r}{\hat{\mathbf{y}}^{0}(k)}&{=}&{[\hat{\mathbf{y}}^{0}(k+1),\hat{\mathbf{y}}^{0}(k+2),...,\hat{\mathbf{y}}^{0}(k+p)]^{T}}\end{array} $$
+
+where the argument $k$ in $\hat{\mathbf{y}}^{0}(k)$ is used to indicate the time origin of the sequential predictions in the vector, and the superscript “0” is used to indicate a prediction conditional on the absence of further control action. (If $k=0$, for example, this essentially constitutes an initial condition on the predicted plant output.) Note that the vector notation for $\hat{\mathbf{y}}^{0}(k)$ (and for $\mathbf{y}(k+1)$ and $\Delta\mathbf{u}(k)$ below) is special because it denotes a scalar at many different time steps rather than a vector of outputs at one time step as would the usual interpretation.
+
+To proceed, we assume linearity, so that the principle of superposition applies and the step-response model representation Eq. (27.2) indicates that an arbitrary sequence of m control moves,  $\Delta u(k)$,  $\Delta u(k+1)$,  $\Delta u(k+2)$, ...,  $\Delta u(k+m-1)$ will cause the system to change from the noted “initial conditions”  $\hat{y}^{0}(k)$ to a new state:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-9"></a>
+$$ \begin{array}{r l r}{\hat{\mathbf{y}}\left(k+1\right)}&{=}&{[\hat{\mathbf{y}}(k+1),\hat{\mathbf{y}}(k+2),\hat{\mathbf{y}}(k+3),...,\hat{\mathbf{y}}(k+p)]^{T}}\end{array} $$
+
+Unit Step Response
+
+<a class="textbook-anchor figure-anchor" id="fig-27-2"></a>
+![](../images/page-1026-bbox_232_671_906_821.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 27.2.** The unit step-response function.
+:::
+
+<!-- OCR source: page-1027.md -->
+
+1001
+
+(see Figure 27.3) as given by the following equations, where the appended sequence,  $w(k+1)$,  $w(k+2)$,  $w(k+3)$, ...,  $w(k+p)$, represents the collective effect of unmeasured disturbances on the output:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-10"></a>
+$$ \hat{y}(k+1)\;=\;\hat{y}^{0}(k+1)\;+\;\beta(1)\Delta u(k)\;+\;w(k+1) $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-11"></a>
+$$ \hat{y}(k+2)\;=\;\hat{y}^{0}(k+2)\;+\;\beta(2)\Delta u(k)\;+\;\beta(1)\Delta u(k+1)\;+\;w(k+2) $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-12"></a>
+$$ \begin{aligned}\hat{y}(k+3)&=\hat{y}^{0}(k+3)+\beta(3)\Delta u(k)+\beta(2)\Delta u(k+1)+\\&\quad\beta(1)\Delta u(k+2)+w(k+3)\end{aligned} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-13"></a>
+$$ \ldots=\ldots+\ldots $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-14"></a>
+$$ \begin{aligned}\hat{y}(k+m)&=\hat{y}^{0}(k+m)+\beta(m)\Delta u(k)+\beta(m-1)\Delta u(k+1)+\ldots\\&+\beta(1)\Delta u(k+m-1)+w(k+m)\end{aligned} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-15"></a>
+$$ \begin{aligned}\hat{y}(k+m+1)&=\hat{y}^{0}(k+m+1)+\beta(m+1)\Delta u(k)+\beta(m)\Delta u(k+1)+\ldots\\&+\beta(2)\Delta u(k+m-1)+w(k+m+1)\end{aligned} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-16"></a>
+$$ \ldots=\ldots+\ldots $$
+
+<a class="textbook-anchor equation-anchor" id="eq-27-5"></a>
+$$ \begin{aligned}\hat{y}(k+p)&=\hat{y}^{0}(k+p)+\beta(p)\Delta u(k)+\beta(p-1)\Delta u(k+1)+\ldots\\&+\beta(p-m+1)\Delta u(k+m-1)+w(k+p)\end{aligned} \tag{27.5} $$
+
+This may be rewritten as:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-6"></a>
+$$ \hat{\mathbf{y}}(k+1)\;=\;\hat{\mathbf{y}}^{0}(k)\;+\;\mathfrak{B}\;\Delta\mathbf{u}(k)\;+\;\mathbf{w}(k+1) \tag{27.6} $$
+
+where  $\Delta\mathbf{u}(k)$ is the value of  $\Delta\mathbf{u}$ at  $m$ points in time beginning at time step  $k$; i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-19"></a>
+$$ \Delta\mathbf{u}(k)\;=\;[\Delta u(k)\;\Delta u(k+1)\;\ldots\;\Delta u(k+m-1)]^{\mathrm{T}} $$
+
+and the matrix B given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-20"></a>
+$$ \mathfrak{B}=\left[\begin{array}{c c c c c}{{{\beta(1)}}}&{{{0}}}&{{{0}}}&{{{\cdots}}}&{{{0}}} \\{{{\beta(2)}}}&{{{\beta(1)}}}&{{{0}}}&{{{\cdots}}}&{{{0}}} \\{{{\beta(3)}}}&{{{\beta(2)}}}&{{{\beta(1)}}}&{{{\cdots}}}&{{{0}}} \\{{{\cdots}}}&{{{\cdots}}}&{{{\cdots}}}&{{{\cdots}}}&{{{\cdots}}} \\{{{\beta(m)}}}&{{{\beta(m-1)}}}&{{{\beta(m-2)}}}&{{{\cdots}}}&{{{\beta(1)}}} \\{{{\beta(m+1)}}}&{{{\beta(m)}}}&{{{\beta(m-1)}}}&{{{\cdots}}}&{{{\beta(2)}}} \\{{{\beta(p)}}}&{{{\beta(p-1)}}}&{{{\beta(p-2)}}}&{{{\cdots}}}&{{{\beta(p-m+1)}}}\end{array}\right] $$
+
+is called the system's "dynamic matrix." Observe that it is made up of m columns of the system's step-response function appropriately shifted down in order.  $\Delta u(k)$ represents the m-dimensional vector of control moves; and  $w(k+1)$ is the vector of the collective effect of unmodeled disturbances. We are yet to resolve the nontrivial issue of how this latter vector is to be determined ahead of time.
+
+<!-- OCR source: page-1028.md -->
+
+1002
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-27-3"></a>
+![](../images/page-1028-bbox_241_41_892_354.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 27.3.** The elements of DMC: The "reference trajectory" is the set-point line.
+:::
+
+### 27.3.2 The SISO (Unconstrained) Problem {#sec-27-3-2}
+
+## Unconstrained Problem Formulation {#sec-unconstrained-problem-formulation}
+
+Expressed in the form shown above in Eq. (27.6) the control problem becomes that of judiciously choosing, and implementing, the control sequence represented as  $\Delta\mathbf{u}(k)$ such that the predicted system output is caused to move to, and remain at, the desired trajectory value:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-21"></a>
+$$ \mathbf{y}^{*}(k+1)=[y^{*}(k+1),y^{*}(k+2),y^{*}(k+3),...,y^{*}(k+p)]^{T} $$
+
+(usually set constant at the desired set-point value), i.e., choose  $\Delta\mathbf{u}(k)$ such that:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-7"></a>
+$$ \hat{\mathbf{y}}^{0}(k)\;+\;\mathfrak{B}\Delta\mathbf{u}(k)\;+\;\mathbf{w}(k+1)\;=\;\mathbf{y}^{*}(k+1) \tag{27.7} $$
+
+If we now define  $\mathbf{e}(k+1)$, the projected error vector in DMC parlance, as the difference between the desired output trajectory  $\mathbf{y}^{*}(k+1)$ and the current output prediction in the absence of further control action,  $\hat{\mathbf{y}}^{0}(k)$, corrected for the effect of unmeasured disturbance,  $\mathbf{w}(k+1)$, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-8"></a>
+$$ \mathbf{e}(k+1)\triangleq\mathbf{y}^{*}(k+1)-[\hat{\mathbf{y}}^{0}(k)+\mathbf{w}(k+1)] \tag{27.8} $$
+
+then the control problem reduces to choosing  $\Delta\mathbf{u}(k)$ such that the equation:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-9"></a>
+$$ \mathfrak{B}\Delta\mathbf{u}(k)\;=\;\mathbf{e}(k+1) \tag{27.9} $$
+
+is satisfied. This is the final process model form for the unconstrained DMC formulation. The set of equations 'represent, on the RHS, the predicted deviation of plant output from desired set-point in the absence of further control
+
+<!-- OCR source: page-1029.md -->
+
+1003
+
+action, and on the LHS, the predicted incremental change to be observed in the plant output as a result of implementing the sequence of control moves,  $\Delta\mathbf{u}(k)$.
+
+## Unconstrained Problem Solution {#sec-unconstrained-problem-solution}
+
+Now, the expression in Eq. (27.9) usually contains an overdetermined set of equations since, in DMC, m, the contemplated number of control moves, is always chosen to be smaller than the prediction horizon length p. Thus, no exact solution exists for this set of equations in the sense that there is no vector  $\Delta\mathbf{u}(k)$ that will cause the LHS to match the RHS exactly.
+
+The set of equations in Eq. (27.9) may therefore only be “solved” by finding the vector  $\Delta\mathbf{u}(k)$ that minimizes some vector norm:  $\|(\mathbf{e}(k+1)-\mathbf{B}\Delta\mathbf{u}(k))\|$ (cf. Appendix D), i.e., Eq. (27.9) is solved by minimizing some metric that measures the difference between the vector on the LHS (what the process can do) and the one on the RHS (what the process is required to do).
+
+In the specific case where the chosen norm is the sum of squares of the elements of  $(\mathbf{e}(k+1)-\mathbf{B}\Delta\mathbf{u}(k))$ (i.e., the Euclidian norm), this is the same as solving the unconstrained optimization problem:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-10"></a>
+$$ \min_{\Delta\mathbf{u}(k)}\phi\;=\;[\mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)]^{T}\;[\mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)] \tag{27.10} $$
+
+which, of course, is the classical “least squares” problem with a well-known, analytical, closed-form solution. By differentiating in Eq. (27.10) with respect to  $\Delta\mathbf{u}(k)$, we obtain quite straightforwardly:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-26"></a>
+$$ \frac{\partial\phi}{\partial\Delta\mathbf{u}(k)}=-\mathfrak{B}^{T}[\mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)] $$
+
+and by setting this equal to zero we obtain the so-called normal equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-27"></a>
+$$ \mathfrak{B}^{T}\mathfrak{B}\Delta\mathbf{u}(k)\;=\;\mathfrak{B}^{T}\mathbf{e}(k+1) $$
+
+and now, provided  $\mathbf{B}^{T}\mathbf{B}$ is nonsingular, we obtain the well-known least squares solution:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-11"></a>
+$$ \Delta\mathbf{u}(k)\;=\;(\mathfrak{B}^{T}\mathfrak{B})^{-1}\mathfrak{B}^{T}\mathbf{e}(k+1) \tag{27.11} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-27-12"></a>
+$$ \Delta\mathbf{u}(k)\;=\;\mathfrak{B}^{+}\mathbf{e}(k+1) \tag{27.12} $$
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-30"></a>
+$$ \mathfrak{B}^{+}\;=\;(\mathfrak{B}^{T}\mathfrak{B})^{-1}\mathfrak{B}^{T} $$
+
+is known as the "left inverse" of B because while:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-31"></a>
+$$ \mathfrak{B}^{+}\mathfrak{B}=\mathbf{I} $$
+
+B B $^{+}$ on the other hand gives an idempotent matrix, and not the identity matrix I (see Appendix D).
+
+<!-- OCR source: page-1030.md -->
+
+1004
+
+SPECIAL CONTROL TOPICS
+
+Observe therefore that while the model prediction in Eq. (27.9) involves the system's dynamic matrix  $\mathfrak{B}$, the control action calculation in Eq. (27.11) involves the left inverse of  $\mathfrak{B}$.
+
+It is important to point out here that from the definition in Eq. (27.8), and from the model equation in Eq. (27.6), we see that:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-13"></a>
+$$ \mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)\;=\;\mathbf{y}^{*}(k+1)-\hat{\mathbf{y}}(k+1) \tag{27.13} $$
+
+the deviation of the predicted process output from the desired trajectory, which we now define as the “residual error vector”  $\varepsilon_r(k+1)$:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-14"></a>
+$$ \varepsilon_{r}(k+1)\;=\;\mathbf{y}^{*}(k+1)-\hat{\mathbf{y}}(k+1) \tag{27.14} $$
+
+so that:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-15"></a>
+$$ \mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)\;=\;\varepsilon_{r}(k+1) \tag{27.15} $$
+
+Thus a control sequence  $\Delta\mathbf{u}(k)$ chosen according to Eq. (27.11) minimizes the squared residual error between the predicted process output and the desired trajectory over the p-interval prediction horizon.
+
+The difference between the two error vectors  $\mathbf{e}(k+1)$ and  $\varepsilon_r(k+1)$ in Eq. (27.15) is subtle but extremely important:  $\mathbf{e}(k+1)$ we recall as the “projected error vector” — the predicted output error that will result if no further control action is taken;  $\varepsilon_r(k+1)$ on the other hand is the residual error left after the control action aimed at eliminating  $\mathbf{e}(k+1)$ has been implemented. Thus  $\mathbf{e}(k+1)$ is used to compute control action; the result of the computation is conditioned upon minimizing the residual  $\varepsilon_r(k+1)$.
+
+In the explicit, unconstrained DMC solution,  $\Delta\mathbf{u}(k)$ is determined analytically using  $\mathbf{e}(k+1)$ as shown in Eq. (27.11); in the implicit form obtained by solving the optimization problem in Eq. (27.10),  $\varepsilon_r(k+1)$ may be introduced for  $\mathbf{e}(k+1) - \mathfrak{B} \Delta\mathbf{u}(k)$ and  $\Delta\mathbf{u}(k)$ is then determined numerically so that the residual vector is minimized.
+
+In practice, a penalty against excessive control action is often incorporated into the optimization objective to read:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-16"></a>
+$$ \begin{array}{r l}{\operatorname*{m i n}_{\Delta\mathbf{u}(k)}\phi}&{=\left[\mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)\right]^{T}\left[\mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)\right]\;+\;K^{2}[\Delta\mathbf{u}(k)^{T}\Delta\mathbf{u}(k)]}\end{array} \tag{27.16} $$
+
+It is easy to show that in this case the resulting control action is:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-17"></a>
+$$ \Delta\mathbf{u}(k)\;=\;(\mathfrak{B}^{T}\mathfrak{B}\;+\;K^{2}\;\mathbf{I})^{-1}\mathfrak{B}^{T}\mathbf{e}(k+1) \tag{27.17} $$
+
+a slight modification of Eq. (27.11).
+
+## Unmeasured Disturbance Estimation and Prediction Update {#sec-unmeasured-disturbance-estimation-and-prediction-update}
+
+The projected error vector  $\mathbf{e}(k+1)$ in Eq. (27.8) requires the vector of future values of unmeasured disturbance effects that are unknown at time instant  $k$; they can only be estimated solely on the basis of currently available information.
+
+At the penultimate time instant  $(k-1)$, on the basis of this same step-response model, the value  $\hat{y}(k)$ was predicted as the output value to expect at
+
+<!-- OCR source: page-1031.md -->
+
+1005
+
+time instant k. With the actual measurement  $y(k)$ now available, the discrepancy in the model prediction, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-18"></a>
+$$ \delta(k)\;=\;y(k)-\hat{y}(k) \tag{27.18} $$
+
+also becomes available.
+
+In DMC, this discrepancy is assumed to be due to the effect of unmodeled disturbances yet unaccounted for by the model; it is further assumed that this is the best estimate of the future values of such disturbance effects. Thus, each element  $w(k+i), i=1,2,\ldots,p$ of the vector  $\mathbf{w}(k+1)$ is estimated as:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-19"></a>
+$$ \hat{w}(k+i)\;=\;\delta(k)\;=\;y(k)-\hat{y}(k);\;i=1,2,\ldots,p \tag{27.19} $$
+
+and these values introduced for  $\mathbf{e}(k+1)$ in Eq. (27.8).
+
+## Implementation Strategy {#sec-implementation-strategy}
+
+We now note that because of the inevitable prediction inaccuracies, it is not advisable to implement the entire sequence,  $\Delta u(k)$,  $\Delta u(k+1)$, ...,  $\Delta u(k+m-1)$ as calculated from Eq. (27.11) over the next m intervals in automatic succession. This is because despite our best efforts in estimating the vector  $\mathbf{w}(k+1)$, it is impossible to anticipate precisely over the next m time intervals, the unavoidable plant/model mismatch, and other unmodeled disturbances that are bound to cause the actual plant state to differ from the predictions used to compute this sequence of control actions. Also the process output set-point may change at any time over the next m intervals. Such a set of precomputed control moves is therefore inherently incapable of reflecting the changes that would subsequently occur after the computation.
+
+The DMC strategy is therefore to implement only the first move,  $\Delta u(k)$, and then:
+
+1. Update the projected error vector  $\mathbf{e}(k+1)$ in Eq. (27.8) at the next time instant, i.e.:
+
+• Update  $y^{*}(k+1)$ with any new desired set-point information.
+
+• Update  $\hat{y}^{0}(k)$ by adding the effect of implementing  $\Delta u(k)$, and assuming no other control move beyond this will be implemented.
+
+• Using available system measurement, and the corresponding model prediction, update the  $\mathbf{w}(k+1)$ estimates as indicated in Eqs. (27.18) and (27.19).
+
+2. Shift the origin of the prediction horizon forward to  $(k+1)$ by dropping off the first element in each of the updated vectors  $\mathbf{y}^{*}(k+1)$,  $\hat{\mathbf{y}}^{0}(k)$,  $\mathbf{w}(k+1)$, advancing the other elements in order, so that the second element becomes the first, the third becomes the second, etc., and finally filling the vacant last element by linear extrapolation. The updated and “shifted” vectors now become, respectively,  $\mathbf{y}^{*}(k+2)$,  $\hat{\mathbf{y}}^{0}(k+1)$,  $\mathbf{w}(k+2)$.
+
+3. Recompute the control move sequence using these updated and "shifted" vectors, implement the first one, and repeat the cycle.
+
+<!-- OCR source: page-1032.md -->
+
+1006
+
+SPECIAL CONTROL TOPICS
+
+The discussion given above is easily extended to multivariable systems and to the constrained case. But before demonstrating how this is done, it is important to pause and observe the four MPC elements as utilized in the DMC scheme:
+
+1. The reference trajectory is specified simply as a step to the desired set-point or target value.
+
+2. Process output prediction is carried out using the step-response model as given in Eq. (27.6), with  $\mathbf{B}$, the dynamic matrix as the "main operator"; this is further rearranged and simplified to the equivalent modeling equations in Eq. (27.9).
+
+3. Control action computation is carried out using Eq. (27.11), which involves the use of the generalized (in this case, the left) inverse of the dynamic matrix  $\mathbf{B}$.
+
+4. Model prediction update is achieved by providing estimates for  $\mathbf{w}(k+1)$ as indicated in Eq. (27.8), using the single correction term calculated at time instant k as indicated in Eqs. (27.18) and (27.19).
+
+### 27.3.3 Extensions to Multivariable Systems {#sec-27-3-3}
+
+The DMC scheme as discussed above extends quite straightforwardly to systems with multiple inputs and multiple outputs; the basic form of the modeling equation in Eq. (27.9) remains the same, except that the matrices and vectors become larger and appropriately partitioned. For example, for a two-input, two-output system, the DMC equations are given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-20"></a>
+$$ \begin{bmatrix}\mathbf{e}_{1}(k+1)\\ \cdots\\ \mathbf{e}_{2}(k+1)\end{bmatrix}=\begin{bmatrix}\mathfrak{B}_{11}:\mathfrak{B}_{12}\\ \cdots:\cdots\\ \mathfrak{B}_{21}:\mathfrak{B}_{22}\end{bmatrix}\begin{bmatrix}\Delta\mathbf{u}_{1}(k)\\ \cdots\\ \Delta\mathbf{u}_{2}(k)\end{bmatrix} \tag{27.20} $$
+
+where  $\mathbf{e}_j(k+1)$ is the projected error vector for the ith output variable ( $i=1,2$),  $\Delta\mathbf{u}_j(k)$ is the sequence of control moves for the jth input variable ( $j=1,2$), and  $\mathbf{B}_{ij}$ is the dynamic matrix formed from the step-response of the output variable  $i$ to the input variable  $j$ ( $i=1,2; j=1,2$).
+
+By simply expanding the definition of the vectors and matrices so that the entire partitioned vector on the LHS is represented as  $\mathbf{e}(k+1)$, the one on the RHS as  $\Delta\mathbf{u}(k)$, and the partitioned matrix simply as  $\mathbf{B}$, observe therefore that Eq. (27.20) is exactly of the same form as Eq. (27.9), and therefore the least-square control move sequences are also given by Eq. (27.11); the only difference is that the matrices and vectors are now larger in dimension.
+
+## Scaling {#sec-scaling}
+
+With multivariable processes, it often happens that a unit change in one output variable is much more important than a unit change in another. A typical example is the two-point distillation control system in which the top product quality (measured in mole fractions) and a tray temperature in the bottoms
+
+<!-- OCR source: page-1033.md -->
+
+1007
+
+section (measured in °F) are to be controlled. In the case of the first variable, a unit change represents the entire scale (since mole fractions must be between 0 and 1), while temperature changes of 10°F are not considered unusual. Thus in this particular case, a unit change in temperature may be deemed as important as a change of 0.01 in mole fraction.
+
+DMC recognizes the importance of scaling the error vector  $\mathbf{e}(k+1)$ such that equally important changes in the various output variables are treated equally. This is done through the introduction of a weighting matrix  $\Gamma$ as a tuning parameter so that Eq. (27.11) reads:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-40"></a>
+$$ \Delta\mathbf{u}(k)\;=\;(\mathfrak{B}^{T}\Gamma\mathfrak{B})^{-1}\mathfrak{B}^{T}\Gamma\mathbf{e}(k+1) $$
+
+The role of this matrix and insight into how to chose its elements are best understood via the following considerations that show clearly how it arises fundamentally (cf. Ref. [53]).
+
+Let the elements of the matrix W represent the importance we wish to attach to a unit change in each variable relative to a unit change in the others. Upon introducing this scaling matrix, the DMC Eq. (27.9) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-21"></a>
+$$ \mathbf{W}\mathfrak{B}\Delta\mathbf{u}(k)=\mathbf{W}\mathbf{e}(k+1) \tag{27.21} $$
+
+so that the objective of the least squares optimization problem is now modified to:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-42"></a>
+$$ \min_{\Delta\mathbf{u}(k)}\phi\;=\;[\mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)]^{T}\mathbf{W}^{T}\mathbf{W}[\mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)] $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-27-22"></a>
+$$ \min_{\Delta\mathbf{u}(k)}\phi\;=\;[\mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)]^{T}\Gamma[\mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)] \tag{27.22} $$
+
+with the matrix  $\Gamma$ defined as:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-23"></a>
+$$ \Gamma=\mathbf{W}^{T}\mathbf{W} \tag{27.23} $$
+
+from which  $\partial\phi/\partial\Delta\mathbf{u}(k)=0$ then yields the required solution:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-24"></a>
+$$ \Delta\mathbf{u}(k)\;=\;(\mathfrak{B}^{T}\Gamma\mathfrak{B})^{-1}\mathfrak{B}^{T}\Gamma\mathbf{e}(k+1) \tag{27.24} $$
+
+It may be observed therefore that by definition, the weighting matrix  $\Gamma$ is positive definite; and it arises from the scaling matrix W as shown in Eq. (27.23). It is thus best to determine  $\Gamma$ by specifying the elements of W chosen to achieve the desired scaling effects in the various process outputs.
+
+Let us note in closing that the reader familiar with the statistical theory of parameter estimation will immediately have recognized the striking similarities between least squares parameter estimation and the DMC problem formulation, and how the results shown above are directly related to the ordinary least squares, and the weighted least squares problems in linear statistical parameter estimation. In fact, many concepts which are traditionally associated with various aspects of statistical analysis feature prominently in the structure of DMC. A detailed discussion of these issues are contained in Ref. [53].
+
+<!-- OCR source: page-1034.md -->
+
+1008
+
+SPECIAL CONTROL TOPICS
+
+### 27.3.4 The General Constrained Problem {#sec-27-3-4}
+
+The most general form for specifying the DMC problem may now be expressed as:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-46"></a>
+$$ \begin{array}{r l}{\underset{(\Delta\mathbf{u}(k),\dots,\Delta\mathbf{u}(k+\mathbf{m}-1))}{\mathrm{M i n}}}&{\displaystyle\sum_{l=1}^{p}\varepsilon_{r}(k+l)^{T}\Gamma\varepsilon_{r}(k+l)\;+\;\displaystyle\sum_{l=1}^{m}[\mathbf{u}(k+l-1)^{T}\mathbf{F}\mathbf{u}(k+l-1)}\\ {+}&{\Delta\mathbf{u}(k+l-1)^{T}\mathbf{R}\Delta\mathbf{u}(k+l-1)]\quad(27.25)}\end{array} $$
+
+where the elements of the weighting matrices  $\Gamma$, F, and R, along with the prediction horizon p, and the contemplated number of precomputed control moves m, are the tuning parameters.
+
+When constraints are involved, this problem formulation must be augmented with the constraint equations. In this case, if we define the collective vector of all the control moves as v, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-26"></a>
+$$ \mathbf{v}~=~[\mathbf{u}(k),\mathbf{u}(k+1),~...,~\mathbf{u}(k+m-1)]^{T} \tag{27.26} $$
+
+the optimization problem can be written as the following standard Quadratic Program (QP) (cf., for example, Refs. [28, 84]):
+
+<a class="textbook-anchor equation-anchor" id="eq-27-27"></a>
+$$ \min_{\mathbf{v}}\phi(\mathbf{v})=\frac{1}{2}\mathbf{v}^{T}\mathbf{Q}\mathbf{v}+\mathbf{q}^{T}\mathbf{v} \tag{27.27} $$
+
+subject to:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-28"></a>
+$$ \Lambda^{T}\mathbf{v}\geq\eta \tag{27.28} $$
+
+where the matrices Q,  $\Lambda$, are related to the tuning parameters noted above and to some hard constraints; the vectors v and  $\eta$ on the other hand are linear functions of the output prediction vector,  $\hat{y}$, the past inputs,  $\mathbf{u}(k-1)$,  $\mathbf{u}(k-2)$, ...,  $\mathbf{u}(k-n)$, as well as being functions of the tuning parameters. There are many efficient algorithms for solving this QP (e.g., Refs. [57, 66, 84]).
+
+It should perhaps be noted, in conclusion, that the original DMC scheme reported in the pioneering papers was not formulated in this fashion; the above is, strictly speaking, the QDMC formulation. As will be noted in Section 27.5, the commercial DMC package is based on optimizing an absolute value ( $L_{1}$ norm) of the residual error vector rather than the quadratic function ( $L_{2}$ norm) as noted above.
+
+## 27.4 MODEL ALGORITHMIC CONTROL (MAC) {#sec-27-4}
+
+As noted earlier, MAC is very similar to DMC in principle. However, the fundamental similarities they share notwithstanding, there are some subtle but important distinctions between MAC and DMC. We will therefore focus on such distinctions rather than provide a full treatment comparable to that given DMC in the previous section.
+
+### 27.4.1 Process Representation {#sec-27-4-1}
+
+The model form for the MAC scheme:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-29"></a>
+$$ \hat{\mathbf{y}}(k+1)\;=\;\hat{\mathbf{y}}^{0}(k)\;+\;\mathbf{G}\mathbf{u}(k)\;+\;\mathbf{w}(k+1) \tag{27.29} $$
+
+<!-- OCR source: page-1035.md -->
+
+1009
+
+is very similar to that in Eq. (27.6): the main differences are that this is an impulse-response model involving u, the actual input, whereas the DMC model in Eq. (27.6) is a step-response model involving  $\Delta u$, the change in the input; the matrix G here is composed of impulse-response coefficients, in precisely the same manner in which the "dynamic matrix" in Eq. (27.6) is composed of the step-response coefficients.
+
+### 27.4.2 Problem Formulation, Solution, and Implementation via IDCOM {#sec-27-4-2}
+
+## Problem Formulation {#sec-problem-formulation}
+
+The unconstrained problem formulation may then be posed similarly as in Eq. (27.7), i.e., to choose  $\mathbf{u}(k)$ such that:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-30"></a>
+$$ \hat{\mathbf{y}}^{0}(k)\;+\;\mathbf{G}\mathbf{u}(k)\;+\;\mathbf{w}(k+1)\;=\;\mathbf{y}^{*}(k+1) \tag{27.30} $$
+
+However, how the elements of the desired trajectory,  $\mathbf{y}^{*}(k+1)$ are calculated in this case constitutes what is perhaps the most fundamental difference between DMC and MAC. While with DMC all the elements of the entire vector  $\mathbf{y}^{*}(k+1)$ are set equal to the current set-point value, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-31"></a>
+$$ y^{*}(k+i)\;=\;y_{s e t-p o i n t}(k);\;i=1,2,\ldots,p \tag{27.31} $$
+
+with MAC, the elements of the desired trajectory are taken as a reference trajectory,  $y^{*}(k)$, based on the current measured value,  $y(k)$, and the current set-point,  $y_{set-point}(k)$ as follows:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-32"></a>
+$$ y^{*}(k+1)\;=\;\alpha y(k)\;+\;(1-\alpha)y_{s e t-p o i n t}(k);\;0<\alpha<1 \tag{27.32} $$
+
+with subsequent values determined according to:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-33"></a>
+$$ y^{*}(k+i)\;=\;\alpha y(k+i-1)\;+\;(1-\alpha)y_{s e t-p o i n t}(k);\;i>1 \tag{27.33} $$
+
+Thus the MAC desired trajectory is a first-order approach to set-point from the current measured value. This is indicated in Figure 27.4.
+
+As noted in Ref. [46], it is possible to use higher order trajectories; however, the first-order strategy noted above is used almost exclusively.
+
+It is important to note that the parameter  $\alpha$ determines the desired speed of approach to set-point; a small value (close to zero) indicates the desire for a swift approach to set-point, while a larger value (close to 1) indicates the opposite: a more sluggish approach to set-point. This parameter is thus the primary tuning parameter for the MAC controller, and its choice is very closely tied to the robustness of the overall control system (cf. Ref. [54]). As noted in Ref. [28] the parameter  $\alpha$ is a more direct, and more intuitive, tuning parameter than the weighting matrices, horizon lengths, etc., utilized in the DMC formulation.
+
+<!-- OCR source: page-1036.md -->
+
+1010
+
+SPECIAL CONTROL TOPICS
+
+<a class="textbook-anchor figure-anchor" id="fig-27-4"></a>
+![](../images/page-1036-bbox_292_44_812_286.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 27.4.** The MAC desired trajectory.
+:::
+
+Finally, we also note that in the DMC formulation, the number of control moves m is deliberately chosen to be less than the prediction horizon length p, and both are available as tuning parameters. With MAC m = p and neither is used as a tuning parameter; p is determined by the truncation order of the finite impulse-response function, i.e., for all  $j > p$,  $h(j) \approx 0$.
+
+## Problem Solution {#sec-problem-solution}
+
+In a similar vein to the DMC problem, MAC determines the control sequence by minimizing the objective function:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-34"></a>
+$$ \phi\;=\;\sum_{i=1}^{p}[y^{*}(k+i)-\hat{y}(k+i)]^{2}\gamma(i) \tag{27.34} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-56"></a>
+$$ \phi\;=\;\sum_{i=1}^{p}\left[\varepsilon_{r}(k+i)\right]^{2}\gamma(i) $$
+
+where the  $\gamma(i)$ are (possibly) time-varying weights.
+
+## Implementation {#sec-implementation}
+
+The model prediction is updated and corrected for the effect of modeling errors and unmodeled disturbances precisely as indicated in Eqs. (27.18) and (27.19) for DMC. The same strategy of implementing only the first element of the computed input sequence and then repeating the optimization at the next time instant is also adopted in MAC.
+
+The constrained problem poses no additional complications; the constraints are simply appended to the objective function and the resulting quadratic program (QP) is solved using a proprietary algorithm resident within the IDCOM software. For obvious reasons, not much has been disclosed about this algorithm; however, it is known to perform a two-step QP when there are more inputs than outputs. Under these conditions, because of the extra degrees of freedom, the objective of the second QP is to minimize the deviation of the
+
+<!-- OCR source: page-1037.md -->
+
+1011
+
+input sequence from their respective prespecified ideal resting values in addition to meeting the objectives of the first QP. This ensures that the objectives of the first QP are met with the optimum expenditure of control effort.
+
+## 27.5 COMMERCIAL MODEL PREDICTIVE CONTROL SCHEMES: A QUALITATIVE REVIEW {#sec-27-5}
+
+A wide variety of MPC schemes are currently available as commercial computer software packages offered by various vendors. The salient features of several of these commercial products are now summarized qualitatively below.
+
+### 27.5.1 IDCOM {#sec-27-5-1}
+
+IDCOM — for IDentification and COMmand — is the commercial package marketed in the United States by Setpoint, Inc. for implementing the Model Algorithmic Control (MAC) scheme. As noted earlier, the original IDCOM controller was developed in France by Adersa/Gerbios; later versions (IDCOM-S for single variable systems, and IDCOM-M for multivariable systems) were developed jointly by Adersa and Setpoint, Inc. in the United States.
+
+## Model Form {#sec-model-form}
+
+The process model form utilized by IDCOM is the impulse-response version of the linear discrete convolution model form. The model is usually identified from plant dynamic test data. Rather than identify the model directly in the impulse-response form, however, it is often recommended to identify the ARMAX type model first and then to convert this to the required impulse-response form. This is primarily because the identification of the impulse-response function directly from noisy data usually leads to estimates with large variances — a direct consequence of the fact that the impulse-response coefficients are all fundamentally correlated.
+
+The IDCOM package includes a routine for model identification.
+
+## Fundamental Objective {#sec-fundamental-objective}
+
+The primary objective of the IDCOM controller is to determine the sequence of control moves that will minimize, over the prediction horizon of interest, the sum of squared deviations of the predicted outputs (Controlled Variables, in IDCOM parlance) from their set-points (or zone limits, when bounds rather than precise target values are specified) subject to both absolute, and rate-of-change, constraints on the inputs (Manipulated Variables in IDCOM parlance).
+
+When there are more manipulated variables than controlled variables, incorporated in the IDCOM framework is the concept of Ideal Resting Values for the manipulated variables. In this case, in addition to the primary objective, the IDCOM controller then tries to minimize the sum of squared deviations of the manipulated variables from their respective ideal resting values, but still subject to satisfying the primary objectives regarding the controlled variables.
+
+<!-- OCR source: page-1038.md -->
+
+1012
+
+SPECIAL CONTROL TOPICS
+
+Thus the IDCOM strategy involves a two-step optimization problem: the primary problem involves choosing the control sequence required to drive controlled variables close to target; the second involves optimizing the use of control effort in achieving the objectives of the primary problem. This two-step optimization problem is solved using a quadratic programming (QP) approach.
+
+Even when there are no excess manipulated variables, the ideal resting values concept is still particularly valuable when, for operational and/or economic reasons, there is some benefit in having a manipulated variable at a specific steady-state value. No other MPC scheme incorporates this concept explicitly.
+
+## Tuning {#sec-tuning}
+
+The major tuning parameter in the IDCOM controller is the “reference time” by which the desired closed-loop speed of response is specified. A smaller “reference time” (corresponding to an  $\alpha$ value in Eqs. (27.32) and (27.33) close to zero) provides faster closed-loop response, but the manipulated variable is moved more vigorously; a larger “reference time” (corresponding to an  $\alpha$ value close to unity) provides a slower but smoother response requiring less vigorous control action. By virtue of this fact, a larger “reference time” also improves the robustness of the overall control system since then the controller becomes less sensitive to plant/model mismatch.
+
+## Implementation Platform {#sec-implementation-platform}
+
+Even though a version of IDCOM (IDCOM-B) is currently available for implementation directly on the Bailey DCS, the IDCOM software typically resides in the process control computer and communicates with the distributed control system (DCS) database through some interface. A common hardware implementation strategy recommended by Set-point requires linking IDCOM — resident in a Digital VAX — with the Honeywell TDC 3000 DCS system through Honeywell's CM-50s interface and a generic scanner program, called the Phoenix interface, written by Set-point. Of course, with the appropriate interface, any other available DCS system could be used in place of the TDC 3000.
+
+## Example Industrial Applications {#sec-example-industrial-applications}
+
+Industrial applications of IDCOM include the control of reactors and regenerators of Fluid Catalytic Cracking (FCC) and coking units; cutpoint control of crude distillation units; reactor control in reforming and hydrocracking units; control of C2 splitters in ethylene units; and control of various distillation columns.
+
+### 27.5.2 DMC {#sec-27-5-2}
+
+The Dynamic Matrix Control (DMC) scheme was originally developed at Shell and is currently being marketed by Dynamic Matrix Control Corporation. It is also available from other vendors under license from DMC Corporation. As noted earlier, even though they differ in certain details, the basic control philosophies of DMC and IDCOM are similar.
+
+<!-- OCR source: page-1039.md -->
+
+1013
+
+DMC utilizes the step-response model form usually obtained from plant dynamic test data. The DMC package includes an identification software package — Dynamic Matrix Identification (DMI) — developed specifically for identifying step-response models for multivariable processes. The strategy employed remains undisclosed for proprietary reasons.
+
+The original version of the DMC algorithm finds the sequence of control moves that minimize the squared deviation of the predicted output from their respective set-points. This is done by first solving the unconstrained optimization problem with the quadratic objective function explicitly, obtaining the least square solution. The constraint handling capability is then added by iteratively checking for constraint violation and resolving the modified problem if violation occurs. In the subsequent Shell versions of DMC, constraints handling is incorporated more directly by formulating the problem as a Quadratic Program. This version, as noted earlier is known as Quadratic Dynamic Matrix Control (QDMC).
+
+The DMC package marketed by DMC Corporation is different from QDMC in that the controller objective function requires the minimization of the absolute value of the vector of errors between the predicted process output and their respective set-points or zone limits. This absolute value formulation allows the constrained optimization problem to be solved by the less computationally intensive linear programming (LP) approach.
+
+Since only a single-step optimization is performed, ideal resting value optimization is not an explicit part of the DMC algorithm. In order to keep manipulated variables close to their prespecified economic optimum values (in situations when there are more manipulated variables than controlled variables), additional terms are introduced into the overall objective function. The relative importance of the various aspects of this composite objective function (minimizing prediction error, versus penalty against excessive control action, versus keeping manipulated variables at the economic optimum) is indicated by the values introduced for the various weighting matrices associated with each individual component.
+
+The main tuning parameters are known as the move suppression factors (the scalar K in Eq. (27.17) or the matrix R in Eq. (27.25)); they indicate the trade-off between the amount of movement allowed in the manipulated variables and the rate at which the output deviation from set-point is reduced over the prediction horizon. The prediction horizon as well as the number of control moves computed at each optimization cycle are also available for use as tuning parameters.
+
+As earlier explained, the weighting matrix  $\Gamma$ in Eqs. (27.23) and (27.25) is used primarily for scaling in the multivariable case; it permits the assignment of more or less weight to the objective of reducing the predicted error for the individual output variables; the matrix F in Eq. (27.25) is primarily for
+
+<!-- OCR source: page-1040.md -->
+
+1014
+
+SPECIAL CONTROL TOPICS
+
+penalizing the movement of manipulated variables away from prespecified economic optimum values when such a policy is desired and reasonable.
+
+The DMC software will typically reside in the process control computer. Some DMC Corporation applications include cases where DMC resides in the VAX computer and communicates with Honeywell TDC 3000 through CM-50s.
+
+DMC appears to have the largest industrial application base if the 15 or more years of applications at Shell Oil Company is considered. Nevertheless, DMC applications are very similar to IDCOM's, with the majority in the oil and petrochemical industries. More recent DMC applications now include some chemical and polymerization reactors.
+
+### 27.5.3 OPC {#sec-27-5-3}
+
+Optimum Predictive Control (OPC) was developed, and is currently being marketed, by Treiber Controls, Inc. The control concept, the model form, and the fundamental objectives are all similar to those employed by DMC.
+
+Like DMC, OPC uses the step-response model for output prediction. However, this model is obtained by employing time-series analysis to identify a transfer function model from plant data; this is then converted to the step-response model. This is in direct contrast to the DMC identification strategy in which the so-called nonparametric step response is identified directly using DMI.
+
+Furthermore the identification module of OPC only permits the identification of the component input/output elements of a multivariable transfer function matrix one at a time, whereas with DMI it is possible to identify these elements simultaneously.
+
+The OPC objective function is essentially the same as that of the original DMC; control action is calculated by minimizing a quadratic performance index. However, in order to be able to handle constraints and still run OPC on smaller machines, the optimization problem, which is more naturally cast as the computationally intensive Quadratic Program (QP), had to be reformulated. By the introduction of two artificial variables, the original quadratic objective function is transformed into a linear objective function with one additional equality constraint; this permits the handling of constraints using less computationally intensive Linear Programming (LP) approach, so that OPC can indeed run on smaller machines.
+
+The major tuning parameters in OPC are the same as with DMC: the penalty weights on the control moves. Other variables such as the prediction horizon, the number of control moves, etc., are also available as tuning parameters.
+
+<!-- OCR source: page-1041.md -->
+
+1015
+
+With OPC the model building, controller design and simulation tasks are all carried out on IBM compatible personal computers. By design, the OPC controller implementation can be carried out on Bailey's MFC03 multifunction controller. This eliminates the need to provide additional communication between the host computer and the DCS system.
+
+Treiber Control, Inc. is somewhat of a smaller company than Setpoint, Inc. and DMC Corporation. Thus there are not as many OPC applications as there are IDCOM or DMC applications. However, OPC has been applied on hydrocracking units, tar sands extraction cells, high-purity distillation columns, polymer extruders, pulp mills, and multivariable polyethylene reactors.
+
+### 27.5.4 PC {#sec-27-5-4}
+
+Predictive Controller (PC) is marketed by Profimatics, Inc. In many ways it appears to combine various aspects of the IDCOM strategy with those of DMC.
+
+Its model form is fundamentally similar to that used by IDCOM. Like IDCOM it uses a reference trajectory defined by a filter whose time constant determines the desired speed of closed-loop response.
+
+However, unlike any of the other MPC schemes, the model updating scheme is somewhat more realistic. The model prediction correction strategy is enhanced by including past prediction errors so that observed trends can be incorporated systematically.
+
+The quadratic objective function utilized by PC and its iterative strategy for constraint handling is reminiscent of the original DMC algorithm. However, again, unlike the other MPC schemes in which multiple future control moves are computed at each optimization cycle (even though only the first one is implemented), the PC scheme adopts a single move strategy: each optimization cycle is concerned with computing only one control move. This policy may affect controller performance adversely especially when constraints are active.
+
+In PC, as in IDCOM, the reference trajectory is used to define the desired closed-loop response; as such the filter time constant for obtaining the reference trajectory is the major tuning parameter.
+
+PC is implemented on the same platforms as IDCOM and DMC.
+
+<!-- OCR source: page-1042.md -->
+
+1016
+
+SPECIAL CONTROL TOPICS
+
+Published applications of the PC algorithm have been mostly in oil operations, particularly on FCC units.
+
+### 27.5.5 HMPC {#sec-27-5-5}
+
+Horizon Predictive Control (HPC) is marketed by Honeywell as a single loop (multi-input, single-output) scheme. The multivariable version, Honeywell Multivariable Predictive Control (HMPC), is relatively new on the market.
+
+Both HPC and HMPC are flexible in the model form they can accept for carrying out model prediction. However, the identifier included with these packages identifies parametric ARMAX or transfer function models from plant data.
+
+The objectives of HPC (and of HMPC) are fundamentally different from that of the other MPC schemes. A correction horizon (the main tuning parameter) is chosen by the designer as the time after which the prediction error is to be reduced permanently to zero; as there is an infinite set of control move sequences that will achieve this nominal objective, the HPC objective is therefore to find the sequence that corresponds to a minimum expenditure of control effort.
+
+It should be noted that the quadratic objective function of the DMC algorithm may be reformulated to resemble the HPC objective.
+
+For proprietary reasons, there are several other aspects of the HMPC/HPC algorithm that are currently unavailable.
+
+The major tuning parameter is the correction horizon. It is defined as the length of time within which the controller must return the variable to its set-point or nearest limit. It is claimed that even in the multivariable case, all that is required is the specification of this correction horizon for each controlled variable.
+
+The model building, controller design, and simulation modules for HMPC/HPC are implemented on the personal computer. Estimation of model parameters from plant dynamic test data is carried out using MATLAB's system identification toolbox. The controller coefficients are transferred from the PC to the Honeywell DCS. The control algorithm is implemented directly in the Honeywell application module so that no process control computer is needed for implementing HMPC/HPC.
+
+Since HMPC/HPC are relatively new additions to the commercial MPC market, publicly documented industrial applications are still relatively few.
+
+<!-- OCR source: page-1043.md -->
+
+1017
+
+## 27.6 ACADEMIC AND OTHER CONTRIBUTIONS {#sec-27-6}
+
+Since the publication of the original DMC and MAC papers, the general subject matter of MPC has received considerable attention from academic as well as industrial researchers. The result is that substantial contributions have been made to the advancement of the theory and practice of MPC. What follows is a representative — rather than exhaustive — review of the various aspects of MPC that have received attention.
+
+### 27.6.1 Fundamental Understanding {#sec-27-6-1}
+
+As originally conceived and presented in the pioneering publications, DMC and MAC were clearly empirical techniques based on technically sound, but heuristic, arguments. Primarily because a strong theoretical framework was not yet available for these techniques therefore, the remarkable industrial success they enjoyed (especially where others had failed previously) was initially difficult to explain. Garcia and Morari [23] provided some theoretical results, putting these techniques as well as others which, at best appeared only vaguely related, into one unified structure they subsequently referred to as the "Internal Model Control" (IMC) structure (see Figure 27.5; see also the series of papers that followed [25, 26, 70, 20]). More fundamental theoretical results and insight into the stability, robustness, and other properties of MPC appeared later in the papers by Rawlings and coworkers [44, 51, 61].
+
+In the same year that the original Garcia and Morari paper was published, the first paper on the basic theoretical properties of MAC was published by Rouhani and Mehra [71] in which was discussed, among other things, the theoretical basis of how problematic dynamics (particularly inverse response) are handled by MAC.
+
+Seborg and coworkers (e.g., [10, 39]) connected the concepts of optimization via linear programming for constrained multivariable control with MPC; they also provided some fundamental analysis of the concepts involved in the design of both the predictor and the control elements of MPC. In the paper by Maurath et al. [42], the concept of principal component analysis was introduced for the design of MPC schemes.
+
+d
+
+<a class="textbook-anchor figure-anchor" id="fig-27-5"></a>
+![](../images/page-1043-bbox_61_677_793_896.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 27.5.** The IMC structure.
+:::
+
+<!-- OCR source: page-1044.md -->
+
+1018
+
+SPECIAL CONTROL TOPICS
+
+Brosilow and coworkers [7, 8] also contributed to the initial elucidation of the fundamental structure now known as IMC, as well as to the use of linear programming within the concept of multivariable control.
+
+The quadratic programming approach to MPC was first introduced by Garcia [24] and Ricker [66]. By posing the constrained MPC problem as a Quadratic Program, and by recognizing the similarity between the problem solved at every time instant in standard MPC, it is possible to take advantage of efficient algorithms that already exist for solving such optimization problems.
+
+A statistical interpretation of the DMC strategy was presented by Ogunnaike [53]. This work establishes that within the DMC framework reside the same principles upon which such time-proven statistical concepts as least squares parameter estimation, the Levenberg-Marquart nonlinear regression method, Ridge regression, and Bayesian sequential estimation are based, thereby providing another vehicle for understanding DMC's success.
+
+Using arguments from the statistical theory of time-series analysis, MacGregor [38] established, among other things, the theoretical basis for the first-order filter used to generate the MAC reference trajectory. He showed that if the unmodeled aspects of the plant behavior (due to model errors and unmeasured disturbances) can be represented as a random walk process observed with white measurement noise (an assumption which is reasonably close to the observed reality), then the minimum variance predictor of the effect of these unmodeled dynamics,  $\hat{w}(k+1)$ in the language of Section 27.3, is obtained by utilizing a first-order filter in the feedback path, as advocated by the MAC scheme.
+
+MacGregor also established that the output of this filter is easily rearranged to give an exponentially weighted moving average (EWMA) of past values of the disturbance sequence; it then becomes easy to deduce that under conditions in which the process dynamics are ignored, the EWMA control charts used in Statistical Process Control (SPC) become identical to the MAC strategy incorporating this first-order filter. A detailed discussion of this and other related issues may be found in Chapter 28.
+
+### 27.6.2 Additional Structurally Similar MPC Schemes {#sec-27-6-2}
+
+Several control methodologies bearing structural similarities with DMC and MAC have since been proposed. Most of the differences between these strategies and the original MPC schemes are subtle, but, in some cases, these subtle differences can lead to important distinctions. The following is a representative selection from this class of control strategies:
+
+### 1. Generic Model Control [35, 36]: {#sec-1-generic-model-control-35-36}
+
+In which any available process model (linear or nonlinear, dynamic or static) is incorporated directly into the algorithm designed to calculate the control action required to cause the process to follow the trajectory prescribed by a reference system. In the SISO case, the reference system has two poles and one zero whose locations constitute the tuning parameters. Lee [37] has compared this scheme with standard MPC (see Chapter 19).
+
+<!-- OCR source: page-1045.md -->
+
+1019
+
+### 2. Adaptive Generalized Predictive Control [11, 12]: {#sec-2-adaptive-generalized-predictive-control-11-12}
+
+In which the MPC paradigm is embedded in a self-tuning/adaptive control environment. This (and other similar techniques in this category) are largely limited to SISO cases; extensions to multivariable systems may be conceptually straightforward, but the implementations details are daunting. Clarke [13] presents a review of the issues regarding robustness and parameter estimation within this controller design framework.
+
+### 3. Simplified Model Predictive Control [2–4]: {#sec-3-simplified-model-predictive-control-2-4}
+
+In which the computational aspects of the standard MPC are simplified by the device of specifying the nominal open-loop system response as the base case requirement for the closed-loop control system. The obvious comparisons with standard MPC are discussed by Arulanan and Deshpande [2–4]. The original concept may be found in Tu and Tsing [76].
+
+### 4. Forward Modeling Control [21, 55]: {#sec-4-forward-modeling-control-21-55}
+
+In which computational simplicity is achieved by requiring that control action be calculated to minimize the error at only one single point in the future, as opposed to the multipoint optimization strategy of standard MPC. The strategy is similar to that of Marchetti et al. [39].
+
+### 27.6.3 Robustness Issues {#sec-27-6-3}
+
+Since the process model plays a central role in MPC, and given that model uncertainty is an unavoidable fact, how MPC schemes perform in the face of plant/model mismatch is of prime importance.
+
+A general analysis of the stability and robustness of standard MPC schemes is not possible because of its finite horizon formulation. Certain specific issues concerning robust stability and robust performance for the IMC technique (in the unconstrained case) have been discussed by Morari and Zafiriou [47]; particular emphasis was laid on the important issues surrounding robust controller design with explicit incorporation of uncertainty descriptions (see also Ref. [57]). Within the framework of standard MPC, Zafiriou [84] discusses the effect of tuning parameters and constraints on the robustness and stability.
+
+Rawlings and coworkers [51, 61] have presented a completely general analysis of the stability and robustness of MPC using an infinite horizon representation.
+
+### 27.6.4 Improvements on Fundamental Elements {#sec-27-6-4}
+
+The fundamental elements of MPC, as noted in Section 27.2, are the model, the appropriate model inverse (explicit as in IMC, or implicit as in standard MPC when posed as an optimization problem), and the disturbance estimation, or model prediction updating scheme.
+
+The issues involved in improving the model representation aspects of MPC have been discussed, for example, by Morari and Lee [48], and by Muske and Rawlings [51]; extending MPC to accept nonlinear models will be discussed later.
+
+<!-- OCR source: page-1046.md -->
+
+1020
+
+SPECIAL CONTROL TOPICS
+
+The constrained optimization approach to implementing the approximate process model inverse as the controller is not without its complications. For multivariable problems with long prediction horizons and requiring computation of a large number of future control moves, the resulting QP can be quite formidable. Strategies for improving this aspect of MPC have been proposed by Brosilow and coworkers [8]. It involves a two-step approach utilizing the less computationally taxing LP formulation.
+
+For good reason, the disturbance estimation strategy of MPC has received the most criticism. Recommendations for posing the MPC problem as a classical state estimation and regulation problem, and taking advantage of the rich heritage of these subject matters have been made by several authors (cf. Refs. [44, 48, 68, 69, and 82]).
+
+### 27.6.5 Nonlinear Extensions {#sec-27-6-5}
+
+Since all chemical processes are nonlinear to varying degrees of severity, extending the standard MPC concept to systems described explicitly by nonlinear models has been the subject of intense research. To date there have been essentially three approaches:
+
+1. Scheduled Linearization (as exemplified in Ref. [24]) in which the nonlinear model is linearized around several operating steady states and the appropriate linearized model used within the linear MPC framework as the process moves from one operating condition to the other.
+
+2. Extended Linear MPC [33] in which the basic linear MPC structure is augmented to reflect the true nonlinearities captured by an explicit nonlinear model; the recommended control moves then become perturbations around the basic linear MPC controller recommendations.
+
+3. Explicit Nonlinear MPC in which the fundamental MPC problem is posed as a full-scale nonlinear problem and the nonlinear controller obtained either explicitly by analytical means (as proposed in Refs. [19, 20]) or implicitly as the solution of a nonlinear program (NLP) complete with the full nonlinear model and (possibly nonlinear) constraints (cf., for example, Ref. [5]).
+
+We consider the issues involved with the nonlinear extensions of MPC important enough that they will be discussed separately in the next section.
+
+## 27.7 NONLINEAR MODEL PREDICTIVE CONTROL {#sec-27-7}
+
+If one considers the basic concepts of MPC, there is nothing in the MPC structure that fundamentally forbids the use of a nonlinear model. In fact, the conceptual extension of the intrinsic MPC concept to nonlinear systems has been discussed by Frank [22] in 1974.
+
+However, some very serious practical issues arise that make the nonlinear extension of MPC a nontrivial exercise.
+
+<!-- OCR source: page-1047.md -->
+
+1021
+
+1. Availability of Nonlinear Models. It is generally believed that the success of standard MPC is due in part to the relative ease with which step- and impulse-response models can be obtained; nonlinear models, on the other hand, are much more difficult to construct, either from first principles or from input/output data correlation.
+
+2. Nonlinear Model Inversion. The procedure for carrying out the model inversion required for the implementation of the standard MPC controller is itself not trivial; the inversion in the nonlinear case can only be expected to be even more complicated.
+
+These factors notwithstanding, there are strong factors motivating the need for nonlinear control in certain chemical process control applications.
+
+### 27.7.1 Motivation {#sec-27-7-1}
+
+It is true that in many classical industrial processes, the role of the control system is to hold the process output as close to the operating steady state as possible in the face of disturbances. This is the classic regulatory problem, and by definition, the process will be operating in the vicinity of a steady state, and therefore a linear representation will, in fact, be adequate.
+
+However, there are some very important exceptions to this general conception of chemical processes:
+
+1. For batch and semibatch processes, the entire operation is carried out in transient mode, and there is no such thing as "steady-state operation."
+
+2. Continuous processes that experience frequent start-ups, shutdowns, and transitions spend a substantial period of time away from any identifiable steady-state operating region.
+
+3. There are processes for which the overall nonlinearities (even in the neighborhood of steady states) can be so severe, and so critical to stability, that no linear time-varying model will be adequate.
+
+For such processes (which are common in the chemical and polymer industry) linear controllers will not be very effective; nonlinear controllers will be essential for improved performance. A particular example of the latter class of systems is the reactor studied in Ref. [19], for which the nonlinear model exhibits a sign change in the process gain. It was found that there is no linear controller (with integral action) which will permit stable operation of this process.
+
+### 27.7.2 Techniques for Nonlinear MPC {#sec-27-7-2}
+
+The various techniques that have been proposed for implementing nonlinear versions of the MPC concept will now be briefly reviewed.
+
+## Scheduled Linearized MPC {#sec-scheduled-linearized-mpc}
+
+With this technique, a linearized model whose states are updated as the process conditions change is used to generate the step-response coefficients
+
+<!-- OCR source: page-1048.md -->
+
+1022
+
+SPECIAL CONTROL TOPICS
+
+needed to implement the linear QDMC control computation; the model prediction is however carried out by integrating the full-scale nonlinear model on-line, in parallel with the plant. This procedure has worked well for a batch reactor [24].
+
+## Extended Linear MPC {#sec-extended-linear-mpc}
+
+The approach here as presented in Hernandez and Arkun [33], is to reformulate the original DMC problem in Eq. (27.6) to read:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-35"></a>
+$$ \hat{\mathbf{y}}^{e l}(k+1)\;=\;\hat{\mathbf{y}}^{0}(k)\;+\;\mathfrak{B}\Delta\mathbf{u}(k)\;+\;\mathbf{w}(k+1)\;+\;\mathbf{d}^{n l}(k) \tag{27.35} $$
+
+where everything else but the newly introduced vector  $\mathbf{d}^{nl}(k)$ is exactly as described for standard DMC. The elements of the vector  $\mathbf{d}^{nl}(k)$ are computed by minimizing the difference between  $\hat{\mathbf{y}}^{el}(k+1)$, the output prediction obtained from the extended linear model shown above, and  $\hat{\mathbf{y}}(k+1)$, the prediction obtained from a full-scale nonlinear model of the plant. Thus by this device, the process nonlinearities as captured by the nonlinear model are incorporated directly into the DMC formulation while still preserving the original framework.
+
+The solution to the extended DMC problem so formulated then becomes a perturbation (predicated by the presence of the additional  $\mathbf{d}^{nl}(k)$ term) around the standard linear DMC solution. Simminger et al. [72], have illustrated via simulation studies the potential effectiveness of this scheme.
+
+## Bilinear MPC {#sec-bilinear-mpc}
+
+As an approximation of the nonlinear plant behavior, a bilinear model can often provide a more accurate representation than a linear model; it can also provide a more tractable representation than a full-scale nonlinear model. An MPC strategy based on bilinear process representations has been presented by Yeo and Williams [79].
+
+The results presented were for SISO systems, and some transformations were employed in order that the resulting algorithm might be explicit in the same vein as the IMC results. Particularly because bilinear models might be easier to obtain than full-scale nonlinear models, this approach seems to hold some promise, especially if it can be extended to multivariable systems relatively easily, and provided it can be formulated to handle constraints.
+
+## Nonlinear MPC {#sec-nonlinear-mpc}
+
+Strategies for extending the IMC concept to nonlinear systems have been presented by Economou et al. [19, 20]; in particular the issues of generating an appropriate inverse of the nonlinear model and that of implementing it as the (nonlinear) IMC controller were carefully discussed.
+
+As an alternative to the IMC approach, recall that the original MPC problem was posed as a QP (or an LP) primarily in order to take full advantage of these optimization techniques. If the linear model in the standard MPC scheme were then replaced by a full-scale nonlinear model of the type:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-36"></a>
+$$ \frac{d\mathbf{x}}{dt}=\mathbf{f}(\mathbf{x},\mathbf{u},\mathbf{d};\boldsymbol{\theta}) \tag{27.36} $$
+
+<!-- OCR source: page-1049.md -->
+
+1023
+
+<a class="textbook-anchor equation-anchor" id="eq-27-37"></a>
+$$ \mathbf{y}=\mathbf{g}(\mathbf{x},\mathbf{u},\mathbf{d}) \tag{27.37} $$
+
+and the constraints are permitted to enter in a nonlinear fashion if necessary, then the resulting problem becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-27-22-2"></a>
+$$ \min_{\mathbf{u}(t)}\phi[\mathbf{u}(t),\mathbf{x}(t),\mathbf{y}(t)] \tag{27.22} $$
+
+subject to:
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-61"></a>
+$$ \frac{d\mathbf{x}}{dt}-\mathbf{f}(\mathbf{x},\mathbf{u},\mathbf{d};\boldsymbol{\theta})=0 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-62"></a>
+$$ \mathbf{y}-\mathbf{g}(\mathbf{x},\mathbf{u},\mathbf{d})=0 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-63"></a>
+$$ \mathbf{h}(\mathbf{x},\mathbf{u})=0 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-64"></a>
+$$ \mathbf{q}(\mathbf{x},\mathbf{u})\leq0 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-65"></a>
+$$ \mathbf{x}(t_{0})=\mathbf{x}_{0} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-66"></a>
+$$ t\in[t_{0},t_{0}+T] $$
+
+Here y is the vector of process outputs, u is the input vector, x is the state vector, d is the disturbance vector, and  $\theta$ is the vector of model parameters; the current time is indicated at  $t_{0}$, and the prediction horizon is indicated by T.
+
+Posed this way, the nonlinear MPC problem becomes a nonlinear program (NLP). As a result of the rapid development of efficient nonlinear programming (NLP) algorithms capable of handling large numbers of variables and constraints, it is now possible to solve the NMPC problem as posed above. Biegler and Rawlings [5] provide a very careful review of the work done to date in this regard. Several issues, of course, still remain unresolved; these are also very carefully considered in the reference.
+
+## 27.8 CLOSING REMARKS {#sec-27-8}
+
+### 27.8.1 Strengths and Weaknesses of MPC {#sec-27-8-1}
+
+To conclude our discussion on Model Predictive Control, we now summarize the main strengths and deficiencies of conventional MPC schemes. By conventional MPC, we mean those techniques that, in the original sense of DMC and MAC, utilize the (linear) step or impulse-response model for explicit prediction, and calculate control action by solving a (constrained) optimization problem.
+
+## Strengths {#sec-strengths}
+
+Conventional MPC has enjoyed unprecedented popularity and success in industry primarily for the following reasons:
+
+### 1. Model Form {#sec-1-model-form}
+
+It uses a step (or impulse) response model, a physically intuitive, easily understood, so-called nonparametric model form requiring little or no a priori decision about process order, or, for that matter, model structure.
+
+<!-- OCR source: page-1050.md -->
+
+1024
+
+SPECIAL CONTROL TOPICS
+
+### 2. Control Computation {#sec-2-control-computation}
+
+Its strategy of utilizing long-range prediction for the computation of corrective control action is also intuitively appealing and easy to understand. Many otherwise difficult problems created by difficult dynamics (dead-time, inverse response, etc.) are handled with remarkable facility with this approach.
+
+### 3. Constraints {#sec-3-constraints}
+
+It allows the explicit handling of constraints through on-line optimization. This aspect, in particular makes conventional MPC the only methodology that, in one package, allows the typical performance criteria of importance in the process industries to be addressed directly and not in the ad hoc fashion typical of most other schemes.
+
+## Deficiencies {#sec-deficiencies}
+
+Ironically, most of the currently identified deficiencies of MPC are associated directly or indirectly with the very attributes that constitute its strength.
+
+There are several industrial processes of importance for which an approximate linear model provides a poor representation of the relevant plant dynamics. In this case, the attractiveness of the step- (or impulse-) response model is supplanted by the unacceptable inaccuracies of the naively simple representation.
+
+Also, the conventional MPC model form is not directly applicable to processes with integrating elements; under these conditions special modifications noted in Morari and Lee [48] are required.
+
+The issue of model identification could also be raised here; however, model identification is a universal problem in process control and in general is not localized to MPC alone.
+
+### 2. Tuning {#sec-2-tuning}
+
+The control computation strategy adopted by MPC, even though fundamentally appealing, contains a substantial number of tuning parameters; and it is not always obvious how these parameters should be chosen. In this regard, as noted earlier, MAC is far less cumbersome than DMC; but by the same token, the latter has more degrees of freedom available for achieving the often conflicting objectives of robustness and performance.
+
+### 3. Model Prediction Updating {#sec-3-model-prediction-updating}
+
+The model prediction updating strategy is often extremely inadequate because it assumes that the currently observed discrepancy between the model prediction and plant measurement is due only to unmodeled disturbances; it also assumes further that such discrepancy will remain constant over the prediction horizon. This often leads to poor performance, especially in disturbance rejection.
+
+### 4. Analysis {#sec-4-analysis}
+
+As attractive and as useful as conventional MPC has been, a systematic analysis of its stability and robustness properties is not possible in its
+
+<!-- OCR source: page-1051.md -->
+
+1025
+
+original finite horizon formulation. The control law is, in general, time-varying, and especially in the constrained case, cannot be represented in the closed form required for such general analyses. The infinite horizon formulation is more amenable to such analysis (cf. Refs. [51, 61]).
+
+A more detailed discussion of the strengths and weaknesses of MPC along with some recommendations for improvements may be found in Morari and Lee [48].
+
+A natural consequence of recognizing these deficiencies is that the areas of MPC in need of further work are more easily identified. These are summarized next.
+
+### 27.8.2 Further Work {#sec-27-8-2}
+
+Despite the fact that significant advances have been made with regard to the theory and practice of Model Predictive Control as a control system design methodology, there is still further work to be done primarily (but not exclusively) in the areas reviewed below.
+
+## Model Identification {#sec-model-identification}
+
+Model identification is clearly the “Achilles' heel” of MPC (or any other model-based controller design technique for that matter). Developing and evaluating appropriate models still remain the most important and most time-consuming steps in the implementation of MPC; these steps also require more expertise from the user.
+
+Robust model identification methods that will function well in the nonideal industrial environment are needed. In this regard, issues concerning model identification under closed-loop, as opposed to open-loop, conditions (i.e., off-line versus on-line identification); what test signal to use (step, pulse, pseudo-random binary sequence, or others); how to deal effectively with unmeasurable disturbances that unavoidably enter the process during data collection; how to reject process noise but still retain process dynamic information; etc., are all very important and need to be addressed within the framework of MPC.
+
+## Unmeasured Disturbance Estimation and Prediction {#sec-unmeasured-disturbance-estimation-and-prediction}
+
+Most MPC schemes assume that all future model prediction errors remain the same as the current prediction error. Of course, any observed prediction error is composed of components contributed by unmeasurable disturbance, modeling error (parametric as well as structural), and measurement noise.
+
+Were all the contributions due to unmeasured disturbances alone, it would be possible to take advantage of some results from time series analysis and carry out on-line disturbance modeling using the current and past prediction errors. Predicting the future effects of these unmeasured (and hitherto unmodeled) disturbances can then be carried out more systematically and with reduced uncertainty. The closed-loop load response will thus be much improved. If, however, the contributions were primarily due to fundamental errors in the model structure, then such “disturbance modeling” will not be as effective.
+
+<!-- OCR source: page-1052.md -->
+
+1026
+
+SPECIAL CONTROL TOPICS
+
+On the other hand, if the prediction error was due entirely to measurement noise, then, strictly speaking, no model correction is necessary. Observe therefore that there is a trade-off between closely estimating what is considered as the effect of unmeasured disturbance on the one hand and measurement noise rejection on the other (not to mention the fact that the effect of structural errors in the model may end up being incorrectly ascribed to unmeasured disturbances). How to resolve such issues as these is a subject still under active research.
+
+## Systematic Treatment of Modeling Error and Uncertainty {#sec-systematic-treatment-of-modeling-error-and-uncertainty}
+
+No matter how derived, there will always be some uncertainty associated with any model. The problem of MPC controller design under uncertainty has been studied, but many issues remain to be resolved.
+
+Commercial MPC packages rely on tuning parameters for achieving robustness, but it is not always obvious how these tuning parameters should be selected optimally; besides, an "optimal" set of tuning parameters found for a set of operating conditions is bound to become "suboptimal" or completely inadequate if the operating conditions were to change drastically.
+
+## Nonlinear Model Predictive Control {#sec-nonlinear-model-predictive-control}
+
+Most of the issues involving the practical implementation of nonlinear MPC are still unresolved; but the most critical remains that of obtaining appropriate nonlinear models.
+
+For complex chemical processes, fairly accurate first principle models are usually difficult and/or very time consuming to obtain. This makes the possibility of identifying empirical nonlinear input/output models from plant data attractive particularly to the industrial practitioner.
+
+Nonlinear input/output models may be obtained using:
+
+• Dynamic neural networks
+
+• Polynomial ARMA (autoregressive moving average) models
+
+• Other NARMA (Nonlinear ARMA) models using, for example, radial basis functions
+
+• Volterra Series models (a generalization of the linear impulse-response convolution models)
+
+Regarding neural networks, the most critical unresolved issue is how to introduce dynamic elements into networks most effectively in such a way that multistep output prediction, as required by MPC, can be carried out with reasonable confidence.
+
+For the polynomial ARMA models, the major obstacles center around the fact that guidelines for choosing adequate model structures are still not widely available. As for NARMA models using radial basis functions, the underlying concepts are very similar to those on which neural network modeling is based; the two approaches therefore share similar limitations. However, unlike the neural network approach, not as much has been published in terms of developing NARMA models using radial basis functions. The primary concern with Volterra models is that they typically require large number of parameters to represent most nonlinear processes adequately.
+
+<!-- OCR source: page-1053.md -->
+
+1027
+
+## 27.9 SUMMARY {#sec-27-9}
+
+The current state of Model Predictive Control has been reviewed in some detail in this chapter. The main issues regarding the basic principles of MPC, its historical evolution, and some details of the underlying theory of standard MPC have been discussed. The commercial packages available for the implementation of various MPC schemes have been reviewed, while stressing what differentiates one from the other. The academic contributions to the advancement of MPC as a body of knowledge within the engineering discipline have been reviewed, singling out the critical subject matter of nonlinear MPC as an emerging methodology worthy of separate consideration in its own right. In addition to this, however, a discussion of other areas of MPC in need of further work has also been presented.
+
+It should be clear from this chapter that:
+
+1. Standard MPC as a control methodology has enjoyed remarkable industrial success where others have failed primarily because, to date, it is the only methodology that allows the important performance criteria to be incorporated directly into the controller design formulation.
+
+2. The fundamental principles of MPC are relatively simple to understand, the basic models required for its implementation are reasonably easy to obtain; and it takes full advantage of advances in computer hardware technology as well as the availability of optimization software.
+
+3. The numerous applications available in the open literature attest to the fundamental effectiveness of MPC as a controller design methodology particularly for large-scale, constrained multivariable processes with complex dynamic characteristics.
+
+4. These numerous applications also attest to the fact that the commercial packages available for implementing MPC schemes are all fundamentally adequate; they all have the same fundamental technological base, and the various factors that distinguish one from the other have arisen essentially as a result of the primary motivation and preferences of the developer and/or marketer. However, DMC and IDCOM continue to occupy preeminent positions since, as the pioneering commercial packages, they have been available the longest: they therefore have the largest share of the documented industrial applications.
+
+Yet for all its strengths and successes, not all processes will benefit from the power of MPC. Processes whose variables exhibit little or no interactions, processes with normal dynamic characteristics, and those which are seldom subject to constraints will most likely not benefit significantly from MPC: simpler techniques are just as likely to perform as well.
+
+The main areas where further work is needed MPC are:
+
+• Identification of models from plant dynamic test data,
+
+• Nonlinear extensions,
+
+<!-- OCR source: page-1054.md -->
+
+1028
+
+SPECIAL CONTROL TOPICS
+
+the former because to a large extent, the performance of the MPC scheme is really only as good as the model used, and the latter because nonlinearities are an integral part of all realistic processes, and they can still constitute significant problems in certain cases.
+
+## REFERENCES AND SUGGESTED FURTHER READING {#sec-references-and-suggested-further-reading}
+
+1. Arkun, Y. and W. H. Ray, Eds., Proceedings of Chemical Process Control – CPC IV, AIChE (1991)
+
+2. Arulalan, G. R. and P. B. Deshpande, "Synthesizing a Multivariable Prediction Algorithm for Noninteracting Control," Proc. Am. Control Conf., Seattle, WA (1986a)
+
+3. Arulalan, G. R. and P. B. Deshpande, "A New Algorithm for Multivariable Control," Hydrocarbon Processing, 51, (1986b)
+
+4. Arulalan, G. R. and P. B. Deshpande, "Simplified Model Predictive Control," Ind. Eng. Chem. Res., 26, 356 (1987)
+
+5. Biegler, L. T. and J. B. Rawlings, "Optimization Approaches to Nonlinear Model Predictive Control," in Proceedings of CPC IV, 543–571 (1991)
+
+6. Box, G. E. P. and G. M. Jenkins, Time Series Analysis: Forecasting and Control, Holden-Day, San Francisco (1976)
+
+7. Brosilow, C. B., "The Structure and Design of Smith Predictors from the Viewpoint of Inferential Control," Proc. Joint Aut. Control Conf., Denver (1979)
+
+8. Brosilow, C. B., G. Q. Zhao and K. C. Rao, "A Linear Programming Approach to Constrained Multivariable Control," Proc. Am. Control Conf., San Diego, 667 (1984)
+
+9. Caldwell, J. M. and G. D. Martin, "On-line Analyzer Predictive Control," Sixth Annual Control Expo Conf., Rosemont, IL, 19–21 May (1987)
+
+10. Chang, T. S. and D. E. Seborg, "A Linear Programming Approach to Multivariable Feedback Control with Inequality Constraints," Int. J. Control, 37, 583 (1983)
+
+11. Clarke, D. W. and C. Mohtadi, "Properties of Generalized Predictive Control," Proc. 10th IFAC World Congress, Munich, 10, 63 (1987a)
+
+12. Clarke, D. W., C. Mohtadi and P. S. Tuffs, "Generalized Predictive Control — I and II," Automatica, 23, 137–160 (1987b)
+
+13. Clarke, D. W., "Adaptive Generalized Predictive Control," in Proc. of CPC IV, 395–417 (1991)
+
+14. Cutler, C. R. and B. L. Ramaker, "Dynamic Matrix Control — A Computer Control Algorithm," AIChE National Meeting, Houston (1979)
+
+15. Cutler, C. R. (1983). Ph. D. Thesis, U. of Houston
+
+16. Cutler, C. R. and R. B. Hawkins, "Constrained Multivariable Control of a Hydrocracker Reactor," Proc. Am. Control Conf., Minneapolis, 1014 (1987)
+
+17. Cutler, C. R. and R. B. Hawkins, "Application of a Large Predictive Multivariable Controller to a Hydrocracker Second Stage Reactor," Proc. Am. Control Conf., Atlanta, 284 (1988)
+
+18. Cutler, C. R. and F. H. Yocum, "Experience with the DMC Inverse for Identification," in Proc. of CPC IV, 297–317 (1991)
+
+19. Economou, C. G., M. Morari and B. Palsson, "Internal Model Control — 5. Extension to Nonlinear Systems," Ind. Eng. Chem. Process Des. Dev., 25, 403 (1986)
+
+20. Economou, C. G. and M. Morari, "Internal Model Control — 6. Multiloop Design," Ind. Eng. Chem. Process Des. Dev., 25, 411 (1986)
+
+21. Erickson, K. T. and R. E. Otto, "Development of a Multivariable Forward Modeling Controller," I. and E C Research, 30, 482 (1991)
+
+22. Frank, P. M., Entwurf von Regelkreisen mit Vorgeschriebenem Verhalten, G. Braun, Karlsruhe (1974)
+
+23. Garcia, C. E. and M. Morari, "Internal Model Control —1. A Unifying Review and Some New Results," Ind. Eng. Chem. Process Des. Dev., 21, 308 (1982)
+
+<!-- OCR source: page-1055.md -->
+
+1029
+
+24. Garcia, C. E., "Quadratic Dynamic Matrix Control of Nonlinear Processes. An Application to a Batch Reaction Process," AIChE Annual Mtg, San Francisco (1984)
+
+25. Garcia, C. E. and M. Morari, "Internal Model Control — 2. Design Procedure for Multivariable Systems," Ind. Eng. Chem. Process Des. Dev., 24, 472 (1985a)
+
+26. Garcia, C. E. and M. Morari, "Internal Model Control — 3. Multivariable Control Law Computation and Tuning Guidelines," Ind. Eng. Chem. Process Des. Dev., 24, 484 (1985b)
+
+27. Garcia, C. E. and A. M. Morshedi, "Quadratic Programming Solution of Dynamic Matrix Control (QDMC)," Chem. Eng. Commun., 46, 73 (1986)
+
+28. Garcia, C. E., D. M. Pratt, and M. Morari, "Model Predictive Control: Theory and Practice — A Survey," Automatica, 25, 335 (1989)
+
+29. Georgiou, A., C. Georgakis, and W. L. Luyben, "Nonlinear Dynamic Matrix Control for High-purity Distillation Columns," AIChE J., 34, 1287 (1988)
+
+30. Gerstle, J. G. and D. A. Hokanson, "Opportunities for Dynamic Matrix Control in Olefins Plants," AIChE Spring Meeting, Houston, Texas (1991)
+
+31. Grosdidier, P., A Mason, A. Aitolahti, and V. Vanhamäki, "FCC Unit Reactor-regenerator Control," submitted for presentation at ACC, Chicago (1992)
+
+32. Horowitz, I. M., Synthesis of Feedback Systems, Academic Press, London (1963)
+
+33. Hernandez, E. and Y. Arkun, "A Nonlinear DMC Controller: Some Modeling and Robustness Considerations," Proc. Am. Control Conf., Boston, 2355 (1991)
+
+34. Lectique J., A. Rault, M. Tessier, and J. L. Testud, "Multivariable Regulation of a Thermal Power Plant Steam Generator," IFAC World Congress, Helsinki (1978)
+
+35. Lee, P. L. and G. R. Sullivan, "Generic Model Control (GMC)," Comp. and Chem. Eng. 12, 573 (1988)
+
+36. Lee, P. L., R. B. Newell, and G. R. Sullivan, "Generic Model Control — A Case Study," Can. J. Chem. Eng., 67, 478 (1989)
+
+37. Lee, P. L., "The Direct Approach to Nonlinear Control," in Proceedings of CPC IV, 517–542 (1991)
+
+38. MacGregor, J. F., "On-line Statistical Process Control," Chem. Eng. Progress, October, 21 (1988)
+
+39. Marchetti, J. L., D. A. Mellichamp, and D. E. Seborg, "Predictive Control Based on Discrete Convolution Models," Ind. Eng. Chem. Process Des. Dev., 22, 488 (1983)
+
+40. Martin, G. D., J. M. Caldwell, and T. E. Ayral, "Predictive Control Applications for the Petroleum Refining Industry," Japan Petroleum Institute — Petroleum Refining Conf., Tokyo, Japan, 27–28 October (1986)
+
+41. Matsko, T. N., "Internal Model Control for Chemical Recovery," Chem. Eng. Progress, 81, (12), 46 (1985)
+
+42. Maurath, P. R., D. E. Seborg, and D. A. Mellichamp, "Predictive Controller Design by Principal Components Analysis," Proc. Am. Control Conf., Boston, 1059 (1985)
+
+43. McAvoy, T., Y. Arkun, and E. Zafiriou Model-based Process Control: Proceeding of the IFAC Workshop, Pergamon Press, Oxford (1989)
+
+44. Meadows, E. S., K. R. Muske, and J. B. Rawlings, "Constrained State Estimation and Discontinuous Feedback in Model Predictive Control," Proc. European Control Conference, Groningen, Netherlands, 4, 2308–2312 (1993)
+
+45. Mehra, R. K., et al. "Model Algorithmic Control Using IDCOM for the F100 Jet Engine Multivariable Control Design Problem," in Alternatives for Linear Multivariable Control (ed. M. Sain et al.), NEC, Chicago (1978)
+
+46. Mehra, R. K. and S. Mahmood, "Model Algorithmic Control" Chapter 15 in Distillation Dynamics and Control (ed. P. B. Deshpande), ISA, Research Triangle Park, NC (1985)
+
+47. Morari, M. and E. Zafiriou, Robust Process Control, Prentice-Hall, Englewood Cliffs, NJ (1989)
+
+48. Morari, M. and J. H. Lee, "Model Predictive Control: The Good, the Bad, and the Ugly," in Proceedings of CPC IV, 420–444 (1991)
+
+<!-- OCR source: page-1056.md -->
+
+1030
+
+SPECIAL CONTROL TOPICS
+
+49. Morari, M., C. E. Garcia, J. H. Lee, and D. M. Prett, Model Predictive Control, (in press) (1992)
+
+50. Moreau, P. and J. P. Littnaun, "European Transonic Wind Tunnel Dynamics, Simplified Model," Adersa/Gerbios (1978)
+
+51. Muske, K. R. and J. B. Rawlings, "Model Predictive Control with Linear Models," AIChE J, 39, (2), 262 (1993)
+
+52. Newton, G. C., L. A. Gould, and J. F. Kaiser, Analytical Design of Feedback Controls, Wiley, New York (1957)
+
+53. Ogunnaike, B. A., "Dynamic Matrix Control: A Non-stochastic Industrial Process Control Technique with Parallels in Applied Statistics," Ind. Eng. Chem. Fund., 25, 712 (1986)
+
+54. Ohshima, M., I. Hashimoto, T. Takamatsu, and H. Ohno, "Robust Stability of Model Predictive Control," Int. Chem. Eng., 31, (1), 119 (1991)
+
+55. Otto, R. E., "Forward Modeling Controllers: A Comprehensive SISO Controller," Annual AIChE Mtg., November (1986)
+
+56. Prett, D. M. and R. D. Gillette, "Optimization and Constrained Multivariable Control of a Catalytic Cracking Unit," AIChE National Mtg., Houston, Texas; also Proc. Joint Aut. Control Conf., San Francisco (1979)
+
+57. Prett, D. M. and C. E. Garcia, Fundamental Process Control, Butterworths, Stoneham (1988)
+
+58. Prett, D. M., C. E. Garcia, and B. L. Ramaker, The Second Shell Process Control Workshop, Butterworths, Boston (1990)
+
+59. Propoi, A. I., "Use of LP Method for Synthesizing Sampled-data Automatic Systems," Automn. Remote Control, 24, 837 (1963)
+
+60. Rault, A., J. Richalet, and P. LeRoux, "Commands Auto Adaptive d'Un Avion," Adersa/Gerbois (1975)
+
+61. Rawlings, J. B. and K. R. Muske, "The Stability of Constrained Receeding Horizon Control," IEEE Trans. Auto. Cont. (in Press) (1993)
+
+62. Richalet, J. A. and B. Bimonet, "Identification des Systems Discrets Linearines Mono-variables Par Minimisation d'Une Distance de Structure," Elec. Lett., 4, (24) (1968)
+
+63. Richalet, J. A., F. Lecamus, and P. Hummel, "New Trends in Identification, Minimization of a Structural Distance, Weak Topology," 2nd IFAC Symposium on Identification, Prague (1970)
+
+64. Richalet, J. A., A. Rault, and R. Pouliquen, Identification des Processus par la Méthode du Modele, Gordon and Breach (1970)
+
+65. Richalet, J. A., A. Rault, J. D. Testud, and J. Papon, "Model Predictive Heuristic Control: Applications to Industrial Processes," Automatica, 14, 413 (1978)
+
+66. Ricker, N. L., "The Use of Quadratic Programming for Constrained Internal Model Control," Ind. Eng. Chem. Process Des. Dev., 24, 925 (1985)
+
+67. Ricker, N. L., T. Subramanian, and T. Sim, "Case Studies of Model Predictive Control in Pulp and Paper Production," in Model Based Process Control, (ed. T. J. McAvoy, Y. Arkun, and E. Zafiriou), Pergamon Press, Oxford (1989)
+
+68. Ricker, N. L., "Model Predictive Control with State Estimation," Ind. Eng. Chem. Res., 29, 374 (1990)
+
+69. Ricker, N. L., "Model-predictive Control: State of the Art," in Proceedings of CPC IV, 271–296 (1991)
+
+70. Rivera, D. E., M. Morari, and S. Skogestad, "Internal Model Control — 4. PID Controller Design," Ind. Eng. Chem. Process Des. Dev., 25, 252 (1986)
+
+71. Rouhani, R. and R. K. Mehra, "Model Algorithmic Control (MAC): Basic Theoretical Properties," Automatica, 18, (4), 401 (1982)
+
+72. Simminger, J., E. Hernandez, Y. Arkun, and F. J. Schork, "A Constrained Multivariable Nonlinear Model Predictive Controller Based on Iterative QDMC," Proceedings ADCHEM IFAC, Toulouse, October (1991)
+
+73. Smith, O. J. M., "Closer Control of Loops with Dead Time," Chem. Eng. Progress, 53, (5), 217 (1957)
+
+<!-- OCR source: page-1057.md -->
+
+1031
+
+74. Smith, O. J. M., "A Controller to Overcome Dead-time," ISA Journal, February (1959)
+
+75. Testud, J. L., "Commande Numerique Multivariable du Ballon de Recupération de Vapeur," Adersa/Gerbios (1979)
+
+76. Tu, F. C. Y., and J. Y. H. Tsing, "Synthesizing a Digital Algorithm for Optimized Control," In. Tech., May (1979)
+
+77. Wassick J. M. and D. T. Camp, "Internal Model Control of an Industrial Extruder," Proc. ACC, Atlanta, 2347 (1988)
+
+78. Yamamoto, S. and I. Hashimoto, "Present Status and Future Needs: The View from Japanese Industry," in Proceedings of CPC IV, 1–27 (1991)
+
+79. Yeo, K. Y. and D. C. Williams, "Bilinear Model Predictive Control," Ind. Eng. Chem. Res., 26, 2267 (1987)
+
+80. Youla, D. C., J. J. Bongiorno, and H. A. Jabr, "Modern Wiener-Hopf Design of Optimal Controllers — I. The Single-input-output Case," IEEE Trans. Aut. Control, AC-21, 3 (1976a)
+
+81. Youla, D. C., H. A. Jabr, and J. J. Bongiorno, "Modern Wiener-Hopf Design of Optimal Controllers — II. The Multivariable Case," IEEE Trans. Aut. Control, AC-21, 319 (1976b)
+
+82. Yuan, P. and D. E. Seborg, "Predictive Control Using an Observer for Load Estimation," Proc. Am. Control Conf., Seattle, 669 (1986)
+
+83. Zadeh, L. A. and B. H. Whalen, "On Optimal Control and Linear Programming," IRE Trans. Auto. Cont., 7, (4), 45 (1961)
+
+84. Zafiriou, E., "On the Robustness of Model Predictive Controllers," in Proceedings of CPC IV, 363–393 (1991)
+
+85. Zames, G., "Feedback and Optimal Sensitivity: Model Reference Transformations, Multiplicative Seminorms, and Approximate Inverse," IEEE Trans. Aut. Control, AC-26, 301 (1981)
+
+## REVIEW QUESTIONS {#sec-review-questions}
+
+1. In MPC the process model is used for what two central tasks?
+
+2. What are the typical characteristics of those processes most likely to benefit from MPC?
+
+3. What is the relationship between MAC and IDCOM?
+
+4. What four elements constitute the basic framework of all MPC schemes?
+
+5. What is the difference between an impulse-response and a step-response model?
+
+6. What model form is employed in DMC?
+
+7. The dynamic matrix in DMC is made up of what elements?
+
+8. What type of inverse of the dynamic matrix  $\beta$ is used for control action computation when the unconstrained DMC problem is posed as a least squares minimization problem?
+
+9. What is the difference between the "projected error vector"  $\mathbf{e}(k+1)$ and the residual error vector  $\mathbf{e}_{r}(k+1)$ in DMC?
+
+10. What is the DMC strategy for updating model predictions?
+
+11. Why is it inadvisable to implement the entire sequence of m control moves calculated at time instant k in automatic succession over the next m time intervals?
+
+<!-- OCR source: page-1058.md -->
+
+1032
+
+SPECIAL CONTROL TOPICS
+
+12. Why is scaling important in using DMC for multivariable control problems posed as least squares optimization problems?
+
+13. What role does the scalar K play in the unconstrained DMC formulation?
+
+14. In the general constrained DMC formulation, explain the roles of the tuning matrices  $\Gamma$, B, and D.
+
+15. What model form is employed in the MAC methodology?
+
+16. What are the main differences between DMC and MAC?
+
+17. What role does the parameter  $\alpha$ play in MAC?
+
+18. What differentiates the commercial package OPC from DMC?
+
+19. What characteristics set the commercial package PC (marketed by Profimatics) apart from the others?
+
+20. What property makes the Honeywell's HMPC different from the other commercial MPC packages?
+
+21. What is the main tuning parameter in HMPC?
+
+22. What approaches are currently available for nonlinear MPC?

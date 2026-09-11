@@ -1,0 +1,1564 @@
+# Process Identification: Empirical Process Modeling {#chapter-15-process-identification-empirical-process-modeling}
+
+<!-- OCR source: page-0435.md -->
+
+Important situations arise in which a dynamic process must be treated like a "black box" in order to obtain a reasonable mathematical description. In such cases, the most important characteristics of the system are "identified" entirely from its response to known input forcing functions; no attempt is made at utilizing any mechanistic information regarding the fundamental nature of the process. This approach to modeling is known as Process Identification; it results in empirical process models.
+
+Just as Chapter 12 was concerned with discussing the main issues involved in the theoretical approach to modeling, this chapter is concerned with process modeling when the theoretical approach is either impossible, impractical or inconvenient. The objectives here are:
+
+• To discuss, in general terms, what Process Identification is,
+
+• To compare and contrast it with theoretical modeling, and
+
+• To provide a summary of what is involved in “identifying” a useful model for a dynamic process strictly from input/output data.
+
+## 13.1 INTRODUCTION AND MOTIVATION {#sec-13-1}
+
+There are many processes of importance that are not very well understood, in the sense that the fundamental laws responsible for their dynamic behavior are poorly known, if at all. An attempt to model such systems using the theoretical approach is not likely to be particularly successful; an alternative approach is clearly needed.
+
+There are certain other situations in which the issue is not our knowledge of the process; enough is known about these processes to permit reasonable success with the theoretical modeling approach. The problem is that the resulting theoretical models are too complicated to be useful, especially for controller design purposes.
+
+A case in point is the simple binary distillation column of the type discussed in Chapter 12, for which a theoretical model will consist of at least
+
+<!-- OCR source: page-0436.md -->
+
+(2N + 4) nonlinear differential equations, if the total number of trays is N. Since a typical industrial distillation control problem may require the control of the mole fraction of lighter material only at the top and at the bottom of the column, a simpler model may, in fact, be more useful.
+
+In each of these cases — the first in which theoretical modeling is impossible, the second in which it is both impractical and inconvenient — useful models can be obtained by process identification.
+
+#### 13.1.1 What Is Process Identification {#sec-13-1-1}
+
+Consider the situation depicted in Figure 13.1 below, in which the "unknown" process is subjected to a forcing function,  $u(t)$, and the response,  $y(t)$, is measured. Even though the basic principles responsible for the observed stimulus/response behavior may not be known, it is still possible to develop a model for this system by directly correlating the input and output data; the unknown system is then said to have been "identified." We therefore have the following definition:
+
+Process identification involves constructing a process model strictly from experimentally obtained input/output data, with no recourse to any laws concerning the fundamental nature and properties of the system.
+
+No a priori knowledge about the process is necessary (although it can be helpful): the system is treated like a "black box," and the experimental information gathered from its response to external stimuli is used to infer (or "identify") what goes on within the "box."
+
+## Linear or Nonlinear Process Identification {#sec-linear-or-nonlinear-process-identification}
+
+It would seem natural that for continuous systems, the result of input/output process identification shown in Figure 13.1 would be one of the linear transfer function models introduced in Chapter 4. In fact, in process control practice, this is indeed the case. However, it is also possible to obtain nonlinear models for nonlinear systems by process identification (cf., e.g., Ref. [1]).
+
+<a class="textbook-anchor figure-anchor" id="fig-13-1"></a>
+![](../images/page-0436-bbox_335_689_730_824.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.1.** Process identification.
+:::
+
+<!-- OCR source: page-0437.md -->
+
+The basic assumption in process control practice is that the process to be identified is approximately linear in some neighborhood of the operating steady state; as such, the linear transfer function model identified for such a process is considered adequate. We will therefore be concerned in this chapter exclusively with linear process identification; the reader interested in the nonlinear aspects of process identification should consult the growing literature in this area (cf., e.g., Chapter 5 of Ref.[6], and Ref. [7]).
+
+## "Off-line" or "On-line" Identification {#sec-off-line-or-on-line-identification}
+
+Since process identification involves model construction from experimental data, it can, in principle, be carried out during normal process operation, using data obtained under these conditions. The usual practice, however, is to suspend "normal" process operation and perform experiments specifically designed for empirical model development. In the former case process identification is said to be done "on-line," while in the latter case, it is done "off-line."
+
+We will be concerned in this chapter with “off-line” identification, because it is more frequently practiced. It should be noted that even though practiced less frequently, “on-line” process identification is an integral part of most adaptive control schemes (cf. Chapter 18).
+
+## Continuous or Discrete Model Identification {#sec-continuous-or-discrete-model-identification}
+
+Process measurements are almost always available as discrete data obtained at discrete points in time, particularly when acquired using the digital computer. If such data are to be used as the sole basis for developing process models, it is therefore valid to inquire whether only discrete models can be identified from such data.
+
+It is in fact possible to use such “discrete” data to identify both continuous as well as discrete models. In “continuous” model identification, the data set is regarded appropriately as sampled information from an otherwise continuous signal: the process identification task is therefore one of identifying an appropriate continuous empirical process model most likely to have produced a continuous signal that when sampled matches closely the observed discrete data.
+
+In “discrete” model identification on the other hand, the discrete data set is taken at “face value” and utilized directly to identify a discrete empirical process model.
+
+We will restrict ourselves in this chapter to “continuous” model identification; a discussion of “discrete” model identification is postponed until after the distinguishing characteristics of discrete processes have been properly introduced in Chapter 23.
+
+### 13.1.2 Theoretical Modeling versus Process Identification {#sec-13-1-2}
+
+To put each modeling approach in proper perspective, the following table compares and contrasts theoretical modeling and process identification.
+
+<!-- OCR source: page-0438.md -->
+
+<table border=1><tr><td>THEORETICAL MODELING</td><td>PROCESS IDENTIFICATION</td></tr><tr><td>1. Usually involves fewer measurements; requires experimentation only for the estimation of unknown model parameters.2. Provides information about the internal state of the process.3. Promotes fundamental understanding of the internal workings of the process.4. Requires fairly accurate and complete process knowledge.5. Not particularly useful for poorly understood and/or complex processes.6. Naturally produces both linear and nonlinear process models.</td><td>Requires extensive measurements, because it relies entirely on experimentation for the model development.Provides information only about that portion of the process which can be influenced by control action (i.e., the controllable part), and that portion can be measured (i.e., the observable part).Treats the process like a &quot;black box.&quot;Requires no such detailed knowledge; only that output data be obtainable in response to input changes.Quite often proves to be the only alternative for modeling the behavior of poorly understood and/or complex processes.Requires special methods to produce nonlinear models.</td></tr></table>
+
+## 13.2 PRINCIPLES OF EMPIRICAL MODELING {#sec-13-2}
+
+The basic principle behind the development of empirical models by process identification may be deduced from the diagramatic representation shown in Figure 13.1. In the context of our discussion in this chapter, it is given as follows:
+
+Given $u(t)$, the input to a dynamic process, and $y(t)$, the process response to this input function, what is $g(\bullet)$, the process transfer function model?
+
+Observe that this is a converse of the process dynamics problem which, as we recall, may be stated thus: given  $g(\bullet)$  and  $u(t)$ , obtain  $y(t)$ . The process dynamics problem is obviously more straightforward than the process identification problem; however, the fact that one is a converse of the other will eventually prove useful.
+
+<!-- OCR source: page-0439.md -->
+
+In somewhat of a parallel to the discussion given in Chapter 12 for theoretical modeling, we note that the process of constructing a working empirical model by process identification also consists of the following stages:
+
+1. Problem Definition
+
+2. Model Formulation
+
+3. Parameter Estimation
+
+4. Model Validation
+
+The difference lies in the specific issues involved at each stage. Let us now consider these issues one by one.
+
+### 13.2.1 Problem Definition {#sec-13-2-1}
+
+The considerations listed under this heading in Section 12.1 of Chapter 12 are pertinent regardless of which modeling approach is to be eventually adopted: in fact, it is such considerations that enable us to choose rationally one approach over the other.
+
+### 13.2.2 Model Formulation {#sec-13-2-2}
+
+In process identification, this step entails postulating models (usually simple ones) which are to be considered as possible candidates. Whereas model formulation in theoretical modeling involves the application of fundamental conservation laws and constitutive relations, in process identification, it involves appropriate analysis of the input/output data for the sole purpose of detecting which model form is likely to be capable of explaining the observed behavior.
+
+## Process Data Files {#sec-process-data-files}
+
+Process data files are to process identification what constitutive relations are to theoretical modeling: they each provide the specific bases for model development for specific processes.
+
+Since the model obtained by process identification is to be based entirely on experimental data, an important fact to keep in mind is that information not contained in the data cannot magically appear in the model; it is just as absurd as expecting an unspecified constitutive relation to show up miraculously in the final theoretical process model.
+
+It is therefore important to collect as much data — in the proper range of operating conditions — as is necessary to “identify” those aspects of the process we consider important, much in the same way that in theoretical modeling, all the constitutive relations necessary to capture what we consider important in the process should be specified.
+
+To illustrate this point, note, for example, that to identify properly the steady-state gain of a process from step-response data, it is advantageous to collect data until the process is well established at the new steady state; if the data collection is stopped before the new steady state is achieved, the steady-state gain will be difficult to identify accurately.
+
+<!-- OCR source: page-0440.md -->
+
+## Choice of Input Functions {#sec-choice-of-input-functions}
+
+Central to the issue of process identification is the choice of input functions used to elicit the process response collected as output data. Observe, first, that the totality of the experimental data used for process identification consists of both the input as well as the output data. Over and above this, however, is the fact that the useful process information content of the output data is very much dependent on the nature of the input function. It is therefore equally important to choose an input function capable of providing output that is rich in useful process information. It is an added advantage if such information is also easily extracted.
+
+The typical input functions employed in process identification are:
+
+• Step
+
+• Impulse
+
+• Pulse (rectangular or arbitrary)
+
+• Sine waves
+
+• White noise
+
+• Pseudo random binary sequences
+
+The factors that influence the choice of input functions, and other related issues, will be mentioned at the appropriate places in the subsequent discussion.
+
+## The Role of Process Dynamics {#sec-the-role-of-process-dynamics}
+
+In process dynamics studies, the fundamental problem is that of generating the responses of a system to various types of inputs, using a theoretical process model; by studying such responses we are then able to characterize these systems. In process identification we are faced with a reverse problem: that of identifying a process model from its response to certain input functions. It is therefore easy to see how results of process dynamics studies will be very useful.
+
+Observe, therefore, that a familiarity with the qualitative shape of the response of various classes of process systems will make it easy to postulate candidate process models from input/output data records. For example, because the ideal step response of a first-order system is well known, it is possible to tell if a physical process may be approximately modeled as a first-order system or not, simply by examining its experimental step response.
+
+Thus, process dynamics results — theoretical step, impulse, pulse, and frequency responses — provide the rational bases for postulating candidate models in process identification. This is one of the most important roles of process dynamics in process identification.
+
+## Typical Candidate Process Models {#sec-typical-candidate-process-models}
+
+For most chemical processes, unless something else in the observed data indicates otherwise, the following is the collection of typical "continuous-time" candidate models (represented in the form of transform-domain transfer functions):
+
+<!-- OCR source: page-0441.md -->
+
+1. First-order-plus-time-delay
+
+<a class="textbook-anchor equation-anchor" id="eq-13-1"></a>
+$$ g(s)\;=\;\frac{K e^{-\alpha s}}{\tau s\;+\;1} \tag{13.1} $$
+
+2. Second-order-plus-time-delay
+
+<a class="textbook-anchor equation-anchor" id="eq-13-2"></a>
+$$ g(s)\;=\;\frac{K e^{-\alpha s}}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{13.2} $$
+
+3. Single zero, two poles, plus time delay
+
+<a class="textbook-anchor equation-anchor" id="eq-13-3"></a>
+$$ g(s)\;=\;\frac{K\left(\xi s+1\right)e^{-\alpha s}}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{13.3} $$
+
+It should be mentioned that in a number of industrial situations, the process identification problem is often reduced to that of simply fitting the experimental data to one particular, prespecified type of model; in other words, the model form is determined a priori, regardless of what the data might indicate. For example, for controller tuning purposes, it is sometimes recommended to fit a first-order-plus-time-delay model to process data even though the response usually indicates a slightly nonlinear, possibly higher order, behavior (see Chapter 15). In such cases, the process identification problem reduces to finding the first-order-plus-time-delay model that provides the "best" fit to the experimental data.
+
+Nevertheless, even in such cases, it is important to note that the a priori decision on the model type is usually based on several years of experience with such processes, and does not completely nullify the need for careful examination of what the data themselves might suggest in terms of which candidate models to consider.
+
+### 13.2.3 Parameter Estimation {#sec-13-2-3}
+
+Once the candidate model has been postulated, the next task is that of estimating its unknown parameters, in much the same fashion as with theoretical modeling. In classical process identification, this is in fact the main task: that of fitting the experimental data to a predetermined model form by finding the parameter values which provide the "best" fit.
+
+Estimating unknown parameters in an empirical process model can be done in the time domain, or in the frequency domain.
+
+### 13.2.4 Model Validation {#sec-13-2-4}
+
+As with theoretical modeling, the final step in process identification involves checking how the empirical model fits the data it is supposed to represent. Model validation is usually done by comparing model predictions with additional process data, and evaluating the fit. This can also be carried out either in the time domain, or in the frequency domain.
+
+The overall steps in the process of Process Identification are illustrated in Figure 13.2.
+
+In the next section we discuss some of the approaches used in identifying empirical process models.
+
+<!-- OCR source: page-0442.md -->
+
+Figure 13.2. Process identification: empirical process modeling.
+
+<a class="textbook-anchor figure-anchor" id="fig-13-3"></a>
+![](../images/page-0442-bbox_201_101_931_911.jpg){.lightbox}
+
+MODEL
+
+FORMULATION
+
+Model
+
+Equation
+
+Errors
+
+PARAMETER
+
+ESTIMATION
+
+Selection
+
+of
+
+Empirical
+
+Model Form
+
+EMPIRICAL
+
+MODEL
+
+EQUATIONS
+
+Parameter
+
+Estimation
+
+Errors
+
+INPUT/OUTPUT
+
+PROCESS DATA
+
+FILES
+
+Parameter
+
+Estimation
+
+MODEL
+
+PARAMETERS
+
+PROVISIONAL
+
+EMPIRICAL
+
+MODEL
+
+Process
+
+Model
+
+Validation
+
+EMPIRICAL
+
+PROCESS
+
+MODEL
+
+<!-- OCR source: page-0443.md -->
+
+## 13.3 STEP-RESPONSE IDENTIFICATION {#sec-13-3}
+
+### 13.3.1 Basic Principles {#sec-13-3-1}
+
+The main strategy of step-response identification is to fit theoretical step-response functions to experimental step-response data. The experimental step-response is obtained by implementing a step change in the input variable of the physical process and recording the observed change in the output variable. The experimental procedure of introducing a step input and gathering the step-response data from a process, for the sole purpose of identifying an empirical process model, is known as step testing.
+
+Model formulation consists of:
+
+1. Inspecting the step-response data and proposing potential candidate models, and
+
+2. Obtaining, from the proposed candidate models, the theoretical step-response functions, as was done in Part II.
+
+Parameter estimation involves obtaining values for the unknown model parameters (in the theoretical step functions) that provide the best fit to the data. Model validation involves plotting the theoretical step response of each identified model and evaluating the fit to experimental data.
+
+The main advantages of step-response identification are:
+
+1. Theoretical step-response functions are easy to derive for typical candidate models of interest.
+
+2. Experimental step-response data are relatively easy to obtain in practice.
+
+The main disadvantages are:
+
+1. Proposing the “right” candidate model by inspecting step-response data is complicated by the fact that fundamentally different systems sometimes have qualitatively similar step responses. For example, the step response obtained for the system in Eq. (13.1) will be virtually indistinguishable from that obtained for the system in Eq. (13.3) whenever  $\tau_1 < \xi < \tau_2$ (cf. Section 6.6.1 of Chapter 6).
+
+2. Step tests fundamentally involve perturbing the (usually nonlinear) process from one steady-state operating condition to another: they are therefore more likely to produce data containing nonlinear effects that cannot be modeled by any linear candidate model. The farther apart the initial and final steady-state conditions are, the more significant the effects of nonlinearities contained in the step test data.
+
+### 13.3.2 Parameter Estimation {#sec-13-3-2}
+
+Once step test data files have been obtained, the main task of step-response identification is to take the theoretical step response of the postulated model as the working model and estimate the unknown parameters by fitting it to the experimental data.
+
+<!-- OCR source: page-0444.md -->
+
+## Theoretical Step-Response Expressions {#sec-theoretical-step-response-expressions}
+
+The theoretical step responses for the typical candidate models given above are now listed below along with the parameters that must be estimated. In each case, the magnitude of the step size is A.
+
+### 1. First-order-plus-time-delay {#sec-1-first-order-plus-time-delay}
+
+With transfer function as given in Eq. (13.1):
+
+<a class="textbook-anchor equation-anchor" id="eq-13-4"></a>
+$$ y(t)=\left\{\begin{array}{ll}0;&t<\alpha\\ A K(1-e^{-(t-\alpha)/\tau});&t\geq\alpha.\end{array}\right. \tag{13.4} $$
+
+Parameters:  $K, \tau, \alpha$
+
+### 2. Second-order-plus-time-delay {#sec-2-second-order-plus-time-delay}
+
+<a class="textbook-anchor equation-anchor" id="eq-13-5"></a>
+$$ y(t)=\left\{\begin{array}{ll}0;&t<\alpha\\ A K\left[1-\left(\frac{\tau_{1}}{\tau_{1}-\tau_{2}}\right)e^{-(t-\alpha)/\tau_{1}}-\left(\frac{\tau_{2}}{\tau_{2}-\tau_{1}}\right)e^{-(t-\alpha)/\tau_{2}}\right];&t\geq\alpha\end{array}\right. \tag{13.5} $$
+
+Parameters:  $K, \tau_{1}, \tau_{2}, \alpha$
+
+3. Single zero, two poles, plus time delay
+
+<a class="textbook-anchor equation-anchor" id="eq-13-6"></a>
+$$ y(t)=\left\{\begin{array}{ll}0;&t<\alpha\\ A K\left[1-\left(\frac{\tau_{1}-\xi}{\tau_{1}-\tau_{2}}\right)e^{-(t-\alpha)/\tau_{1}}-\left(\frac{\tau_{2}-\xi}{\tau_{2}-\tau_{1}}\right)e^{-(t-\alpha)/\tau_{2}}\right];&t\geq\alpha\end{array}\right. \tag{13.6} $$
+
+Parameters:  $K, \tau_{1}, \tau_{2}, \xi, \alpha$
+
+The time delays, time constants, and steady-state gains in these models are estimated by matching these expressions to the experimentally observed  $y(t)$ data. With the exception of the first-order-plus-time-delay model form, numerical procedures of the type described in Chapter 12 are usually required. An alternative procedure involving exact discretization of the theoretical step responses is illustrated with Problem 13.1.
+
+Because step testing is used frequently to fit first-order-plus-time-delay models to process data, we now describe how the three parameters,  $K$,  $\tau$, and  $\alpha$, contained in this model may be estimated.
+
+## First-Order-Plus-Time-Delay Model Form {#sec-first-order-plus-time-delay-model-form}
+
+The theoretical step response in Eq. (13.4) for times greater than the time delay may be rewritten as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-7"></a>
+$$ y(t)\;=\;y_{\infty}(1-e^{-(t-\alpha)/\tau}) \tag{13.7} $$
+
+<!-- OCR source: page-0445.md -->
+
+where we have introduced the new variable  $y_{\infty}$ because it represents the ultimate value of the response.
+
+Given data  $y(k)$, the value of the process output observed at  $t_{k}$, then, from Eq. (13.7), we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-8"></a>
+$$ y(k)\;\approx\;y_{\infty}\Big(1-e^{-(t_{k}-\alpha)/\tau}\Big) \tag{13.8} $$
+
+A straightforward technique for estimating the unknown parameters is as follows:
+
+## Steady-State Gain, K {#sec-steady-state-gain-k}
+
+From the ultimate value of the step-response data  $y_{\infty}$ and the magnitude of the implemented input step function A (which is known), we see that:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-9"></a>
+$$ y_{\infty}=A K \tag{13.9} $$
+
+then,  $\hat{K}$, an estimate of the steady-state gain, is:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-10"></a>
+$$ \hat{K}=\frac{y_{\infty}}{A} \tag{13.10} $$
+
+which makes sense, if we recall the definition of the process steady-state gain (see Chapter 5).
+
+## Time Constant  $\tau$ and Time Delay  $\alpha$ {#sec-time-constant-tau-and-time-delay-alpha}
+
+The expression in Eq. (13.7) is nonlinear in the parameters  $\tau$ and  $\alpha$, but it can be rearranged as follows:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-11"></a>
+$$ \frac{y_{\infty}-y}{y_{\infty}}=e^{-(t-\alpha)/\tau} \tag{13.11} $$
+
+from which we observe that:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-12"></a>
+$$ \ln\left(\frac{y_{\infty}-y}{y_{\infty}}\right)=\frac{\alpha}{\tau}-\frac{t}{\tau} \tag{13.12} $$
+
+Thus, a plot of the transformation of the step-response data indicated on the LHS of Eq. (13.12) against time t should give a straight line with a slope of  $-1/\tau$, and an intercept on the ordinate of  $\alpha/\tau$. Also, it is easy to see that this straight line will meet the t-axis (the abscissa) at the point  $t = \alpha$. These facts are summarized in Figure 13.3. We may therefore obtain estimates of these parameters graphically. However, more precise estimates could be obtained by linear regression from Eq. (13.12); and since computer programs abound for carrying out the computations involved in linear regression, this approach is to be preferred in practice.
+
+Let us illustrate the procedure of process identification by step testing with the following example.
+
+<!-- OCR source: page-0446.md -->
+
+![](../images/page-0446-bbox_297_63_771_233.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.3.** Estimating time constant and time delay from step-response data.
+:::
+
+Example 13.1 IDENTIFICATION OF AN INDUSTRIAL DISTILLATION COLUMN.
+
+The temperature on Tray #16 of a certain industrial distillation column is regulated by the flowrate of the underflow reflux to the tray just below it. The typical steady-state operating values for these variables are 380°F and 25,000 lb/hr respectively. The result of a step test carried out on this column is presented below in Table 13.1.
+
+TABLE 13.1
+
+<table border=1><tr><td>Time (hr)</td><td>Reflux Flowrate (R lb/hr)</td><td>Tray #16 Temp. (T °F)</td></tr><tr><td>t &lt; 0</td><td>25,000</td><td>380.0</td></tr><tr><td>0.0</td><td>27,500</td><td>380.0</td></tr><tr><td>0.5</td><td>27,500</td><td>380.9</td></tr><tr><td>1.0</td><td>27,500</td><td>383.1</td></tr><tr><td>1.5</td><td>...</td><td>386.1</td></tr><tr><td>2.0</td><td>...</td><td>387.8</td></tr><tr><td>2.5</td><td>...</td><td>389.1</td></tr><tr><td>3.0</td><td>...</td><td>391.2</td></tr><tr><td>3.5</td><td>...</td><td>391.7</td></tr><tr><td>4.0</td><td>...</td><td>392.4</td></tr><tr><td>4.5</td><td>...</td><td>393.0</td></tr><tr><td>5.0</td><td>...</td><td>393.4</td></tr><tr><td>5.5</td><td>...</td><td>393.6</td></tr><tr><td>6.0</td><td>...</td><td>394.0</td></tr><tr><td>6.5</td><td>...</td><td>394.3</td></tr><tr><td>7.0</td><td>...</td><td>394.4</td></tr><tr><td>7.5</td><td>...</td><td>394.5</td></tr><tr><td>8.0</td><td>...</td><td>394.7</td></tr><tr><td>9.0</td><td>...</td><td>394.8</td></tr><tr><td>10.0</td><td>...</td><td>394.9</td></tr><tr><td>11.0</td><td>...</td><td>395.0</td></tr><tr><td>12.0</td><td>...</td><td>394.9</td></tr><tr><td>13.0</td><td>...</td><td>395.1</td></tr><tr><td>14.0</td><td>27,500</td><td>395.0</td></tr></table>
+
+A candidate model being entertained for this process is:
+
+<!-- OCR source: page-0447.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-13-13"></a>
+$$ y (s) = \frac {K e ^ {- \alpha s}}{\tau s + 1} u (s) \tag {13.13} $$
+
+Use the provided information to estimate the unknown parameters.
+
+## Solution: {#sec-solution}
+
+We first note that the data are given in terms of actual process variables; they must be recast in terms of deviations from initial steady-state values. Thus, from the supplied table, we obtain output  $y(t)$  as  $T - 380^{\circ}$ , and input  $u(t)$  as R - 25,000.
+
+A careful inspection of the step-response data indicates that the ultimate change in the Tray #16 temperature as a result of the implemented reflux flow change is, on the average, 15.0°F, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-14"></a>
+$$ y _ {\infty} = 1 5. 0 ^ {\circ} \mathrm{F} \tag {13.14} $$
+
+Observe therefore that since the step input is of magnitude 2,500 (lb/hr), (27,500 – 25,000), the steady-state gain is estimated as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-15"></a>
+$$ \hat {K} = \frac {1 5}{2 5 0 0} = 6 \times 1 0 ^ {- 3} ^ {\circ} \mathrm{F} / (\mathrm{lb} / \mathrm{hr}) \tag {13.15} $$
+
+We next obtain the variable  $(y_{\infty}-y)/y_{\infty}$ . Table 13.2 shows the data set up in the form required for estimating the model parameters.
+
+TABLE 13.2
+
+<table border=1><tr><td>Time (hr)</td><td>u</td><td>y</td><td>$\frac{y_{\infty}-y}{y_{\infty}}$</td></tr><tr><td>t&lt;0</td><td>0</td><td>0.0</td><td>1.000</td></tr><tr><td>0.0</td><td>2,500</td><td>0.0</td><td>1.000</td></tr><tr><td>0.5</td><td>2,500</td><td>0.9</td><td>0.940</td></tr><tr><td>1.0</td><td>2,500</td><td>3.1</td><td>0.793</td></tr><tr><td>1.5</td><td>...</td><td>6.1</td><td>0.593</td></tr><tr><td>2.0</td><td>...</td><td>7.8</td><td>0.480</td></tr><tr><td>2.5</td><td>...</td><td>9.1</td><td>0.393</td></tr><tr><td>3.0</td><td>...</td><td>11.2</td><td>0.253</td></tr><tr><td>3.5</td><td>...</td><td>11.7</td><td>0.22</td></tr><tr><td>4.0</td><td>...</td><td>12.4</td><td>0.173</td></tr><tr><td>4.5</td><td>...</td><td>13.0</td><td>0.133</td></tr><tr><td>5.0</td><td>...</td><td>13.4</td><td>0.107</td></tr><tr><td>5.5</td><td>...</td><td>13.6</td><td>0.093</td></tr><tr><td>6.0</td><td>...</td><td>14.0</td><td>0.067</td></tr><tr><td>6.5</td><td>...</td><td>14.3</td><td>0.047</td></tr><tr><td>7.0</td><td>...</td><td>14.4</td><td>0.040</td></tr><tr><td>7.5</td><td>...</td><td>14.5</td><td>0.033</td></tr><tr><td>8.0</td><td>...</td><td>14.7</td><td>0.020</td></tr><tr><td>9.0</td><td>...</td><td>14.8</td><td>0.013</td></tr><tr><td>10.0</td><td>...</td><td>14.9</td><td>0.007</td></tr><tr><td>11.0</td><td>...</td><td>15.0</td><td>0.00</td></tr><tr><td>12.0</td><td>...</td><td>14.9</td><td>0.007</td></tr><tr><td>13.0</td><td>...</td><td>15.1</td><td>-0.007</td></tr><tr><td>14.0</td><td>2,500</td><td>15.0</td><td>0.00</td></tr></table>
+
+<!-- OCR source: page-0448.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-13-4"></a>
+![](../images/page-0448-bbox_307_59_741_256.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.4.** A comparison of model and data for the distillation column of Example 13.1.
+:::
+
+Applying linear regression on these data against the expression in Eq. (13.12) we obtain the following estimates for the time delay and time constant:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-16"></a>
+$$ \hat{\alpha}=0.56\mathrm{h r} \tag{13.16} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-17"></a>
+$$ \hat{\tau}=1.91\mathrm{h r} \tag{13.17} $$
+
+A graphical display of the data and the identified model is shown in Figure 13.4.
+
+There are quicker, strictly graphical, methods for estimating  $K$,  $\tau$, and  $\alpha$ directly from experimental step-response plots; but they yield much cruder estimates. There are, however, certain applications that do not require extremely accurate estimates for these model parameters. In such cases, these quicker graphical methods are quite useful. One such application is in the tuning of feedback controllers when no fundamental process model is available. The use of such graphical techniques will be discussed in that context in Chapter 15.
+
+It is also possible to estimate  $K$,  $\tau$, and  $\alpha$ directly from Eq. (13.4) using nonlinear regression. Such estimates may be more accurate in the presence of substantial experimental error, but the increased accuracy will be obtained at the cost of increased procedural complexity. However, again, we note that many useful computer packages are available for handling the substantial computational burdens usually associated with nonlinear regression.
+
+## 13.4 IMPULSE-RESPONSE IDENTIFICATION {#sec-13-4}
+
+### 13.4.1 Basic Principles {#sec-13-4-1}
+
+The main strategy of impulse-response identification is to obtain process transfer function models directly from experimental impulse-response data. This is possible because, as we shall soon show, there is a direct relationship between a system's transfer function and the moments of its theoretical impulse response. Technically, no formal parameter estimation (by data fitting in the usual sense) is required.
+
+<!-- OCR source: page-0449.md -->
+
+Process identification via impulse responses apparently suffers from one major disadvantage: the impulse function is difficult to implement in practice. In reality, however, this is an easily surmountable obstacle: the usual practice is to derive impulse-response data (using techniques to be discussed) from other response data that are more easily obtained, such as step, or rectangular pulse responses, or for that matter, from the response to any arbitrary input function.
+
+### 13.4.2 An Introductory Example: The First-Order System {#sec-13-4-2}
+
+The unit impulse response of the first-order system having the standard transfer function:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-18"></a>
+$$ g(s)\;=\;\frac{K}{\tau s\;+\;1} $$
+
+is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-18"></a>
+$$ y(t)\;=\;\frac{K}{\tau}e^{-t/\tau} \tag{13.18} $$
+
+Because this expression is identical to the inverse Laplace transform of the process transfer function  $g(s)$, let us refer to it as  $g(t)$. (Recall the definition of the impulse-response function in Chapter 4.)
+
+Let us now note the following about this particular impulse-response function,  $g(t)$:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-19a"></a>
+$$ \int_{0}^{\infty}g(t)dt=\frac{K}{\tau}\int_{0}^{\infty}e^{-t/\tau}dt=K \tag{13.19a} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-13-19b"></a>
+$$ \int_{0}^{\infty}t g(t)dt=\frac{K}{\tau}\int_{0}^{\infty}te^{-t/\tau}dt=K\tau \tag{13.19b} $$
+
+Since Eq. (13.19a) is the definition of the zeroth moment of the function  $g(t)$ about the origin, and Eq. (13.19b) defines its first moment, we may now observe that the steady-state gain K and the time constant  $\tau$ of a first-order system may be obtained from these moments of the impulse-response function.
+
+In general, if we define the jth moment of the function  $g(t)$ as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-20"></a>
+$$ m_{j}=\int_{0}^{\infty}t^{j}g(t)dt \tag{13.20} $$
+
+then, we have, for the first-order system, that:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-21a"></a>
+$$ K=m_{0} \tag{13.21a} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-13-21b"></a>
+$$ \tau=m_{1}/m_{0} \tag{13.21b} $$
+
+<!-- OCR source: page-0450.md -->
+
+The implication now is that given experimental impulse-response data,  $g(k), k = 0, 1, 2, \ldots, N$ (which is  $g(t)$ observed at various discrete points  $t_0, t_1, t_2, \ldots, t_N$ in time, at equally spaced time intervals  $\Delta t$), then if the data came from a first-order system — or one which is approximately so — the system gain and time constant are estimated from the expressions:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-22a"></a>
+$$ \hat{K}=\int_{0}^{\infty}g(t)dt \tag{13.22a} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-13-22b"></a>
+$$ \hat{\tau}=\frac{\int_{0}^{\infty}t g(t)dt}{\int_{0}^{\infty}g(t)} \tag{13.22b} $$
+
+where we may evaluate the integrals using quadratures with the discrete experimental  $g(k)$ data.
+
+For example, using Simpson's rule (where N must be even), the expressions in Eq. (13.22) take the explicit form:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-23a"></a>
+$$ \begin{aligned}\hat{K}&=\int_{0}^{t_{N}}g(t)dt\\&\approx\frac{\Delta t}{3}\left[g(0)+4\sum_{i=1}^{N/2}g(2i-1)+2\sum_{i=1}^{N/2-1}g(2i)+g(N)\right]\end{aligned} \tag{13.23a} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-13-23b"></a>
+$$ \begin{aligned}\hat{\tau}&=\frac{\int_{0}^{t_{N}}tg(t)dt}{\int_{0}^{t_{N}}g(t)dt}\\&\approx\frac{\left[4\sum_{i=1}^{N/2}t_{2i-1}g(2i-1)+2\sum_{i=1}^{N/2-1}t_{2i}g(2i)+t_{N}g(N)\right]}{\left[g(0)+4\sum_{i=1}^{N/2}g(2i-1)+2\sum_{i=1}^{N/2-1}g(2i)+g(N)\right]}\end{aligned} \tag{13.23b} $$
+
+What we have just illustrated for a first-order system can be generalized to any transfer function, of any order.
+
+### 13.4.3 A General Theory of Process Identification from Impulse Responses {#sec-13-4-3}
+
+Let  $g(s)$ be the transform-domain transfer function of an arbitrary system. The inverse Laplace transform of this transfer function is identical to the system's theoretical impulse-response function  $g(t)$. By definition of the Laplace transform of a function, therefore:
+
+<!-- OCR source: page-0451.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-13-24"></a>
+$$ g(s)\;=\;\int_{0}^{\infty}e^{-st}g(t)\;dt \tag{13.24} $$
+
+Now, the power series expansion for  $e^{-st}$ is:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-25"></a>
+$$ e^{-st}=\sum_{j=0}^{\infty}\frac{(-st)^{j}}{j!} \tag{13.25} $$
+
+so that Eq. (13.24) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-26"></a>
+$$ g(s)\;=\;\int_{0}^{\infty}\;\sum_{j=0}^{\infty}\frac{(-s t)^{j}}{j!}g(t)\;d t \tag{13.26} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-13-27"></a>
+$$ g(s)\;=\;\int_{0}^{\infty}\;\sum_{j=0}^{\infty}(-1)^{j}\frac{s^{j}t^{j}}{j!}g(t)\;d t \tag{13.27} $$
+
+Since we started out assuming that the transfer function exists for the process in question, then the Laplace transform indicated in Eq. (13.24) exists, and therefore both the integral, and the summation in Eq. (13.26) converge. This permits us to reverse the order of integration and summation; we may therefore rearrange Eq. (13.27) to give:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-28"></a>
+$$ g(s)\;=\;\sum_{j=0}^{\infty}(-1)^{j}\frac{(s)^{j}}{j!}\int_{0}^{\infty}t^{j}\;g(t)\;d t \tag{13.28} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-13-29"></a>
+$$ g(s)\;=\;\sum_{j=0}^{\infty}(-1)^{j}\frac{(s)^{j}}{j!}m_{j} \tag{13.29} $$
+
+where  $m_{j}$ is the jth moment of the impulse-response function  $g(t)$, defined as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-30"></a>
+$$ m_{j}=\int_{0}^{\infty}t^{j}g(t)dt \tag{13.30} $$
+
+The expression in Eq. (13.29) indicates that the transfer function of an arbitrary system can be related directly to the moments of its impulse-response function. A transfer function model can therefore be “identified” for any system from its experimentally obtained impulse response, through the moments of the experimental data. Let us now consider how this is actually done.
+
+<!-- OCR source: page-0452.md -->
+
+## Implications for Process Identification {#sec-implications-for-process-identification}
+
+By definition, the steady-state gain for a system whose transfer function is  $g(s)$ is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-31"></a>
+$$ K=\lim_{s\to0}g(s) \tag{13.31} $$
+
+if the limit exists. (Systems for which this limit fails to exist — e.g., pure capacity systems — have no steady-state gains.)
+
+If we now introduce Eq. (13.24) into Eq. (13.31) for  $g(s)$, we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-32"></a>
+$$ K=\lim_{s\to0}\int_{0}^{\infty}e^{-st}g(t)dt \tag{13.32} $$
+
+which immediately gives the important result:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-33"></a>
+$$ K=\int_{0}^{\infty}g(t)dt=m_{0} \tag{13.33} $$
+
+The zeroth moment of the impulse response of any arbitrary system is equal to its steady-state gain,
+
+a generalization of the result given in Eq. (13.19) for the first-order system.
+
+If we now consider using the steady-state gain to normalize the transfer function, we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-34"></a>
+$$ g\#(s)\;=\;\frac{g(s)}{K} \tag{13.34} $$
+
+a “normalized” transfer function whose steady-state gain is now 1. Furthermore, if we define the normalized moments of the impulse response as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-35"></a>
+$$ \mu_{j}=\frac{m_{j}}{m_{0}} \tag{13.35} $$
+
+then, by dividing through in Eq. (13.29) by  $m_{0}$, and recalling that  $m_{0}=K$, we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-36"></a>
+$$ g\#(s)\;=\;\sum_{j=0}^{\infty}(-1)^{j}\frac{(s)^{j}}{j!}\mu_{j} \tag{13.36} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-13-37"></a>
+$$ g\#(s)\;=\;1-\mu_{1}s+\frac{\mu_{2}}{2}s^{2}-\frac{\mu_{3}}{6}s^{3}+\ldots \tag{13.37} $$
+
+<!-- OCR source: page-0453.md -->
+
+The normalized moments  $\mu_{j}$ of a system's impulse response can be obtained from experimental data; they are therefore known quantities in Eq. (13.37) which can be related to the elements of the "unknown" transfer function.
+
+Thus, for example, for a system suspected to be an nth-order system, whose transfer function is:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-38"></a>
+$$ g(s)=\frac{K}{a_{n}s^{n}+a_{n-1}s^{n-1}+\cdots+a_{2}s^{2}+a_{1}s+1} \tag{13.38} $$
+
+observe that the normalized transfer function is:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-39"></a>
+$$ g\#(s)=\frac{1}{a_{n}s^{n}+a_{n-1}s^{n-1}+\cdots+a_{2}s^{2}+a_{1}s+1} \tag{13.39} $$
+
+After deriving the normalized moments of the impulse response  $\mu_{j}$ from experimental data, from Eq. (13.37) we now have:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-40"></a>
+$$ \begin{aligned}&\frac{1}{a_{n}s^{n}+a_{n-1}s^{n-1}+\cdots+a_{2}s^{2}+a_{1}s+1}=1-\mu_{1}s+\frac{\mu_{2}}{2}s^{2}-\frac{\mu_{3}}{6}s^{3}+\cdots\\&\text{or}\\&1=\left(a_{n}s^{n}+a_{n-1}s^{n-1}+\cdots+a_{1}s+1\right)\left(1-\mu_{1}s+\frac{\mu_{2}}{2}s^{2}+\cdots\right)\\ \end{aligned} \tag{13.40} $$
+
+from where, by carrying out the indicated multiplication and equating coefficients of powers of s on both sides of the equation, we obtain the following expressions that explicitly relate the moments and the coefficients of the transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-41"></a>
+$$ a_{1}=\mu_{1} \tag{13.41} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-42"></a>
+$$ a_{2}=a_{1}\mu_{1}-\frac{\mu_{2}}{2}=\mu_{1}^{2}-\frac{\mu_{2}}{2} \tag{13.42} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-43"></a>
+$$ a_{3}=a_{2}\mu_{1}-a_{1}\frac{\mu_{2}}{2}+\frac{\mu_{3}}{6} \tag{13.43} $$
+
+etc.
+
+### 13.4.4 Identification of Simple Model Forms {#sec-13-4-4}
+
+Let us recall that the main objective of process identification is to fit an approximate model, usually of simple form, to experimentally observed data. The procedure for doing this, using the impulse-response approach, is now summarized.
+
+1. Experimentally obtain the system's impulse response.
+
+2. From the impulse-response data, calculate the normalized moments  $\mu_{j}$.
+
+3. Postulate an approximate transfer function model.
+
+4. Estimate the unknown parameters in the postulated, transfer function model by relating the transfer function to the moments.
+
+<!-- OCR source: page-0454.md -->
+
+The relationship between the parameters of the transfer function model and the normalized moments of the impulse response will now be derived for some typical candidate transfer function models commonly used in process identification. In all the cases, the steady-state gain is always given by the zeroth moment  $m_{0}$ and will therefore not be included explicitly.
+
+## First-Order Model {#sec-first-order-model}
+
+In this case:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-49"></a>
+$$ g\#(s)\;=\;\frac{1}{\tau s\;+\;1} $$
+
+and, from Eq. (13.40):
+
+<a class="textbook-anchor equation-anchor" id="eq-13-44"></a>
+$$ 1\;=\;(\tau s+1)\left(1-\mu_{1}s+\frac{\mu_{2}}{2}s^{2}\;+\;\ldots\right) \tag{13.44} $$
+
+from where we now obtain the following relations by equating coefficients of powers of s on either side of the equation:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-45"></a>
+$$ \mu_{1}\;=\;\tau \tag{13.45} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-46"></a>
+$$ \mu_{2}\;=\;2\tau^{2} \tag{13.46} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-47"></a>
+$$ \mu_{3}\;=\;6\tau^{3},\;\mathrm{e t c.} \tag{13.47} $$
+
+or, in general:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-48"></a>
+$$ \mu_{n}\;=\;n!\tau^{n} \tag{13.48} $$
+
+from which we can obtain several estimates of the time constant  $\tau$. Because the computation of higher moments from data is usually subject to more error, it is advisable to restrict attention to no more than the first three moments.
+
+It should be kept in mind, of course, that the entire data set is used in computing each moment; thus if  $\tau$ were estimated solely from the first moment as indicated in Eq. (13.45), the result will still be based on the entire data set. The estimates obtained from the higher moments could then be considered as providing diagnostic information about the “closeness” of the actual process dynamic behavior to that of an ideal first-order system.
+
+## Second-Order Model {#sec-second-order-model}
+
+In this case:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-55"></a>
+$$ g\#(s)\;=\;\frac{1}{a_{2}s^{2}+a_{1}s+1} $$
+
+and, once more, from Eq. (13.40):
+
+<!-- OCR source: page-0455.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-13-49"></a>
+$$ 1=\left(a_{2}s^{2}+a_{1}s+1\right)\left(1-\mu_{1}s+\frac{\mu_{2}}{2}s^{2}+\ldots\right) \tag{13.49} $$
+
+Again, upon equating the coefficients of powers of s on either side of the equation, we obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-50"></a>
+$$ a_{1}=\mu_{1} \tag{13.50} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-51"></a>
+$$ a_{2}=\mu_{1}^{2}-\frac{\mu_{2}}{2} \tag{13.51} $$
+
+which are sufficient for the determination of these unknown constants.
+
+Additional moments can be used to obtain additional estimates of these same constants. These may then be used to verify how truly close the observed system response is to second-order behavior. Again, the degree of discrepancy between the estimates obtained from Eqs. (13.50) and (13.51), and the additional estimates obtained using the higher moments, provides an indication of how good or bad an approximation the postulated second-order model is to true system behavior.
+
+## Second-Order-Plus-Single-Zero Model {#sec-second-order-plus-single-zero-model}
+
+The normalized transfer function in this case is:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-59"></a>
+$$ g\#(s)=\frac{\xi s+1}{a_{2}s^{2}+a_{1}s+1} $$
+
+and this time, from Eq. (13.40), we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-52"></a>
+$$ \left(\xi s+1\right)=\left(a_{2}s^{2}+a_{1}s+1\right)\left(1-\mu_{1}s+\frac{\mu_{2}}{2}s^{2}+\ldots\right) \tag{13.52} $$
+
+There are three unknown parameters in Eq. (13.52), requiring three equations for unique determination. The three equations are obtained by equating the coefficients of  $s$,  $s^{2}$, and  $s^{3}$, i.e:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-53a"></a>
+$$ a_{1}-\mu_{1}=\xi \tag{13.53a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-53b"></a>
+$$ \frac{\mu_{2}}{2}-a_{1}\mu_{1}+a_{2}=0 \tag{13.53b} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-53c"></a>
+$$ \frac{\mu_{3}}{6}-a_{1}\frac{\mu_{2}}{2}+a_{2}\mu_{1}=0 \tag{13.53c} $$
+
+When these equations are solved simultaneously for the unknown transfer function parameters, we obtain:
+
+<!-- OCR source: page-0456.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-13-54"></a>
+$$ a_{1}=\frac{3\mu_{1}\mu_{2}-\mu_{3}}{3(2\mu_{1}^{2}-\mu_{2})} \tag{13.54} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-55"></a>
+$$ a_{2}=a_{1}\mu_{1}-\frac{\mu_{2}}{2} \tag{13.55} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-13-56"></a>
+$$ \xi=a_{1}-\mu_{1} \tag{13.56} $$
+
+## First-Order-Plus-Time-Delay Model {#sec-first-order-plus-time-delay-model}
+
+In this case:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-67"></a>
+$$ g\#(s)\;=\;\frac{e^{-\alpha s}}{\tau s\;+\;1} $$
+
+and, we recall from Eq. (13.40) that in this case we will now have:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-57"></a>
+$$ e^{-\alpha s}=\left(\tau s+1\right)\left(1-\mu_{1}s+\frac{\mu_{2}}{2}s^{2}+\cdots\right) \tag{13.57} $$
+
+and upon introducing the infinite series representation for the exponential function, the result is:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-58"></a>
+$$ \left(1-\alpha s+\frac{\alpha^{2}s^{2}}{2!}-\frac{\alpha^{3}s^{3}}{3!}+\cdots\right)=\left(\tau s+1\right)\left(1-\mu_{1}s+\frac{\mu_{2}}{2}s^{2}+\cdots\right) \tag{13.58} $$
+
+and, again, by matching coefficients of s, and of  $s^{2}$, we may write the two equations needed for unique determination of the two unknown parameters:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-59"></a>
+$$ -\alpha\;=\;\tau-\mu_{1} \tag{13.59} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-60"></a>
+$$ \frac{\alpha^{2}}{2}=-\tau\mu_{1}+\frac{\mu_{2}}{2} \tag{13.60} $$
+
+These two equations may be solved simultaneously for  $\alpha$ and  $\tau$ by rearranging to give:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-61"></a>
+$$ \mu_{g}=\mu_{1}=\tau+\alpha \tag{13.61} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-13-62"></a>
+$$ \sigma_{g}^{2}=\mu_{2}-(\mu_{1})^{2}=\tau^{2} \tag{13.62} $$
+
+from which independent estimates of  $\tau$ and  $\alpha$ are easily obtained. It is interesting to note what these equations indicate: since  $\mu_{1}$ is the mean of the normalized impulse-response function,  $g\#(t)$, and since the “variance” of  $g\#(t)$ is  $\mu_2 - (\mu_1)^2$, we then have that:
+
+<!-- OCR source: page-0457.md -->
+
+The normalized impulse-response function for a first-order-plus-time-delay process has a mean value of  $\tau + \alpha$ and a variance of  $\tau^2$.
+
+This provides a very simple algorithm for determining the parameters of a first-order-plus-time-delay process model from impulse-response data  $g(t_k)$ as follows:
+
+1. Obtain the zeroth moment  $m_{0}$ by appropriately integrating the data; this is an estimate of the steady-state gain K say, K (cf. Eq. (13.33)).
+
+2. Normalize the data  $g(t_k)$ with K obtained from 1 to obtain
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-74"></a>
+$$ g\#(t_{k})=\frac{g(t_{k})}{\stackrel{\wedge}{K}} $$
+
+3. Obtain the mean value of  $g\#(t_k)$.
+
+4. Obtain the standard deviation of  $g\#(t_k)$; this is an estimate of  $\tau$, say,  $\hat{\tau}$.
+
+5. Obtain the estimate of the time delay  $\alpha$ by subtracting  $\hat{\tau}$ from the mean.
+
+## Obtaining Moments from Experimental Data {#sec-obtaining-moments-from-experimental-data}
+
+Experimental impulse-response data are usually obtained at discrete points in time, usually at equally spaced time intervals  $\Delta t$, and therefore the integral in Eq. (13.30) will have to be approximated by quadratures or other efficient numerical integration schemes. Thus, for example, using Simpson's rule we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-63"></a>
+$$ \begin{align*}m_{j}&=\frac{\Delta t}{3}\left[\left(t_{0}\right)^{j} g(0)\right.+\left.4\sum_{i=1}^{N/2}\left(t_{2i-1}\right)^{j} g(2i-1)\right.\\&\left.\quad+2\sum_{i=1}^{N/2-1}\left(t_{2i}\right)^{j} g(2i)\right.+\left.\left(t_{N}\right)^{j} g(N)\right];\quad j=1,2,\ldots\end{align*} \tag{13.63} $$
+
+The steady-state gain is therefore obtained from:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-64"></a>
+$$ m_{0}=\frac{\Delta t}{3}\left[g(0)\right.+\left.4\sum_{i=1}^{N/2}g(2i-1)\right.+\left.2\sum_{i=1}^{N/2-1}g(2i)\right.+\left.g(N)\right] \tag{13.64} $$
+
+exactly as indicated for the first-order system in Eq. (13.23a). The normalized moments are given by introducing Eqs. (13.63) and (13.64) for  $m_{j}$ and  $m_{0}$ in:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-65"></a>
+$$ \mu_{j}=\frac{m_{j}}{m_{0}} \tag{13.65} $$
+
+<!-- OCR source: page-0458.md -->
+
+The indicated summations will be sufficiently close to the integrals provided  $\Delta t$ is small enough.
+
+Let us illustrate the ideas we have presented in this section with an example.
+
+### Example 13.2 IDENTIFICATION OF A FIRST-ORDER SYSTEM FROM THE MOMENTS OF ITS IMPULSE RESPONSE {#sec-example-13-2-identification-of-a-first-order-system-from-the-moments-of-its-impulse-response}
+
+The impulse response of a system strongly suspected to be first order is given in the table below. From the supplied data, find the steady-state gain and the time constant for this system. How good is the postulate that the system is first order?
+
+We observe first that no value is available for  $g(0)$. By linear extrapolation using  $g(0.5)$ and  $g(1)$ the approximate value  $\hat{g}(0) = 4.22$ is substituted. Using the data, with  $\Delta t = 0.5$ min, and the substituted value for  $g(0)$, we obtain the moments from Eq. (13.63) as follows:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-78"></a>
+$$ m_{0}=4.86 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-79"></a>
+$$ m_{1}=4.96 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-80"></a>
+$$ m_{2}=9.72 $$
+
+The first two normalized moments are now obtained as:
+
+<table border=1><tr><td>Time  $t_k$ (min)</td><td>Impulse Response  $g(t_k)$</td></tr><tr><td>0.5</td><td>3.03</td></tr><tr><td>1.0</td><td>1.84</td></tr><tr><td>1.5</td><td>1.12</td></tr><tr><td>2.0</td><td>0.68</td></tr><tr><td>2.5</td><td>0.41</td></tr><tr><td>3.0</td><td>0.25</td></tr><tr><td>3.5</td><td>0.15</td></tr><tr><td>4.0</td><td>0.09</td></tr><tr><td>4.5</td><td>0.06</td></tr><tr><td>5.0</td><td>0.03</td></tr><tr><td>5.5</td><td>0.02</td></tr><tr><td>6.0</td><td>0.01</td></tr><tr><td>6.5</td><td>0.008</td></tr><tr><td>7.0</td><td>0.005</td></tr></table>
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-81"></a>
+$$ \begin{array}{r} \mu_{1}=\frac{4.96}{4.86} \\ =1.03 \end{array} $$
+
+along with:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-82"></a>
+$$ \begin{array}{r} \mu_{2}=\frac{9.72}{4.86} \\ =2.00 \end{array} $$
+
+<!-- OCR source: page-0459.md -->
+
+Thus, from these data, we obtain the following estimate of the steady-state gain:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-66"></a>
+$$ \hat{K}=4.86 \tag{13.66} $$
+
+Recalling Eqs. (13.45) and (13.46), two possible estimates of the time constant for the postulated first-order model may be obtained; from the first moment:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-67"></a>
+$$ \hat{\tau}=1.03\mathrm{~m i n} \tag{13.67} $$
+
+and, from the second moment:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-68"></a>
+$$ \hat{\tau}=\sqrt{\frac{2.00}{2}}=1.00\mathrm{min} \tag{13.68} $$
+
+We may now observe that these two estimates are sufficiently close that we have reason to believe that the system must truly be first order.
+
+It is pertinent at this point to disclose that the data set was generated from the continuous function:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-69"></a>
+$$ g(t)\;=\;5e^{-t} \tag{13.69} $$
+
+which is recognizable as the impulse response of a first-order system with gain 5, and time constant, 1 min. We may now observe that:
+
+1. The estimates (particularly of the time constant) are fairly accurate,
+
+2. The steady-state gain estimate, as expected, is less accurate. This is due to errors introduced by the absence of  $g(t_{0})$ from the data (making it necessary to use an approximate extrapolant), the finite sized time interval between experimental observations, and the finite number of data points.
+
+### 13.4.5 Impulse-Response Data from Other Responses {#sec-13-4-5}
+
+In practice, it may not always be possible to implement an input function that is close enough to an ideal impulse; it is possible, however, to generate impulse-response data from step responses, rectangular pulse responses, or the response to any arbitrary input function.
+
+## From Experimental Step-Response Data {#sec-from-experimental-step-response-data}
+
+Since the first derivative of the theoretical step response gives the theoretical impulse response (cf. Eq. (5.21)), we may generate impulse-response data from step-response data by differentiation. Thus if  $\beta(t_k)$ ( $k = 0, 1, 2, ..., N$) represents unit step-response data observed at N discrete points  $t_k$ in time, the corresponding impulse-response data are given by (recall Eq. (4.55)):
+
+<a class="textbook-anchor equation-anchor" id="eq-13-70"></a>
+$$ g(t_{k})=\beta(t_{k})-\beta(t_{k-1}) \tag{13.70} $$
+
+However, this procedure is recommended only if the original step-response data are reasonably noise free; numerical differentiation is notorious for its tendency to amplify the noise component of data.
+
+<!-- OCR source: page-0460.md -->
+
+## From Arbitrary Input/Output Data {#sec-from-arbitrary-input-output-data}
+
+Consider a data record consisting of the arbitrary input  $u(t_k)$ (or  $u(k)$ for simplicity) and the corresponding process response  $y(t_k)$ (or  $y(k)$ for simplicity). So long as the system is linear (or approximately so), then this process response is related to the arbitrary input by no other than the unit impulse-response function we seek. Recall that according to Eq. (4.51), for N impulse-response coefficients:
+
+<a class="textbook-anchor equation-anchor" id="eq-4-51b"></a>
+$$ y(k)\;=\;\sum_{i=1}^{N}g(i)\;u(k-i) \tag{4.51b} $$
+
+For each observed experimental data point, we may now write, using this expression:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-89"></a>
+$$ \begin{aligned}y(1)&=g(1)u(0)\\y(2)&=g(1)u(1)+g(2)u(0)\\y(3)&=g(1)u(2)+g(2)u(1)+g(3)u(0)\\&\cdots\cdots\end{aligned} $$
+
+etc.
+
+which may be written together as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-71a"></a>
+$$ \begin{aligned}\begin{bmatrix}{{{y(1)}}} \\{{{y(2)}}} \\{{{y(3)}}} \\{{{\cdots}}} \\{{{y(M)}}}\end{bmatrix}&=\begin{bmatrix}{{{u(0)}}}&{{{0}}}&{{{\cdots}}}&{{{\cdots}}}&{{{0}}} \\{{{u(1)}}}&{{{u(0)}}}&{{{\cdots}}}&{{{\cdots}}}&{{{0}}} \\{{{u(2)}}}&{{{u(1)}}}&{{{u(0)}}}&{{{\cdots}}}&{{{0}}} \\{{{\cdots}}}&{{{\cdots}}}&{{{\cdots}}}&{{{\cdots}}}&{{{\cdots}}} \\{{{u(M-1)}}}&{{{u(M-2)}}}&{{{\cdots}}}&{{{\cdots}}}&{{{u(M-N)}}}\end{bmatrix}\begin{bmatrix}{{{g(1)}}} \\{{{g(2)}}} \\{{{g(3)}}} \\{{{\cdots}}} \\{{{g(N)}}}\end{bmatrix}\end{aligned} \tag{13.71a} $$
+
+or in the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-71b"></a>
+$$ \mathbf{y}=\mathbf{U}\mathbf{g} \tag{13.71b} $$
+
+Here N is the total number of impulse-response "data"  $g(k)$ to be derived from the input/output data record,  $u_k, y_k; k = 1, 2, ..., M$ where  $N \leq M$. Observe the implication: that the response to an arbitrary input is merely a transformation of the unit impulse response via the "input matrix" U.
+
+If $M = N$ and $u(0) \neq 0$, the matrix $\mathbf{U}$ is square and nonsingular; hence the solution to Eq. (13.71b) is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-72"></a>
+$$ \mathbf{g}=\mathbf{U}^{-1}\mathbf{y} \tag{13.72} $$
+
+This is the transformation required for deriving impulse-response “data”  $g(k)$,  $k = 1, 2, \ldots, N$, from the process response to any arbitrary input. Because of the special nature of the matrix U (see Eq. (13.71a) above), the inversion implied in Eq. (13.72) is easily carried out, as will soon be illustrated with an example.
+
+<!-- OCR source: page-0461.md -->
+
+## Example 13.3 DERIVING IMPULSE-RESPONSE DATA FROM ARBITRARY INPUT/OUTPUT DATA. {#sec-example-13-3-deriving-impulse-response-data-from-arbitrary-input-output-data}
+
+The response of a particular system to the indicated input sequence is given in the table below. From the supplied data, derive the corresponding impulse-response data.
+
+We observe first that the expanded version of Eq. (13.71a) may be solved one at a time with the first equation yielding:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-93"></a>
+$$ g (1) = y (1) / u (0) $$
+
+which may be used in the second to obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-94"></a>
+$$ g (2) = \frac {1}{u (0)} \left[ y (2) - g (1) u (1) \right] $$
+
+We may thus proceed recursively to obtain, in general:
+
+<a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-95"></a>
+$$ g (M) = \frac {1}{u (0)} \left[ y (M) - g (1) u (M - 1) - g (2) u (M - 2) - \dots - g (M - 1) u (1) \right] $$
+
+<table border=1><tr><td>Time $t_k$(min)</td><td>Input $u(t_k)$</td><td>Response $y(t_k)$</td></tr><tr><td>0.0</td><td>2.0</td><td>0</td></tr><tr><td>0.5</td><td>2.0</td><td>9,80</td></tr><tr><td>1.0</td><td>1.0</td><td>15.86</td></tr><tr><td>1.5</td><td>0.0</td><td>14.64</td></tr><tr><td>2.0</td><td>0.0</td><td>8.95</td></tr><tr><td>2.5</td><td>0.0</td><td>5.44</td></tr><tr><td>3.0</td><td>0.0</td><td>3.30</td></tr><tr><td>3.5</td><td>0.0</td><td>2.00</td></tr><tr><td>4.0</td><td>0.0</td><td>1.21</td></tr><tr><td>4.5</td><td>0.0</td><td>0.73</td></tr><tr><td>5.0</td><td>0.0</td><td>0.45</td></tr><tr><td>5.5</td><td>0.0</td><td>0.27</td></tr><tr><td>6.0</td><td>0.0</td><td>0.16</td></tr><tr><td>6.5</td><td>0.0</td><td>0.09</td></tr><tr><td>7.0</td><td>0.0</td><td>0.0056</td></tr><tr><td>7.5</td><td>0.0</td><td>0.0036</td></tr></table>
+
+If we now apply this to the given data, we easily obtain $g(0) = 4.9$; $g(1) = 3.03$; $g(2) = 1.84$; $g(3) = 1.12$; $g(4) = 0.68$; $g(5) = 0.41$; $g(6) = 0.25$; $g(7) = 0.15$; $g(8) = 0.09$; $g(9) = 0.06$; $g(10) = 0.03$; $g(11) = 0.02$; $g(12) = 0.01$; $g(13) = 0.008$; and $g(14) = 0.005$ as the required corresponding impulse-response data.
+
+Finally, we note that by following a procedure to be discussed fully in the next section, it is also possible to "Fourier-transform" arbitrary input/output data records to frequency-response data in the form of  $g(jw)$ , the frequency-domain transfer function (cf. Eq. (13.78a) and the subsequent discussion).
+
+<!-- OCR source: page-0462.md -->
+
+Converting this frequency-response data to the desired impulse-response data is then achieved by inverse Fourier transformation (cf. Eq. (13.76), Ref. [2], Chapter 8 of Ref. [5]; also see Eq. (4.81) and Figure 4.4). As we will soon see, however, it is more common to utilize frequency-response data for process identification in a different (but related) manner.
+
+## 13.5 FREQUENCY-RESPONSE IDENTIFICATION {#sec-13-5}
+
+### 13.5.1 Basic Principles {#sec-13-5-1}
+
+As with step-response identification, the main strategy of frequency-response identification is to fit theoretical frequency-response functions to experimental frequency-response data. The theoretical frequency-response expressions are obtained for any given candidate model as discussed in Chapter 9, and even though it is possible to obtain frequency-response data by direct sine wave testing, as with impulse-response testing, it is customary to derive such data from more conveniently implemented input responses.
+
+### 13.5.2 Direct Sine Wave Testing {#sec-13-5-2}
+
+One of the most important conclusions of our discussion in Chapter 9 is that the fundamental features of any linear process are fully characterized by its frequency response. Thus the Bode diagrams for various linear systems have peculiar, distinguishing characteristics that differentiate one system from another. The following method therefore suggests itself as a means of identifying a process model:
+
+1. Vary the system input  $u(t)$ sinusoidally, with a specific amplitude A and frequency  $\omega$.
+
+2. After the transients have died out, measure the output data.
+
+3. From the observed output data, deduce the amplitude ratio (AR), and the phase angle  $\phi$; this provides a single point on each half of the experimental Bode diagram.
+
+4. Change the frequency of the input function and go back to Step 2; repeat until enough frequencies have been covered.
+
+5. Compile the data in the form of an experimental Bode diagram.
+
+6. Compare the experimental Bode diagram with theoretical ones; postulate plausible model forms on this basis; estimate parameters by matching theoretical frequency response with the experimental data.
+
+Let us now recall that in Chapter 9, we determined a system's ultimate response to an input sinusoidal function directly from  $g(j\omega)$, given its transform-domain transfer function,  $g(s)$. Observe that the procedure outlined above is for the reverse process of determining  $g(s)$ from an experimentally obtained  $g(j\omega)$.
+
+<!-- OCR source: page-0463.md -->
+
+As intuitively appealing as this method appears to be, it suffers from two major disadvantages:
+
+1. Sinusoidal inputs are often extremely difficult to generate experimentally.
+
+2. It is too tedious and too time consuming. Testing at each frequency requires sustaining the sinusoidal input long enough to permit the output transients to die out; and in each case, the result is only one point on the experimental Bode diagram. This procedure must be repeated several times in order to have enough data points on the Bode diagram.
+
+It is therefore not surprising that direct sine wave testing is hardly used in practice. Pulse testing, a procedure which we shall now discuss, retains all the benefits of direct sine wave testing while avoiding the two serious disadvantages noted above.
+
+### 13.5.3 Pulse Testing {#sec-13-5-3}
+
+The pulse testing procedure involves performing a single experiment in which an arbitrary pulse input is implemented on the process, and the resulting process response is measured. The input function is not required to take any specific mathematical form; it is only required to start from zero, and end at zero (see Figure 13.5). The reason for requiring that the input function go to zero after a period of time will soon be pointed out.
+
+The main attractive feature of pulse testing is that complete frequency-response information can be obtained by properly processing the input/output data obtained from this single experiment.
+
+## Frequency Response through Pulse Testing {#sec-frequency-response-through-pulse-testing}
+
+By definition, the transfer function for a single input, single output process is:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-73"></a>
+$$ g(s)\;=\;\frac{y(s)}{u(s)} \tag{13.73} $$
+
+and since the frequency response can be obtained by setting  $s = j\omega$, we have, from Eq. (13.73):
+
+<a class="textbook-anchor equation-anchor" id="eq-13-74"></a>
+$$ g(j\omega)\;=\;\frac{y(j\omega)}{u(j\omega)} \tag{13.74} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-13-5"></a>
+![](../images/page-0463-bbox_204_789_473_896.jpg){.lightbox}
+
+![](../images/page-0463-bbox_479_789_732_895.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.5.** Input and output curves of a typical pulse test.
+:::
+
+<!-- OCR source: page-0464.md -->
+
+Observe, therefore, that if  $y(j\omega)$ and  $u(j\omega)$ can be obtained from respective time data,  $y(t)$, and  $u(t)$, Eq. (13.74) guarantees that  $g(j\omega)$ can be obtained from a ratio of these two frequency quantities.
+
+It can be shown that any function  $f(t)$ which goes to zero sufficiently fast as  $t \to \pm \infty$ can be written as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-75a"></a>
+$$ f(t)\;=\;\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat{f}(j\omega)\;e^{j\omega t}\;d\omega \tag{13.75a} $$
+
+where  $\hat{f}(j\omega)$ is the Fourier Transform of  $f(t)$, defined by:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-75b"></a>
+$$ \hat{f}(j\omega)\;=\;\int_{-\infty}^{+\infty}f(t)\;e^{-j\omega t}\;d t \tag{13.75b} $$
+
+These equations, in which the symmetry between $f(t)$ and $\hat{f}(j\omega)$ is evident, constitute what is known as a Fourier transform pair (see Appendix C). The Fourier transform function $\hat{f}(j\omega)$ is entirely equivalent to $f(t)$, since when the former is known, the latter is determined from Eq. (13.75a).
+
+The main implication of these results is that, in effect, we have two equivalent ways of representing any function:  $f(t)$ in the time domain, and  $\hat{f}(j\omega)$ in the frequency domain.
+
+Thus, by Fourier transformation, we can obtain the entirely equivalent frequency-domain representation of our time data, enabling us to utilize Eq. (13.74).
+
+To understand why it is possible to obtain frequency information from non-periodic data, we now rewrite Eq. (13.75a) by introducing Euler's identities (recall Eq. (9.8)), and approximate the integral by a sum, giving:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-76"></a>
+$$ f(t)\;=\;\frac{1}{2\pi}\Delta\omega\sum_{n=-\infty}^{\infty}\hat{f}(j\omega_{n})\left(\cos\omega_{n}t+j\sin\omega_{n}t\right) \tag{13.76} $$
+
+which shows one of the most significant implications of Fourier's theorem, that:
+
+Any function  $f(t)$ can be written as a sum of harmonic (or sinusoidal) functions, with amplitude  $\hat{f}(j\omega_n)$ and frequency  $\omega_n$.
+
+How strongly a certain frequency  $\omega_n$ is represented in the sum in Eq. (13.76) is clearly indicated by  $\left|\hat{f}(j\omega_n)\right|$; a small value indicates  $f(t)$ contains very little of the particular frequency in question, while a large value indicates strong representation.
+
+We may now use these results to obtain experimental Bode diagrams from pulse test results as follows:
+
+Equation (13.74) may now be written as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-77"></a>
+$$ g(j\omega)\;=\;\frac{\stackrel{\wedge}{y}(j\omega)}{\stackrel{\wedge}{u}(j\omega)} \tag{13.77} $$
+
+<!-- OCR source: page-0465.md -->
+
+where  $\hat{y}(j\omega)$ and  $\hat{u}(j\omega)$, are, respectively, the Fourier transformations of the input and output pulse test data, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-78a"></a>
+$$ g(j\omega)=\frac{\displaystyle\int_{-\infty}^{\infty}y(t)e^{-j\omega t}dt}{\displaystyle\int_{-\infty}^{+\infty}u(t)e^{-j\omega t}dt} \tag{13.78a} $$
+
+Now, it is assumed that the process is initially at steady state prior to the commencement of the pulse test experiment, at time  $t = 0$; thus in these integrals, only the portion from  $t = 0$ to  $t = \infty$ is relevant. Furthermore, we had made it a requirement of the pulse test that the input should become zero after some finite time  $T_u$. For all realistic systems (with the exception of pure capacity systems), this input condition also essentially forces the output to become zero after some time  $T_y$.
+
+The implication is that Eq. (13.78a) may now be represented as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-78b"></a>
+$$ g(j\omega)=\frac{\displaystyle\int_{0}^{T_{y}}y(t)e^{-j\omega t}dt}{\displaystyle\int_{0}^{T_{u}}u(t)e^{-j\omega t}dt} \tag{13.78b} $$
+
+or, upon introducing the Euler identities:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-79a"></a>
+$$ g(j\omega)=\frac{\displaystyle\int_{0}^{T_{y}}y(t)\cos\omega t dt-j\int_{0}^{T_{y}}y(t)\sin\omega t dt}{\displaystyle\int_{0}^{T_{u}}u(t)\cos\omega t dt-j\int_{0}^{T_{u}}u(t)\sin\omega t dt} \tag{13.79a} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-13-79b"></a>
+$$ g(j\omega)=\frac{A_{1}(\omega)-jA_{2}(\omega)}{B_{1}(\omega)-jB_{2}(\omega)} \tag{13.79b} $$
+
+where, now, for the output:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-80a"></a>
+$$ A_{1}(\omega)\;=\;\int_{0}^{T_{y}}y(t)\cos\omega t dt \tag{13.80a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-80b"></a>
+$$ A_{2}(\omega)\;=\;\int_{0}^{T_{y}}y(t)\sin\omega t dt \tag{13.80b} $$
+
+and, for the input:
+
+<!-- OCR source: page-0466.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-13-81a"></a>
+$$ B_{1}(\omega)\;=\;\int_{0}^{T_{u}}u(t)\cos\;\omega t\;d t \tag{13.81a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-81b"></a>
+$$ B_{2}(\omega)\;=\;\int_{0}^{T_{u}}u(t)\sin\;\omega t\;d t \tag{13.81b} $$
+
+The procedure for obtaining the Bode diagram is now outlined below:
+
+1. Examine the output data and determine  $T_{y'}$, the time beyond which the output may be considered as having essentially returned to zero;  $T_{u}$ the corresponding time for the input pulse is predetermined as part of the experimental design.
+
+2. Choose a range of frequencies,  $\omega_{min}$ and  $\omega_{max}$, over which the Bode plot is to be obtained; for different values of  $\omega$ in this range, evaluate each of the four integrals in Eqs. (13.80) and (13.81); this gives  $g(j\omega)$ as a function of  $\omega$.
+
+3. The amplitude ratio and phase angle for each of these frequencies are now obtained from the expression in Eq. (13.79):
+
+<a class="textbook-anchor equation-anchor" id="eq-13-82"></a>
+$$ AR(\omega)=\sqrt{\frac{A_{1}^{2}+A_{2}^{2}}{B_{1}^{2}+B_{2}^{2}}} \tag{13.82} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-13-83"></a>
+$$ \phi(\omega)\;=\;\tan^{-1}\left\{\frac{\mathrm{I m}\left[g(j\omega)\right]}{\mathrm{R e}\left[g(j\omega)\right]}\right\} \tag{13.83} $$
+
+where the real part of  $g(jw)$ is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-84a"></a>
+$$ \mathrm{Re}\left[g(j\omega)\right]=\frac{A_{1}B_{1}+A_{2}B_{2}}{B_{1}^{2}+B_{2}^{2}} \tag{13.84a} $$
+
+and the imaginary part is given as:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-84b"></a>
+$$ \mathrm{Im}\left[g(j\omega)\right]=\frac{A_{1}B_{2}-A_{2}B_{1}}{B_{1}^{2}+B_{2}^{2}} \tag{13.84b} $$
+
+Thus, compared to direct sine wave testing, we see that pulse testing:
+
+• Gives the same results (experimental Bode diagrams), but it does so more conveniently.
+
+- Requires considerable computational effort, but this is a burden which the computer bears with considerable ease.
+
+Pulse testing also has the additional advantage that, unlike step testing, it is less likely to produce data containing significant nonlinear effects: the input returns to its initial starting value, and therefore the process is not permanently perturbed away from its initial.
+
+<!-- OCR source: page-0467.md -->
+
+As with direct sine wave testing, a process model is obtained, complete with parameter estimates, by fitting a theoretical frequency response to the experimentally obtained data. This essentially involves an optimization problem in which we attempt to match ideal model information to experimental data information; the parameter set which provides the closest fit is accepted as the "best" estimates.
+
+In principle, once the plausible models have been postulated by inspection of the experimentally obtained Bode diagram, parameter estimation can be carried out either in the frequency domain — using the frequency data — or directly in the time domain, using the raw time interval data.
+
+## Frequency Spectra {#sec-frequency-spectra}
+
+We reiterate the importance of keeping in mind that in process identification, the model is based entirely on experimental data; and therefore whatever information is not contained in the data cannot magically manifest itself in the model.
+
+What this means for pulse testing is that if certain frequencies are not strongly represented in the input and output data, we should not expect the experimentally derived Bode diagram to contain useful information at these frequencies.
+
+Thus, it is important to analyze the input and output data for their "frequency content," by inspecting the magnitudes of the functions  $\hat{u}(j\omega)$ and  $\hat{y}(j\omega)$ at various frequencies. As noted earlier, this provides us with information regarding how strongly any particular frequency is represented in the input or output data.
+
+From Eqs. (13.77) to (13.81) it is easy to see that for the input:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-85"></a>
+$$ \left|\hat{u}(j\omega)\right|=\sqrt{B_{1}{}^{2}(\omega)+B_{2}{}^{2}(\omega)} \tag{13.85} $$
+
+and for the output:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-86"></a>
+$$ \left|\hat{y}(j\omega)\right|=\sqrt{A_{1}{}^{2}(\omega)+A_{2}{}^{2}(\omega)} \tag{13.86} $$
+
+A plot of Eq. (13.85) against frequency gives the input frequency spectrum; the corresponding plot of Eq. (13.86) gives the output frequency spectrum. From these frequency spectra, we are able to determine what portions of the experimental Bode diagram contains useful information.
+
+Figure 13.6 shows an example plot of theoretical frequency spectra for a rectangular pulse function of height 1, and various durations of 90 sec, 60 sec, and 30 sec. Observe that the shorter the pulse width, the wider the frequency range represented with enough significance in the input signal. The pulses with longer widths tend to represent only a relatively narrow range of low frequencies with considerable significance; they contain very little of higher frequency components.
+
+It can be shown that the pulse input guaranteed to contain all possible frequency components with equally significant magnitude is the impulse function — a pulse function with infinite height and zero width.
+<!-- OCR source: page-0468.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-13-6"></a>
+![](../images/page-0468-bbox_287_61_738_252.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.6.** Theoretical frequency spectra of a rectangular pulse function of different duration.
+:::
+
+As this is physically impossible to realize, it is best (in this context) to aim for an input pulse whose width is as small as possible while assuring an adequate amplitude of the excitation.
+
+## A Practical Application {#sec-a-practical-application}
+
+Let us now illustrate the preceding discussion with an example application.
+
+## The System {#sec-the-system}
+
+The system in question is a pilot scale distillation column used for instructional purposes at the Operations and Process Laboratories of the University of Wisconsin–Madison. It is a 19-plate, 12-inch diameter, copper column, having variable feed and sidestream draw-off locations; it is used for separating a binary mixture of ethanol and water.
+
+Thermocouples are available on every tray, and in the overhead, reflux, and feed lines, to provide temperature measurements. A density meter is available for on-line composition measurement; a minicomputer is available for data acquisition, and ultimately for computer control.
+
+## The Problem {#sec-the-problem}
+
+The ultimate objective is to design a control system for controlling the composition of ethanol in the overhead stream, one sidestream, and at the bottom. The reflux flowrate, sidestream draw-off rate, and the reboiler steam pressure are the main input variables that can be used to control the three compositions; the feed flowrate and feed temperature constitute disturbances. A schematic diagram of this system is shown in Figure 13.7.
+
+To design an effective control system, however, a mathematical model of the distillation column is required; this is the immediate problem.
+
+Observe that the configuration of this system is similar to that of the ideal binary distillation column discussed in Chapter 12; we could therefore apply the same principles to obtain a theoretical model for our experimental column.
+
+On the basis of the same assumptions enumerated in Chapter 12, such a theoretical model will:
+
+<!-- OCR source: page-0469.md -->
+
+1. Consist of 42 nonlinear, coupled, ordinary differential equations.
+
+2. Have unknown parameters, such as relative volatility and other thermodynamic properties of ethanol/water mixtures, to be estimated independently.
+
+3. Require numerical methods for its solution — a solution that will provide ethanol compositions on each of the 19 trays, in the condenser, and at the bottom of the column.
+
+However, the model is needed simply for predicting how the compositions in the overhead, sidestream, and bottom of the column will respond (a) to changes in the reflux flowrate, sidestream draw-off rate, and reboiler steam pressure; and (b) to changes in the feed flowrate and the feed temperature. Keep in mind that the modeling exercise is not an end in itself; it is a means to an end.
+
+Thus, not only will the theoretical model be too tedious to deal with, it will provide us with far more information than we need, at a price we may not be able to afford. Observe therefore that this is a typical example of a situation in which theoretical modeling, even though possible, is both impractical as well as inconvenient: process identification by empirical modeling will yield more useful results.
+
+<a class="textbook-anchor figure-anchor" id="fig-13-7"></a>
+![](../images/page-0469-bbox_91_469_834_901.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.7.** A schematic diagram of the pilot scale distillation column.
+:::
+
+<!-- OCR source: page-0470.md -->
+
+## Pulse Testing {#sec-pulse-testing}
+
+Because of the nonlinearities inherent in the process, the pulse testing approach was chosen over the step testing approach; transfer function models were identified that represented how each of the three noted outputs respond to each of the three inputs, and the two disturbance variables.
+
+The identification procedure employed is as follows:
+
+1. Rectangular pulse changes were implemented in each of the input, and disturbance variables, one at a time, and the corresponding output data were recorded.
+
+2. A computer program was used to convert the time data to the frequency domain via Fourier transformation; frequency spectra of the input and output information were generated, along with experimental Bode plots.
+
+3. By inspecting and interpreting these Bode plots, candidate models were postulated, and the model parameters estimated numerically using standard optimization routines.
+
+4. The identified model was validated by superimposing the theoretical pulse response obtained from these models on the experimental data.
+
+## Some Results {#sec-some-results}
+
+The response of the overhead composition to a pulse of 15 minutes duration in the reflux rate is shown in triangles in Figure 13.8; the arrow indicates the point in time when the pulse was initiated.
+
+<a class="textbook-anchor figure-anchor" id="fig-13-8"></a>
+![](../images/page-0470-bbox_196_597_796_879.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.8.** Overhead composition response to a pulse of 15 minutes duration in the reflux rate.
+:::
+
+<!-- OCR source: page-0471.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-13-9"></a>
+![](../images/page-0471-bbox_272_69_643_248.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.9.** Frequency spectra of the input and output data of Figure 13.8.
+:::
+
+Ignoring the dashed lines for now, a comparison of the general shape indicated by the data with that shown in Figure 5.5 — the theoretical pulse response of a first-order system — indicates that a first-order-plus-time-delay model will very likely provide an adequate fit to this data set. It is important to note that even though the data were collected at 1 min intervals, we are fitting a continuous-time model from such discrete data.
+
+The frequency spectra of the input and output data are shown in Figure 13.9, and the experimental Bode diagram in Figure 13.10.
+
+From the output frequency spectrum, we observe that this data set contains useful information only up to frequencies in the neighborhood of  $6 \times 10^{-3}$ radians/s; the Bode diagram should therefore be interpreted with this in mind.
+
+Thus, we see that an interpretation of the relevant portion of Figure 13.10 appears to support the candidacy of a first-order-plus-time-delay model.
+
+Estimates of the steady-state gain, time constant, and time delay that provided the best fit to the experimental pulse response data are indicated in the transfer function model included in Figure 13.8; the dashed line represents the theoretical response of this model to the same pulse input used for the experiment. The agreement between the model and the data is particularly notable.
+
+A response of a different kind was obtained from the sidestream composition when a rectangular pulse change of 15 minutes duration was implemented in the feed temperature; this is shown in Figure 13.11.
+
+<a class="textbook-anchor figure-anchor" id="fig-13-10"></a>
+![](../images/page-0471-bbox_209_709_682_903.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.10.** Bode diagram derived from the data of Figure 13.8.
+:::
+
+<!-- OCR source: page-0472.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-13-11"></a>
+![](../images/page-0472-bbox_236_71_758_291.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.11.** Sidestream composition response to a pulse of 15 minutes duration in feed temperature.
+:::
+
+Again, ignoring the dashed line for now, we see that because of the "undershoot," a first-order-plus-time-delay model will not adequately represent the observed behavior; such a behavior indicates the presence of a strong zero (recall Section 6.6 of Chapter 6). The frequency spectra and the Bode diagram for this data set are shown respectively in Figures 13.12 and 13.13.
+
+The Bode diagram is particularly revealing. The observed "hump" could not be attributed to resonance in a second-order system: if that were the case, the phase angle plot will not show a similar "hump." Such a behavior can only be due to the presence of at least one zero. (Note that the frequency spectra confirms that the observed "hump" is real, since it occurs within the frequency range containing authentic information.)
+
+This leads us to postulate a model of the type given in Eq. (13.3), with one zero, two poles, and a time delay. The estimates of the model parameters that provided the best fit to the experimental data are shown in the transfer function model included in Figure 13.11. As with the first case, the dashed line represents the theoretical pulse response of this model.
+
+<a class="textbook-anchor figure-anchor" id="fig-13-12"></a>
+![](../images/page-0472-bbox_275_689_730_890.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.12.** Frequency spectra of the input and output data of Figure 13.11.
+:::
+
+<!-- OCR source: page-0473.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-13-13"></a>
+![](../images/page-0473-bbox_234_59_679_264.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.13.** Bode diagram derived from the data of Figure 13.11.
+:::
+
+Once more, the agreement between the model and the data is notable. In particular, note that the estimate of the lead time constant is almost double the value of the larger of the two lag time constants; such a strong zero is needed if the observed undershoot is to be possible.
+
+The complete data set and the remaining results of the modeling exercise (Bode diagrams, frequency spectra, transfer function models, model vs. data plots) are available in Refs.[3, 4]; the sample we have presented above is enough to illustrate the practical application of process identification via frequency response.
+
+## 13.6 ISSUES FOR MULTIVARIABLE SYSTEMS {#sec-13-6}
+
+The example distillation column we have just now used to illustrate the application of pulse testing is a typical example of a multivariable system — a system with many inputs and many outputs. A significant number of industrial processes are of this nature (see Part IVB).
+
+In identifying process models for such systems, the result is usually a collection of several 'transfer function elements, relating each input to each output. To be sure, these transfer functions may be identified one at a time, using the strategy just discussed in the previous section. This is an acceptable, but clearly time-consuming, strategy.
+
+As we now illustrate by an example below, it is also possible to estimate all the parameters in the entire transfer function matrix simultaneously by carefully designed experiments in which all inputs are varied simultaneously. The input function considered most suitable for such identification is the pseudorandom binary sequence (PRBS) (Ref. [5], Chapter 10). It is important to emphasize that there are computer programs (such as MIDENT, a module of the control system design package CONSYD, or the process identification toolbox in MATLAB) that are dedicated to multivariable identification; it is customary to employ such programs since they typically have provision for efficient data analysis and parameter estimation.
+
+<!-- OCR source: page-0474.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-13-14"></a>
+![](../images/page-0474-bbox_299_62_710_265.jpg){.lightbox}
+
+Figure 13.14 Input/output data for multivariable system; output variable 1.
+
+## An Illustrative Example {#sec-an-illustrative-example}
+
+To illustrate these ideas, let us now consider, as an example, the problem of identifying a model for a multivariable system having two inputs,  $u_{1}$,  $u_{2}$, and two outputs,  $y_{1}$,  $y_{2}$.
+
+The input/output data record shown in Figure 13.14 (for  $y_{1}$) and Figure 13.15 (for  $y_{2}$) were obtained by simulating the response of a system represented by (see Chapter 20):
+
+<a class="textbook-anchor equation-anchor" id="eq-13-87"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix}=\begin{bmatrix}\frac{12.8e^{-s}}{16.7s+1}&\frac{-18.9e^{-3s}}{21.0s+1}\\ \frac{6.6e^{-7s}}{10.9s+1}&\frac{-19.4e^{-3s}}{14.4s+1}\end{bmatrix}\begin{bmatrix}u_{1}\\ u_{2}\end{bmatrix} \tag{13.87} $$
+
+to pseudorandom binary sequences in  $u_{1}$ and  $u_{2}$, as indicated in the dashed lines in each of these figures. A stochastic disturbance of nonzero average value was added to the simulated output to emulate reality. The model used to generate this data was considered "unknown."
+
+<a class="textbook-anchor figure-anchor" id="fig-13-15"></a>
+![](../images/page-0474-bbox_299_711_703_905.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.15.** Input/output data for multivariable system; output variable 2.
+:::
+
+<!-- OCR source: page-0475.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-13-16"></a>
+![](../images/page-0475-bbox_259_66_621_240.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.16.** Model vs. experimental data for multivariable system; output variable 1.
+:::
+
+The input/output data record was presented to the program MIDENT, and, as a starting point for the identification, a first-order-plus-time-delay model was postulated for each of the four transfer functions in the multivariable process model.
+
+On the basis of the supplied input/output data record, and the postulated model forms, MIDENT returned the following estimated matrix of transfer functions for the process:
+
+<a class="textbook-anchor equation-anchor" id="eq-13-88"></a>
+$$ \hat{\mathbf{G}}(s)=\left[\begin{array}{cc}\frac{11.8e^{-1.00s}}{14.9s+1}&\frac{-18.2e^{-2.76s}}{18.0s+1}\\\frac{5.58e^{-6.97s}}{10.2s+1}&\frac{-17.5e^{-3s}}{11.8s+1}\end{array}\right] \tag{13.88} $$
+
+A comparison of this transfer function matrix with the “actual” one in Eq. (13.87) indicates the effect of the bias introduced by the added stochastic disturbance and the added difficulty in estimating large numbers of parameters from data containing several inputs varying simultaneously.
+
+Since in reality it is impossible to have an “actual” model to compare with, the experimentally determined model is usually evaluated by comparison with the data, typically in a plot. Such plots for this example system are shown in Figures 13.16 and 13.17; the model response to the same input sequence in  $u_{1}$ and  $u_{2}$ is shown in the solid lines. Observe that the model fits the data well enough.
+
+<a class="textbook-anchor figure-anchor" id="fig-13-17"></a>
+![](../images/page-0475-bbox_259_735_627_912.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 13.17.** Model vs. experimental data for multivariable system; output variable 2.
+:::
+
+<!-- OCR source: page-0476.md -->
+
+## 13.7 SUMMARY {#sec-13-7}
+
+This chapter has focused attention on how to develop a mathematical model for a process when any one of the following situations of practical importance arises:
+
+1. When we know little or nothing about the system, ruling out theoretical modeling.
+
+2. When we know something about the system — perhaps even enough to develop an adequate theoretical model — but we wish to place emphasis on the utility of the model rather than rigor, or completeness.
+
+Under these circumstances, the system is treated like a "black box" and stimulated by changes in its input, so that the response can be observed and analyzed. The process of fitting mathematical models to such experimental input/output data is known as process identification.
+
+The main issues involved in successful process identification have been discussed; and the various methods in the time domain (using step and impulse responses) as well as in the frequency domain have been presented. The most popular methods are step testing for time-domain identification, and pulse testing for frequency-domain identification.
+
+It should not be surprising that process identification draws heavily from our past knowledge of process dynamics: the process identification problem is a converse of the process dynamics problem. A good grasp of process dynamics is therefore important in successful process identification.
+
+In the most general sense, the identification of multivariable systems is not significantly different from that of SISO systems; therefore not much in the way of new material was discussed about this issue. A detailed treatment of this problem lies outside the intended scope of this chapter, and the interested reader is referred, for example, to Refs. [5] and [6]. Nevertheless, an example was presented to illustrate the application of a multivariable identification computer program.
+
+The discussion in this chapter focused exclusively on continuous systems. The issues involved with the identification of discrete-time systems is reserved until Chapter 23 where such a discussion will be more appropriate.
+
+## REFERENCES AND SUGGESTED FURTHER READING {#sec-references-and-suggested-further-reading}
+
+1. Seinfeld, J. H. and L. Lapidus, Mathematical Methods in Chemical Engineering, Vol. 3: Process Modeling, Estimation and Identification, Prentice-Hall, Englewood Cliffs, NJ (1974)
+
+2. Bracewell, R. N., The Fourier Transform and Its Applications (2nd ed.), McGraw-Hill, New York (1986)
+
+3. Ogunnaike, B. A., Control Systems Design for Multivariable Systems with Multiple Time Delays, Ph.D. Thesis, University of Wisconsin–Madison (1981)
+
+4. Ogunnaike, B. A., J. P. Lemaire, M. Morari, and W. H. Ray, "Advanced Multivariable Control of a Pilot Plant Distillation Column," AIChE J., 29, 632 (1983)
+
+5. Eykhoff, P. System Identification, J. Wiley, New York (1974)
+
+6. Ljung, L., System Identification: Theory for the User, Prentice-Hall, Englewood Cliffs, NJ (1989)
+
+7. Bendat, J. S., Nonlinear System Analysis and Identification from Random Data, Wiley-Interscience, New York (1990)
+
+<!-- OCR source: page-0477.md -->
+
+## REVIEW QUESTIONS {#sec-review-questions}
+
+1. When is “empirical modeling” the only reasonable approach to employ in developing a process model?
+
+2. What is "Process Identification"?
+
+3. What is the difference between "off-line" and "on-line" identification, and which is more frequently employed in practice?
+
+4. Can you think of some potential problems likely to be associated with "on-line" identification?
+
+5. Compare and contrast "Theoretical modeling" and "Process identification."
+
+6. In process identification, what is involved at the model formulation stage?
+
+7. Why is the choice of input functions used in process identification important?
+
+8. What is the role of "Process Dynamics" in "Process Identification"?
+
+9. What is "step testing," and what is the general principle behind identifying process models by this technique?
+
+10. What are some of the major advantages and disadvantages of step testing?
+
+11. From what major disadvantage does "impulse-response identification" suffer, and what is the usual strategy for avoiding this problem?
+
+12. What is the procedure for process identification using the impulse-response approach?
+
+13. From what two major disadvantages does the direct sine wave testing approach to "frequency-response identification" suffer?
+
+14. In generating frequency-response information what is the main attractive feature of the pulse testing technique when compared with the direct sine wave testing?
+
+15. What role does the Fourier transform play in identifying process models via pulse testing?
+
+16. What information is provided by the input and output frequency spectra, and in what way is such information useful in interpreting experimental Bode diagrams?
+
+17. Can you think of some potential problems you are likely to face when trying to identify models for multivariable systems?
+
+## PROBLEMS {#sec-problems}
+
+13.1 Process identification data are usually available at discrete points  $t_{0}, t_{1}, t_{2}, \ldots, t_{N}$ in time. The value of the theoretical model response at each of these same discrete points in time,  $y(t_{k}), k = 1, 2, \ldots, N$, (or  $y(k)$ for simplicity), can be shown to be given precisely by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p13-1"></a>
+$$ y(k)\;=\;a_{1}y(k-1)\;+\;a_{2}y(k-2)+b_{1}u(k-m-1)\;+\;b_{2}u(k-m-2) \tag{P13.1} $$
+
+<!-- OCR source: page-0478.md -->
+
+for the process whose transfer function is given in Eq. (13.3):
+
+<a class="textbook-anchor equation-anchor" id="eq-13-3-2"></a>
+$$ g(s)\;=\;\frac{K\left(\xi s+1\right)e^{-\alpha s}}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)} \tag{13.3} $$
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-p13-2a"></a>
+$$ a_{1}\;=\;\left(e^{-\Delta t/\tau_{1}}\;+\;e^{-\Delta t/\tau_{2}}\right) \tag{P13.2a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p13-2b"></a>
+$$ a_{2}\;=\;-\left(e^{-\Delta t/\tau_{1}}e^{-\Delta t/\tau_{2}}\right) \tag{P13.2b} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-p13-3a"></a>
+$$ b_{1}\;=\;K\Biggl[1\;-\;\left(\frac{\tau_{1}-\xi}{\tau_{1}-\tau_{2}}\right)e^{-\Delta t/\tau_{1}}\;-\;\left(\frac{\tau_{2}-\xi}{\tau_{2}-\tau_{1}}\right)e^{-\Delta t/\tau_{2}}\Biggr] \tag{P13.3a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p13-3b"></a>
+$$ b_{2}\;=\;K\Biggl[e^{-\Delta t/\tau_{1}}e^{-\Delta t/\tau_{2}}\;-\left(\frac{\tau_{1}-\xi}{\tau_{1}-\tau_{2}}\right)e^{-\Delta t/\tau_{2}}\;-\;\left(\frac{\tau_{2}-\xi}{\tau_{2}-\tau_{1}}\right)e^{-\Delta t/\tau_{1}}\Biggr] \tag{P13.3b} $$
+
+along with:
+
+<a class="textbook-anchor equation-anchor" id="eq-p13-4"></a>
+$$ m\;=\;\frac{\alpha}{\Delta t} \tag{P13.4} $$
+
+(a) From this information alone, derive the corresponding expressions for obtaining  $y(k)$ for the processes whose transfer functions are given in Eqs. (13.1) and (13.2):
+
+<a class="textbook-anchor equation-anchor" id="eq-13-1-2"></a>
+$$ g(s)\;=\;\frac{K e^{-\alpha s}}{\tau s\;+\;1} \tag{13.1} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-13-2-2"></a>
+$$ g(s)\;=\;\frac{K e^{-\alpha s}}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{13.2} $$
+
+(b) If for simplicity we assume that the delay term m in the expression in Eq. (P13.1) is known independently, given discrete input/output data sets  $u(k)$ and  $y(k)$, the remaining parameters,  $a_{1}, a_{2}, b_{1}$, and  $b_{2}$ are relatively easy to estimate using linear regression. Derive explicit expressions for determining the original transfer function parameters  $K, \tau_{1}, \tau_{2}$, and  $\xi$ from estimates of  $a_{1}, a_{2}, b_{1}$, and  $b_{2}$.
+
+13.2 A laboratory scale stirred mixing tank is strongly believed to behave like a first-order system subject to some delay. The process was subjected to a step change of 0.2 gallons/minute in the hot water flowrate; the recorded response is shown in Figure P13.1.
+
+Strictly from the provided response curve, determine (to the best of your ability) estimates of the parameters  $K$,  $\tau$, and  $\alpha$ which best fit the stated postulate. Briefly provide the rationale behind whatever technique you have chosen to employ.
+
+13.3 Even though rare, freak accidents sometimes occur in industrial practice that can cause blocks of computer data files to be irrecoverably lost. Under such circumstances, crucial information may have to be extracted instead from strip-chart recordings.
+
+Assuming that such is the case with the process in Problem 13.2, and that Figure P13.1 is the only surviving strip-chart recording of the step test, extract to the best of your ability at least 15 data points from the given curve and use them to estimate $K$, $\tau$, and $\alpha$ for a postulated first-order-plus-time-delay model.
+<!-- OCR source: page-0479.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-p13-1"></a>
+![](../images/page-0479-bbox_226_59_677_236.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure P13.1.** Step response of a stirred mixing tank.
+:::
+
+Compare these estimates with those obtained in Problem 13.2.
+
+TABLE P13.1 SO, Scrubber Step Test Data
+
+<table border=1><tr><td>Time (s)</td><td>Water Flowrate (gpm)</td><td>Outlet SO2 Conc (ppm)</td></tr><tr><td>t &lt; 0</td><td>500</td><td>25.00</td></tr><tr><td>0.0</td><td>400</td><td>25.00</td></tr><tr><td>10.0</td><td>400</td><td>25.00</td></tr><tr><td>20.0</td><td>400</td><td>25.01</td></tr><tr><td>30.0</td><td>...</td><td>25.00</td></tr><tr><td>40.0</td><td>...</td><td>25.06</td></tr><tr><td>50.0</td><td>...</td><td>25.15</td></tr><tr><td>60.0</td><td>...</td><td>25.30</td></tr><tr><td>70.0</td><td>...</td><td>25.39</td></tr><tr><td>80.0</td><td>...</td><td>25.45</td></tr><tr><td>90.0</td><td>...</td><td>25.53</td></tr><tr><td>100.0</td><td>...</td><td>25.60</td></tr><tr><td>110.0</td><td>...</td><td>25.63</td></tr><tr><td>120.0</td><td>...</td><td>25.67</td></tr><tr><td>130.0</td><td>...</td><td>25.74</td></tr><tr><td>140.0</td><td>...</td><td>25.78</td></tr><tr><td>150.0</td><td>...</td><td>25.82</td></tr><tr><td>160.0</td><td>...</td><td>25.85</td></tr><tr><td>170.0</td><td>...</td><td>25.88</td></tr><tr><td>180.0</td><td>...</td><td>25.89</td></tr><tr><td>190.0</td><td>...</td><td>25.90</td></tr><tr><td>200.0</td><td>...</td><td>25.89</td></tr><tr><td>220.0</td><td>...</td><td>25.90</td></tr><tr><td>240.0</td><td>400</td><td>25.90</td></tr></table>
+
+<!-- OCR source: page-0480.md -->
+
+(a) Postulate a simple model to represent these data and estimate the parameters of your model.
+
+(b) Obtain the theoretical response of your identified model to the indicated input, and plot and compare it with the given data. Comment on the model fit.
+
+## 13.5 Solve Eqs. (13.53a,b,c) simultaneously and confirm Eqs. (13.54), (13.55), and (13.56) as the required solutions. {#sec-13-5-2}
+
+13.6 Given the step-response data for the distillation column used in Example 13.1, generate the corresponding (unit) impulse-response data. Reestimate the model parameters using the derived impulse-response data. Compare your estimates with those obtained in the example.
+
+13.7 Table P13.2 contains impulse-response data gathered from a process whose dynamic behavior is to be approximated by a first-order-plus-time-delay transfer function model. First determine the appropriate values for the model parameters; then plot the theoretical unit impulse response of your identified model along with the given data. Evaluate the model fit.
+
+TABLE P13.2 Impulse Response Data
+
+<table border=1><tr><td>Time $t_k$ (min)</td><td>Impulse Response $g(t_k)$</td></tr><tr><td>0.0</td><td>0.0</td></tr><tr><td>0.5</td><td>0.0</td></tr><tr><td>1.0</td><td>0.0</td></tr><tr><td>1.5</td><td>0.0</td></tr><tr><td>2.0</td><td>10.10</td></tr><tr><td>2.5</td><td>6.36</td></tr><tr><td>3.0</td><td>3.86</td></tr><tr><td>3.5</td><td>2.36</td></tr><tr><td>4.0</td><td>1.43</td></tr><tr><td>4.5</td><td>0.86</td></tr><tr><td>5.0</td><td>0.53</td></tr><tr><td>5.5</td><td>0.31</td></tr><tr><td>6.0</td><td>0.19</td></tr><tr><td>6.5</td><td>0.13</td></tr><tr><td>7.0</td><td>0.06</td></tr><tr><td>7.5</td><td>0.042</td></tr><tr><td>8.0</td><td>0.021</td></tr><tr><td>8.5</td><td>0.017</td></tr><tr><td>9.0</td><td>0.011</td></tr><tr><td>9.5</td><td>0.006</td></tr><tr><td>10.0</td><td>0.003</td></tr></table>
+
+<!-- OCR source: page-0481.md -->
+
+TABLE P13.3
+Reactor Impulse-Response Data
+
+<table border=1><tr><td>Time $t_k$(min)</td><td>Impulse Response $g(t_k)$(Normalized °C)</td><td></td><td>Time $t_k$(min)</td><td>Impulse Response $g(t_k)$(Normalized °C)</td></tr><tr><td>0.0</td><td>0.00</td><td></td><td>8.0</td><td>0.10</td></tr><tr><td>0.5</td><td>0.13</td><td></td><td>8.5</td><td>0.09</td></tr><tr><td>1.0</td><td>0.22</td><td></td><td>9.0</td><td>0.08</td></tr><tr><td>1.5</td><td>0.27</td><td></td><td>9.5</td><td>0.07</td></tr><tr><td>2.0</td><td>0.28</td><td></td><td>10.0</td><td>0.05</td></tr><tr><td>2.5</td><td>0.30</td><td></td><td>11.0</td><td>0.04</td></tr><tr><td>3.0</td><td>0.29</td><td></td><td>12.0</td><td>0.03</td></tr><tr><td>3.5</td><td>0.28</td><td></td><td>13.0</td><td>0.02</td></tr><tr><td>4.0</td><td>0.26</td><td></td><td>14.0</td><td>0.017</td></tr><tr><td>4.5</td><td>0.23</td><td></td><td>15.0</td><td>0.012</td></tr><tr><td>5.0</td><td>0.22</td><td></td><td>16.0</td><td>0.009</td></tr><tr><td>5.5</td><td>0.19</td><td></td><td>17.0</td><td>0.006</td></tr><tr><td>6.0</td><td>0.17</td><td></td><td>18.0</td><td>0.005</td></tr><tr><td>6.5</td><td>0.15</td><td></td><td>19.0</td><td>0.003</td></tr><tr><td>7.0</td><td>0.13</td><td></td><td>20.0</td><td>0.002</td></tr><tr><td>7.5</td><td>0.12</td><td></td><td></td><td></td></tr></table>
+
+TABLE P13.4
+Frequency-Response Data
+
+<table border=1><tr><td>Frequency, ω (radians/sec)</td><td>Phase Angle, φ (Degrees)</td><td>Amplitude Ratio (Dimensionless)</td></tr><tr><td>$10^{-4}$</td><td>-0.15</td><td>0.71</td></tr><tr><td>$10^{-3}$</td><td>-0.30</td><td>0.70</td></tr><tr><td>$10^{-2}$</td><td>-2.75</td><td>0.71</td></tr><tr><td>$2 \times 10^{-2}$</td><td>-5.70</td><td>0.69</td></tr><tr><td>$4 \times 10^{-2}$</td><td>-11.05</td><td>0.68</td></tr><tr><td>$6 \times 10^{-2}$</td><td>-16.50</td><td>0.67</td></tr><tr><td>$10^{-1}$</td><td>-26.50</td><td>0.63</td></tr><tr><td>0.2</td><td>-44.50</td><td>0.50</td></tr><tr><td>0.4</td><td>-63.45</td><td>0.35</td></tr><tr><td>0.6</td><td>-70.50</td><td>0.20</td></tr><tr><td>1.0</td><td>-78.50</td><td>0.15</td></tr><tr><td>2.0</td><td>-84.25</td><td>0.07</td></tr><tr><td>4.0</td><td>-84.00</td><td>0.025</td></tr><tr><td>6.0</td><td>-88.00</td><td>0.02</td></tr><tr><td>10.0</td><td>-88.90</td><td>0.015</td></tr></table>
+
+<!-- OCR source: page-0482.md -->
+
+(a) Plot this response. What does the plot suggest about the candidacy of a first-order model? Explain your answer briefly but adequately.
+
+(b) If it is desired to obtain a second-order model, estimate the model parameters. [Hint: Be careful; data record is not evenly spaced.]
+
+13.9 Table P13.4 contains frequency-response data derived from a pulse test performed on an approximately linear process.
+
+(a) Plot the data appropriately and postulate a candidate transfer function model. Justify your postulate.
+
+(b) Estimate the parameters in your model. [Hint: It may not be necessary to estimate all the parameters simultaneously.]
+
+(c) Obtain a plot of your identified model's theoretical frequency response and compare it with the data. Comment on the model fit.
+
+13.10 (This problem is somewhat open ended, and requires a little more effort than usual; it is based on an actual industrial process, and the data record is based on actual data obtained from the process.)
+
+The mole fraction  $X_{T}$ of a chain transfer agent in a solution polymerization reactor is to be controlled by manipulating  $F_{T}$, the chain transfer agent flowrate into the reactor. To facilitate the controller design, a simple, low-order model is to be determined from identification experiments. The raw process data file from one such experiment is shown in Table P13.5.
+
+(a) Postulate a model and estimate the parameters.
+
+(b) Validate the model by simulating the theoretical response of your identified model to the indicated input and comparing it to the actual experimental data. Comment on the fit.
+
+(c) If the model obtained in (a) is shown in (b) to be inadequate, postulate another model and repeat the exercise.
+
+<!-- OCR source: page-0483.md -->
+
+TABLE P13.5
+
+Polymer Reactor Identification Data
+
+<table border=1><tr><td>Time (Hr:Min)</td><td>$F_T$(lb/hr)</td><td>$X_T$(ppm)</td><td>Time (Hr:Min)</td><td>$F_T$(lb/hr)</td><td>$X_T$(ppm)</td></tr><tr><td>16:01</td><td>0.04132</td><td>97.27</td><td>19:01</td><td>0.3894</td><td>107.0</td></tr><tr><td>16:06</td><td>0.04132</td><td>97.75</td><td>19:06</td><td>0.3491</td><td>107.6</td></tr><tr><td>16:11</td><td>0.04132</td><td>97.50</td><td>19:11</td><td>0.3898</td><td>107.6</td></tr><tr><td>16:16</td><td>1.3400</td><td>97.11</td><td>19:16</td><td>0.4132</td><td>107.7</td></tr><tr><td>16:21</td><td>2.8800</td><td>96.72</td><td>19:21</td><td>0.3792</td><td>106.7</td></tr><tr><td>16:26</td><td>4.6400</td><td>96.17</td><td>19:26</td><td>0.3948</td><td>107.9</td></tr><tr><td>16:31</td><td>1.3700</td><td>97.81</td><td>19:31</td><td>0.3560</td><td>105.1</td></tr><tr><td>16:36</td><td>2.8610</td><td>107.9</td><td>19:36</td><td>0.4049</td><td>106.6</td></tr><tr><td>16:41</td><td>1.1070</td><td>121.7</td><td>19:41</td><td>0.4149</td><td>107.2</td></tr><tr><td>16:46</td><td>0.4340</td><td>126.0</td><td>19:46</td><td>0.3980</td><td>107.5</td></tr><tr><td>16:51</td><td>0.4185</td><td>131.3</td><td>19:51</td><td>0.4093</td><td>107.3</td></tr><tr><td>16:56</td><td>0.3559</td><td>131.7</td><td>19:56</td><td>0.4258</td><td>108.1</td></tr><tr><td>17:01</td><td>0.3580</td><td>130.4</td><td>20:01</td><td>0.4546</td><td>107.9</td></tr><tr><td>17:06</td><td>0.3558</td><td>131.4</td><td>20:06</td><td>0.3743</td><td>108.1</td></tr><tr><td>17:11</td><td>0.2949</td><td>129.9</td><td>20:11</td><td>0.4474</td><td>109.2</td></tr><tr><td>17:16</td><td>0.2334</td><td>127.3</td><td>20:16</td><td>0.3923</td><td>110.9</td></tr><tr><td>17:21</td><td>0.2165</td><td>124.2</td><td>20:21</td><td>0.3841</td><td>109.5</td></tr><tr><td>17:26</td><td>0.2497</td><td>122.9</td><td>20:26</td><td>0.4348</td><td>109.1</td></tr><tr><td>17:31</td><td>0.2042</td><td>118.6</td><td>20:31</td><td>0.4531</td><td>108.8</td></tr><tr><td>17:36</td><td>0.3357</td><td>107.9</td><td>20:36</td><td>0.4094</td><td>108.4</td></tr><tr><td>17:41</td><td>0.3730</td><td>116.3</td><td>20:41</td><td>0.3986</td><td>108.3</td></tr><tr><td>17:46</td><td>0.3479</td><td>114.4</td><td>20:46</td><td>0.3646</td><td>107.5</td></tr><tr><td>17:51</td><td>0.2324</td><td>112.2</td><td>20:51</td><td>0.4817</td><td>108.5</td></tr><tr><td>17:56</td><td>0.2399</td><td>111.1</td><td>20:56</td><td>0.4133</td><td>109.2</td></tr><tr><td>18:01</td><td>0.2521</td><td>111.4</td><td>21:01</td><td>0.4376</td><td>108.0</td></tr><tr><td>18:06</td><td>0.2713</td><td>109.9</td><td>21:06</td><td>0.3666</td><td>109.4</td></tr><tr><td>18:11</td><td>0.2487</td><td>109.4</td><td>21:11</td><td>0.4404</td><td>109.5</td></tr><tr><td>18:16</td><td>0.1885</td><td>108.3</td><td>21:16</td><td>0.4832</td><td>111.0</td></tr><tr><td>18:21</td><td>0.3206</td><td>108.5</td><td>21:21</td><td>0.3966</td><td>109.2</td></tr><tr><td>18:26</td><td>0.3021</td><td>108.8</td><td>21:26</td><td>0.4616</td><td>108.7</td></tr><tr><td>18:31</td><td>0.2901</td><td>108.3</td><td>21:31</td><td>0.4091</td><td>108.9</td></tr><tr><td>18:36</td><td>0.2865</td><td>108.4</td><td>21:36</td><td>0.4327</td><td>108.9</td></tr><tr><td>18:41</td><td>0.3412</td><td>108.0</td><td>21:41</td><td>0.4935</td><td>109.4</td></tr><tr><td>18:46</td><td>0.3367</td><td>106.3</td><td>21:46</td><td>0.4088</td><td>107.9</td></tr><tr><td>18:51</td><td>0.3861</td><td>106.5</td><td>21:51</td><td>0.4321</td><td>108.8</td></tr><tr><td>18:56</td><td>0.3736</td><td>107.5</td><td>21:56</td><td>0.4618</td><td>109.3</td></tr></table>

@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Basic Elements Of Dynamic Analysis – Process dynamics, modeling, and control</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/05-the-process-model.html" rel="next">
+<link href="../chapters/03-introduction-to-control-system-implementation.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-basic-elements-of-dynamic-analysis.html"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introductory Concepts Of Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Control System Implementation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Process Model</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Inverse-Response Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Time-Delay Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Frequency-Response Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nonlinear Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Stability</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Theoretical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Identification: Empirical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feedback Control Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conventional Feedback Controller Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of More Complex Control Structures</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Nonlinear Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model-Based Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Multivariable Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Multivariable Controllers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Sampled-Data Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Digital Controllers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Predictive Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Statistical Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selected Topics In Advanced Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review Of Matrix Algebra</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Computer-Aided Control System Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Author Index</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Subject Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-3-1" id="toc-sec-3-1" class="nav-link active" data-scroll-target="#sec-3-1">3.1 INTRODUCTION</a></li>
+  <li><a href="#sec-3-2" id="toc-sec-3-2" class="nav-link" data-scroll-target="#sec-3-2">3.2 TOOLS OF DYNAMIC ANALYSIS</a>
+  <ul class="collapse">
+  <li><a href="#sec-3-2-1" id="toc-sec-3-2-1" class="nav-link" data-scroll-target="#sec-3-2-1">3.2.1 The Process Model and Ideal Forcing Functions</a></li>
+  <li><a href="#sec-3-2-2" id="toc-sec-3-2-2" class="nav-link" data-scroll-target="#sec-3-2-2">3.2.2 Mathematical Tools</a></li>
+  <li><a href="#sec-3-2-3" id="toc-sec-3-2-3" class="nav-link" data-scroll-target="#sec-3-2-3">3.2.3 The Digital Computer</a></li>
+  </ul></li>
+  <li><a href="#sec-3-3" id="toc-sec-3-3" class="nav-link" data-scroll-target="#sec-3-3">3.3 THE LAPLACE TRANSFORM</a>
+  <ul class="collapse">
+  <li><a href="#sec-3-3-1" id="toc-sec-3-3-1" class="nav-link" data-scroll-target="#sec-3-3-1">3.3.1 Definition</a></li>
+  </ul></li>
+  <li><a href="#sec-remarks" id="toc-sec-remarks" class="nav-link" data-scroll-target="#sec-remarks">Remarks</a>
+  <ul class="collapse">
+  <li><a href="#sec-example-3-2-laplace-transform-of-simple-functions" id="toc-sec-example-3-2-laplace-transform-of-simple-functions" class="nav-link" data-scroll-target="#sec-example-3-2-laplace-transform-of-simple-functions">Example 3.2 LAPLACE TRANSFORM OF SIMPLE FUNCTIONS</a></li>
+  </ul></li>
+  <li><a href="#sec-some-properties-of-the-laplace-transform" id="toc-sec-some-properties-of-the-laplace-transform" class="nav-link" data-scroll-target="#sec-some-properties-of-the-laplace-transform">Some Properties of the Laplace Transform</a>
+  <ul class="collapse">
+  <li><a href="#sec-3-3-2" id="toc-sec-3-3-2" class="nav-link" data-scroll-target="#sec-3-3-2">3.3.2 Some Useful Results</a></li>
+  </ul></li>
+  <li><a href="#sec-the-inverse-transform" id="toc-sec-the-inverse-transform" class="nav-link" data-scroll-target="#sec-the-inverse-transform">The Inverse Transform</a></li>
+  <li><a href="#sec-the-transform-of-derivatives" id="toc-sec-the-transform-of-derivatives" class="nav-link" data-scroll-target="#sec-the-transform-of-derivatives">The Transform of Derivatives</a></li>
+  <li><a href="#sec-the-transform-of-integrals" id="toc-sec-the-transform-of-integrals" class="nav-link" data-scroll-target="#sec-the-transform-of-integrals">The Transform of Integrals</a></li>
+  <li><a href="#sec-shift-properties-of-the-laplace-transform" id="toc-sec-shift-properties-of-the-laplace-transform" class="nav-link" data-scroll-target="#sec-shift-properties-of-the-laplace-transform">Shift Properties of the Laplace Transform</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-shift-in-s" id="toc-sec-1-shift-in-s" class="nav-link" data-scroll-target="#sec-1-shift-in-s">1. Shift in s</a></li>
+  <li><a href="#sec-example-3-3" id="toc-sec-example-3-3" class="nav-link" data-scroll-target="#sec-example-3-3">Example 3.3</a></li>
+  <li><a href="#sec-2-shift-in-time" id="toc-sec-2-shift-in-time" class="nav-link" data-scroll-target="#sec-2-shift-in-time">2. Shift in Time</a></li>
+  </ul></li>
+  <li><a href="#sec-the-initial-value-theorem" id="toc-sec-the-initial-value-theorem" class="nav-link" data-scroll-target="#sec-the-initial-value-theorem">The Initial-Value Theorem</a></li>
+  <li><a href="#sec-the-final-value-theorem" id="toc-sec-the-final-value-theorem" class="nav-link" data-scroll-target="#sec-the-final-value-theorem">The Final-Value Theorem</a>
+  <ul class="collapse">
+  <li><a href="#sec-3-3-3" id="toc-sec-3-3-3" class="nav-link" data-scroll-target="#sec-3-3-3">3.3.3 Application to the Solution of Differential Equations</a></li>
+  <li><a href="#sec-example-3-4-solution-of-linear-ode-s-by-laplace-transforms" id="toc-sec-example-3-4-solution-of-linear-ode-s-by-laplace-transforms" class="nav-link" data-scroll-target="#sec-example-3-4-solution-of-linear-ode-s-by-laplace-transforms">Example 3.4 SOLUTION OF LINEAR ODE’S BY LAPLACE TRANSFORMS</a></li>
+  <li><a href="#sec-3-3-4" id="toc-sec-3-3-4" class="nav-link" data-scroll-target="#sec-3-3-4">3.3.4 Main Process Control Application</a></li>
+  </ul></li>
+  <li><a href="#sec-3-4" id="toc-sec-3-4" class="nav-link" data-scroll-target="#sec-3-4">3.4 CHARACTERISTICS OF IDEAL FORCING FUNCTIONS</a>
+  <ul class="collapse">
+  <li><a href="#sec-3-4-1" id="toc-sec-3-4-1" class="nav-link" data-scroll-target="#sec-3-4-1">3.4.1 The Ideal Step Function</a></li>
+  <li><a href="#sec-3-4-2" id="toc-sec-3-4-2" class="nav-link" data-scroll-target="#sec-3-4-2">3.4.2 The Ideal Rectangular Pulse Function</a></li>
+  <li><a href="#sec-3-4-3" id="toc-sec-3-4-3" class="nav-link" data-scroll-target="#sec-3-4-3">3.4.3 The Ideal Impulse Function</a></li>
+  <li><a href="#sec-3-4-4" id="toc-sec-3-4-4" class="nav-link" data-scroll-target="#sec-3-4-4">3.4.4 The Ideal Ramp Function</a></li>
+  <li><a href="#sec-3-4-5" id="toc-sec-3-4-5" class="nav-link" data-scroll-target="#sec-3-4-5">3.4.5 The Ideal Sinusoidal Function</a></li>
+  <li><a href="#sec-3-4-6" id="toc-sec-3-4-6" class="nav-link" data-scroll-target="#sec-3-4-6">3.4.6 Realization of Ideal Forcing Functions: An Example</a></li>
+  </ul></li>
+  <li><a href="#sec-3-5" id="toc-sec-3-5" class="nav-link" data-scroll-target="#sec-3-5">3.5 SUMMARY</a></li>
+  <li><a href="#sec-review-questions" id="toc-sec-review-questions" class="nav-link" data-scroll-target="#sec-review-questions">REVIEW QUESTIONS</a></li>
+  <li><a href="#sec-problems" id="toc-sec-problems" class="nav-link" data-scroll-target="#sec-problems">PROBLEMS</a></li>
+  <li><a href="#sec-3-3-2" id="toc-sec-3-3-2" class="nav-link" data-scroll-target="#sec-3-3-2">3.3 By expressing <span class="math inline">\(\cos \omega t\)</span> and <span class="math inline">\(\sin \omega t\)</span> respectively as:</a></li>
+  <li><a href="#sec-3-4-2" id="toc-sec-3-4-2" class="nav-link" data-scroll-target="#sec-3-4-2">3.4 By differentiating the function:</a></li>
+  <li><a href="#sec-3-7" id="toc-sec-3-7" class="nav-link" data-scroll-target="#sec-3-7">3.7 The input function <span class="math inline">\(u(t)\)</span> shown in Figure P3.1</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="chapter-04-basic-elements-of-dynamic-analysis" class="quarto-section-identifier"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-0093.md -->
+<p>There are important fundamental concepts, terminology, and mathematical tools employed in the analysis of process dynamic behavior. Familiarity with these is essential for the discussion in Part II. Thus, the objective of this chapter is to introduce these elements of dynamic analysis.</p>
+<section id="sec-3-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-3-1">3.1 INTRODUCTION</h2>
+<p>As defined in Chapter 1, the input variables of a process are those variables capable of independently stimulating the process, and inducing changes in its internal conditions. Such changes in the internal state of the process are usually apparent from observing changes in the output variables of the process.</p>
+<p>By how much, and in what manner, the process responds to a change in the input variable clearly depends on the nature of this input change; it also depends on the intrinsic nature of the process itself. For example, the insertion of a hot piece of iron into a beaker of water will elicit a water temperature response different in magnitude and character from the response obtained by inserting the same piece of iron into a larger body of water such as a lake.</p>
+<p>For any given input change, the observed process response provides information about the intrinsic nature of the process in question. By the same token, if the intrinsic nature of the process is known, and can be properly characterized, then the response of the process to any input change can be predicted.</p>
+<p>Process Dynamics is concerned with analyzing the dynamic (i.e., time-dependent) behavior of a process in response to various types of inputs. It is by such studies that we are able to characterize a wide variety and limitless number of actual processes into a relatively small number of well-defined categories. The advantages that such process characterization provides cannot be overstated, as will become clearer when we take on the issue of control system design in Part IV.</p>
+<p>To illustrate this point, consider the possible responses to a step change in the input <span class="math inline">\(u(t)\)</span> for a linear dynamic process. <!-- OCR source: page-0094.md --></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-3-1"></a> <a href="../images/page-0094-bbox_206_82_881_411.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-0094-bbox_206_82_881_411.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 3.1.</strong> Possible responses of a linear process.</p>
+</div>
+<p>Depending on the process, the dynamic response could take one of the forms shown in Figure 3.1. It is important for the control system designer to understand the type of process model which could produce such dynamic behavior. This will be one of the goals of our study of process dynamics.</p>
+<p>The tools required for carrying out the analysis of dynamic process behavior will be reviewed in the next section.</p>
+</section>
+<section id="sec-3-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-3-2">3.2 TOOLS OF DYNAMIC ANALYSIS</h2>
+<section id="sec-3-2-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-2-1">3.2.1 The Process Model and Ideal Forcing Functions</h3>
+<p>The main objective of dynamic analysis is to investigate and characterize system behavior when a process is subjected to various types of input changes. To be sure, such investigations can be carried out on the actual physical processing units themselves: changing the inputs, and recording the corresponding responses in the output variables for subsequent analysis. However, this approach suffers from two major problems that are immediately obvious:</p>
+<ol type="1">
+<li>The physical process may not even exist yet.</li>
+</ol>
+<p>This situation arises when the issues of control systems design and analysis are being confronted before the actual construction of the plant.</p>
+<ol start="2" type="1">
+<li>It is time consuming and expensive.</li>
+</ol>
+<p>Most real chemical processes have such large capacities that once disturbed, a considerable amount of time must elapse before they finally “settle down” again. Carrying out several such investigative experiments must therefore be time consuming. Furthermore, regular process operation must often be suspended while carrying out such investigations; the financial implications of tying up profit-making processing units for extended periods of time are quite obvious. This is in addition to the cost of acquiring and analyzing data, which, in some cases, may not be trivial.</p>
+<!-- OCR source: page-0095.md -->
+<p>There is an additional, and perhaps not so obvious, setback: certain critical theoretical information, useful in characterizing the behavior of entire classes of processes, are not easily available from the results of such strictly experimental investigations carried out on single, specific processes.</p>
+<p>Thus the dynamic analysis of process behavior is carried out with the aid of some form of a mathematical representation of the actual process. Such theoretical analyses, of course, only provide knowledge about idealized process behavior, but this has proven very useful in understanding, and in characterizing, real behavior.</p>
+<p>The essence of dynamic analysis may therefore be stated:</p>
+<p>Given some form of mathematical representation of the process, investigate the process response to various input changes. That is, given a process model, find <span class="math inline">\(y(t)\)</span> in response to inputs <span class="math inline">\(u(t)\)</span>, <span class="math inline">\(d(t)\)</span>.</p>
+<p>Observe then that any successful dynamic analysis requires first and foremost:</p>
+<ol type="1">
+<li><p>A process model, and</p></li>
+<li><p>Well characterized input functions (also referred to as “forcing functions” because they are used to force the observed output response).</p></li>
+</ol>
+<p>In addition to these requirements, however, we note that the actual task of obtaining the process response involves solving the mathematical equations that arise when the specified forcing function is incorporated into the process model. This is the central task in process dynamic analysis. As is to be expected, the successful performance of this task requires the employment of certain tools of mathematical analysis. The most commonly utilized of these tools will now be summarized.</p>
+</section>
+<section id="sec-3-2-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-2-2">3.2.2 Mathematical Tools</h3>
+<p>As will be seen later, process models are usually in the form of differential equations: linear and nonlinear, ordinary and partial. A familiarization with such equations, especially how they are solved, will therefore be important in carrying out dynamic analysis.</p>
+<p>In this regard, one of the most important tools we will use is the Laplace transform, a technique that, among other things, converts linear, ordinary differential equations into the relatively easier-to-handle algebraic equations. It also converts partial differential equations into the ordinary type. Beyond this, however, by far the most significant contribution of the theory of Laplace transforms to dynamic analysis lies in the fact that it is responsible for the development of the transfer function model form, which is still the most widely used model form in process control studies.</p>
+<!-- OCR source: page-0096.md -->
+<p>When process models are nonlinear, accurate analysis requires the use of numerical methods in carrying out a computer simulation of process behavior. If the emphasis is on simplicity rather than accuracy, the nonlinear equations may be linearized and approximate process behavior deduced from such linear approximations of the process model.</p>
+<p>Process models used for computer control take the form of difference equations, which, like their differential equation counterparts, can be solved analytically when linear, or reduced to equivalent transfer function forms by the use of z-transforms — the discrete-time equivalent of the Laplace transform.</p>
+<p>Processes that have multiple input and output variables, i.e., multivariable systems, are modeled, as we would expect, by several differential equations. The employment of matrices in dealing with such equations sometimes dramatically reduces an otherwise tedious or intractable problem to a manageable one.</p>
+<p>We have thus identified the mathematical tools usually considered most important to the study of dynamic analysis, viz., differential (and difference) equations, numerical methods, Laplace and z-transforms, and matrices. Thus a discussion of these tools, specifically designed to provide the required working understanding, appears desirable. We observe, however, that an insertion of a discussion of each of these topics at this point either must constitute a prolonged distraction from the main task at hand, or must be too sketchy to be useful. Such discussions can be found in Appendices B–D, and the reader is encouraged to refer to these as often as needed. Thus we will introduce only Laplace transforms here — and z-transforms in Chapter 24 — leaving a fuller discussion of each of these topics for Appendix C.</p>
+</section>
+<section id="sec-3-2-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-2-3">3.2.3 The Digital Computer</h3>
+<p>On a strictly conceptual level, Process Dynamics has been presented simply as the analysis of the dynamic response of processes to various types of inputs, with the understanding that such analyses are typically carried out using mathematical process models and applying the mathematical tools listed above. Beyond the conceptual, however, there is the actual, mechanical aspect of dynamic analysis: the solution of the describing equations and the presentation of the results, usually in graphical form.</p>
+<p>Although there are classes of processes represented by mathematical models that allow analytical solution of the describing equations, a substantial number of processes of interest are modeled by equations that are not easily amenable to analytical solutions. Whatever the case, the graphical presentation of the dynamic response (whether such results are obtained analytically or otherwise) is often a tedious exercise. The use of the digital computer in carrying out dynamic analysis makes it possible to obtain numerical solutions to modeling equations when analytical methods are inapplicable, and relieves us of the sometimes tedious work involved even when analytical solutions are possible. Of no less importance are the graphics capabilities of the computer, facilitating the presentation of the dynamic responses directly in graphical form. It is therefore more customary to carry out dynamic analysis studies with the aid of the digital computer and to employ one of the several currently available computer software packages specifically designed for simulating the process response to various inputs. In general, these programs are designed to accept a process model, and a definition of the desired process input to be employed in “forcing” the response. These will then be used to produce graphical displays of the simulated process response.</p>
+<!-- OCR source: page-0097.md -->
+<p>Appendix E has a description of computer-aided control system analysis and design software suitable for this task.</p>
+</section>
+</section>
+<section id="sec-3-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-3-3">3.3 THE LAPLACE TRANSFORM</h2>
+<section id="sec-3-3-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-3-1">3.3.1 Definition</h3>
+<p>The Laplace transform of a function <span class="math inline">\(f(t)\)</span> is defined as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-1"></a> <span class="math display">\[ \hat{f}(s)=\int_{0}^{\infty}e^{-st}f(t)dt \tag{3.1} \]</span></p>
+<p>The operation of (1) multiplying the function <span class="math inline">\(f(t)\)</span> by <span class="math inline">\(e^{-st}\)</span>, followed by (2) integrating the result with respect to t from 0 to <span class="math inline">\(\infty\)</span> is often compactly represented by <span class="math inline">\(L\{f(t)\}\)</span>, so that Eq. (3.1) may be written as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-2"></a> <span class="math display">\[ \hat{f}(s)\;=\;L\{f(t)\} \tag{3.2} \]</span></p>
+</section>
+</section>
+<section id="sec-remarks" class="level2">
+<h2 class="anchored" data-anchor-id="sec-remarks">Remarks</h2>
+<ol type="1">
+<li><p>The function of the variable t (which, in Process Control applications is almost always time) is transformed to a function of the Laplace variable s, normally understood to be a complex variable. The Laplace transform operation is thus often thought of in terms of a mapping from the t-domain (or time domain) to the s-domain (or Laplace domain).</p></li>
+<li><p>To be precise it is necessary (and instructive) to differentiate between a function and its transform by employing different nomenclature. Thus here we have represented the transform of <span class="math inline">\(f(t)\)</span> by <span class="math inline">\(\hat{f}(s)\)</span>; but we shall do this for this chapter only. In later chapters, for simplicity, we shall drop the <span class="math inline">\(\hat{}\)</span> so that the transform of <span class="math inline">\(f(t)\)</span> will be represented as <span class="math inline">\(f(s)\)</span> where it will be enough to retain the corresponding arguments s and t to differentiate the transform from the original function.</p></li>
+</ol>
+<p>The following examples illustrate how to obtain Laplace transforms using the definition in Eq. (3.1).</p>
+<p>Example 3.1 LAPLACE TRANSFORM OF SIMPLE FUNCTIONS.</p>
+<p>Find the Laplace transform of the simple function <span class="math inline">\(f(t)=1\)</span>.</p>
+<p>Solution:</p>
+<p>By definition:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-3"></a> <span class="math display">\[ \hat{f}(s)=L\{1\}=\int_{0}^{\infty}e^{-st}1dt \tag{3.3} \]</span></p>
+<!-- OCR source: page-0098.md -->
+<p>which, upon performing the indicated integration, yields:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-4"></a> <span class="math display">\[ \hat{f}(s)\;=\;-\frac{e^{-s t}}{s}\;\Bigg|_{t=0}^{t=\infty} \tag{3.4} \]</span></p>
+<p>to give:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-5"></a> <span class="math display">\[ \hat{f}(s)=L\{1\}\;=\;\frac{1}{s} \tag{3.5} \]</span></p>
+<section id="sec-example-3-2-laplace-transform-of-simple-functions" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-3-2-laplace-transform-of-simple-functions">Example 3.2 LAPLACE TRANSFORM OF SIMPLE FUNCTIONS</h3>
+<p>Find the Laplace transform of the function <span class="math inline">\(f(t) = e^{-at}\)</span>.</p>
+<p>Solution:</p>
+<p>In similar fashion we obtain, for the exponential function, that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-6"></a> <span class="math display">\[ \hat{f}(s)=L\{e^{-at}\}\;=\;\int_{0}^{\infty}e^{-st}e^{-at}\;dt \tag{3.6} \]</span></p>
+<p>which yields:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-7"></a> <span class="math display">\[ \hat{f}(s)\;=\;-\frac{e^{-(s+a)t}}{s\;+\;a}\;\Bigg|_{t=0}^{t=\infty} \tag{3.7} \]</span></p>
+<p>and finally :</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-8"></a> <span class="math display">\[ \hat{f}(s)=L\{e^{-at}\}\;=\;\frac{1}{s\;+\;a} \tag{3.8} \]</span></p>
+<p>Similar results for any Laplace-transformable function can, in principle, be obtained in the same manner as in the foregoing examples. However, this is hardly ever done in practice. Firstly, note that because of the integration involved, the exercise can be quite tedious for all but the very simple functions. However, more important is the fact that extensive tables of various functions and their corresponding transforms have been compiled and are commonly available (see Appendix C). It is therefore more customary to make use of such tables.</p>
+</section>
+</section>
+<section id="sec-some-properties-of-the-laplace-transform" class="level2">
+<h2 class="anchored" data-anchor-id="sec-some-properties-of-the-laplace-transform">Some Properties of the Laplace Transform</h2>
+<p>The following are certain properties of the Laplace transform that are of importance in Process Control applications.</p>
+<ol type="1">
+<li>Not all functions <span class="math inline">\(f(t)\)</span> possess Laplace transforms. This is because the Laplace transform involves an indefinite integral whose value must be guaranteed to be finite if the ’Laplace transform is to exist. It is, in general, not possible to guarantee that the integral in Eq. (3.1) will be finite for all possible functions <span class="math inline">\(f(t)\)</span>.</li>
+</ol>
+<!-- OCR source: page-0099.md -->
+<ol start="2" type="1">
+<li><p>We note, however, that all the functions of interest in our study of Process Dynamics and Control are such that they possess Laplace transforms.</p></li>
+<li><p>The Laplace transform <span class="math inline">\(\hat{f}(s)\)</span> contains no information about the behavior of <span class="math inline">\(f(t)\)</span> for <span class="math inline">\(t &lt; 0\)</span> since the integration involved is from <span class="math inline">\(t = 0\)</span>. This is, however, not a problem for our application since <span class="math inline">\(t\)</span> usually represents time and we are normally interested in what happens at time <span class="math inline">\(t &gt; t_0\)</span> where <span class="math inline">\(t_0\)</span> is some initial time that can be arbitrarily set to zero. (As will be seen later, defining our process variables such that <span class="math inline">\(f(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span> is a common feature in Process Dynamics and Control.)</p></li>
+<li><p>The function <span class="math inline">\(f(t)\)</span> and its corresponding transform <span class="math inline">\(\hat{f}(s)\)</span> are said to form a transform pair. A most important property of Laplace transforms is that transform pairs are unique. This implies that no two distinct functions <span class="math inline">\(f(t)\)</span> and <span class="math inline">\(g(t)\)</span> have the same Laplace transform. The usefulness of this property will become clearer later.</p></li>
+<li><p>The Laplace transform operation is a linear one, by which we mean that for two constants <span class="math inline">\(c_{1}\)</span> and <span class="math inline">\(c_{2}\)</span>, and two (Laplace-transformable) functions <span class="math inline">\(f_{1}(t)\)</span> and <span class="math inline">\(f_{2}(t)\)</span>, the following is true:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-9"></a> <span class="math display">\[ L\{c_{1}f_{1}(t)+c_{2}f_{2}(t)\}=c_{1}L\{f_{1}(t)\}+c_{2}L\{f_{2}(t)\} \tag{3.9} \]</span></p>
+<p>The validity of this assertion is easily proven (see Problem 3.2.)</p>
+<section id="sec-3-3-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-3-2">3.3.2 Some Useful Results</h3>
+<p>The utility of the Laplace transform rests on the following collection of results. (Proofs and detailed discussions are taken up in Appendix C.)</p>
+</section>
+</section>
+<section id="sec-the-inverse-transform" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-inverse-transform">The Inverse Transform</h2>
+<p>It should not be difficult to see that for the Laplace transform to be useful, we must have a means by which the original function <span class="math inline">\(f(t)\)</span> may be recovered if we are given the transform <span class="math inline">\(\hat{f}(s)\)</span>.</p>
+<p>This is accomplished, in principle, by the following expression known as the Laplace inversion formula:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-10"></a> <span class="math display">\[ \begin{aligned}f(t)&amp;=L^{-1}\{\hat{f}(s)\}\\&amp;=\frac{1}{2\pi j}\int_{C}e^{st}\hat{f}(s)ds\end{aligned} \tag{3.10} \]</span></p>
+<p>a complex contour integral over the path represented by C, called the Bromwich path (see Appendix C).</p>
+<p>However, just as was the case with the transform formula itself, this inversion formula is hardly ever used in practice. Owing to the very important fact that transform pairs are unique, tables of such transform pairs can be used not only to obtain the transform <span class="math inline">\(\hat{f}(s)\)</span> given <span class="math inline">\(f(t)\)</span>, but also to obtain the inverse transform, <span class="math inline">\(f(t)\)</span>, from a given <span class="math inline">\(\hat{f}(s)\)</span>. We shall demonstrate precisely how this is done shortly.</p>
+<!-- OCR source: page-0100.md -->
+</section>
+<section id="sec-the-transform-of-derivatives" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-transform-of-derivatives">The Transform of Derivatives</h2>
+<p>Under conditions that are always satisfied for most of the Process Control systems of practical interest, the Laplace transform of the derivative of a given function <span class="math inline">\(f(t)\)</span> (whose transform <span class="math inline">\(\hat{f}(s)\)</span> is known) is given by the following expression:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-11"></a> <span class="math display">\[ L\left\{\frac{d f(t)}{d t}\right\}=s\hat{f}(s)-f(t)\bigg|_{t=0} \tag{3.11} \]</span></p>
+<p>Thus if we agree to designate the initial condition of the time function <span class="math inline">\(f(t)\)</span> as <span class="math inline">\(f(0)\)</span>, it is more convenient to recast Eq. (3.11) as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-12"></a> <span class="math display">\[ L\left\{\frac{d f(t)}{d t}\right\}=s\hat{f}(s)-f(0) \tag{3.12} \]</span></p>
+<p>The transforms of higher derivatives follow directly from here:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-13"></a> <span class="math display">\[ L\left\{\frac{d^{2}f}{d t^{2}}\right\}=s^{2}\hat{f}(s)-s f(t)\bigg|_{t=0}-\frac{d f(t)}{d t}\bigg|_{t=0} \tag{3.13} \]</span></p>
+<p>If we now designate the initial condition on the first derivative as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-14"></a> <span class="math display">\[ \left.\frac{d f(t)}{d t}\right|_{t=0}=f^{\prime}(0) \tag{3.14} \]</span></p>
+<p>we have that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-15"></a> <span class="math display">\[ L\left\{\frac{d^{2}f}{d t^{2}}\right\}=s^{2}\hat{f}(s)-s f(0)-f^{\prime}(0) \tag{3.15} \]</span></p>
+<p>Similarly:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-16"></a> <span class="math display">\[ L\left\{\frac{d^{3}f}{d t^{3}}\right\}=s^{3}\hat{f}(s)-s^{2}f(0)-s f^{\prime}(0)-f^{\prime \prime}(0) \tag{3.16} \]</span></p>
+<p>In general:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-17"></a> <span class="math display">\[ L\left\{\frac{d^{n}f}{d t^{n}}\right\}=s^{n}\hat{f}(s)-s^{n-1}f(0)-s^{n-2}f^{\prime}(0)-\ldots-f^{(n-1)}(0) \tag{3.17} \]</span></p>
+<!-- OCR source: page-0101.md -->
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-18"></a> <span class="math display">\[ L\left\{\frac{d^{n}f}{d t^{n}}\right\}=s^{n}\hat{f}(s)-\sum_{k=0}^{n-1}s^{k}f^{(n-1-k)}\left(0\right) \tag{3.18} \]</span></p>
+<p>where <span class="math inline">\(f^{(i)}(0)\)</span> denotes the value of the ith derivative of <span class="math inline">\(f(t)\)</span> evaluated at <span class="math inline">\(t = 0\)</span>.</p>
+<p>Let us note here that, if the initial conditions on <span class="math inline">\(f(t)\)</span> and all its derivatives are zero, then Eq. (3.18) reduces to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-19"></a> <span class="math display">\[ L\left\{\frac{d^{n}f}{d t^{n}}\right\}=s^{n}\hat{f}(s) \tag{3.19} \]</span></p>
+<p>a very important result indeed.</p>
+</section>
+<section id="sec-the-transform-of-integrals" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-transform-of-integrals">The Transform of Integrals</h2>
+<p>If the Laplace transform of a function <span class="math inline">\(f(t)\)</span> is known to be <span class="math inline">\(\hat{f}(s)\)</span>, then the Laplace transform of the integral of this function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-20"></a> <span class="math display">\[ L\left\{\int_{0}^{t}f(t^{\prime})dt^{\prime}\right\}=\frac{1}{s}\hat{f}(s) \tag{3.20} \]</span></p>
+</section>
+<section id="sec-shift-properties-of-the-laplace-transform" class="level2">
+<h2 class="anchored" data-anchor-id="sec-shift-properties-of-the-laplace-transform">Shift Properties of the Laplace Transform</h2>
+<section id="sec-1-shift-in-s" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-shift-in-s">1. Shift in s</h3>
+<p>If <span class="math inline">\(L\{f(t)\} = \hat{f}(s)\)</span>, then:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-21"></a> <span class="math display">\[ L\{e^{a t}f(t)\}\;=\;\hat{f}(s-a) \tag{3.21} \]</span></p>
+<p>implying that the effect of multiplying a function by <span class="math inline">\(e^{at}\)</span> is that the s variable in its transform is shifted by a units, as indicated in Eq. (3.21).</p>
+<p>For example, recall from Eq. (3.5) that we obtained the Laplace transform of <span class="math inline">\(f(t)=1\)</span> as 1/s. We could now use this fact and the shift property indicated above to obtain <span class="math inline">\(L\{e^{-at}\}\)</span> directly as being <span class="math inline">\(1/(s+a)\)</span> without having to carry out the integration as was done in Eqs. (3.6)–(3.8).</p>
+<p>The main utility of this particular shift property, however, lies in carrying out inversions of transforms. Thus a more useful version of Eq. (3.21) is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-22"></a> <span class="math display">\[ L^{-1}\{\hat{f}(s-a)\}\;=\;e^{a t}f(t) \tag{3.22} \]</span></p>
+<p>The implication is that if the transform pair <span class="math inline">\([f(t), \hat{f}(s)]\)</span> is known, then to find the inverse of a transform involving a shift in s by a, we merely multiply <span class="math inline">\(f(t)\)</span> by <span class="math inline">\(e^{at}\)</span>.</p>
+<p>An example will serve to illustrate the application of this property.</p>
+<!-- OCR source: page-0102.md -->
+</section>
+<section id="sec-example-3-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-3-3">Example 3.3</h3>
+<p>Given that the Laplace transform of <span class="math inline">\(f(t) = 1\)</span> is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-23"></a> <span class="math display">\[ \hat{f}(s)=L\{1\}\;=\;\frac{1}{s} \]</span></p>
+<p>find</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-24"></a> <span class="math display">\[ L^{-1}\left\{\frac{1}{s+a}\right\} \]</span></p>
+<p>Solution:</p>
+<p>From Eq. (3.22) we obtain immediately that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-23"></a> <span class="math display">\[ \begin{aligned}L^{-1}\left\{\frac{1}{s+a}\right\}&amp;=e^{-at}.1\\&amp;=e^{-at}\end{aligned} \tag{3.23} \]</span></p>
+</section>
+<section id="sec-2-shift-in-time" class="level3">
+<h3 class="anchored" data-anchor-id="sec-2-shift-in-time">2. Shift in Time</h3>
+<p>If <span class="math inline">\(L\{f(t)\} = \hat{f}(s)\)</span>, then it is possible to find the Laplace transform of <span class="math inline">\(f(t - a)\)</span>, a time-shifted version of <span class="math inline">\(f(t)\)</span> (see Figure 3.2), in terms of <span class="math inline">\(\hat{f}(s)\)</span> as follows:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-24"></a> <span class="math display">\[ L\{f(t-a)\}\;=\;e^{-a s}\hat{f}(s) \tag{3.24} \]</span></p>
+<p>Thus the presence of an exponential function of the Laplace variable s in a transform indicates that the inverse transform will contain a “shifted” time argument. We shall encounter such transforms and the physical systems with which they are associated in Chapter 8.</p>
+<p>Situations do arise in practice in which one needs to find, from <span class="math inline">\(\hat{f}(s)\)</span>, only the initial, or the final value of <span class="math inline">\(f(t)\)</span>, and not the entire function itself. It is possible to do this by making use of the following results.</p>
+</section>
+</section>
+<section id="sec-the-initial-value-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-initial-value-theorem">The Initial-Value Theorem</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-25"></a> <span class="math display">\[ \lim_{t\to0}[f(t)]=\lim_{s\to\infty}[s\hat{f}(s)] \tag{3.25} \]</span></p>
+</section>
+<section id="sec-the-final-value-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-final-value-theorem">The Final-Value Theorem</h2>
+<p>Provided <span class="math inline">\(\hat{s}f(s)\)</span> does not become infinite for any value of s in the right half of the complex s-plane (see Appendix C), then the final value of <span class="math inline">\(f(t)\)</span> is finite and may be obtained from <span class="math inline">\(f(s)\)</span> as follows:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-26"></a> <span class="math display">\[ \lim_{t\to\infty}[f(t)]=\lim_{s\to0}[s\hat{f}(s)] \tag{3.26} \]</span></p>
+<p>If the above stated conditions are not satisfied, the implication is that <span class="math inline">\(f(t)\)</span> has no limit as <span class="math inline">\(t \to \infty\)</span>.</p>
+<!-- OCR source: page-0103.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-3-2"></a> <a href="../images/page-0103-bbox_219_65_627_259.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-0103-bbox_219_65_627_259.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 3.2.</strong> The time-shifted function.</p>
+</div>
+<section id="sec-3-3-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-3-3">3.3.3 Application to the Solution of Differential Equations</h3>
+<p>Consider the problem of finding the solution to the simple differential equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-27"></a> <span class="math display">\[ \tau\frac{d y}{d t}+y\;=\;K u(t) \tag{3.27} \]</span></p>
+<p>for the situation where <span class="math inline">\(u(t) = 1\)</span>, and <span class="math inline">\(y(0) = 0\)</span>. Now, because of the uniqueness of transform pairs, equality of two functions implies equality of their transforms. Hence we can take Laplace transforms of both sides of Eq. (3.27) to obtain an equivalent equation in the Laplace variable s, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-28"></a> <span class="math display">\[ \tau s\stackrel{\wedge}{y}(s)+\stackrel{\wedge}{y}(s)\;=\;\frac{K}{s} \tag{3.28} \]</span></p>
+<p>since <span class="math inline">\(u(t) = 1\)</span>, and therefore <span class="math inline">\(\hat{u}(s) = 1/s\)</span> (recall Eq. (3.5)).</p>
+<p>Observe that Eq. (3.28) is now an algebraic equation that can be solved easily for <span class="math inline">\(\hat{y}(s)\)</span>. The result is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-29"></a> <span class="math display">\[ \stackrel{\wedge}{y}(s)\;=\;\frac{K}{s(\tau s+1)} \tag{3.29} \]</span></p>
+<p>If we now know of a function <span class="math inline">\(y(t)\)</span> whose transform is as given in Eq. (3.29), the problem will be solved. The next step is therefore that of obtaining <span class="math inline">\(y(t)\)</span>, the inverse transform of the <span class="math inline">\(\hat{y}(s)\)</span> function given in Eq. (3.29).</p>
+<p>We note, firstly, that Eq. (3.29) may be rewritten in the entirely equivalent form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-30"></a> <span class="math display">\[ \stackrel{\wedge}{y}(s)\;=\;\frac{K}{s}-\frac{K\tau}{(\tau s+1)} \tag{3.30} \]</span></p>
+<p>that is, the right-hand side of Eq. (3.29) has been broken into two partial fractions. By applying the linearity property of Laplace transforms we know that Eq. (3.30) is the Laplace transform of the sum of two functions, the first being K, a constant. By recalling the shift property, and noting that the second function can be expressed as:</p>
+<!-- OCR source: page-0104.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-33"></a> <span class="math display">\[ \left(\frac{K}{s+1/\tau}\right) \]</span></p>
+<p>we obtain that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-34"></a> <span class="math display">\[ y(t)\;=\;K-K\;e^{-t/\tau} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-31"></a> <span class="math display">\[ y(t)\;=\;K\left(1-e^{-t/\tau}\right) \tag{3.31} \]</span></p>
+<p>Regardless of the complexity of the general differential equation in the variable y as an unknown function of t (so long as it is linear, and of the ordinary type, with constant coefficients), the procedure for obtaining the solution illustrated by the preceding simple example may be generalized and summarized as follows:</p>
+<ol type="1">
+<li><p>Take the Laplace transform of both sides of the equation. (Note that by the definition of the Laplace transform of a derivative of any order, the initial conditions are automatically included.)</p></li>
+<li><p>Solve the resulting algebraic equation for the Laplace transform of the unknown function, i.e., <span class="math inline">\(y(s)\)</span>.</p></li>
+<li><p>Obtain <span class="math inline">\(y(t)\)</span> by inversion of the solution obtained for <span class="math inline">\(\hat{y}(s)\)</span> in Step 2. This step usually involves breaking up the <span class="math inline">\(\hat{y}(s)\)</span> function into simpler functions (whose inverse transforms are more easily recognizable) by a procedure known as partial fraction expansion. (See Appendix C for a detailed discussion of how partial fraction expansions are carried out.)</p></li>
+</ol>
+<p>Let us illustrate the above procedure with the following example.</p>
+</section>
+<section id="sec-example-3-4-solution-of-linear-ode-s-by-laplace-transforms" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-3-4-solution-of-linear-ode-s-by-laplace-transforms">Example 3.4 SOLUTION OF LINEAR ODE’S BY LAPLACE TRANSFORMS</h3>
+<p>Solve the following differential equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-32"></a> <span class="math display">\[ y^{\prime \prime}(t)+5y^{\prime}(t)+6y(t)\;=\;f(t) \tag{3.32} \]</span></p>
+<p>by the method of Laplace transforms given the following conditions:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-37"></a> <span class="math display">\[ f(t)\;=\;1;\;y(0)=1,\;y^{\prime}(0)=0 \]</span></p>
+<p>Solution:</p>
+<p>Taking Laplace transforms of both sides of the equation gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-38"></a> <span class="math display">\[ \left[s^{2}\hat{y}(s)-s y(0)-y^{\prime}(0)\right]+5\left[s\hat{y}(s)-y(0)\right]+6\hat{y}(s)=\frac{1}{s} \]</span></p>
+<p>and upon introducing the initial conditions and rearranging, we have:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-39"></a> <span class="math display">\[ (s^{2}+5s+6)\hat{y}(s)\;=\;\frac{1}{s}+(s+5) \]</span></p>
+<!-- OCR source: page-0105.md -->
+<p>Solving this equation for <span class="math inline">\(y(s)\)</span> gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-33"></a> <span class="math display">\[ \stackrel{\wedge}{y}(s)\;=\;\frac{1\;+\;s(s\;+\;5)}{s(s^{2}\;+\;5s\;+\;6)} \tag{3.33} \]</span></p>
+<p>By partial fraction expansion of the right-hand side, expression (3.33) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-34"></a> <span class="math display">\[ \stackrel{\wedge}{y}(s)\;=\;\frac{1/6}{s}+\frac{5/2}{s\;+\;2}-\frac{5/3}{s\;+\;3} \tag{3.34} \]</span></p>
+<p>Inverting Eq. (3.34) finally leads to the required solution:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-35"></a> <span class="math display">\[ y(t)\;=\;\frac{1}{6}+\frac{5}{2}e^{-2t}-\frac{5}{3}e^{-3t} \tag{3.35} \]</span></p>
+</section>
+<section id="sec-3-3-4" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-3-4">3.3.4 Main Process Control Application</h3>
+<p>The main application of the Laplace transform in Process Control is intimately related to the application discussed in the last subsection — solving differential equations. This is illustrated in Figure 3.3.</p>
+<p>The original problem, formulated in the time domain in terms of the time variable t, is usually easier to solve after it has been transformed to the s-domain, in terms of the Laplace variable s. Since the solution of the transformed problem is related to the solution of the original time-domain problem by Laplace transformation, the final step involves recovering the desired time-domain solution from the Laplace domain by the inverse Laplace transform operation.</p>
+<p>A significant proportion of the dynamic analysis to be carried out in Part II will be carried out, as indicated in Figure 3.3, in the Laplace domain making use of a particular process model form (the transfer function model) which will be discussed in detail in the next chapter.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-3-3"></a> <a href="../images/page-0105-bbox_91_621_735_853.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-0105-bbox_91_621_735_853.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 3.3.</strong> The application of the Laplace transform to differential equation</p>
+</div>
+<!-- OCR source: page-0106.md -->
+</section>
+</section>
+<section id="sec-3-4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-3-4">3.4 CHARACTERISTICS OF IDEAL FORCING FUNCTIONS</h2>
+<p>As noted earlier, the analysis of dynamic process behavior is carried out by investigating the process response forced by the application of certain well-characterized input functions. The characteristics of the various types of “forcing functions” typically used in dynamic analysis will be discussed in this section.</p>
+<p>In the upcoming chapters, we will find that the dynamic analysis of various types of processes is carried out almost entirely in the Laplace domain. In anticipation of this, therefore, the Laplace transforms of these forcing functions will also be given.</p>
+<p>The functions we shall be concerned about are:</p>
+<ol type="1">
+<li><p>The step function</p></li>
+<li><p>The rectangular pulse function</p></li>
+<li><p>The impulse function</p></li>
+<li><p>The ramp function</p></li>
+<li><p>The sinusoidal function</p></li>
+</ol>
+<section id="sec-3-4-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-4-1">3.4.1 The Ideal Step Function</h3>
+<p>The ideal step function of magnitude A, as illustrated in Figure 3.4, is a function whose value remains at zero until it takes on the value of A instantaneously at the “starting time” set arbitrarily to t = 0.</p>
+<p>Such a function is represented mathematically as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-36"></a> <span class="math display">\[ u(t)=\left\{\begin{array}{ll}0;&amp;t&lt;0\\A;&amp;t&gt;0\end{array}\right. \tag{3.36} \]</span></p>
+<p>or in terms of the unit step function, <span class="math inline">\(\mathcal{H}(t)\)</span> (also called the Heaviside function):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-37a"></a> <span class="math display">\[ u(t)\;=\;A\mathcal{H}(t), \tag{3.37a} \]</span></p>
+<p>where the Heaviside function is defined as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-37b"></a> <span class="math display">\[ \mathcal{H}(t)=\begin{cases}0;&amp;t&lt;0\\1;&amp;t&gt;0\end{cases} \tag{3.37b} \]</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-3-4"></a> <a href="../images/page-0106-bbox_329_739_784_896.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-0106-bbox_329_739_784_896.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 3.4.</strong> The ideal step function.</p>
+</div>
+<!-- OCR source: page-0107.md -->
+<p>The Laplace transform of the step function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-38"></a> <span class="math display">\[ \hat{u}(s)\;=\;L\{u(t)\}\;=\;\frac{A}{s} \tag{3.38} \]</span></p>
+<p>A step function may be realized in practice by implementing a sudden change in the position of the actuator (e.g., control valve, etc.) which will correspond to a change of magnitude A in the input variable. For example, such a step change may be realized in a liquid flow process by making a sudden change in the valve position which will yield a change in liquid flowrate of A units.</p>
+<p>It should be clear that the step function, as represented here, is idealized and cannot, in general, be realized exactly in practice.</p>
+</section>
+<section id="sec-3-4-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-4-2">3.4.2 The Ideal Rectangular Pulse Function</h3>
+<p>The ideal rectangular pulse function of magnitude A, and duration b time units is illustrated in Figure 3.5. It is a function whose value remains at zero until it takes on the value of A instantaneously at the “starting time” t = 0, maintains this new value for precisely b time units, and returns to its initial value thereafter.</p>
+<p>Mathematically, this function is represented as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-39"></a> <span class="math display">\[ u(t)=\left\{\begin{array}{ll}0;&amp;t&lt;0\\A;&amp;0&lt;t&lt;b\\0;&amp;t&gt;b\end{array}\right. \tag{3.39} \]</span></p>
+<p>In finding the Laplace transform of this function, however, it is more instructive to consider <span class="math inline">\(u(t)\)</span> as a combination of two step functions: one starting at t = 0, and the other starting at t = b (i.e., shifted by b time units). Recalling the definition of the Heaviside function, <span class="math inline">\(\mathcal{H}(t)\)</span>, it is easy to see that the rectangular pulse function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-40"></a> <span class="math display">\[ u(t)\;=\;A[\mathcal{H}(t)-\mathcal{H}(t-b)] \tag{3.40} \]</span></p>
+<p>where, of course, <span class="math inline">\(\mathcal{H}(t-b)\)</span> is understood to be the unit step function delayed by b time units so that its value remains at zero until <span class="math inline">\(t=b\)</span>, i.e.:</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-3-5"></a> <a href="../images/page-0107-bbox_172_737_655_897.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-0107-bbox_172_737_655_897.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 3.5.</strong> The rectangular pulse function.</p>
+</div>
+<!-- OCR source: page-0108.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-3-41"></a> <span class="math display">\[ \mathcal{H}(t-b)=\left\{\begin{array}{l}0;\ t&lt;b\\ 1;\ t&gt;b\end{array}\right. \tag{3.41} \]</span></p>
+<p>Taking Laplace transforms of Eq. (3.40), and recalling the shift properties of Laplace transforms discussed in the preceding section, we immediately obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-42"></a> <span class="math display">\[ \hat{u}(s)=\frac{A}{s}\left(1-e^{-b s}\right) \tag{3.42} \]</span></p>
+<p>as the transform of the ideal rectangular pulse function illustrated in Figure 3.5.</p>
+<p>Just as with the step function, the ideal rectangular pulse function is difficult to realize perfectly in actual practice. The procedure for its realization, however, involves making an instantaneous change in actuator position, maintaining this change for a prespecified time period (b time units), and then returning to the initial state.</p>
+</section>
+<section id="sec-3-4-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-4-3">3.4.3 The Ideal Impulse Function</h3>
+<p>The ideal impulse function of magnitude A is a function represented mathematically as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-43"></a> <span class="math display">\[ u(t)\;=\;A\;\delta(t) \tag{3.43} \]</span></p>
+<p>where <span class="math inline">\(\delta(t)\)</span> is the “Dirac delta function” illustrated in Figure 3.6, an unusual function that is somewhat easier to define in terms of what it does rather than what it is.</p>
+<p>However, for our purposes, it is convenient (if not entirely rigorous) to define it as a “function” whose value is zero elsewhere and infinite at the point <span class="math inline">\(t = 0\)</span>, and yet has the property that the total area under the “curve” is 1, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-44"></a> <span class="math display">\[ \delta(t)=\left\{\begin{array}{l}\infty;\ t=0\\ 0;\ else \text{where}\end{array}\right. \tag{3.44} \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-45"></a> <span class="math display">\[ \int_{-\infty}^{+\infty}\delta(t)dt=\int_{-\varepsilon}^{+\varepsilon}\delta(t)dt=1 \tag{3.45} \]</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-3-6"></a> <a href="../images/page-0108-bbox_325_749_810_917.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../images/page-0108-bbox_325_749_810_917.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 3.6.</strong> The Dirac delta function.</p>
+</div>
+<!-- OCR source: page-0109.md -->
+<p>The impulse function of area A (given by Eq. (3.43)) has the Laplace transform:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-46"></a> <span class="math display">\[ \hat{\hat{u}}(s)\;=\;L\{u(t)\}\;=\;A \tag{3.46} \]</span></p>
+<p>The following are some properties of the Dirac delta function:</p>
+<ol type="1">
+<li><p>It can be obtained as the limit of the rectangular pulse function of the previous subsection. Let <span class="math inline">\(A = 1/b\)</span> so that the area of the rectangle, i.e., <span class="math inline">\(A \cdot b\)</span>, is 1. In the limit as <span class="math inline">\(b \to 0\)</span> (and therefore <span class="math inline">\(A \to \infty\)</span>) while maintaining the constant “rectangular” area of unity the result is the Dirac delta function; i.e., the Dirac delta function is a rectangular pulse function of zero width and unit area. We will make use of this property in subsequent chapters.</p></li>
+<li><p>For any function <span class="math inline">\(f(t)\)</span>:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-47"></a> <span class="math display">\[ \int_{t_{0}-\varepsilon}^{t_{0}+\varepsilon}\delta(t-t_{0})f(t)dt=f(t_{0}) \tag{3.47} \]</span></p>
+<p>where <span class="math inline">\(\delta(t-t_{0})\)</span> is the general, “shifted” delta function whose value is zero everywhere except at the point <span class="math inline">\(t=t_{0}\)</span>. (Note that the function defined in Eq. (3.44) is obtained by setting <span class="math inline">\(t_{0}=0\)</span>.) This property may be used, for example, to establish Eq. (3.46).</p>
+<ol start="3" type="1">
+<li>If <span class="math inline">\(\mathcal{H}(t)\)</span> represents the unit step function, then:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-48"></a> <span class="math display">\[ \frac{d}{d t}\left[\mathcal{H}(t)\right]\;=\;\delta(t) \tag{3.48} \]</span></p>
+<p>i.e., the Dirac delta function is the derivative of the unit step (or Heaviside) function.</p>
+<p>In terms of realization on a physical process, it is of course obvious that it is impossible to implement the impulse function exactly. However, a pulse function implemented over as short a time interval as possible will constitute a good approximation, especially for processes with slow dynamics.</p>
+</section>
+<section id="sec-3-4-4" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-4-4">3.4.4 The Ideal Ramp Function</h3>
+<p>The ideal ramp function, as illustrated in Figure 3.7, is a function whose value starts at 0 (at t=0) and increases linearly with a constant slope which has been designated as A.</p>
+<p>Mathematically, this is represented as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-49"></a> <span class="math display">\[ u(t)=\left\{\begin{array}{ll}0;&amp;t&lt;0\\A t;&amp;t&gt;0\end{array}\right. \tag{3.49} \]</span></p>
+<p>Observe that this function can be obtained by integrating the step function of magnitude A. Alternatively a first derivative of the ramp function in Eq. (3.49) gives a step function of magnitude A.</p>
+<!-- OCR source: page-0110.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-3-7"></a> <a href="../images/page-0110-bbox_311_69_786_241.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../images/page-0110-bbox_311_69_786_241.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 3.7.</strong> The ramp function.</p>
+</div>
+<p>The Laplace transform of this ramp function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-50"></a> <span class="math display">\[ \hat{\hat{u}}(s)\;=\;L\{u(t)\}\;=\frac{A}{s^{2}} \tag{3.50} \]</span></p>
+<p>To implement a ramp function as an input to a physical system requires a systematic, graduated change in actuator position in such a way that the rate of change (increase or decrease) is constant. We must note, however, that even though the mathematical representation of this type of input indicates a function with no limiting value as <span class="math inline">\(t \rightarrow \infty\)</span>, in real processes, physical limits are naturally imposed. For example, in implementing a ramp input in the inlet flowrate of a process flow system, we can only increase the flowrate up to the value obtained when the valve is fully open; beyond this no flowrate increase is physically possible.</p>
+</section>
+<section id="sec-3-4-5" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-4-5">3.4.5 The Ideal Sinusoidal Function</h3>
+<p>The sinusoidal input function of amplitude A and frequency <span class="math inline">\(\omega\)</span> is illustrated in Figure 3.8.</p>
+<p>It is represented mathematically as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-51"></a> <span class="math display">\[ u(t)=\left\{\begin{array}{ll}0;&amp;t&lt;0\\A\sin\omega t;&amp;t&gt;0\end{array}\right. \tag{3.51} \]</span></p>
+<p>The Laplace transform is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-3-52"></a> <span class="math display">\[ \hat{\hat{u}}(s)\;=\;L\{u(t)\}\;=\;\frac{A\;\omega}{s^{2}\;+\;\omega^{2}} \tag{3.52} \]</span></p>
+<p>As might be expected, it is quite difficult to implement a perfect sinusoidal input function in practice. However, the theoretical response of a process system to a sinusoidal input provides valuable information that is useful not just for process dynamic studies, but also for designing effective controllers.</p>
+<!-- OCR source: page-0111.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-3-8"></a> <a href="../images/page-0111-bbox_207_75_631_207.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="../images/page-0111-bbox_207_75_631_207.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 3.8.</strong> The sinusoidal function.</p>
+</div>
+</section>
+<section id="sec-3-4-6" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-4-6">3.4.6 Realization of Ideal Forcing Functions: An Example</h3>
+<p>We now illustrate how these ideal forcing functions might be implemented on real processes by considering the following example system, the stirred heating tank first introduced in Example 1.1 of Chapter 1 (see Figure 3.9).</p>
+<p>Here, the input variable of interest is the steam flowrate. How the various forcing functions we have discussed in this section will be implemented on this particular process will now be summarized.</p>
+<ol type="1">
+<li><p>STEP: Open the steam valve a given percentage at t = 0 such that Q changes by A units.</p></li>
+<li><p>PULSE: Open the steam valve at t = 0, hold at the new value for a duration of b time units, and return to the old value.</p></li>
+<li><p>IMPULSE: (Impossible to realize perfectly.) Open the steam valve (wide open) at t = 0 and instantaneously (or as soon as physically possible thereafter) return to the initial position.</p></li>
+<li><p>RAMP: Gradually open the steam valve such that Q increases linearly. Ramp ends when the steam valve is fully open.</p></li>
+<li><p>SINUSOID: The only practical way to realize this is to connect a sine wave generator to the steam valve. Realizing higher frequency sinusoidal inputs may be limited by the valve dynamics.</p></li>
+</ol>
+<p><a class="textbook-anchor figure-anchor" id="fig-3-9"></a> <a href="../images/page-0111-bbox_241_692_597_901.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="../images/page-0111-bbox_241_692_597_901.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 3.9.</strong> The stirred heating tank.</p>
+</div>
+<!-- OCR source: page-0112.md -->
+</section>
+</section>
+<section id="sec-3-5" class="level2">
+<h2 class="anchored" data-anchor-id="sec-3-5">3.5 SUMMARY</h2>
+<p>A description of Process Dynamics and its importance, as well as an introduction to the basic elements that are necessary for dynamic analysis, are the issues that have occupied our attention in this chapter. The idea of using a process model and ideal forcing functions for such studies was introduced. The role of the digital computer in the actual carrying out of the numerical and graphical aspects of dynamic analysis was briefly discussed.</p>
+<p>The ideal forcing functions that are typically employed in dynamic analysis studies and their unique characteristics have been introduced. In later chapters we shall see how they are employed and the sort of information that can be extracted from the responses forced by each of these input functions.</p>
+<p>The importance of several indispensable mathematical tools for dynamic analysis has been stressed. Even though a detailed treatment of most of these tools was deferred until later in the book, the Laplace transform and its usefulness in analyzing dynamic models were discussed.</p>
+</section>
+<section id="sec-review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-review-questions">REVIEW QUESTIONS</h2>
+<ol type="1">
+<li><p>What is the essence of dynamic analysis?</p></li>
+<li><p>Why is a process model a useful tool of dynamic analysis?</p></li>
+<li><p>In addition to a process model, what else is needed in order to carry out successful dynamic analysis?</p></li>
+<li><p>The following mathematical tools:</p></li>
+</ol>
+<p>• Differential equations</p>
+<p>• Laplace transforms</p>
+<p>• Numerical methods</p>
+<p>• z-transforms</p>
+<p>• Matrices</p>
+<p>are each useful for what aspects of process dynamic analysis?</p>
+<ol start="5" type="1">
+<li><p>In what sense was the digital computer presented in this chapter as an indispensable tool of dynamic analysis?</p></li>
+<li><p>What do you think is responsible for some functions not being Laplace transformable; and can you guess why most of the functions of practical interest in process dynamics and control problems are in fact Laplace transformable?</p></li>
+<li><p>Why is it not possible to use the final-value theorem in determining the “final value” of the function <span class="math inline">\(f(t)\)</span> given that:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-61"></a> <span class="math display">\[ f(s)=\frac{K}{s-a} \]</span></p>
+<ol start="8" type="1">
+<li><p>What is the most common method for obtaining inverse Laplace transforms?</p></li>
+<li><p>Why is the Laplace transform useful in solving linear ODE’s?</p></li>
+</ol>
+<!-- OCR source: page-0113.md -->
+<ol start="10" type="1">
+<li><p>Outline the main application of the Laplace transform in process control.</p></li>
+<li><p>Of all the ideal forcing functions discussed in Section 3.4, which do you think is most easily implementable in practice?</p></li>
+<li><p>If your objective is to cause the least possible upset in your process, which of the ideal forcing functions should you employ in an experimental study?</p></li>
+</ol>
+</section>
+<section id="sec-problems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-problems">PROBLEMS</h2>
+<p>3.1 By carrying out the indicated integration explicitly, use the definition of the Laplace transform given in Eq. (3.1) to establish that:</p>
+<ol type="i">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-62"></a> <span class="math display">\[ L\left\{\cos\omega t\right\}=\frac{s}{s^{2}+\omega^{2}} \]</span></p>
+<ol start="2" type="i">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-63"></a> <span class="math display">\[ L\left\{\sin\omega t\right\}=\frac{\omega}{s^{2}+\omega^{2}} \]</span></p>
+<p>3.2 Use the definition given in Eq. (3.1) to establish the linearity property given in Eq. (3.9).</p>
+</section>
+<section id="sec-3-3-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-3-3-2">3.3 By expressing <span class="math inline">\(\cos \omega t\)</span> and <span class="math inline">\(\sin \omega t\)</span> respectively as:</h2>
+<ol type="1">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-64"></a> <span class="math display">\[ \cos\omega t\;=\;\frac{1}{2}\big(e^{j\omega t}+e^{-j\omega t}\big) \]</span></p>
+<ol start="2" type="1">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-04-basic-elements-of-dynamic-analysis-65"></a> <span class="math display">\[ \sin\omega t\;=\;\frac{1}{2j}\big(e^{j\omega t}-e^{-j\omega t}\big) \]</span></p>
+<p>use the linearity property of Laplace transforms given in Eq. (3.9) along with the fact that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p3-1"></a> <span class="math display">\[ L\left\{e^{-at}\right\}=\frac{1}{s+a} \tag{P3.1} \]</span></p>
+<p>to reestablish the results of Problem 3.1.</p>
+</section>
+<section id="sec-3-4-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-3-4-2">3.4 By differentiating the function:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-p3-2"></a> <span class="math display">\[ f(t)\;=\;t^{n} \tag{P3.2} \]</span></p>
+<p>n times with respect to t, and noting that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p3-3"></a> <span class="math display">\[ \Gamma(n+1)\;=\;n(n-1)(n-2)\;\ldots\;1 \tag{P3.3} \]</span></p>
+<p>(when n is an integer) use the results on the transform of derivatives in Section 3.3.2 to establish that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p3-4"></a> <span class="math display">\[ L\left\{t^{n}\right\}=\frac{\Gamma(n+1)}{s^{n+1}} \tag{P3.4} \]</span></p>
+<!-- OCR source: page-0114.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-p3-5"></a> <span class="math display">\[ y(s)\;=\;\frac{K(\xi s+1)}{s(\tau s+1)} \tag{P3.5} \]</span></p>
+<p>by using the initial- and final-value theorems, or otherwise, find:</p>
+<ol type="1">
+<li><p><span class="math inline">\(\lim_{t\to0}y(t)\)</span>, the initial value of the response, and</p></li>
+<li><p><span class="math inline">\(\lim_{t\to\infty}y(t)\)</span>, the ultimate, steady-state value of the response.</p></li>
+</ol>
+<p>Under what condition will the initial value of the response be greater than the final value? (The process in question will be studied more fully in Chapter 5.)</p>
+<p>3.6 Find <span class="math inline">\(\lim_{t\to\infty}y(t)\)</span>, for the function whose Laplace transform is given as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p3-6"></a> <span class="math display">\[ y(s)\;=\;\frac{3(s+2)(s-2)}{s^{4}+5s^{3}+7s^{2}+3s} \tag{P3.6} \]</span></p>
+</section>
+<section id="sec-3-7" class="level2">
+<h2 class="anchored" data-anchor-id="sec-3-7">3.7 The input function <span class="math inline">\(u(t)\)</span> shown in Figure P3.1</h2>
+<p><a class="textbook-anchor figure-anchor" id="fig-p3-1"></a> <a href="../images/page-0114-bbox_392_416_760_565.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="../images/page-0114-bbox_392_416_760_565.jpg" class="img-fluid"></a></p>
+<p>Figure P3.1.</p>
+<p>may be represented mathematically as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p3-7"></a> <span class="math display">\[ u(t)=\begin{cases}0&amp;t&lt;0\\\sigma t&amp;0\leq t&lt;b\\A&amp;t\geq b\end{cases} \tag{P3.7} \]</span></p>
+<p>Find <span class="math inline">\(u(s)\)</span>, its Laplace transform.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/03-introduction-to-control-system-implementation.html" class="pagination-link" aria-label="Introduction To Control System Implementation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Introduction To Control System Implementation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/05-the-process-model.html" class="pagination-link" aria-label="The Process Model">
+        <span class="nav-page-text"><span class="chapter-title">The Process Model</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"selector":".lightbox","loop":false,"openEffect":"zoom","closeEffect":"zoom","descPosition":"bottom"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

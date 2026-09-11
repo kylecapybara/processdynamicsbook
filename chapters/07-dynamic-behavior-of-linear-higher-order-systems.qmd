@@ -1,0 +1,1877 @@
+# Dynamic Behavior Of Linear Higher Order Systems {#chapter-07-dynamic-behavior-of-linear-higher-order-systems}
+
+<!-- OCR source: page-0201.md -->
+
+Having discussed the behavior of low-order systems in the last chapter, the next level of complexity involves those systems modeled by linear differential equations of higher (but still finite) order. Such systems are typically characterized by transfer functions in which the denominator polynomials are of order higher than 1. The objectives in this chapter are similar to those of the preceding chapter: to investigate and characterize the dynamic responses of this class of systems.
+
+We will begin our investigation of such systems in the most logical place: with the composite system made up of two first-order systems connected in series. We will find this to be a natural extension of our earlier discussion on first-order systems. This opening discussion of two first-order systems in series will also serve two other purposes:
+
+1. As a precursor to the discussion of general, second-order systems; for, as we shall see, the former is, in fact, a special case of the latter, and
+
+2. As a natural launching pad for subsequently generalizing to Nth order systems (with N>2).
+
+Our discussion in this chapter will end with a treatment of the dynamic behavior of one final class of higher order systems: those whose transfer functions have zeros in addition to the higher order denominator polynomials.
+
+There is yet another class of systems — time delay systems — qualified to be classified as "higher order." However, these systems are, in principle, of infinite order and will be discussed at a later stage in Chapter 8.
+
+## 6.1 TWO FIRST-ORDER SYSTEMS IN SERIES {#sec-6-1}
+
+Consider the situation in which two liquid holding tanks are connected in series, each one being of the type identified as a first-order system in Chapter 5
+
+<!-- OCR source: page-0202.md -->
+
+(Section 5.1.1). Such systems can be configured in one of two ways. Let us consider the first of such configurations shown in Figure 6.1 below. This indicates a situation in which the flow out of tank 1 discharges freely into the atmosphere before entering tank 2. The flowrate of this stream is therefore solely determined by the liquid level in tank 1 and is totally independent of the conditions in tank 2.
+
+Thus while the conditions in tank 1 influence the conditions in tank 2, observe carefully that the conditions in tank 2 in no way influence tank 1; i.e., tank 2 does not interact with tank 1. This is the noninteracting configuration.
+
+Contrast the arrangement in Figure 6.1 with the one shown in Figure 6.2. In this case, the flow out of tank 1 now depends on the difference between the levels in the two tanks, with the result that variations in the conditions in tank 2 will influence the conditions in tank 1. Such an arrangement gives rise to a situation in which tank 2 does in fact interact with tank 1; it is therefore called the interacting configuration.
+
+As we might expect, the dynamic behavior of the interacting ensemble will differ from the dynamic behavior of the alternative noninteracting arrangement. Let us look at these in turn, beginning with the noninteracting system of Figure 6.1.
+
+### 6.1.1 Two Noninteracting Systems in Series {#sec-6-1-1}
+
+Let us, for simplicity, assume a linear relation between liquid level and flowrate through the outlet valves in the system shown in Figure 6.1, so that outflows will be directly proportional to the liquid levels. If  $A_{1}$ and  $A_{2}$ represent the (uniform) cross-sectional areas of tanks 1 and 2 respectively, then the following mathematical models are obtained by carrying out material balances for each tank:
+
+• For Tank 1:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-1"></a>
+$$ A_{1}\frac{d h_{1}}{d t}=F_{0}-c_{1}h_{1} \tag{6.1} $$
+
+• For Tank 2 the inflow is given by  $F_{1}=c_{1}h_{1}$; thus we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-2"></a>
+$$ A_{2}\frac{d h_{2}}{d t}=c_{1}h_{1}-c_{2}h_{2} \tag{6.2} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-6-1"></a>
+![](../images/page-0202-bbox_375_743_741_906.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.1.** Two noninteracting tanks in series.
+:::
+
+<!-- OCR source: page-0203.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-2"></a>
+![](../images/page-0203-bbox_227_64_646_174.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.2.** Two interacting tanks in series.
+:::
+
+These two equations may be rearranged and presented in terms of deviation variables in the usual manner; the results are:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-3"></a>
+$$ \tau_{1}\frac{d y_{1}}{d t}=-y_{1}+K_{1}u \tag{6.3} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-4"></a>
+$$ \tau_{2}\frac{d y_{2}}{d t}=-y_{2}+K_{2}y_{1} \tag{6.4} $$
+
+where the deviation variables are given by  $y_{1}=h_{1}-h_{1s}$;  $y_{2}=h_{2}-h_{2s}$, and  $u=F_{0}-F_{0s}$; and the system parameters are given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-5"></a>
+$$ \tau_{1}=\frac{A_{1}}{c_{1}};\tau_{2}=\frac{A_{2}}{c_{2}} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-6"></a>
+$$ K_{1}=\frac{1}{c_{1}};K_{2}=\frac{c_{1}}{c_{2}} $$
+
+It is important to note the following facts about this system:
+
+1. Each component tank is modeled by a first-order differential equation; therefore the entire process is an ensemble of two first-order systems in series.
+
+2. The individual transfer function representation for each of the component tanks may be obtained by taking Laplace transforms in Eqs. (6.3) and (6.4). The results are:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-5"></a>
+$$ y_{1}(s)=\frac{K_{1}}{\tau_{1}s+1}u(s)=g_{1}u(s) \tag{6.5} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-6"></a>
+$$ y_{2}(s)=\frac{K_{2}}{\tau_{2}s+1}y_{1}(s)=g_{2}y_{1}(s) \tag{6.6} $$
+
+clearly identifying each tank as a first-order system in its own right.
+
+<!-- OCR source: page-0204.md -->
+
+Now, for this system, we are interested in studying the effect of changes in the input function  $F_{0}$, on the level in the second tank; i.e., we wish to investigate the influence of u on  $y_{2}$. (Note that we are already familiar with the influence of u on  $y_{1}$; it is a first-order response problem similar to those studied in detail in Chapter 5.)
+
+## Differential Equation Model {#sec-differential-equation-model}
+
+The differential equation we seek for this system is the one that represents the behavior of  $y_{2}$ and its direct dependence on u, not its indirect dependence through the unimportant intermediate variable  $y_{1}$.
+
+Such a model can be obtained by eliminating  $y_{1}$ from Eqs. (6.3) and (6.4). This may be done as follows.
+
+Differentiating Eq. (6.4) with respect to time and substituting Eq. (6.3) for the resulting first derivative of  $y_{1}$ gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-7"></a>
+$$ \tau_{2}\frac{d^{2}y_{2}}{d t^{2}}=-\frac{d y_{2}}{d t}+\frac{K_{2}}{\tau_{1}}\left(-y_{1}+K_{1}u\right) \tag{6.7} $$
+
+By solving Eq. (6.4) for  $y_{1}$ and introducing the result into Eq. (6.7), we may now eliminate the last surviving  $y_{1}$ term. The final expression appropriately rearranged is:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-8"></a>
+$$ \tau_{1}\tau_{2}\frac{d^{2}y_{2}}{d t^{2}}+(\tau_{1}+\tau_{2})\frac{d y_{2}}{d t}+y_{2}=K_{1}K_{2}u \tag{6.8} $$
+
+a second-order differential equation in  $y_{2}$, with u as the forcing function.
+
+## Transfer Function Model {#sec-transfer-function-model}
+
+The transfer function representation for the composite system relating  $y_{2}(s)$ directly to  $u(s)$ is shown in Figure 6.3 and can be obtained by substituting Eq. (6.5) for  $y_{1}$ in Eq. (6.6); the result is:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-9"></a>
+$$ y_{2}(s)=\frac{K_{2}}{\tau_{2}s+1}\frac{K_{1}}{\tau_{1}s+1}u(s) \tag{6.9} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-6-3"></a>
+![](../images/page-0204-bbox_281_806_837_864.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.3.** Block diagramatic representation of two first-order systems connected in series.
+:::
+
+<!-- OCR source: page-0205.md -->
+
+The overall transfer function for this process is therefore now given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-10"></a>
+$$ g(s)=\frac{K_{1}K_{2}}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{6.10} $$
+
+with the characteristic parameters:
+
+•  $K = K_{1}K_{2}$, the “combined” steady-state gain,
+
+- Two time constants,  $\tau_{1}$, and  $\tau_{2}$, the individual time constants of the contributing first-order elements.
+
+The transfer function for this process therefore has two poles (at  $s = -1/\tau_1$ and  $s = -1/\tau_2$) and no zeros.
+
+Alternatively, we may equally well obtain the transfer function model for this process by taking Laplace transforms of the differential equation model of Eq. (6.8), assuming zero initial conditions. It is an easy task — left as an exercise for the reader — to show that the results are identical.
+
+A very important point to note here is that the overall transfer function for this process is in fact just a product of the two contributing transfer functions indicated in Eqs. (6.5) and (6.6). A block diagramatic representation of this system shown in Figure 6.3 emphasizes this point.
+
+### 6.1.2 Unit Step Response of the Noninteracting Systems in Series {#sec-6-1-2}
+
+We may now use the transfer function of Eq. (6.9) to obtain expressions for how this system responds to various inputs. When the input function is the unit step function, for example, the system response may be obtained from:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-11"></a>
+$$ y_{2}(s)=\frac{K}{(\tau_{1}s+1)(\tau_{2}s+1)}\frac{1}{s} \tag{6.11} $$
+
+since, in this case  $u(s) = 1/s$. Upon partial fraction expansion Eq. (6.11) is easily inverted (provided  $\tau_1 \neq \tau_2$) to give:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-12"></a>
+$$ y_{2}(t)=K\left[1-\left(\frac{\tau_{1}}{\tau_{1}-\tau_{2}}\right)e^{-t/\tau_{1}}-\left(\frac{\tau_{2}}{\tau_{2}-\tau_{1}}\right)e^{-t/\tau_{2}}\right] \tag{6.12} $$
+
+In the special case when  $\tau_{1} = \tau_{2} = \tau$, Eq. (6.11) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-13"></a>
+$$ y_{2}(s)=\frac{K}{(\tau s+1)^{2}}\frac{1}{s} \tag{6.13} $$
+
+and Laplace inversion yields:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-14"></a>
+$$ y_{2}(t)\;=\;K\left(1-e^{-t/\tau}-\frac{t}{\tau}e^{-t/\tau}\right) \tag{6.14} $$
+
+<!-- OCR source: page-0206.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-4"></a>
+![](../images/page-0206-bbox_301_79_789_260.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.4.** Unit step responses of the liquid level in the two-tank process.
+:::
+
+A sketch of the two-tank system response is shown in Figure 6.4 and compared with the first-order response behavior of a single tank.
+
+The important points to note about these responses are:
+
+1. While the single first-order system response is instantaneous, the response of the two-tank system shows a sigmoidal behavior characterized by an initial sluggishness (at t = 0) followed by a speeding up prior to the final approach to steady state. Note the presence of an inflection point in the response curve.
+
+2. It is left as an exercise to the reader to show that the slope of the two-tank response at the origin is zero, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-17"></a>
+$$ \frac{d y_{2}}{d t}\bigg|_{t=0}=0 $$
+
+which is to be compared with the nonzero initial slope of the single, first-order response given in Eq. (5.14).
+
+3. As was obtained for the single first-order system in Eq. (5.15), the same measure of “inherent reluctance” for the two (noninteracting) first-order systems in series may be obtained by integrating, over time, the difference between instantaneous response,  $y^{*} = K$, and the actual unit step response given in Eq. (6.12), i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-18"></a>
+$$ \begin{aligned}J_{2}&=\int_{0}^{\infty}\left[y^{*}-y(t)\right]dt\\&=K\int_{0}^{\infty}\left\{1-\left[1-\left(\frac{\tau_{1}}{\tau_{1}-\tau_{2}}\right)e^{-t/\tau_{1}}-\left(\frac{\tau_{2}}{\tau_{2}-\tau_{1}}\right)e^{-t/\tau_{2}}\right]\right\}dt\end{aligned} $$
+
+which, when carefully evaluated, gives the interesting result:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-15"></a>
+$$ J_{2}=K\left(\tau_{1}+\tau_{2}\right) \tag{6.15} $$
+
+<!-- OCR source: page-0207.md -->
+
+which is to be compared with the corresponding single, first-order system result:  $J = K\tau$ when  $A = 1$ in Eq. (5.15). The implication of this result is that the addition of another first-order system with a time constant of  $\tau_{2}$ increases the reluctance inherent within the system by an amount directly related to this time constant.
+
+Thus two first-order systems in series are more reluctant to respond to changes than a single, first-order system by itself. Upon careful consideration of the physical system in Figure 6.1, a little reflection will confirm that this statement is in perfect keeping with what we would intuitively expect.
+
+### 6.1.3 The Interacting System {#sec-6-1-3}
+
+Let us now consider the interacting system arrangement of Figure 6.2. The material balances for this arrangement are as shown below:
+
+For Tank 1:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-16"></a>
+$$ A_{1}\frac{d h_{1}}{d t}=F_{0}-F_{1} \tag{6.16} $$
+
+For Tank 2:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-17"></a>
+$$ A_{2}\frac{d h_{2}}{d t}=F_{1}-F_{2} \tag{6.17} $$
+
+Assuming linear resistances, the flowrate out of tank 2, as before, is still given by  $F_{2}=c_{2}h_{2}$; but now  $F_{1}$ is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-22"></a>
+$$ F_{1}\;=\;c_{1}(h_{1}-h_{2}) $$
+
+The mathematical models Eqs. (6.16) and (6.17) therefore become:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-18"></a>
+$$ \frac{A_{1}}{c_{1}}\frac{d h_{1}}{d t}=-h_{1}+h_{2}+\frac{F_{0}}{c_{1}} \tag{6.18} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-19"></a>
+$$ \frac{A_{2}}{c_{2}}\frac{d h_{2}}{d t}=\frac{c_{1}}{c_{2}}h_{1}-\left(1+\frac{c_{1}}{c_{2}}\right)h_{2} \tag{6.19} $$
+
+As was done in the noninteracting case (in producing Eqs. (6.3) and (6.4)), if we now introduce the same constants, and express these equations in terms of the usual deviation variables, taking Laplace transforms and rearranging the resulting expressions will give rise to the following transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-20"></a>
+$$ y_{2}(s)=\frac{K}{\tau_{1}\tau_{2}s^{2}+(\tau_{1}+\tau_{2}+K_{2}\tau_{1})s+1}u(s) \tag{6.20} $$
+
+where, once again,  $K = K_{1}K_{2}$.
+
+<!-- OCR source: page-0208.md -->
+
+Observe now that the difference between the transfer function for the noninteracting case (given in Eq. (6.9)) and the one indicated in Eq. (6.20) for the interacting case lies in the presence of the term  $K_{2}\tau_{1}$ in the coefficient of s in the denominator polynomial in Eq. (6.20). This is appropriately indicative of the interaction of tank 2 (via its steady-state gain  $K_{2}$) with tank 1 (via its time constant  $\tau_{1}$).
+
+The following example will assist us in appreciating the effect of interaction on the dynamic behavior of interacting first-order systems in series.
+
+### Example 6.1 COMPARISON OF THE DYNAMIC BEHAVIOR OF LIQUID LEVEL FOR INTERACTING AND NONINTERACTING CONFIGURATIONS {#sec-example-6-1-comparison-of-the-dynamic-behavior-of-liquid-level-for-interacting-and-noninteracting-configurations}
+
+Consider the situation in which the system of Figure 6.1 consists of two identical tanks with identical time constants  $\tau_1 = \tau_2 = 1$ minute. The steady-state gains are also identical, and equal to 1; i.e.,  $K_1 = K_2 = 1$.
+
+1. Obtain an expression for the response of  $y_{2}$ (the level in the second tank as a deviation from its initial steady-state value) to a unit step change in the inlet flowrate to tank 1.
+
+2. If these same tanks are now arranged as in Figure 6.2, obtain the unit step response for this interacting configuration and compare with the response obtained in (1) for the noninteracting case.
+
+## Solution: {#sec-solution}
+
+1. In this case since  $\tau_{1} = \tau_{2}$, the required response may be obtained by directly appealing to our earlier result in Eq. (6.14) for  $\tau = 1$ and  $K = 1$; what we have is the following result:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-21"></a>
+$$ y_{2}(t)\;=\;\left(1\;-\;e^{-t}-t\;e^{-t}\right) \tag{6.21} $$
+
+2. In the interacting situation, introducing the given parameter values into Eq. (6.20), we find that the transfer function model is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-27"></a>
+$$ y_{2}(s)\;=\;\frac{1}{s^{2}+3s+1}u(s) $$
+
+which, for a unit step input, becomes (after factorization of the denominator quadratic):
+
+<a class="textbook-anchor equation-anchor" id="eq-6-22"></a>
+$$ y_{2}(s)\;=\;\frac{1}{(2.618s+1)(0.382s+1)}\frac{1}{s} \tag{6.22} $$
+
+Before carrying out the final step of Laplace inversion in Eq. (6.22), note first of all that this equation, when compared with Eq. (6.11), indicates that the interacting configuration of two first-order systems in series, each having a time constant of 1 minute, is equivalent to a noninteracting configuration of two first-order systems having unequal time constants 2.618 min and 0.382 min.
+
+Thus the first effect of interaction is to alter the effective time constants of the individual contributing first-order systems.
+
+Laplace inversion of Eq. (6.22) immediately yields:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-23"></a>
+$$ y_{2}(t)\;=\;\left(1-1.171e^{-0.382t}+0.171e^{-2.618t}\right) \tag{6.23} $$
+
+<!-- OCR source: page-0209.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-5"></a>
+![](../images/page-0209-bbox_191_65_682_281.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.5.** Step response of interacting and noninteracting tanks in series.
+:::
+
+A plot of the two responses (6.21) and (6.23) are shown in Figure 6.5. It is now clear that the main effect of interaction is to make the response more sluggish. It should be easy to see, from purely physical grounds, that this is indeed to be expected once we take cognizance of the fact that with the interacting arrangement, any increase in tank 2 level will reduce the flow from tank 1, further slowing down the rate at which this level will increase. This is not the case in the noninteracting arrangement.
+
+## 6.2 SECOND-ORDER SYSTEMS {#sec-6-2}
+
+A second-order system is one whose dynamic behavior is represented by the second-order differential equation of the type:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-24"></a>
+$$ a_{2}\frac{d^{2}y}{dt^{2}}+a_{1}\frac{dy}{dt}+a_{0}y=bu(t) \tag{6.24} $$
+
+where  $y(t)$ and  $u(t)$ are respectively the system's output and input variables.
+
+Once again, it is customary to rearrange such an equation to a "standard form" in which the characteristic system parameters will be more obvious. In this case, the "standard form" is:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-25"></a>
+$$ \tau^{2}\frac{d^{2}y}{d t^{2}}+2\zeta\tau\frac{d y}{d t}+y=K u(t) \tag{6.25} $$
+
+and the newly introduced parameters are given (for  $a_{0} \neq 0$) by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-32"></a>
+$$ \tau=\sqrt{\frac{a_{2}}{a_{0}}}\;;\qquad2\zeta\tau=\frac{a_{1}}{a_{0}}\;;\qquad K=\frac{b}{a_{0}} $$
+
+Assuming, as usual, that the model in Eq. (6.25) is in terms of deviation variables, Laplace transformation and subsequent rearrangement gives the transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-33"></a>
+$$ y(s)\;=\;\frac{K}{\tau^{2}s^{2}+2\zeta\tau s+1}u(s) $$
+
+so that the general transfer function for the second-order system is given by:
+
+<!-- OCR source: page-0210.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-6-26"></a>
+$$ g(s)\;=\;\frac{K}{\tau^{2}s^{2}+2\zeta\tau s+1} \tag{6.26} $$
+
+Note that whereas the transfer function of the first-order system has a first-order denominator polynomial, the transfer function for the second-order system has a second-order denominator polynomial (i.e., a quadratic).
+
+## Characteristic Parameters {#sec-characteristic-parameters}
+
+The second-order system has three characteristic parameters:
+
+1. K, the steady-state gain,
+
+2.  $\zeta$, the damping coefficient, and
+
+3.  $\tau$, the natural period (or the inverse natural frequency)
+
+The reason for the terminology adopted for these parameters will soon become clear.
+
+The second-order system's transfer function has no zero, but has two poles located at  $s = r_{1}$ and  $s = r_{2}$ where  $r_{1}$ and  $r_{2}$ are the two roots of the denominator quadratic.
+
+### 6.2.1 Physical Examples of Second-Order Systems {#sec-6-2-1}
+
+### 1. Two First-Order Systems in Series {#sec-1-two-first-order-systems-in-series}
+
+Let us now recall the opening discussion of this chapter involving the dynamic behavior of two first-order systems in series. We obtained the differential equation model for the noninteracting arrangement as the second-order differential equation in Eq. (6.8).
+
+Comparing this now with the standard form in Eq. (6.25), we see that:
+
+The system consisting of a noninteracting, series arrangement of two first-order systems (with time constants  $\tau_{1}$ and  $\tau_{2}$ and steady-state gains  $K_{1}$ and  $K_{2}$) is a second-order system with the following parameters:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-35"></a>
+$$ \tau^{2}=\tau_{1}\tau_{2}\quad\Rightarrow\quad\tau=\sqrt{\tau_{1}\tau_{2}} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-36"></a>
+$$ K=K_{1}K_{2} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-37"></a>
+$$ 2\zeta\tau=(\tau_{1}+\tau_{2})\quad\Rightarrow\quad\zeta=\frac{1}{2}\frac{(\tau_{1}+\tau_{2})}{\sqrt{\tau_{1}\tau_{2}}} $$
+
+A comparison of the transfer function representation in Eq. (6.20) with Eq. (6.26) shows that the interacting configuration gives rise to a second-order system in which  $\tau$ and K are as given above for the noninteracting system, but with  $\zeta$ given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-38"></a>
+$$ \zeta=\frac{1}{2}\frac{(\tau_{1}+\tau_{2}+K_{2}\tau_{1})}{\sqrt{\tau_{1}\tau_{2}}} $$
+
+<!-- OCR source: page-0211.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-6"></a>
+![](../images/page-0211-bbox_204_64_669_312.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.6.** The U-tube manometer.
+:::
+
+### 2. The U-Tube Manometer {#sec-2-the-u-tube-manometer}
+
+The U-tube manometer shown in Figure 6.6 is a device used for measuring pressure.
+
+The dynamic behavior of the liquid level in each leg of the manometer tube in response to pressure changes can be obtained by carrying out a force balance on this system. As shown in Refs. [1, 2], the resulting equation is:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-27"></a>
+$$ \frac{d^{2}h}{d t^{2}}+\frac{6\mu}{R^{2}\rho}\frac{d h}{d t}+\frac{3}{2}\frac{g}{L}h=\frac{3}{4\rho L}\Delta P \tag{6.27} $$
+
+where h is the displacement of the liquid level from rest position, L is the total length of liquid in the manometer, R is the radius of the manometer tube;  $\rho$ and  $\mu$ are respectively the density and viscosity of the manometer liquid;  $\Delta P$ is the pressure difference across the tops of the two manometer legs; and g is the acceleration due to gravity.
+
+When Eq. (6.27) is arranged in the standard form, we observe that the dynamic behavior of this system is second order with:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-40"></a>
+$$ K=\frac{1}{2\rho g} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-41"></a>
+$$ \tau^{2}=\frac{2}{3}\frac{L}{g}\Rightarrow\tau=\sqrt{\frac{2}{3}\frac{L}{g}} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-42"></a>
+$$ 2\zeta\tau=\frac{4\mu L}{\rho g R^{2}}\Rightarrow\zeta=\frac{\mu}{\rho R^{2}}\sqrt{\frac{6L}{g}} $$
+
+### 3. The Spring-Shock Absorber System {#sec-3-the-spring-shock-absorber-system}
+
+Our final example is the spring-shock absorber system shown in Figure 6.7 (also known as the damped vibrator in mechanics).
+
+Performing a force balance on this system gives the following differential equation model:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-28"></a>
+$$ m\frac{d^{2}x}{dt^{2}}=-kx-c\frac{dx}{dt}+f(t)+g \tag{6.28} $$
+
+<!-- OCR source: page-0212.md -->
+
+where
+
+m is the mass of the entire system
+
+x is the displacement of the spring from the fully extended position
+
+g is the force of gravity
+
+$f(t)$ is some forcing function imposed downwards
+
+$-kx$ is the force exerted by the spring (k is the spring constant)
+
+$-c \frac{dx}{dt}$ is the force due to the shock absorber, with c as the coefficient of viscous damping
+
+<a class="textbook-anchor figure-anchor" id="fig-6-7"></a>
+![](../images/page-0212-bbox_291_66_790_252.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.7.** The spring-shock absorber system.
+:::
+
+If the initial rest position for the system is  $x(0) = x_0$, with  $f(0) = 0$ observe that the force due to the compressed spring will exactly equal the force of gravity, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-44"></a>
+$$ kx_{0}=g $$
+
+We may now rewrite Eq. (6.28) in terms of the deviation variable  $y = x - x_0$; the result is:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-45"></a>
+$$ m\frac{d^{2}y}{dt^{2}}=-ky-c\frac{dy}{dt}+f(t) $$
+
+indicating a second-order system with:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-46"></a>
+$$ u(t)=f(t);\quad\tau=\sqrt{\frac{m}{k}};\quad K=\frac{1}{k};\qquad\zeta=\sqrt{\frac{c^{2}}{4mk}} $$
+
+### 6.2.2 State-Space Representation of Second-Order Systems {#sec-6-2-2}
+
+We have just established that two first-order systems in series constitute an example of a second-order system. Let us now return to the original differential equation couple in Eqs. (6.3) and (6.4) from which the second-order Eq. (6.8) was obtained.
+
+Further, for consistency in notation, let us redefine the deviation variables in Eqs. (6.3) and (6.4) as  $x_1 = h_1 - h_{1s}$,  $x_2 = h_2 - h_{2s}$; and since the actual process output is now  $x_2$, we let  $y = x_2$. Eqs. (6.3) and (6.4) now become:
+
+<!-- OCR source: page-0213.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-47"></a>
+$$ \frac{dx_{1}}{dt}=-\frac{1}{\tau_{1}}x_{1}+\frac{K_{1}}{\tau_{1}}u $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-48"></a>
+$$ \frac{dx_{2}}{dt}=-\frac{1}{\tau_{2}}x_{2}+\frac{K_{2}}{\tau_{2}}x_{1} $$
+
+with
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-49"></a>
+$$ y=x_{2} $$
+
+These state-space modeling equations are represented more compactly in vector-matrix notation as:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-29a"></a>
+$$ \begin{bmatrix}{{{x_{1}}}} \\{{{x_{2}}}}\end{bmatrix}=\begin{bmatrix}{{{-\frac{1}{\tau_{1}}}}}&{{{0}}} \\{{{\frac{K_{2}}{\tau_{2}}}}}&{{{-\frac{1}{\tau_{2}}}}}\end{bmatrix}\begin{bmatrix}{{{x_{1}}}} \\{{{x_{2}}}}\end{bmatrix}+\begin{bmatrix}{{{\frac{K_{1}}{\tau_{1}}}}} \\{{{0}}}\end{bmatrix}u(t) \tag{6.29a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-29b"></a>
+$$ y=\left[\begin{array}{lll}0&1\end{array}\right]\begin{bmatrix}x_{1}\\ x_{2}\end{bmatrix} \tag{6.29b} $$
+
+which is of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-52"></a>
+$$ \begin{aligned}\frac{d\mathbf{x}(t)}{dt}&=\mathbf{A}\mathbf{x}(t)+\mathbf{b}u(t)\\y(t)&=\mathbf{c}^{T}\mathbf{x}(t)\end{aligned} $$
+
+(see Eq. (4.29) in Chapter 4).
+
+The general second-order system whose model is given by the standard, second-order differential equation form in Eq. (6.25) can also be represented in this state-space form. The following procedure is usually employed for this purpose.
+
+Define two new variables  $x_{1}$ and  $x_{2}$ as follows:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-30a"></a>
+$$ x_{1}=y \tag{6.30a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-30b"></a>
+$$ x_{2}=\frac{dy}{dt} \tag{6.30b} $$
+
+From here, we take derivatives to obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-31a"></a>
+$$ \frac{dx_{1}}{dt}=\frac{dy}{dt} \tag{6.31a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-31b"></a>
+$$ \frac{dx_{2}}{dt}=\frac{d^{2}y}{dt^{2}} \tag{6.31b} $$
+
+<!-- OCR source: page-0214.md -->
+
+Now we introduce Eq. (6.30b) into Eq. (6.31a) for dy/dt; solve Eq. (6.25) for  $d^2y/dt^2$ and introduce the result into the RHS of Eq. (6.31b); the result is:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-32a"></a>
+$$ \frac{dx_{1}}{dt}=x_{2} \tag{6.32a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-32b"></a>
+$$ \frac{d x_{2}}{d t}=-\frac{1}{\tau^{2}}x_{1}-\frac{2\zeta}{\tau}x_{2}+\frac{K}{\tau^{2}}u(t) \tag{6.32b} $$
+
+and from Eq. (6.30a) we have the equation for the system output, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-32c"></a>
+$$ y=x_{1} \tag{6.32c} $$
+
+These three equations may now be written in the vector-matrix notation of Eq. (6.29). It is easy to see that the vectors and matrices concerned are now given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-60"></a>
+$$ \mathbf{x}=\begin{bmatrix}{{{x_{1}}}} \\{{{x_{2}}}}\end{bmatrix};\qquad\mathbf{A}=\begin{bmatrix}{{{0}}}&{{{1}}} \\{{{-\frac{1}{\tau^{2}}}}}&{{{-\frac{2\zeta}{\tau}}}}\end{bmatrix};\qquad\mathbf{b}=\begin{bmatrix}{{{0}}} \\{{{\frac{K}{\tau^{2}}}}}\end{bmatrix};\qquad\mathbf{c}^{T}=\begin{bmatrix}{{{1}}}&{{{0}}}\end{bmatrix} $$
+
+Thus any second-order system may be represented by the state-space differential equation form in Eq. (6.29) as an alternative to the standard, second-order differential equation form given in Eq. (6.25). Such state-space model forms are useful for obtaining real-time responses of second-order systems. A significant number of computer simulation packages utilize this model form.
+
+As an exercise, the reader should introduce the deviation variables  $x_{1}$ and  $x_{2}$ in Eqs. (6.18) and (6.19) and obtain the state-space form for the interacting system's differential equation model.
+
+## 6.3 RESPONSE OF SECOND-ORDER SYSTEMS TO VARIOUS INPUTS {#sec-6-3}
+
+### 6.3.1 Step Response {#sec-6-3-1}
+
+The response of the second-order system to a step function of magnitude A may be obtained using Eq. (6.26). Since  $u(s) = A/s$ we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-33"></a>
+$$ y(s)\;=\;\frac{K}{\tau^{2}s^{2}+2\zeta\tau s+1}\frac{A}{s} \tag{6.33} $$
+
+We now choose to rearrange this expression to read:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-34"></a>
+$$ y(s)\;=\;\frac{A K/\tau_{1}^{2}}{s\;(s-r_{1})\;(s-r_{2})} \tag{6.34} $$
+
+<!-- OCR source: page-0215.md -->
+
+where  $r_{1}$ and  $r_{2}$ are the roots of the denominator quadratic (the transfer function poles).
+
+Ordinarily, one would invert Eq. (6.34), after partial fraction expansion, and obtain the general result:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-35"></a>
+$$ y(t)\;=\;A_{0}+A_{1}\;e^{r_{1}t}+A_{2}\;e^{r_{2}t} \tag{6.35} $$
+
+where, as we now know,  $A_{0}, A_{1}$, and  $A_{2}$ are the usual constants obtained during partial fraction expansion. However, the values of the roots  $r_{1}$ and  $r_{2}$, obtained using the quadratic formula, are:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-36"></a>
+$$ r_{1},r_{2}=-\frac{\zeta}{\tau}\pm\frac{\sqrt{\zeta^{2}-1}}{\tau} \tag{6.36} $$
+
+By examining the quantity under the radical sign we may now observe that these roots can be real or complex, depending on the value of the parameter  $\zeta$.
+
+Observe further that the type of response obtained in Eq. (6.35) depends on the nature of these roots. In particular when  $0 < \zeta < 1$, Eq. (6.36) indicates complex conjugate roots, and we will expect the response under these circumstances to be different from that obtained when  $\zeta > 1$, and the roots are real and distinct. When  $\zeta = 1$, we have a pair of repeated roots, giving rise to yet another type of response which is expected to be different from the other two. The case  $\zeta < 0$ can occur only in special circumstances and signals process instability. This will be discussed in detail in Chapter 11.
+
+There are thus three different possibilities for the response in Eq. (6.35), depending on the nature of the roots  $r_{1}, r_{2}$, that are dependent on the value of the parameter  $\zeta$. Let us now consider each case in turn.
+
+CASE 1:  $0 < \zeta < 1$  $(r_{1}$ and  $r_{2}$ Complex conjugates)
+
+It can be shown that in this case, Eq. (6.35) becomes, after some simplification:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-37"></a>
+$$ y(t)\;=\;A K\Biggl[1-\frac{1}{\beta}e^{-\zeta t/\tau}\sin\left(\frac{\beta}{\tau}t+\phi\right)\Biggr] \tag{6.37} $$
+
+where:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-38a"></a>
+$$ \beta=|\zeta^{2}-1|^{1/2} \tag{6.38a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-38b"></a>
+$$ \phi\;=\;\tan^{-1}(\beta/\zeta) \tag{6.38b} $$
+
+Note:
+
+1. The time behavior of this response is that of a damped sinusoid with  $\beta/\tau$ as the frequency of oscillation. The damping is provided by the exponential term  $e^{-\zeta t/\tau}$ which gets smaller in magnitude with time and eventually goes to zero as  $t \to \infty$.
+
+2. The response ultimately settles, as  $t \to \infty$, to the value AK.
+
+<!-- OCR source: page-0216.md -->
+
+CASE 2:  $\zeta = 1$  $(r_1 = r_2 = -1/\tau$; Real and equal roots)
+
+In this case because we have a pair of repeated roots, we cannot use Eq. (6.35) directly. Laplace inversion of the appropriately modified version of Eq. (6.34):
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-68"></a>
+$$ y(s)\;=\;\frac{A K/\tau^{2}}{s\;(s-r)^{2}} $$
+
+gives the required response:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-39"></a>
+$$ y(t)\;=\;A K\Biggl[1-\biggl(1\;+\;\frac{t}{\tau}\biggr)e^{-t/\tau}\Biggr] \tag{6.39} $$
+
+since  $r = -1/\tau$. The time behavior indicated by this equation is an exponential approach to the ultimate value of AK. Note that just as in Case 1, as  $t \to \infty$,  $y(t) \to AK$.
+
+CASE 3:  $\zeta > 1$  $(r_{1}$ and  $r_{2}$ Real and distinct)
+
+With  $\beta$ as defined in Eq. (6.38a), the roots are now given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-70"></a>
+$$ r_{1},r_{2}=-\frac{\zeta}{\tau}\pm\frac{\beta}{\tau} $$
+
+and the response is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-40"></a>
+$$ y(t)\;=\;A K\Biggl[1-e^{-\zeta t/\tau}\left(\cosh\frac{\beta}{\tau}t\;+\;\frac{\zeta}{\beta}\sinh\frac{\beta}{\tau}t\right)\Biggr] \tag{6.40} $$
+
+where the hyperbolic functions sinh, cosh are defined as:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-72"></a>
+$$ \sinh\theta\equiv\frac{1}{2}(e^{\theta}-e^{-\theta}) $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-73"></a>
+$$ \cosh\theta\equiv\frac{1}{2}(e^{\theta}+e^{-\theta}) $$
+
+The indicated time response is another exponential approach to the ultimate value of AK. Although perhaps not immediately obvious from Eq. (6.40), it is true, however, that this particular exponential approach is somewhat slower than the one indicated in Eq. (6.39).
+
+<a class="textbook-anchor figure-anchor" id="fig-6-8"></a>
+![](../images/page-0216-bbox_366_761_739_925.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.8.** Step responses of the second-order system.
+:::
+
+<!-- OCR source: page-0217.md -->
+
+These three responses are sketched in Figure 6.8.
+
+1. The Case 1 response (when  $0 < \zeta < 1$) is oscillatory and is said to be underdamped.
+
+2. The Case 2 response (when  $\zeta = 1$) is said to be critically damped. It offers the most rapid approach to the final value without oscillation.
+
+3. The Case 3 response (when  $\zeta > 1$) is sluggish and is said to be overdamped.
+
+We thus see that whether the second-order response is underdamped, overdamped, or critically damped is determined solely by one parameter  $\zeta$. This is why it is referred to as the damping coefficient.
+
+Let us now return to the underdamped response in Eq. (6.37) and consider what happens when  $\zeta$ is set equal to zero. This represents the situation in which there is no damping at all. The resulting response in this case is:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-41"></a>
+$$ y(t)\;=\;A K\Biggl[1-\sin\left(\frac{1}{\tau}t+\frac{\pi}{2}\right)\Biggr] \tag{6.41} $$
+
+a pure, undamped sine wave, with frequency  $1/\tau$. This is referred to as the natural frequency of oscillation  $\omega_{n}$. Observe that its reciprocal, the natural period of oscillation, is  $\tau$, establishing the reason for the name given to this parameter.
+
+Having established that there are three categories of second-order systems (underdamped, critically damped, and overdamped) we are now interested in finding out under what category the ensemble of two first-order systems in series falls. The following example is used to resolve this issue.
+
+### Example 6.2 DAMPING CHARACTERISTICS OF TWO FIRST-ORDER SYSTEMS IN SERIES {#sec-example-6-2-damping-characteristics-of-two-first-order-systems-in-series}
+
+Having shown that two first-order systems in series (be they interacting or otherwise) constitute a second-order system, the following questions are to be answered.
+
+1. What type of second-order system (underdamped, overdamped, or critically damped) is the noninteracting system?
+
+2. Compare the damping characteristics of the interacting and the noninteracting configurations and hence determine the type of second-order system that describes the interacting system.
+
+1. As earlier demonstrated, the damping characteristics of any second-order system are determined solely by the value of the parameter  $\zeta$. For the noninteracting arrangement, we had earlier shown that this parameter is given by:
+
+<!-- OCR source: page-0218.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-6-42"></a>
+$$ \zeta=\frac{1}{2}\frac{(\tau_{1}+\tau_{2})}{\sqrt{\tau_{1}\tau_{2}}} \tag{6.42} $$
+
+and our task is now to find out whether this quantity is greater than, less than, or equal to 1.
+
+First observe that Eq. (6.42) is a ratio of the arithmetic mean and the geometric mean of the two time constants  $\tau_1$ and  $\tau_2$. We may thus use the argument that the arithmetic mean of two positive quantities can never be smaller than their geometric mean to establish that  $\zeta \geq 1$.
+
+Alternatively, let us assume that the converse is true: that is  $\zeta < 1$. This leads us to conclude from Eq. (6.42) that:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-43"></a>
+$$ \tau_{1}+\tau_{2}<2\sqrt{\tau_{1}\tau_{2}} \tag{6.43} $$
+
+Since the quantities involved in this inequality are all positive we may square both sides without altering the inequality; the result is:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-77"></a>
+$$ \tau_{1}^{2}+2\tau_{1}\tau_{2}+\tau_{2}^{2}<4\tau_{1}\tau_{2} $$
+
+which simplifies to:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-78"></a>
+$$ \begin{aligned}\tau_{1}^{2}-2\tau_{1}\tau_{2}+\tau_{2}^{2}&<0\\\left(\tau_{1}-\tau_{2}\right)^{2}&<0\end{aligned} $$
+
+or
+
+(6.44)
+
+Observe, however, that regardless of the actual values of  $\tau_1$ or  $\tau_2$, a squared quantity can never be less than zero, thus proving false the initial assumption of  $\zeta < 1$. We therefore conclude that  $\zeta \geq 1$.
+
+Note that when  $\tau_{1} = \tau_{2}$ Eq. (6.42) indicates that  $\zeta = 1$.
+
+The conclusion is therefore that the noninteracting arrangement of two first-order systems in series is either critically damped (when the two time constants are identical) or overdamped; it can never be underdamped.
+
+2. For the interacting case, the damping coefficient was earlier given as:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-45"></a>
+$$ \zeta=\frac{1}{2}\frac{(\tau_{1}+\tau_{2}+K_{2}\tau_{1})}{\sqrt{\tau_{1}\tau_{2}}} \tag{6.45} $$
+
+A comparison of this expression with Eq. (6.42) shows that unless  $K_{2}$ is negative (which is not the case with the two physical tanks of Figure 6.2)) the damping coefficient for the interacting system takes on a value that is even greater than that for the noninteracting system.
+
+Thus if the noninteracting system is overdamped, then the interacting system is even more so. (As an exercise, the reader should show that the interacting system can never be critically damped.)
+
+Thus we conclude that the interacting system is also overdamped; exhibiting "heavier" damping characteristics than the noninteracting system. This implies the interacting system will show more sluggish response characteristics than the noninteracting system; this, of course, had already been indicated earlier on in Example 6.1.
+
+<!-- OCR source: page-0219.md -->
+
+One of the most important conclusions from this example is that two first-order systems in series can never exhibit underdamped characteristics.
+
+There are a number of other physical systems that do exhibit underdamped behavior. For example, the U-tube manometer of Section 6.2.1 will exhibit underdamped behavior for its most common configuration with water or mercury. Another physical system that can exhibit underdamped response is the spring-shock absorber system of the last section. Let us illustrate with the following example.
+
+### Example 6.3 THE DYNAMIC BEHAVIOR OF A SUSPENSION SYSTEM {#sec-example-6-3-the-dynamic-behavior-of-a-suspension-system}
+
+A suspension system similar to the one shown in Figure 6.7 has been designed as part of a special cart to carry delicate instrumentation around the plant for special tests and measurements. Unfortunately the shock absorbers tend to wear out with use, and must be replaced. In order to determine the performance of the system with various types of shock absorbers and to construct a model for the system, some experiments are to be performed with the following equipment:
+
+1. New heavy duty shocks:  $c = 1600$ newtons/(m/s)
+
+2. New regular shocks:  $c = 1200$ newtons/(m/s)
+
+3. Worn regular shocks:  $c = 400$ newtons/(m/s)
+
+The parameters of the suspension system are:
+
+spring constant,  $k = 2000$ newtons/m
+
+mass of load,  $m = 500 \, kg$
+
+amplitude of test force,  $A = 50$ newtons
+
+Using the model developed in Section 6.2.1 for this system we see that the deviation from the desired position, y, is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-80"></a>
+$$ m\frac{d^{2}y}{dt^{2}}=-ky-c\frac{dy}{dt}+f(t) $$
+
+which can be put in the standard form (6.25) with  $u = f(t)$:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-81"></a>
+$$ \tau=\sqrt{\frac{m}{k}},\qquad\qquad K=\frac{1}{k},\qquad\qquad\zeta=\sqrt{\frac{c^{2}}{4mk}} $$
+
+Using the parameters given above for this suspension system we obtain
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-82"></a>
+$$ \tau=\sqrt{\frac{500}{2000}}=0.5\mathrm{~s},\qquad K=\frac{1}{2000}=0.0005\mathrm{~m}/\mathrm{newtons}, $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-83"></a>
+$$ \zeta=\sqrt{\frac{c^{2}}{4\times10^{6}}}=\frac{c}{2000} $$
+
+with a natural frequency of  $\omega_n = 1/\tau = 2$ radians/s.
+
+Thus for new heavy duty shocks, the damping factor  $\zeta = 0.8$, for new regular shocks,  $\zeta = 0.6$, and for worn regular shocks,  $\zeta = 0.2$. Before beginning the experiment, the model is used to predict the dynamic response. To apply a step input,  $u(t) = \mathrm{AH}(t)$, one simply places a force of 50 newtons on the system for  $t \leq 0$, defines this as the origin, and then suddenly releases this force at  $t = 0$. The resulting responses from the model for the three shock absorbers tested are shown in Figure 6.9.
+<!-- OCR source: page-0220.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-9"></a>
+![](../images/page-0220-bbox_267_64_812_271.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.9.** Response of suspension system to step change in force of 50 newtons.
+:::
+
+Note that both new shocks give good response with the heavy duty ones giving less overshoot. The worn shocks oscillate for a long time before coming to rest, while removal of the shock absorbers (c = 0) gives sustained oscillations with no damping.
+
+Note that for this example, the characteristic time  $\tau$, or equivalently, the natural period of oscillation  $\omega_n = 1/\tau$, is determined by the mass of the load and the spring constant  $k$. The damping factor  $\zeta$ depends on these factors as well as the shock absorber viscous damping coefficient  $c$.
+
+Underdamped behavior in chemical process systems often arises as a result of combining a feedback controller and the process itself. Since the issue of feedback control is not to be addressed until later, we will at this point settle for satisfying ourselves about this issue with the following example.
+
+### Example 6.4 UNDERDAMPED BEHAVIOR ARISING FROM THE COMBINATION OF A FIRST-ORDER SYSTEM AND A PROPORTIONAL + INTEGRAL CONTROLLER {#sec-example-6-4-underdamped-behavior-arising-from-the-combination-of-a-first-order-system-and-a-proportional-integral-controller}
+
+As we know, the differential equation model for a first-order system with time constant  $\tau_{1}$ and steady-state gain K is given as:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-46"></a>
+$$ \tau_{1}\frac{d y}{d t}+y\;=\;K u(t) \tag{6.46} $$
+
+This system is now to be operated in conjunction with a certain type of controller known as a Proportional + Integral controller. The implication of this arrangement is that the input variable,  $u(t)$, is now determined by the controller according to the control law:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-47"></a>
+$$ u(t)\;=\;K_{c}\Biggl[\left(y_{d}-y\right)\;+\;\frac{1}{\tau_{1}}\;\int_{0}^{t}\left(y_{d}-y\right)\;d\;t^{\prime}\Biggr] \tag{6.47} $$
+
+where the constants  $K_c$ and  $1/\tau_I$ are controller parameters;  $y_d$ is the desired set-point value for  $y$. (We should point out that the name given to this controller derives from the fact that Eq. (6.47) indicates control action proportional to the error ( $y_d - y$) as well as involving the integral of this error.) Investigate the dynamic characteristics of this combination, first in general, and then for the specific case in which the system's steady-state gain and time constant are respectively given by:  $K = 2$, and  $\tau_1 = 4$; and the controller parameters are:  $K_c = 0.5$,  $\tau_I = 0.25$.
+
+<!-- OCR source: page-0221.md -->
+
+Solution:
+
+By introducing Eq. (6.47) into Eq. (6.46), we obtain the integro-differential equation:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-48"></a>
+$$ \tau_{1}\frac{d y}{d t}+y\;=\;K K_{c}\Biggl[\left(y_{d}-y\right)\;+\;\frac{1}{\tau_{1}}\int_{0}^{t}\left(y_{d}-y\right)\;d t^{\prime}\Biggr] \tag{6.48} $$
+
+where now  $y_{d}$ has become the input.
+
+To proceed from here, we consider, for simplicity, that whatever changes scheduled to occur in  $y_d$ will take place at  $t = 0$, and are such that  $y_d$ is constant for  $t > 0$. This is to enable the vanishing of the derivative of  $y_d$ for  $t > 0$.
+
+Thus for t > 0, differentiating Eq. (6.48) gives, upon some simple rearrangement:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-49"></a>
+$$ \tau_{1}\frac{d^{2}y}{d t^{2}}+\left(1+K K_{c}\right)\frac{d y}{d t}+\frac{K K_{c}}{\tau_{I}}y=\frac{K K_{c}}{\tau_{I}}y_{d} \tag{6.49} $$
+
+This second-order differential equation may now be rearranged into the "standard form" to give:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-50"></a>
+$$ \frac{\tau_{1}\tau_{I}}{K K_{c}}\frac{d^{2}y}{d t^{2}}+\frac{\left(1+K K_{c}\right)}{K K_{c}}\tau_{I}\frac{d y}{d t}+y=y_{d} \tag{6.50} $$
+
+so that now the characteristic second-order system parameters are seen to be given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-51"></a>
+$$ \tau=\sqrt{\frac{\tau_{1}\tau_{I}}{K K_{c}}};\quad\zeta=\frac{\left(1+K K_{c}\right)}{2}\quad\sqrt{\frac{\tau_{I}}{\tau_{1}K K_{c}}} \tag{6.51} $$
+
+Thus, whenever:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-90"></a>
+$$ (1+K K_{c})\sqrt{\frac{\tau_{I}}{\tau_{1}K K_{c}}}<2 $$
+
+the combined (process + feedback controller) system will exhibit underdamped behavior.
+
+For the specific situation where  $K = 2$, and  $\tau_1 = 4$; and  $K_c = 0.5$, and  $\tau_I = 0.25$, we deduce from Eq. (6.51) that  $\tau = 1$, and  $\zeta = 0.25$ and the response to a step change in  $y_d$ will exhibit underdamped behavior, since  $\zeta < 1$ in this case.
+
+In light of this example, we now state that the dynamic behavior of many systems under feedback control is very similar to the underdamped second-order response. For this reason, the underdamped response takes on special significance in process control practice, and as a result, some special terminology (which will now be defined) has been developed to characterize this behavior.
+
+<!-- OCR source: page-0222.md -->
+
+## Characteristics of the Underdamped Response {#sec-characteristics-of-the-underdamped-response}
+
+Using Figure 6.10 as reference, the following are the terms used to characterize the underdamped response.
+
+1. Rise Time,  $t_{r}$: Time to reach the ultimate value for the first time; it can be shown that, for a second-order system:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-52"></a>
+$$ t_{r}=\frac{\tau}{\beta}[\pi-\phi] \tag{6.52} $$
+
+where  $\beta$ and  $\phi$ have been defined as:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-38a-2"></a>
+$$ \beta=|\zeta^{2}-1|^{1/2} \tag{6.38a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-38b-2"></a>
+$$ \phi=\tan^{-1}(\beta/\zeta) \tag{6.38b} $$
+
+2. Overshoot: The maximum amount by which the transient exceeds the ultimate value AK; expressed as a fraction of this ultimate value, i.e., the ratio  $a_{1}/AK$ in the diagram.
+
+For a second-order system, the maximum value attained by this response is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-53"></a>
+$$ y_{\max}=A K\left[1+\exp\left(\frac{-\pi\zeta}{\beta}\right)\right] \tag{6.53} $$
+
+so that the overshoot is now given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-54"></a>
+$$ \mathrm{Overshoot}=\frac{a_{1}}{AK}=\exp\left(\frac{-\pi\zeta}{\beta}\right) \tag{6.54} $$
+
+The time to achieve this maximum value is:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-55"></a>
+$$ t_{\mathrm{m a x}}=\frac{\pi}{\omega} \tag{6.55} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-6-10"></a>
+![](../images/page-0222-bbox_309_747_791_924.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.10.** Characteristics of the underdamped response.
+:::
+
+<!-- OCR source: page-0223.md -->
+
+3. Period of Oscillation: From Eq. (6.37) observe that the radian frequency of oscillation is:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-97"></a>
+$$ \omega=\frac{\beta}{\tau} $$
+
+and since the period (in times/cycle) is given by  $2\pi/\omega$ we therefore have:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-56"></a>
+$$ T=\frac{2\pi\tau}{\beta} \tag{6.56} $$
+
+4. Decay Ratio: A measure of the rate at which oscillations are decaying, expressed as the ratio  $a_{2}/a_{1}$ in the diagram:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-57"></a>
+$$ \mathrm{Decay Ratio}=\frac{a_{2}}{a_{1}}=\exp\left(\frac{-2\pi\zeta}{\beta}\right)=(\mathrm{Overshoot})^{2} \tag{6.57} $$
+
+5. Settling Time,  $t_{s}$: A somewhat arbitrary quantity defined as the time for the process response to settle to within some small neighborhood of the ultimate value; usually taken to be within  $\pm 5\%$.
+
+### 6.3.2 Impulse Response {#sec-6-3-2}
+
+The response of the second-order system to the input function  $u(t) = A \delta(t)$ is obtained from:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-58"></a>
+$$ y(s)\;=\;\frac{K}{\tau^{2}s^{2}+2\zeta\tau s+1}A \tag{6.58} $$
+
+Again, depending on the value of  $\zeta$, there are three possible types of responses, and they are summarized below.
+
+Case 1:  $\zeta < 1$ (Underdamped Response)
+
+<a class="textbook-anchor equation-anchor" id="eq-6-59"></a>
+$$ y(t)\;=\;\frac{A K}{\beta\tau}e^{-\zeta t/\tau}\sin\left(\frac{\beta t}{\tau}\right) \tag{6.59} $$
+
+Case 2:  $\zeta = 1$ (Critically Damped Response)
+
+<a class="textbook-anchor equation-anchor" id="eq-6-60"></a>
+$$ y(t)\;=\;\frac{A K}{\tau^{2}}t\;e^{-t/\tau} \tag{6.60} $$
+
+Case 3:  $\zeta > 1$ (Overdamped Response)
+
+<a class="textbook-anchor equation-anchor" id="eq-6-61"></a>
+$$ y(t)\;=\;\frac{A K}{\beta\tau}e^{-\zeta t/\tau}\sinh\left(\frac{\beta t}{\tau}\right) \tag{6.61} $$
+
+where the constant  $\beta$ is as earlier defined in Eq. (6.38).
+
+These responses are shown in Figure 6.11.
+
+<!-- OCR source: page-0224.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-11"></a>
+![](../images/page-0224-bbox_219_71_856_359.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.11.** Impulse response of a second-order system.
+:::
+
+### 6.3.3 Sinusoidal Response {#sec-6-3-3}
+
+The response of the second-order system to the sine wave input of Eq. (3.51) is obtained by combining Eq. (6.26) with Eq. (3.52) to form:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-62"></a>
+$$ y(s)\;=\;\frac{K}{\tau^{2}s^{2}+2\zeta\tau s+1}\;\frac{A\omega}{s^{2}+\omega^{2}} \tag{6.62} $$
+
+This may be factored to read:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-63"></a>
+$$ y(s)\;=\;\frac{A K\omega/\tau^{2}}{(s+j\omega)(s-j\omega)\;(s-r_{1})(s-r_{2})} \tag{6.63} $$
+
+where  $r_{1}$ and  $r_{2}$ are the second-order transfer function poles, and j is the imaginary number  $\sqrt{-1}$.
+
+Once again, we observe that upon partial fraction expansion, three types of responses can be identified. It can be shown that these responses are given as follows:
+
+Case 1:  $\zeta < 1$ (all 4 roots are imaginary)
+
+<a class="textbook-anchor equation-anchor" id="eq-6-64"></a>
+$$ y(t)\;=\;P_{1}\cos\omega t+P_{2}\sin\omega t+e^{-\zeta/\tau}\Biggl[P_{3}\cos\left(\frac{\beta t}{\tau}\right)+P_{4}\sin\left(\frac{\beta t}{\tau}\right)\Biggr] \tag{6.64} $$
+
+Case 2:  $\zeta = 1$ (2 imaginary roots, 2 repeated roots)
+
+<a class="textbook-anchor equation-anchor" id="eq-6-65"></a>
+$$ y(t)\;=\;Q_{1}\cos\omega t+Q_{2}\sin\omega t+Q_{3}e^{-t/\tau}\bigg(1\;+\;\frac{t}{\tau}\bigg) \tag{6.65} $$
+
+<!-- OCR source: page-0225.md -->
+
+Case 3:  $\zeta > 1$ (2 imaginary roots, 2 real, distinct roots)
+
+<a class="textbook-anchor equation-anchor" id="eq-6-66"></a>
+$$ y(t)=R_{1}\cos\omega t+R_{2}\sin\omega t+e^{-\zeta t/\tau}\left[R_{3}\cosh\left(\frac{\beta t}{\tau}\right)+R_{4}\sinh\left(\frac{\beta t}{\tau}\right)\right] \tag{6.66} $$
+
+The constants  $P_{1}, P_{2}$;  $Q_{1}, Q_{2}$; and  $R_{1}, R_{2}$ are obtained by partial fractions.
+
+We now point out some salient features of these responses.
+
+1. It can be shown that  $P_{1}=Q_{1}=R_{1}$; and  $P_{2}=Q_{2}=R_{2}$.
+
+2. As  $t \to \infty$ the first two terms in each case persist; the other terms vanish by virtue of the exponential terms becoming zero.
+
+Thus in each case, the ultimate response is also sinusoidal and is of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-109"></a>
+$$ y(t)\big|_{t\to\infty}=C_{1}\cos\omega t+C_{2}\sin\omega t $$
+
+and now if we evaluate the constants  $C_{1}$ and  $C_{2}$, and apply the usual trigonometric identities to combine the sine and cosine terms into one sine term, we obtain the ultimate periodic response for the second-order system as:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-67"></a>
+$$ y(t)\big|_{t\to\infty}=\frac{AK}{\sqrt{(1-\omega^{2}\tau^{2})^{2}+(2\zeta\omega\tau)^{2}}}\quad\sin\left(\omega t+\phi\right) \tag{6.67} $$
+
+with  $\phi$ given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-68"></a>
+$$ \phi\;=\;-\tan^{-1}\left[\frac{2\zeta\omega\tau}{(1-\omega^{2}\tau^{2})}\right] \tag{6.68} $$
+
+## Frequency Response {#sec-frequency-response}
+
+A comparison of the input sine wave, Asinωt, with the ultimate output shown in Eq. (6.67) indicates that the frequency response of the second-order system has amplitude ratio given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-69"></a>
+$$ \mathrm{AR}=\frac{K}{\sqrt{(1-\omega^{2}\tau^{2})^{2}+(2\zeta\omega\tau)^{2}}} \tag{6.69} $$
+
+and phase angle  $\phi$ given by Eq. (6.68).
+
+There are several very interesting characteristics of this frequency response, a full-scale discussion of which is deferred till Chapter 9.
+
+<!-- OCR source: page-0226.md -->
+
+## 6.4 N FIRST-ORDER SYSTEMS IN SERIES {#sec-6-4}
+
+Consider the situation shown in block diagramatic form in Figure 6.12, in which N noninteracting, first-order systems are connected in series. The arrangement is such that the output of the ith system is the input of the  $(i+1)$th system, with u, the process input, as the input to the first system in the series (see Figure 6.12).
+
+The analysis of this system's dynamic behavior is actually a straightforward extension of the discussion in Section 6.1.1. Firstly, because each of the N systems in the ensemble is first order, the transfer function relationship for each component is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-113"></a>
+$$ y_{1}(s)\;=\;\frac{K_{1}}{\tau_{1}s\;+\;1}u(s) $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-114"></a>
+$$ y_{2}(s)\;=\;\frac{K_{2}}{\tau_{2}s\;+\;1}y_{1}(s) $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-115"></a>
+$$ \cdots\cdots\cdots $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-116"></a>
+$$ y_{i}(s)\;=\;\frac{K_{i}}{\tau_{i}s\;+\;1}y_{i-1}\;(s) $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-117"></a>
+$$ \cdots\cdots\cdots $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-118"></a>
+$$ y_{N-1}(s)\;=\;\frac{K_{N-1}}{\tau_{N-1}s\;+\;1}y_{N-2}\;(s) $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-119"></a>
+$$ y_{N}(s)\;=\;\frac{K_{N}}{\tau_{N}s\;+\;1}y_{N-1}\;(s) $$
+
+Next, by a series of cascaded substitutions (an extension of the procedure by which Eq. (6.9) was obtained from Eqs. (6.5) and (6.6)) we obtain the fact that the overall transfer function for this system is simply a product of the contributing transfer functions — a generalization of our earlier result for two first-order systems in series, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-70"></a>
+$$ y_{N}(s)\;=\;\left(\prod_{i=1}^{N}\frac{K_{i}}{\tau_{i}s\;+\;1}\right)u(s) \tag{6.70} $$
+
+Just as two first-order systems in series turned out to be a second-order system, the ensemble of N first-order systems in series is an Nth-order system.
+
+The characteristic parameters for this system are easily identified. They are:
+
+•  $K = \prod_{i=1}^{N} K_i$ the combined steady-state gain, a product of the N individual, contributing system steady-state gains,
+
+• N time constants,  $\tau_{i}, i = 1, 2, \ldots, N$.
+
+<!-- OCR source: page-0227.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-12"></a>
+![](../images/page-0227-bbox_106_61_794_104.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.12.** Block diagramatic representation of N noninteracting systems in series.
+:::
+
+The transfer function for this process, extracted from Eq. (6.70), is:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-71a"></a>
+$$ g(s)=\left(\prod_{i=1}^{N}\frac{K_{i}}{\tau_{i}s+1}\right) \tag{6.71a} $$
+
+The N factored terms in the denominator expand out to give an Nth-order polynomial in s so that Eq. (6.71a) may be expressed as:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-71b"></a>
+$$ g(s)=\frac{K}{a_{N}s^{N}+a_{N-1}s^{N-1}+\ldots+a_{2}s^{2}+a_{1}s+a_{0}} \tag{6.71b} $$
+
+where it is easy to see that the first N coefficients of the Nth-order denominator polynomial are directly related to the time constants shown in Eq. (6.71a), and  $a_{0}=1$.
+
+Thus an ensemble of N first-order systems in series behaves like an Nth-order system. This is a generalization of our earlier statement regarding the fact that two first-order systems in series constitute a second-order (overdamped or critically damped) system.
+
+Observe that the transfer function for N first-order systems in series has N poles located at  $s = -1/\tau_i$;  $i = 1, 2, \ldots$, N and no zeros.
+
+### 6.4.1 Unit Step Response {#sec-6-4-1}
+
+The response of this system to a unit step change in the input is obtainable from Eq. (6.70) with  $u(s) = 1/s$, i.e:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-72"></a>
+$$ y_{N}(s)=\left(\prod_{i=1}^{N}\frac{K_{i}}{\tau_{i}s+1}\right)\frac{1}{s} \tag{6.72} $$
+
+which, by partial fraction expansion becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-73"></a>
+$$ y_{N}(s)\;=\;K\left(\frac{A_{0}}{s}\;+\;\sum_{i=1}^{N}\frac{A_{i}}{\tau_{i}s\;+\;1}\right) \tag{6.73} $$
+
+where the constants  $A_{i}$ (obtained from the partial fraction expansion) are given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-74"></a>
+$$ A_{0}=1;\ A_{i}=\lim_{s\to(-1/\tau_{i})}\frac{[(\tau_{i}s+1)g(s)]}{Ks} \tag{6.74} $$
+
+when the poles of the process transfer function  $g(s)$ given in Eq. (6.81) are all distinct.
+
+By inverting Eq. (6.73), the unit step response is obtained as:
+
+<!-- OCR source: page-0228.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-6-75"></a>
+$$ y_{N}(t)\;=\;K\left(1\;+\;\sum_{i=1}^{N}\frac{A_{i}}{\tau_{i}}e^{-t/\tau_{i}}\right) \tag{6.75} $$
+
+Concerning the nature of this response, let us note the following points.
+
+1. We recall that the sluggishness introduced into the response of a first-order system by adding a second one in series was demonstrated in Figure 6.4. It turns out that subsequent addition of more first-order systems actually causes the sluggishness to become more pronounced. This fact is illustrated in Figure 6.13, a plot of different unit step responses for N first-order systems in series, when N takes on various values.
+
+2. It can be shown that, as long as N > 1, the slope of the unit step response at the origin will be zero, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-76"></a>
+$$ \frac{d y_{N}}{d t}\bigg|_{t=0}=0 \tag{6.76} $$
+
+3. The “inherent reluctance” factor, obtained by evaluating the following integral where  $y^{*} = K$ and  $y_{N}(t)$, is as given in Eq. (6.75):
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-128"></a>
+$$ J_{N}=\int_{0}^{\infty}\left[y^{*}-y(t)\right]dt $$
+
+(analogous to  $J_{2}$ obtained in Eq. (6.15) for two first-order systems in series), can be shown to be given in this case by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-77"></a>
+$$ J_{N}=K\left(\sum_{i=1}^{N}\tau_{i}\right) \tag{6.77} $$
+
+once more, a mere generalization of Eq. (6.15).
+
+The response of this system to various other inputs can be derived along the same lines as illustrated with the unit step response. This is left as an exercise to the reader.
+
+<a class="textbook-anchor figure-anchor" id="fig-6-13"></a>
+![](../images/page-0228-bbox_343_745_751_897.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.13.** Unit step response of several noninteracting first-order systems in series.
+:::
+
+The sinusoidal response, and the subsequent frequency response derived from the ultimate, purely periodic portion of this response, are of special significance and will be discussed in Chapter 9.
+
+### 6.4.2 A Special Limiting Case {#sec-6-4-2}
+
+To round up our discussion of N first-order systems in series, we wish to consider a very special case of such systems. The situation under consideration is as follows:
+
+• All the N steady-state gains involved are equal to 1
+
+• All the time constants are identical, and
+
+• Each time constant is equal to  $\alpha/N$
+
+The implication of this third point is that each time the number of systems in the ensemble increases, the time constant of each of these systems is decreased.
+
+The transfer function for such a system is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-78"></a>
+$$ g_{N}(s)=\frac{1}{\left(\frac{\alpha}{N}s+1\right)^{N}} \tag{6.78} $$
+
+We are particularly interested in what happens in the limit as  $N \to \infty$, when there are infinitely many such systems in this ensemble. (We should mention that our interest at this point is purely qualitative, primarily to set the stage for the quantitative discussion to be found in an upcoming chapter.)
+
+Observe that as  $N \to \infty$, each contributing “time constant” goes to zero. The immediate consequence is that we now have an infinite sequence of individual systems, each of which behaves essentially like a pure gain process.
+
+Let us now address the issue of how this system will respond to a unit step input. From the description given above, we are led to believe that a unit step change in the input will result in each component system transferring this unit step instantaneously (for that is what a pure gain system does) to the immediate neighboring system. Theoretically, this instantaneous, stage-to-stage transfer of the step function goes on through the entire infinite sequence of systems. However, we may imagine that after a sufficiently large number of stages, we obtain the final output from the "final" stage.
+
+Keep in mind that so far, all we know is that the (limiting) response at each stage is a step function; it is still far from obvious what the response at the "final" stage (which is the overall system output) will actually be. However, from Eq. (6.77) we can obtain what the "inherent reluctance" factor is in this case; it is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-79"></a>
+$$ \lim_{N\to\infty}J_{N}=\lim_{N\to\infty}\left(\sum_{i=1}^{N}\tau_{i}\right) \tag{6.79} $$
+
+and since all the time constants are equal, each taking the value  $\alpha/N$, the sum of these time constants is simply equal to  $\alpha$, regardless of the number of systems in the sequence. Thus, Eq. (6.79) becomes
+
+<a class="textbook-anchor equation-anchor" id="eq-6-80"></a>
+$$ \lim_{N\to\infty}J_{N}=\alpha \tag{6.80} $$
+
+<!-- OCR source: page-0230.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-14"></a>
+![](../images/page-0230-bbox_291_71_774_251.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.14.** An intuitive deduction of the unit step response of a special infinite sequence of first-order systems in series.
+:::
+
+This is a very helpful result because it implies that the area under the curve between the instantaneous unit response  $y^* = 1$ and the actual unit step response of this infinite sequence of systems is equal to  $\alpha$.
+
+When we combine this with the fact that the response expected from the "final" stage in this infinite sequence is a step function, we are led to deduce that the overall unit step response from this system can only be as shown in Figure 6.14, a unit step function delayed by  $\alpha$ time units.
+
+What we have deduced from such intuitive, qualitative arguments is in fact what actually obtains, but we will have to wait until Chapter 8 for a rigorous confirmation of this statement.
+
+This special infinite sequence of first-order systems behaves like a system that does not in any way alter the form of the input function: it merely introduces a delay, making the output appear as the same function as the input, only shifted by a certain amount of time units. Such systems are of importance in process control studies and will be discussed in Chapter 8.
+
+## 6.5 THE GENERAL Nth-ORDER SYSTEM {#sec-6-5}
+
+Before proceeding to the next stage, perhaps a few statements are in order here about the general Nth-order system.
+
+Rather than starting with N first-order transfer functions and combining them to give the transfer function in Eq. (6.71a), and consequently the one in Eq. (6.71b), if we had started instead with Eq. (6.71b), we would be dealing with a general Nth-order system. And just like a general second-order system can exhibit dynamic behavior that differs from that of two first-order systems in series, the general Nth-order system can also exhibit dynamic behavior that differs from that of N first-order systems in series.
+
+Now, it is clear, following from the discussion of the general second-order system, that the behavior of the general Nth-order system will depend on the nature of the N roots of the denominator polynomial in Eq. (6.71b); i.e., the N system poles.
+
+Observe, however, that these roots are either real or they are complex; and when complex, they occur in pairs, as complex conjugates. We therefore have only two situations:
+
+<!-- OCR source: page-0231.md -->
+
+1. The roots are all real (either distinct or multiple), or
+
+2. Some roots occur as complex conjugates while the others are real
+
+In the first instance, the behavior will be exactly like that of N first-order systems in series, and what we have discussed in the preceding section holds. In the second instance, we only need to observe that each pair of complex conjugate roots contributes the behavior of an underdamped second-order system to the overall system behavior; the real roots contribute first-order system behavior. Thus what we have in this case is an ensemble of several first-order systems connected in series with as many underdamped second-order systems as we have pairs of complex conjugate roots.
+
+The final conclusion is therefore the following:
+
+The general Nth-order system behavior is composed either entirely of the behavior of N first-order systems in series, or a combination of several underdamped second-order systems included in the series of first-order systems.
+
+Although in practice the dynamic behavior of most industrial processes tends to be higher order and overdamped, we should note that a general treatment only requires an inclusion of first-order systems plus underdamped second-order systems into the series of systems composing the higher order systems. The basic principles of decomposing the high-order system into several systems of lower order remains the same.
+
+## 6.6 HIGHER ORDER SYSTEMS WITH ZEROS {#sec-6-6}
+
+A discussion of systems that exhibit higher order dynamics would be incomplete without considering that class of systems whose transfer functions involve zeros.
+
+Such systems have the general transfer function form:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-81"></a>
+$$ g(s)=\frac{K\left(\xi_{1}s+1\right)\left(\xi_{2}s+1\right)\ldots\left(\xi_{q}s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)\ldots\left(\tau_{p}s+1\right)} \tag{6.81} $$
+
+where for an underdamped response, we may consider a pair of  $\tau_{i}$ to be complex conjugates. This model may be written more compactly as:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-82"></a>
+$$ g(s)=\frac{K\prod_{i=1}^{q}\left(\xi_{i}s+1\right)}{\prod_{i=1}^{p}\left(\tau_{i}s+1\right)} \tag{6.82} $$
+
+To facilitate our study of such systems we now introduce the following notation:
+
+We shall denote a  $(p,q)$-order system as one whose transfer function has p poles and q zeros, or equivalently, whose transfer function has a pth-order denominator polynomial and a qth-order numerator polynomial.
+
+<!-- OCR source: page-0232.md -->
+
+Thus the characteristic parameters of the general,  $(p,q)$-order system whose transfer function is shown in Eq. (6.81) are:
+
+• K, the steady-state gain,
+
+• p poles, located at  $s = -1/\tau_i$,  $i = 1, 2, \ldots p$
+
+• q zeros, located at  $s = -1/\xi_i$,  $i = 1, 2, \ldots q$
+
+When q is strictly less than p, the model is termed strictly proper, and when q = p, it is called semiproper. For realistic process models, q will always be less than or equal to p. The first in this class of systems is therefore seen to be the (2,1)-order system; its dynamic behavior will be investigated first before generalizing.
+
+### 6.6.1 Unit Step Response of the  $(2,1)$-Order System {#sec-6-6-1}
+
+The transfer function for the  $(2,1)$-order system is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-83"></a>
+$$ g(s)=\frac{K\left(\xi_{1}s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)} \tag{6.83} $$
+
+At this point we should note that the difference between this system's transfer function and that for the system composed of two first-order systems in series (see Eq. (6.10)) is the presence of the first-order lead term with the lead time constant  $\xi_{1}$ in Eq. (6.83), contributing the only transfer function zero. Thus we may expect that any difference observed between the response of the (2,1)-order system and the pure second-order system will be attributable directly to the presence of this single zero.
+
+The response of the  $(2,1)$-order system to a unit step input is obtained from:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-84"></a>
+$$ y(s)=\frac{K\left(\xi_{1}s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)}\frac{1}{s} \tag{6.84} $$
+
+By partial fraction expansion, Eq. (6.84) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-85"></a>
+$$ y(s)\;=\;K\left[\frac{A_{0}}{s}\;+\;\frac{A_{1}}{\left(\tau_{1}s+1\right)}\;+\;\frac{A_{2}}{\left(\tau_{2}s+1\right)}\right] \tag{6.85} $$
+
+where the constants are given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-86"></a>
+$$ A_{0}=1;\qquad A_{1}=\frac{-\tau_{1}\left(\tau_{1}-\xi_{1}\right)}{\left(\tau_{1}-\tau_{2}\right)};\qquad A_{2}=\frac{-\tau_{2}\left(\tau_{2}-\xi_{1}\right)}{\left(\tau_{2}-\tau_{1}\right)} \tag{6.86} $$
+
+and Laplace inversion now gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-87"></a>
+$$ y(t)\;=\;K\left[1\;-\;\left(\frac{\tau_{1}-\xi_{1}}{\tau_{1}-\tau_{2}}\right)e^{-t/\tau_{1}}-\left(\frac{\tau_{2}-\xi_{1}}{\tau_{2}-\tau_{1}}\right)e^{-t/\tau_{2}}\right] \tag{6.87} $$
+
+<!-- OCR source: page-0233.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-15"></a>
+![](../images/page-0233-bbox_217_61_661_227.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.15.** Unit step response of the $(2,1)$-order system, for various values of the lead time constant $\xi_{1}$.
+:::
+
+If we now compare this with the corresponding expression for the step response of the second-order system with no zero:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-12-2"></a>
+$$ y_{2}(t)\;=\;K\Biggl[1-\left(\frac{\tau_{1}}{\tau_{1}-\tau_{2}}\right)e^{-t/\tau_{1}}-\left(\frac{\tau_{2}}{\tau_{2}-\tau_{1}}\right)e^{-t/\tau_{2}}\Biggr] \tag{6.12} $$
+
+we can immediately observe, very clearly, the influence of the zero.
+
+Firstly, let the lag time constants be ordered such that  $\tau_1 < \tau_2$. (That this imposes no restriction whatsoever is obvious from the fact that Eq. (6.87) remains absolutely unchanged when  $\tau_1$ and  $\tau_2$ are interchanged.) If this be the case, then it can be shown that for positive values of  $\xi_1$, the response in Eq. (6.87) can take several different forms summarized below:
+
+Case 1:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-141"></a>
+$$ \xi_{1}>\tau_{2} $$
+
+In this case it can be shown (see problems at the end of the chapter) that the response overshoots the ultimate value K.
+
+This brings out a very important difference between the system with a zero (shown in Eq. (6.83)) and the one without (see Eq. (6.10)). Observe that while the system of two first-order systems in series can never overshoot the final value, the system shown in Eq. (6.83) can exhibit overshoot if the lead time constant is large enough.
+
+Case 2:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-142"></a>
+$$ \xi_{1}=\tau_{2}\mathrm{or}\tau_{1} $$
+
+Here the zero cancels one of the poles, and the response becomes identical to that of a first-order system with time constant equal to the surviving time constant.
+
+Case 3:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-143"></a>
+$$ 0<\xi_{1}<\tau_{2} $$
+
+The response in this case does not show any overshoot, and it actually resembles that of a first-order system until  $\xi_{1}$ becomes quite small compared to  $\tau_{1}$ and  $\tau_{2}$.
+
+<!-- OCR source: page-0234.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-16"></a>
+![](../images/page-0234-bbox_342_70_736_217.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.16.** Comparison of the unit step responses of the second-order system, with and without a zero.
+:::
+
+These facts are demonstrated in Figure 6.15, where the unit step response of a (2,1)-order system with  $\tau_{1}=1$,  $\tau_{2}=4$, is shown for four different values of  $\xi_{1}$ covering all the cases indicated above:
+
+1.  $\xi_{1}=0.05$, Case 3,
+
+2.  $\xi_{1}=1$ and  $\xi_{1}=4$, both Case 2 conditions, and
+
+3.  $\xi_{1}=8$, Case 1.
+
+Figure 6.16 shows a comparison of the (nonovershooting) step response of the (2,1)-order system and the second-order system response of Eq. (6.12) to demonstrate what the presence (and the absence) of the zero does to the unit step responses for each of these systems.
+
+Let us now note the following important points about the  $(2,1)$-order system's step response in general.
+
+1. Unlike the pure second-order response, the response for the system with a zero is swifter. We therefore see clearly that the effect of the lead term is to "speed up" the process response.
+
+2. It is possible to speed up the response to the point where overshoot occurs. This happens when the lead time constant is larger than the larger of the two lag time constants.
+
+3. It can be shown that the response of the system with the zero has a nonzero slope at the origin. In particular, either directly from Eq. (6.97), or by using the initial value theorem of Laplace transforms, we obtain for this (2,1)-order system that:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-88"></a>
+$$ \frac{dy}{dt}\bigg|_{t=0}=\frac{K\xi_{1}}{\tau_{1}\tau_{2}} \tag{6.88} $$
+
+which is nonzero. (Observe that the slope becomes zero when  $\xi_{1}=0$, when the lead term in the system transfer function disappears.)
+
+It should also be noted that the slope is positive when the signs of K and  $\xi_{1}$ are the same, and negative when K and  $\xi_{1}$ have opposite signs. This fact will become useful in the next chapter.
+
+<!-- OCR source: page-0235.md -->
+
+4. The "inherent reluctance" factor in this case is easily shown to be given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-89"></a>
+$$ J_{(2,1)}=\int_{0}^{\infty}[y^{*}-y(t)]d t=K\left(\tau_{1}+\tau_{2}-\xi_{1}\right) \tag{6.89} $$
+
+which provides interesting insight into the effect of zeros on the "inherent reluctance" of the process. Compared to Eq. (6.15) we see from Eq. (6.89) that the (2,1)-order system is less reluctant (more "willing") to respond than the pure second-order counterpart by virtue of the presence of the zero. In general, therefore, the tendency is for the lead term in a transfer function to reduce the inertia inherent within higher order systems. However, when  $\xi_{1}$ becomes too large, the possibility exists that the overshoot area may overwhelm the area before the rise time, thus allowing negative values of  $J_{(2,1)}$. An interesting situation arises when  $\xi_{1} = \tau_{1} + \tau_{2}$. The resulting zero reluctance factor in this case is not indicative of instantaneous response; it is due to the equality of the overshoot area above the final steady-state line and the area below the line. Since these areas counterbalance each other, the net area is "computed" as zero.
+
+We will now generalize the discussion given above.
+
+### 6.6.2 Unit Step Response of the General  $(p,q)$-Order System {#sec-6-6-2}
+
+The unit step response of the general  $(p,q)$-order system is obtained using Eq. (6.81):
+
+<a class="textbook-anchor equation-anchor" id="eq-6-90"></a>
+$$ y(s)=\frac{K\left(\xi_{1}s+1\right)\left(\xi_{2}s+1\right)\cdots\left(\xi_{q}s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)\cdots\left(\tau_{p}s+1\right)}\frac{1}{s} \tag{6.90} $$
+
+Once again, by partial fraction expansion (assuming distinct poles,  $\tau_{i}$) Eq. (6.90) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-91"></a>
+$$ y(s)\;=\;K\left(\frac{A_{0}}{s}\;+\;\sum_{i=1}^{p}\frac{A_{i}}{\tau_{i}s\;+\;1}\right) \tag{6.91} $$
+
+just like in Eq. (6.73), and in fact the constants  $A_{i}$ are also given by the same expression Eq. (6.74), i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-74-2"></a>
+$$ A_{0}=1;\ A_{i}=\lim_{s\to(-1/\tau_{i})}\frac{[(\tau_{i}s+1)g(s)]}{Ks} \tag{6.74} $$
+
+However, the actual values obtained for this set of constants will be different because the transfer function  $g(s)$ in this case is given by Eq. (6.81) (as opposed to Eq. (6.71)) and the presence of the zeros will influence the values obtained. (For example, see Eq. (6.86) for the case with p=2, and q=1.)
+
+<!-- OCR source: page-0236.md -->
+
+From Eq. (6.91) the step response is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-92"></a>
+$$ y(t)\;=\;K\left(1\;+\;\sum_{i=1}^{p}\frac{A_{i}}{\tau_{i}}e^{-t/\tau_{i}}\right) \tag{6.92} $$
+
+The points to note about this response are as follows:
+
+1. When  $p - q = 1$ (i.e., when we have exactly one more pole than we have zeros — referred to as a pole-zero excess of 1) regardless of the actual values of  $p$ and  $q$, as long as  $q \geq 1$, it can be shown that the initial slope of this response will be nonzero. In particular:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-93"></a>
+$$ \frac{dy}{dt}\bigg|_{t=0}=\frac{K\prod_{i=1}^{q}\xi_{i}}{\prod_{i=1}^{p}\tau_{i}} \tag{6.93} $$
+
+and the response is rapid, not exhibiting the typical sigmoidal characteristics of higher order systems. Note that Eq. (6.88) is a special case of the more general Eq. (6.93).
+
+2. When  $p - q > 1$ the initial slope of the response is zero, and the shape of the response curve is sigmoidal (see Figure 6.17).
+
+3. In general, the response of the system with the higher value of q (more zeros) will be swifter than the response of a corresponding system with a lower value of q (fewer zeros). This is in keeping with the conclusion that lead terms tend to "speed up" process responses; and we expect that the higher the number of lead terms, the more pronounced will be the "speeding up" effect.
+
+This fact is illustrated in Figure 6.17 for a third-order system with no zero, and a third-order system with one zero; i.e.,  $p = 3$,  $q = 1$. Observe that because  $p - q = 2$ (which is greater than 1), the response for the system with the zero is sigmoidal, but it is still less sluggish than the response for the pure third-order system with no zero.
+
+In closing, let us return once more to the  $(2,1)$-order system. One of the most important aspects of this system's step response is that unlike the pure second-order system's response, the slope at the origin is nonzero, and the actual value is given in Eq. (6.88) as  $K\xi_{1}/\tau_{1}\tau_{2}$.
+
+We did specify that for this system  $\xi_{1}$ is positive (as such, the system's transfer function zero,  $s = -1/\xi_{1}$, is negative), and we assumed that the system gain K is also positive. As a result, this slope is positive, since K and  $\xi_{1}$ have the same positive sign.
+
+When the value of  $\xi_{1}$ is negative, so that the transfer function zero is positive (with the steady-state gain still positive), observe that in this case, the slope of the step response at the origin will now be negative. The implication here is as follows: the system response starts out heading "downwards" by virtue of the negative initial slope, turning around sometime later to head in the direction of the steady-state value dictated by K (remember, this is positive.)
+
+<!-- OCR source: page-0237.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-6-17"></a>
+![](../images/page-0237-bbox_301_62_587_191.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 6.17.** Effect of a single zero on the unit step response of a third-order system.
+:::
+
+Such surprising responses are sometimes encountered in actual practice, and in processes of some importance. The dynamic behavior of such processes are so unusual that they will be discussed separately in the next chapter.
+
+## 6.7 SUMMARY {#sec-6-7}
+
+Processes whose dynamic behavior are represented by higher (but finite) order models have been studied in this chapter. We have found these processes to be somewhat more complex in nature than the low-order systems treated in Chapter 5. The transfer function models for these processes have at least two poles, and may or may not have zeros.
+
+When two first-order systems are connected in series, whether they are connected in an interacting or noninteracting format, we have found that the behavior exhibited is that of a second-order system. In general, N first-order systems connected in series constitute an Nth-order system. The step response of such systems (indicative of typical dynamic behavior) are in general more sluggish than the step response of the first-order system. Furthermore, the higher the order, the more sluggish the response.
+
+The study of the behavior of the general second-order system confronted us with the first major departure from low-order system behavior. We found out that unlike the first-order system, there are actually three different kinds of second-order systems: overdamped, underdamped, and critically damped; and that two first-order systems in series are of the overdamped (or at best the critically damped) type.
+
+When zeros are present in a process transfer function model, we have seen that the general tendency is for the responses to be swifter than what would be observed in the corresponding systems with no zeros. Zeros tend to "speed up" process response. In particular we saw that for the (2,1)-order system (i.e., one with two poles and one zero) the presence of the zero can speed up the response to such an extent that overshooting the final value is experienced, whereas it was impossible for its counterpart without the zero to exhibit an overshoot.
+
+Our treatment of higher (but finite) order systems is not yet complete. There is a special class of higher order systems with zeros that exhibit what can only be considered as unusual dynamic behavior. These will be dealt with next, in Chapter 7.
+
+Also, higher order systems of infinite order have not yet been discussed, only hinted at. As it turns out, one of the most prominent aspects of industrial process control systems is the almost ubiquitous presence of time delays, and time-delay systems are actually infinite-order systems. This fact will be established in Chapter 8 where we will undertake a study of the dynamic behavior of time-delay systems.
+
+<!-- OCR source: page-0238.md -->
+
+## REFERENCES AND SUGGESTED FURTHER READING {#sec-references-and-suggested-further-reading}
+
+1. Bird, R.B., W.E. Stewart, and E.N. Lightfoot, Transport Phenomena, J. Wiley, New York (1960)
+
+2. Stephanopoulos, G., Chemical Process Control: An Introduction to Theory and Practice, Prentice-Hall, Englewood Cliffs, NJ (1985)
+
+## REVIEW QUESTIONS {#sec-review-questions}
+
+1. An ensemble of two first-order systems in series is equivalent to a system of what order? In general, what will the resulting system order be for an ensemble of N first-order systems in series?
+
+2. What is the rationale behind the terminology adopted for  $\zeta$ and  $\tau$, two of the characteristic parameters of the general second-order system?
+
+3. What range of values of the parameter  $\zeta$ will give rise to:
+
+(a) Overdamped response
+
+(b) Underdamped response
+
+(c) Critically damped response
+
+(d) Pure undamped response?
+
+4. Why is it impossible for two first-order systems in series to exhibit underdamped behavior?
+
+5. Under what condition will the step response of a second-order system with a single zero exhibit overshoot?
+
+6. In general, what effect does a lead term have on the theoretical process response?
+
+7. Is it possible to distinguish between the step response of a first-order system and that of a second-order system with a single zero, whose characteristic parameters are related according to:  $\tau_1 < \xi_1 < \tau_2$?
+
+8. If a second-order system with a single zero now has characteristic parameters related according to:  $\xi_1 \ll \tau_1 < \tau_2$ (i.e., the lead term is almost negligible), how can we distinguish between its step response and that of a first-order system?
+
+9. How can you distinguish between the step response of an underdamped second-order system (with no zero) and that of a second-order system with a single zero that exhibits overshoot only because of the presence — and location — of its zero?
+
+10. What does the term "pole-zero excess" mean, and what effect does it have on the nature of the initial portion of the system step response?
+
+## PROBLEMS {#sec-problems}
+
+6.1 (a) By taking Laplace transforms of the expression in Eq. (6.8) in the main text, obtain the transfer function relating  $y_{2}$ and u, and show that it is identical to that given in Eq. (6.10).
+
+(b) By differentiating the unit step response given in Eq. (6.12) and setting $t = 0$, establish that the initial slope of the second-order system's step response is zero when $\tau_1 \neq \tau_2$. Repeat this exercise using the expression given in Eq. (6.14) and establish that even when $\tau_1 = \tau_2$, the initial slope of the second-order response is still zero.
+
+<!-- OCR source: page-0239.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-6-81-2"></a>
+$$ g(s)=\frac{K\left(\xi_{1}s+1\right)\left(\xi_{2}s+1\right)\cdots\left(\xi_{q}s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)\cdots\left(\tau_{p}s+1\right)} \tag{6.81} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-6-82-2"></a>
+$$ g(s)=\frac{K\prod_{i=1}^{q}\left(\xi_{i}s+1\right)}{\prod_{i=1}^{p}\left(\tau_{i}s+1\right)} \tag{6.82} $$
+
+the initial slope of the step response is zero whenever  $p - q > 1$, and nonzero only when  $p - q = 1$.
+
+Also show that when the pole-zero excess is precisely 1 (i.e.,  $p - q = 1$) — all other things being equal — the initial portion of the step response becomes steeper as the values of  $\xi_i$,  $i = 1, 2, \ldots, q$, the lead time constants, increase; whereas, as the value of the lag time constants  $\tau_i$,  $i = 1, 2, \ldots, p$, increase, the initial response becomes less steep.
+
+6.3 (a) Obtain the impulse response of two first-order systems in series directly by using the transfer function in Eq. (6.10), with  $K = K_{1}K_{2}$.
+
+(b) Differentiate the step response given in Eq. (6.12) with respect to time and compare the result with the impulse response obtained in (a); hence establish that, at least for this system, one can obtain the impulse response by differentiating the step response.
+
+(c) Starting from the general, arbitrary linear system model:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-153"></a>
+$$ y(s)\;=\;g(s)\;u(s) $$
+
+with no particular form specified for  $g(s)$, by introducing appropriate expressions for  $u(s)$, establish that, in general:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-1"></a>
+$$ \frac{d}{dt}\left(y_{step}\right)\;=\;\left(y_{impulse}\right) \tag{P6.1} $$
+
+where  $(y_{\text{step}})$ is the step response, and  $(y_{\text{impulse}})$ is the impulse response.
+
+## 6.4 A parallel arrangement of two first-order systems, each with individual transfer functions given by: {#sec-6-4-2}
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-155"></a>
+$$ g_{1}(s)\;=\;\frac{K_{1}}{\tau_{1}s+1} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-156"></a>
+$$ g_{2}(s)\;=\;\frac{K_{2}}{\tau_{2}s+1} $$
+
+gives rise to an overall composite system with transfer function given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-157"></a>
+$$ g(s)\;=\;g_{1}(s)+g_{2}(s) $$
+
+(a) You are now required to show that, unlike the series arrangement discussed in the text, this  $g(s)$ has the following properties:
+
+<!-- OCR source: page-0240.md -->
+
+1. Its gain is  $K_{1} + K_{2}$, not  $K_{1}K_{2}$;
+
+2. It has a single zero whose location is determined by the lead time constant,  $\xi_{1}$, a parameter whose value depends on all the four contributing system parameters. Give an explicit expression for the dependence of this lead time constant on the contributing system parameters. (The series arrangement, of course, gives rise to no zero.)
+
+3. For the situation in which both  $K_1$ and  $K_2$ are positive, the lead time constant  $\xi_1$ is related to the contributing lag time constants according to:  $\tau_1 < \xi_1 < \tau_2$, if  $\tau_1 < \tau_2$, or, according to:  $\tau_2 < \xi_1 < \tau_1$ if the converse is the case.
+
+Hence, or otherwise, establish that a parallel arrangement of two first-order systems, each with a positive steady-state gain, will never exhibit overshoot in response to a step input.
+
+(b) If now  $K_1$ is positive and  $K_2$ is negative, but with  $|K_1| > |K_2|$, under what condition will the lead time constant of the system resulting from this parallel arrangement be negative? (Note that both  $\tau_1$ and  $\tau_2$ are strictly positive.)
+
+## 6.5 For the interacting system discussed in Section 6.1.3, introduce the following deviation variables: {#sec-6-5-2}
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-158"></a>
+$$ x_{1}=h_{1}-h_{1s};x_{2}=h_{2}-h_{2s};u=F_{0}-F_{0s} $$
+
+and let  $y = x_{2}$; further, introduce the parameters,  $\tau_{1}$,  $\tau_{2}$,  $K_{1}$, and  $K_{2}$, precisely as defined for the noninteracting system discussed in Section 6.1.1 and thereby combine the expressions given in Eqs. (6.18) and (6.19) into a vector-matrix differential equation model of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-159"></a>
+$$ \begin{array}{r l}{\dot{\mathbf{x}}}&{=\mathbf{A}\mathbf{x}+\mathbf{B}\mathbf{u}}\\ {\mathbf{y}}&{=\mathbf{c}^{T}\mathbf{x}}\end{array} $$
+
+(a) What are the elements of A, B, c, in this case?
+
+(b) Compare the A matrix for this interacting system with that given in Eq. (6.29) and hence identify the factor responsible for the “interaction.”
+
+6.6 (a) Show that the expression for  $y(t)$ in Eq. (6.87) attains a maximum only if  $\xi > \tau_1$ and  $\tau_2$, and hence establish that a (2,1)-order system will not exhibit overshoot unless the lead time constant is greater than both lag time constants; i.e.,  $\xi > \tau_1$ and  $\tau_2$. (b) Under conditions guaranteeing the existence of a maximum in Eq. (6.87) derive an expression for the time  $t_{\max}$ at which this maximum occurs; also derive an expression for the time  $t_1$ when the ultimate value  $K$ is first attained.
+
+6.7 Using whichever control system simulation software is available to you (e.g., CONSYD, CC, Matlab, etc.) obtain unit step response plots for systems whose transfer functions are given below:
+
+(a)
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-160"></a>
+$$ g(s)=\frac{2(3s+1)}{(2s+1)(s+1)} $$
+
+(b)
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-161"></a>
+$$ g(s)=\frac{1.5(4s+1)}{(2s+1)(s+1)} $$
+
+From Eq. (6.89) compute  $J_{(2,1)}$, the inherent reluctance factor for each system and interpret your results in light of the plots and of what  $J_{(2,1)}$ is supposed to measure.
+
+6.8 An industrial distillation column of an unusual design is the first part of a complex monomer/solvent recovery system used to separate the components in the product stream of a polymerization reactor. After a carefully conducted procedure for process identification (see Chapter 13), the dynamic behavior of the most critical portion of the column was found to be reasonably well characterized by the transfer function:
+
+<!-- OCR source: page-0241.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-2"></a>
+$$ g(s)=\frac{6s^{2}+s+1}{(6s+1)(s^{2}+3s+1)} \tag{P6.2} $$
+
+(a) How many poles and how many zeros does this system transfer function have and where are they located?
+
+(b) Use a control system simulation package to obtain the system's unit step response; what do you think might be responsible for this somewhat unusual response?
+
+(c) Expand  $g(s)$ in the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-3"></a>
+$$ g(s)=\frac{As+B}{s^{2}+3s+1}+\frac{C}{6s+1} \tag{P6.3} $$
+
+What insight does such an expansion give in terms of an “empirical mechanism” for explaining the observed system behavior?
+
+6.9 In modeling the process of drug ingestion, distribution, and subsequent metabolism in an individual, a simplified mathematical model was given in Problem 4.4 at the end of Chapter 4 as:
+
+<a class="textbook-anchor equation-anchor" id="eq-p4-3"></a>
+$$ \frac{dx_{1}}{dt}=-k_{1}x_{1}+u \tag{P4.3} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p4-4"></a>
+$$ \frac{dx_{2}}{dt}=k_{1}x_{1}-k_{2}x_{2} \tag{P4.4} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p4-5"></a>
+$$ y=x_{2} \tag{P4.5} $$
+
+where, as indicated in that problem statement,  $x_{1}$,  $x_{2}$, and u respectively represent (as deviations from initial steady-state values) the drug mass in the Gastrointestinal tract (GIT), the drug mass in the Bloodstream (BS), and the drug ingestion rate (see Problem 4.4).
+
+For a given small mammal used in a toxicology laboratory, the values of the effective “rate constants” associated with drug distribution into the bloodstream, and with drug elimination from the bloodstream, were found respectively to be:  $k_{1}=5.63\ (\mathrm{min})^{-1}$ and  $k_{2}=12.62\ (\mathrm{min})^{-1}$.
+
+Using a transfer function version of the process model, or otherwise,
+
+(a) Obtain the response of the drug mass in the bloodstream to a drug ingestion program which, as shown below in Figure P6.1, calls for a 10 mg/min ingestion rate started instantaneously at t = 0, sustained for precisely 5 min, and discontinued thereafter. What is the maximum value attained by the drug mass in the bloodstream?
+
+(b) Repeat (a) for the situation in which:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-4"></a>
+$$ u(t)=\begin{cases}0;&t<0\\10e^{-k_{2}t};&t\geq0\end{cases} \tag{P6.4} $$
+
+<!-- OCR source: page-0242.md -->
+
+a program which starts out with a drug ingestion of 10 mg/min and decays exponentially at a rate characterized by  $k_{2}$, the same “rate constant” associated with drug elimination from the bloodstream.
+
+<a class="textbook-anchor figure-anchor" id="fig-p6-1"></a>
+![](../images/page-0241-bbox_307_791_569_911.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure P6.1.** Drug ingestion program
+:::
+
+(c) Repeat (a) for the situation in which:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-5"></a>
+$$ u(t)=\begin{cases}0;&t<0\\10\sin2t;&t\geq0\end{cases} \tag{P6.5} $$
+
+a periodic drug ingestion program with a 10 mg/min amplitude and a frequency of 2 radians/min.
+
+6.10 An experimental biotechnology process utilizes a microorganism  $M_{1}$ for the batchwise manufacture of a vaccine. After each production cycle, most of the original mass of  $M_{1}$ is recovered and reused, but after several cycles, a fresh supply of  $M_{1}$ must be introduced and the "spent" batch of  $M_{1}$ discarded. A special pond, cultivated as the natural habitat of a different microorganism  $M_{2}$ is used for the disposal of  $M_{1}$ because it is known that the former microorganism thrives and reproduces by feeding exclusively on  $M_{1}$. However, if  $M_{1}$ is left by itself in the pond, it will mutate somewhat and then begin to thrive and reproduce by feeding on lower forms present in the pond.
+
+In monitoring the pond for the amount of  $M_{1}$ and  $M_{2}$ it contains, it is found, however, that contrary to initial expectations, the amount of  $M_{1}$ does not decrease steadily with time; rather, it fluctuates in a distinctly periodic fashion. The same analysis uncovers another equally unsettling fact: that the amount of  $M_{2}$ itself also fluctuates essentially with the same period as the  $M_{1}$ fluctuations.
+
+As a first step in understanding the observed phenomenon, the following mathematical model was developed for the dynamic behavior of the mass concentration of  $M_{1}$ and  $M_{2}$ in the pond:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-6a"></a>
+$$ \frac{d\xi_{1}}{d t}=a_{1}\xi_{1}-a_{12}\xi_{1}\xi_{2}+b\mu \tag{P6.6a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-6b"></a>
+$$ \frac{d\xi_{2}}{d t}=-a_{2}\xi_{2}+a_{21}\xi_{1}\xi_{2} \tag{P6.6b} $$
+
+where:
+
+$\xi_{1}$ is the mass concentration of  $M_{1}$ (microgram/liter)
+
+$\xi_{2}$ is the mass concentration of  $M_{2}$ (microgram/liter)
+
+$\mu$ is the rate of introduction of  $M_{1}$ into the pond (assumed steady, for simplicity) (microgram/hr)
+
+$a_{1}, a_{12}, a_{2}, a_{21}, b$, are all parameters characteristic of the specific pond in question
+
+This nonlinear model may be linearized around  $\xi_{1}^{*}$,  $\xi_{2}^{*}$, and  $\mu^{*}$, some appropriate reference values of the variables  $\xi_{1}$,  $\xi_{2}$, and  $\mu$ respectively (see Chapter 10), and by defining the following deviation variables:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-171"></a>
+$$ x_{1}=\xi_{1}-\xi_{1}^{*};\qquad x_{2}=\xi_{2}-\xi_{2}^{*};\qquad u=\mu-\mu^{*} $$
+
+we obtain the following approximate, linear model:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-7a"></a>
+$$ \frac{dx_{1}}{dt}=\alpha_{11}x_{1}-\alpha_{12}x_{2}+bu \tag{P6.7a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-7b"></a>
+$$ \frac{dx_{2}}{dt}=\alpha_{21}x_{1}-\alpha_{22}x_{2} \tag{P6.7b} $$
+
+<!-- OCR source: page-0243.md -->
+
+For the specific pond in question, the appropriate parameter values are estimated to be:  $\alpha_{11}=1.0$;  $\alpha_{12}=1.5$;  $\alpha_{21}=2.0$;  $\alpha_{22}=2.0$; and b=0.25.
+
+Reduce the two equations to a single second-order differential equation in  $x_{2}$ of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-8"></a>
+$$ \beta_{2}\frac{d^{2}x_{2}}{dt^{2}}+\beta_{1}\frac{dx_{2}}{dt}+\beta_{0}x_{2}=\phi u(t) \tag{P6.8} $$
+
+and give the values of the new parameters  $\beta_{0}, \beta_{1}, \beta_{2}$, and  $\phi$. From your knowledge of second-order systems, what do these parameters indicate about the type of behavior predicted for  $x_{2}$ by the approximate model? Finally, obtain and plot the actual unit step response of  $x_{2}$. Comment on whether or not the predictions of this simplified, linearized model are consistent with the dynamic behavior observed via the pond monitoring system.
+
+6.11 Revisit Problem 6.10. By taking Laplace transforms of the modeling equations (P6.7a,b), solve the two equations simultaneously for  $x_{1}(s)$ and  $x_{2}(s)$ and obtain transfer function models of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-9a"></a>
+$$ x_{1}(s)\;=\;g_{1}(s)\;u(s) \tag{P6.9a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-9b"></a>
+$$ x_{2}(s)\;=\;g_{2}(s)\;u(s) \tag{P6.9b} $$
+
+(a) Write explicit expressions for the two transfer functions  $g_1(s)$ and  $g_2(s)$; first compare and contrast them, then confirm that the expression obtained for  $x_2$ in Problem 6.10 is equivalent to that obtained here in Eq. (P6.9b).
+
+(b) Using the transfer function representation in Eq. (P6.9a), obtain and plot the unit step response of  $x_{1}$, the mass concentration of  $M_{1}$ in the pond. Compare this plot with that obtained in Problem (6.10) for the mass concentration of  $M_{2}$.
+
+6.12 The following transfer function was obtained by correlating input/output data collected from a series ensemble of three CSTR's used for the sulphonation reaction in a detergent manufacturing process:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-10"></a>
+$$ g(s)\;=\;\frac{3.6}{(12s+1)(15s+1)(20s+1)} \tag{P6.10} $$
+
+The input to the process u is the mole fraction of the main reactant in the feedstream to the first reactor; the output y is the normalized (dimensionless) weight percent of the product at the third reactor's outlet. The time units are in minutes.
+
+(a) Obtain an expression for the system's response to a change of 0.1 in the system input, and use a control system simulation package to obtain a plot of this response.
+
+(b) The final reactor, having been identified in isolation from the rest as the one with a time constant of 20 min, and with a gain of 1.5, is to be taken out of commission temporarily. All other things being equal, what will be the transfer function of the surviving two-reactor ensemble? Obtain and plot the response of the smaller ensemble to the same input as that in part (a); compare this plot with that obtained in part (a).
+
+6.13 A stream containing an essentially constant concentration of pollutant flows steadily at a rate  $F = 65.2 \, \text{km}^3/\text{year}$ into Lake Superior, a lake whose volume,  $V = 12.2 \times 10^3 \, \text{km}^3$, may be assumed constant (cf. R. H. Rainey, "Natural Displacement of Pollution from the Great Lakes," Science, 155, 1242–1243 (1967)). If, for simplicity, the effects of volumetric changes due to water evaporation or due to precipitation are ignored, it may be assumed that water seepage through the lake's porous bed is at the same rate of  $65.2 \, \text{km}^3/\text{year}$; V is therefore considered constant.)
+
+<!-- OCR source: page-0244.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-p6-2"></a>
+![](../images/page-0244-bbox_262_71_901_299.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure P6.2.** Pollutant distribution in stratified lake.
+:::
+
+The effect of stratification brought about by temperature differences along the depth of such deep lakes is clearly significant in determining the dispersion of pollutants; also the vastness of the extent of the lake, and the general absence of any reasonably vigorous mechanism for agitation, all conspire to make for a nonuniform dispersion of pollutants within the lake. Thus, to assume that the pollutants are distributed evenly within the entire body of water only leads to the following grossly oversimplified model for C, the concentration of pollutants in the lake:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-11"></a>
+$$ V\frac{dC}{dt}=FC_{i}-FC \tag{P6.11} $$
+
+with  $C_{i}$ as the pollutant concentration in the inlet stream.
+
+(a) Let us now consider that the stratifying effect of temperature results in the lake being made up of two distinct (idealized) layers, a top and a bottom half, each of equal volume, and with respective pollutant concentration  $C_{1}$ and  $C_{2}$. If all the other assumptions leading to Eq. (P6.11) are still retained; if the flow across the stratification is assumed constant and equal to F; and if each stratum is again assumed to be well mixed and uniform, but distinct one from the other, then an alternative model consistent with these new considerations will be:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-12a"></a>
+$$ V_{1}\frac{dC_{1}}{dt}=FC_{i}-FC_{1} \tag{P6.12a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-12b"></a>
+$$ V_{2}\frac{dC_{2}}{dt}=FC_{1}-FC_{2} \tag{P6.12b} $$
+
+with
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-181"></a>
+$$ V_{1}=V_{2}=V/2 $$
+
+Using the Lake Superior parameters given above, obtain the time behavior of the pollutant concentrations  $C_1$ and  $C_2$ in response to a change in  $C_i$ of 5 kg mole/km $^3$. Plot these responses and compare them with the response predicted by the simpler model in Eq. (P6.11).
+
+(b) Were the lake now assumed to be stratified into three distinct layers of equal volume  $V_1 = V_2 = V_3$, and each with respective pollutant concentration  $C_1$,  $C_2$, and  $C_3$, write an appropriate model, the equivalent of the one in Eq. (P6.12); state your assumptions. Plot the time responses of  $C_1$,  $C_2$, and  $C_3$ to the same change in  $C_i$ used in part (a) above. Compare with the plots in part (a).
+
+<!-- OCR source: page-0245.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-p6-3"></a>
+![](../images/page-0245-bbox_121_66_732_340.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure P6.3.** Simplified schematic diagram of a gasoline blending process.
+:::
+
+6.14 Figure P6.3 is a simplified schematic diagram of a gasoline blending process. Stream A of gasoline with octane rating  $X_A$ comes directly from the production facility at a volumetric flowrate  $F_A$ gal/min; stream B of gasoline with uniform octane rating  $X_B$ is drawn from a storage tank, and its flowrate,  $F_B$ gal/min, is determined by a very effective control system designed to maintain the octane rating of the gasoline stream exiting the blend tank at the desired value,  $X^*$. The blended gasoline flows into the holding tank at a flowrate  $F^*$ determined by the level in the blend tank. A metering pump draws the blended gasoline out of the holding tank at a constant, supply flowrate  $F_s$ gal/min.
+
+To simplify the problem at hand, we shall assume the following:
+
+1.  $X_{A}$, the octane rating of the gasoline in stream A is constant; only the flowrate  $F_{A}$ varies. (In reality, both change.)
+
+2. The gasoline density is essentially constant at  $\rho$ regardless of the octane rating.
+
+3. The control system works perfectly, so that the octane rating of the blend tank gasoline is not only uniform, it is also constantly held at  $X^{*}$; the blend level  $h_{1}$, however, changes because of the control moves made on  $F_{B}$.
+
+4. The cross-sectional areas of the blend tank  $A_{1}$ and that of the holding tank  $A_{2}$ are uniform and constant.
+
+5. The flowrate  $F^{*}$ is directly proportional to the level  $h_{1}$.
+
+(a) Obtain a reasonable mathematical model which describes the dynamic behavior of the levels  $h_{1}$, and  $h_{2}$ of the blended gasoline respectively in the blend tank, and the holding tank. Define the deviation variables:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-182"></a>
+$$ u=F_{B}-F_{Bs};x_{1}=h_{1}-h_{1s};x_{2}=h_{2}-h_{2s};d=F_{A}-F_{As} $$
+
+cast your model in terms of these variables and obtain a transfer function model relating u to  $x_{2}$.
+
+(b) Obtain an expression for the response of the holding tank level ( $x_{2}$ in deviation variables) to a rectangular pulse of magnitude  $\delta$ in flowrate  $F_{A}$, lasting for  $\theta$ time units. To what value does  $x_{2}$ settle ultimately?
+
+<!-- OCR source: page-0246.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-13"></a>
+$$ y(k)\;=\;1.15y(k-1)-0.49y(k-2)+0.95u(k-1)+0.75u(k-2) \tag{P6.13} $$
+
+where  $y(k)$ is earnings (in millions of dollars), and  $u(k)$ is the total number of new versions of the product in the market; k is the month-to-month time index (i.e., k = 1 for the first month, 2 for the second month, etc.).
+
+It can be shown (cf. Box and Jenkins, Time Series Analysis: Forecasting and Control, Holden-Day, San Francisco, 361 (1976)) that a continuous time approximation of this model is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-14"></a>
+$$ 2\frac{d^{2}y}{dt^{2}}+1.414\frac{dy}{dt}+y\;=\;5u(t) \tag{P6.14} $$
+
+(with the time units still in months), an expression that indicates a second-order dynamic behavior for the company's earnings.
+
+(a) What type of second-order behavior will this economic system exhibit?
+
+(b) By obtaining the response to  $u(t) = 1$, derive an expression for the time history of the company's earnings as a result of introducing one new version of the main product to the market. Plot this response.
+
+(c) From this plot, or otherwise, determine the ultimate value to which the earnings settle, the maximum earnings made on this product, and when (in months after inception) this maximum occurs.
+
+(d) If this new version of the product is discontinued after 12 months, what are the total earnings realized over the product's lifetime? [Hint: Earnings are obtained and computed on a monthly basis.]
+
+6.16 In a study demonstrating the application of control systems theory to biological systems, Grodins et al. $^{\dagger}$ modeled the respiratory process as consisting of two essentially constant-volume reservoirs connected by the circulating blood, as shown in Figure P6.4
+
+<a class="textbook-anchor figure-anchor" id="fig-p6-4"></a>
+![](../images/page-0246-bbox_404_627_727_821.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure P6.4.** Lung, blood, tissue $CO_{2}$ exchange system.
+:::
+
+† F. S. Grodins, J. S. Gray, K. R. Schroeder, A. L. Norins, and R. W. Jones, "Respiratory responses to CO₂ inhalation: a theoretical study of a nonlinear biological regulator," J. Appl. Physiol., 7, 283 (1954).
+
+<!-- OCR source: page-0247.md -->
+
+By making several simplifying assumptions carefully discussed in the reference they obtained the following set of two second-order differential equations for the Lung, Blood, Tissue  $CO_{2}$ exchange system:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-15"></a>
+$$ \begin{aligned}\frac{K_{A}K_{T}}{\dot{Q}\dot{V}_{A}}\ddot{\theta}_{T}+\left(\frac{K_{A}}{\dot{V}_{A}}+\frac{K_{T}BA_{s}}{\dot{V}_{A}}+\frac{K_{T}}{Q}\right)\dot{\theta}_{T}+\theta_{T}\\ =\quad BA_{s}F_{\mathrm{CO}_{2}}^{I}(t)+\frac{BA_{s}MR}{\dot{V}_{A}}+\frac{MR}{Q}+A_{i}\end{aligned} \tag{P6.15} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-16"></a>
+$$ \begin{aligned}\frac{K_{A}K_{T}}{\dot{Q}\dot{V}_{A}}\ddot{\theta}_{A}+\left(\frac{K_{A}}{\dot{V}_{A}}+\frac{K_{T}BA_{s}}{\dot{V}_{A}}+\frac{K_{T}}{Q}\right)\dot{\theta}_{A}+\theta_{A}\\ =\quad F_{\mathrm{CO}_{2}}^{I}(t)+\frac{K_{T}}{Q}\dot{F}_{\mathrm{CO}_{2}}^{I}(t)+\frac{MR}{\dot{V}_{A}}\end{aligned} \tag{P6.16} $$
+
+where each (•) indicates a derivative with respect to time. The variables in these equations are defined as follows:
+
+$K_{A} = \text{Volume of lung (alveolar) reservoir}$
+
+$K_{T} = \text{Volume of tissue reservoir}$
+
+$\theta_{A} = \text{Alveolar concentration of CO}_{2}$
+
+$\theta_{A} = \text{Rate of change of alveolar concentration of CO}_{2}$
+
+$\theta_{T} = \text{Tissue concentration of CO}_{2}$
+
+$\theta_{T} = \text{Rate of change of tissue concentration of CO}_{2}$
+
+$V_{A} = \text{Ventilation rate}$
+
+$Q = \text{Cardiac output}$
+
+B = Barometric pressure
+
+$A_{s}, A_{i} = \text{Parameters of an empirical absorption relation}$
+
+$MR = \text{Rate of metabolic CO}_{2} \text{ production}$
+
+$F_{\text{CO}_{2}}^{I} = \text{Fraction of CO}_{2} \text{ in inspired gas}$
+
+(with the implication that  $F_{\text{CO}_2}^I V_A$ represents the rate of  $CO_2$ intake via inspiration.)
+
+By doing the following:
+
+1. Assuming that $B, A_s, A_i, MR, \dot{V}_A$, and $Q$ are constants;
+
+2. Introducing the consolidated parameters  $\xi_{1}, \xi_{2}, \xi_{12}$ defined as:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-187"></a>
+$$ \xi_{1}=\frac{K_{A}}{\dot{V}_{A}};\qquad\xi_{2}=\frac{K_{T}}{Q};\qquad\xi_{12}=\frac{K_{T}}{\dot{V}_{A}}BA_{s} $$
+
+3. Defining "effective time constants"  $\tau_{1}$, and  $\tau_{2}$ as:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-188"></a>
+$$ \tau_{1}\tau_{2}=\xi_{1}\xi_{2};\qquad\tau_{1}+\tau_{2}=\xi_{1}+\xi_{12}+\xi_{2} $$
+
+hence, or otherwise, recast the original set of modeling equations in terms of deviation variables:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-189"></a>
+$$ y_{1}=\theta_{T}-\theta_{T}^{*};\quad y_{2}=\theta_{A}-\theta_{A}^{*};\quad u=F_{\mathrm{CO}_{2}}^{I}-(F_{\mathrm{CO}_{2}}^{I})^{*} $$
+
+<!-- OCR source: page-0248.md -->
+
+take Laplace transforms and show that the equivalent transfer function model for this biological system is the following set of equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-17a"></a>
+$$ y_{2}(s)=\frac{(\xi_{2}s+1)}{(\tau_{1}s+1)(\tau_{2}s+1)}u(s) \tag{P6.17a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p6-17b"></a>
+$$ y_{1}(s)=\frac{K}{(\tau_{1}s+1)(\tau_{2}s+1)}u(s) \tag{P6.17b} $$
+
+and hence that:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-192"></a>
+$$ y_{1}(s)=\frac{K}{(\xi_{2}s+1)}y_{2}(s) $$
+
+or, as presented in Grodins et al. (1954):
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-193"></a>
+$$ y_{2}(s)=\frac{(\xi_{2}s+1)}{K}y_{1}(s) $$
+
+6.17 (a) Revisit Problem 6.16. An inspection of the transfer function representing the behavior of the alveolar concentration of  $CO_{2}$ indicates the presence of a zero. From the definition of  $\xi_{2}$ in terms of actual physiological parameters, and in terms of its relation to the “effective time constants”  $\tau_{1}$ and  $\tau_{2}$ introduced in Problem 6.16, will the step response of the alveolar  $CO_{2}$ concentration ever show an overshoot?
+
+(b) For the specific situation in which the following parameters are given (cf. Grodins et al. (1954) cited in Problem 6.16):
+
+$K_T = 40 \text{ liters}; Q = 6 \text{ liters/min}; K_A = 3 \text{ liters}; \dot{V}_A = 5 \text{ liters/min}; B = 760 \text{ mm Hg}; A_s = 0.00425 \text{ liters/liter/mm Hg}$
+
+obtain and plot the change observed in the tissue  $CO_{2}$ concentration ( $y_{1}$) and the alveolar  $CO_{2}$ concentration ( $y_{2}$), in response to a change of 0.1 in the inspired fraction of  $CO_{2}$,  $F_{CO_{2}}^{I}$.
+
+6.18 In the 1959 paper, “Integrative cardiovascular physiology: a mathematical synthesis of cardiac and blood vessel hemodynamics” (Quart. Rev. Biol., 34, 93 (1959)) F. S. Grodins developed a fairly complex control system model for the cardiovascular regulator.
+
+Of the complete overall cardiovascular system, an important subsystem of considerable physiological interest involves the effect of hemorrhage on the systemic arterial load pressure. If  $Q_{H}$ represents the rate of hemorrhage (defined as the rate of blood flow from the system to the external environment), and if  $P_{AS}$ represents the systemic arterial load pressure, then the Grodins model for this subsystem may be reduced to the block diagrammatic representation shown below in Figure P6.5,
+
+<a class="textbook-anchor figure-anchor" id="fig-p6-5"></a>
+![](../images/page-0248-bbox_381_747_769_923.jpg){.lightbox}
+
+Figure P6.5.
+
+<!-- OCR source: page-0249.md -->
+
+where  $\tau$, the systemic arterial system's effective time constant, and the gains  $K_{1}, K_{2}$, are defined in terms of physiological parameters as:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-194"></a>
+$$ \tau=\frac{R_{s}C_{As}C_{Vs}}{C_{s}};\qquad K_{1}=\frac{R_{s}C_{Vs}}{C_{s}};\qquad K_{2}=\frac{1}{C_{s}} $$
+
+with:
+
+$R_{s}$ = a linear Poisseuille resistance (arising from the hydraulic analog on which the full-scale model is based),
+
+$C_{As}$ = systemic arterial compliance,
+
+$C_{Vs}$ = systemic venal compliance,
+
+$C_{s} = (C_{As} + C_{Vs})$, the total compliance.
+
+(Compliance is defined as a ratio of volume to pressure.)
+
+(a) Consolidate the subsystem model to obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-195"></a>
+$$ P_{A S}(s)\;=\;g(s)\;Q_{H}(s) $$
+
+and identify the poles and zeros of the consolidated transfer function, leaving these in terms of the given parameters,  $\tau$,  $K_{1}$, and  $K_{2}$. If the model were to be used instead to study the effect of the rate of transfusion on systemic arterial pressure, where transfusion is defined as blood flow to the system from the external environment (precisely the reverse of hemorrhage), what changes, if any, need to be made in the model?
+
+(b) Again, in terms of the parameters  $\tau$,  $K_{1}$, and  $K_{2}$, obtain an expression for the response of  $P_{AS}$ to a unit step change in  $Q_{H}$. From your result, deduce the long-term effect of sustained hemorrhaging on the systemic arterial load pressure.
+
+(c) Given the following parameters:  $R_s = 0.0167$ mm Hg/cc/min;  $C_{Vs} = 500$ cc/mm Hg, (cf. Grodins 1959), obtain and plot the response of  $P_{AS}$ to a rectangular pulse in  $Q_H$ of magnitude 20 cc/s, sustained for 30 s, for two different values of  $C_{As} = 250$ cc/mm Hg,  $C_{As} = 750$ cc/mm Hg. To what ultimate value does  $P_{AS}$ settle in each case?
+
+<!-- OCR source: page-0250.md -->

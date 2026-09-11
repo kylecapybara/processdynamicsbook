@@ -1,0 +1,711 @@
+# Inverse-Response Systems {#chapter-08-inverse-response-systems}
+
+<!-- OCR source: page-0251.md -->
+
+When the initial direction of a process system's step response is opposite to the direction of the final steady state, it is said to exhibit inverse response. There is an initial inversion in the response of such processes that starts the process output heading away from its ultimate value; this is later reversed, and the process output eventually heads in the direction of the final steady state.
+
+Unusual as this phenomenon may appear, it nevertheless occurs in enough real processes to warrant a closer look. In doing so, we will see that systems that exhibit such inverse-response characteristics actually belong in the same class as the higher order systems with zeros studied in Chapter 6. However, while the zeros of the previously studied systems have all been negative, we will find that inverse-response behavior is associated with the presence of positive zeros; i.e., zeros located in the right-half of the complex s plane.
+
+## 7.1 INTRODUCTION {#sec-7-1}
+
+Consider a system whose transfer function,  $g(s)$, is composed of two parts as shown below:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-1"></a>
+$$ g(s)\;=\;g_{1}(s)-g_{2}(s) \tag{7.1} $$
+
+and because the second “mode,”  $g_{2}(s)$, appears to be in “opposition” to the first “mode,”  $g_{1}(s)$ (by virtue of the negative sign), we refer to  $g_{1}(s)$ as representing the “main mode” and to  $g_{2}(s)$ as the “opposition mode” of the system.
+
+Let us consider in particular the situation where we have a system composed of two opposing first-order modes (see Figure 7.1), i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-2"></a>
+$$ g(s)=\frac{K_{1}}{\tau_{1}s+1}-\frac{K_{2}}{\tau_{2}s+1} \tag{7.2} $$
+
+where both steady-state gains are positive, and by definition, we consider the "main" steady-state gain  $K_{1}$ to be larger than the "opposition" steady-state gain  $K_{2}$.
+
+<!-- OCR source: page-0252.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-7-1"></a>
+![](../images/page-0252-bbox_341_67_766_222.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 7.1.** System composed of two opposing first-order systems in parallel.
+:::
+
+The dynamic behavior of such a system, obtained from the usual transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-3"></a>
+$$ y(s)\;=\;g(s)\;u(s) $$
+
+will in this case be given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-3a"></a>
+$$ y(s)\;=\;g_{1}(s)u(s)-g_{2}(s)u(s) \tag{7.3a} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-7-3b"></a>
+$$ y(s)\;=\;y_{1}(s)-y_{2}(s) \tag{7.3b} $$
+
+where  $y_{1}(s)$ is the response of the “main” first-order process, and  $y_{2}(s)$ is the response of the “opposition” first-order process.
+
+Let us now investigate the qualitative nature of this system's unit step response.
+
+## Unit Step Response {#sec-unit-step-response}
+
+It is clear from Eq. (7.3b) that the overall unit step response of this composite system will be the difference between the unit step response of system 1 and that of system 2.
+
+## Steady-State Considerations {#sec-steady-state-considerations}
+
+From our knowledge of the dynamic behavior of first-order systems, we know that the unit step response of system 1 has a steady-state value of  $K_{1}$, and that the corresponding value for system 2 is  $K_{2}$. Thus the overall steady-state value attained by the composite system's unit step response is:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-4"></a>
+$$ y(\infty)\;=\;K_{1}-K_{2} \tag{7.4} $$
+
+and since by definition  $K_{1} > K_{2}$, this quantity is positive.
+
+Initial Slope
+
+Once again, from Eq. (7.3b), for all  $t \geq 0$, we know that:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-7"></a>
+$$ y(t)\;=\;y_{1}(t)-y_{2}(t) $$
+
+<!-- OCR source: page-0253.md -->
+
+therefore upon differentiation we have that, for all  $t \geq 0$:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-5"></a>
+$$ \frac{dy}{dt}=\frac{dy_{1}}{dt}-\frac{dy_{2}}{dt} \tag{7.5} $$
+
+The application of Eq. (7.5) in particular for t = 0 now assures us that the net initial slope of the composite system response is, once again, the difference between the initial slope of the "main" system's response and that of the "opposition" system.
+
+Recalling once more our results for first-order step responses, we immediately obtain from Eq. (7.5) that the initial slope of the overall system is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-6"></a>
+$$ \frac{dy}{dt}\bigg|_{t=0}=\frac{K_{1}}{\tau_{1}}-\frac{K_{2}}{\tau_{2}} \tag{7.6} $$
+
+Let us now make an interesting proposition: suppose that the natures of the "main" and "opposition" systems are such that:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-7"></a>
+$$ \frac{K_{2}}{\tau_{2}}>\frac{K_{1}}{\tau_{1}} \tag{7.7} $$
+
+i.e., the initial slope of the opposing system response is greater than the initial slope of the "main" system response; then the net initial slope of the overall system response as given in Eq. (7.6) will be negative.
+
+<a class="textbook-anchor figure-anchor" id="fig-7-2"></a>
+![](../images/page-0253-bbox_221_542_637_696.jpg){.lightbox}
+
+a)
+
+![](../images/page-0253-bbox_217_737_626_891.jpg){.lightbox}
+
+b)
+
+::: {.textbook-figure-caption}
+**Figure 7.2.** Initial and final aspects of the behavior of the composite system of Figure 7.1.
+:::
+
+<!-- OCR source: page-0254.md -->
+
+When we combine the steady-state considerations with the initial slope results, we find that the step response for this composite system, under conditions indicated in Eq. (7.7), will have a negative slope at the origin — indicating an initial downward trend — and a positive final steady-state value. As indicated in Figure 7.2(a), the only way it is going to be possible for the response to start out heading downward, but end up being ultimately positive, is if there is a “turn around” somewhere between the initial point, t = 0, and when steady state is achieved.
+
+The opposite behavior shown in Figure 7.2(b) can be obtained if  $|K_1| > |K_2|$, but both  $K_1$ and  $K_2$ are negative. In this case the ultimate response given by Eq. (7.4) will be negative, and the initial slope satisfying Eqs. (7.6) and (7.7) will be positive. Thus the system will begin to respond in a positive direction and then reverse itself and ultimately reach a negative steady state as shown in Figure 7.2(b).
+
+Systems whose step responses are characterized by such an initial inversion (starting out the process in the "wrong" direction which is later reversed so that the process response eventually heads in the "right" direction) are said to exhibit inverse response.
+
+The main point here is the following:
+
+Inverse response occurs as the net effect of (at least two) opposing dynamic modes of different magnitudes, operating on different characteristic timescales. The faster mode, which must have the smaller magnitude, is responsible for the initial, "wrong way" response; this is eventually overwhelmed by the slower mode having the larger magnitude.
+
+Observe that in the specific example we have used, with competition between two first-order modes, we have been able to show that inverse response is possible only when the “opposition” mode
+
+1. Has a lower steady-state gain than the “main” mode (recall that the condition  $K_{2} < K_{1}$ was an initial requirement), and
+
+2. Responds with a faster initial slope than that of the "main" mode, for this is the implication of the condition expressed in Eq. (7.7).
+
+Let us now combine the transfer functions of the two processes in Figure 7.1 into one for the purpose of illustrating the characteristics of linear systems that show inverse response. The resulting transfer function is:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-11"></a>
+$$ g(s)=\left(\frac{K_{1}}{\tau_{1}s+1}\right.\left.-\frac{K_{2}}{\tau_{2}s+1}\right)=\frac{(K_{1}\tau_{2}-K_{2}\tau_{1})s+(K_{1}-K_{2})}{(\tau_{1}s+1)(\tau_{2}s+1)} $$
+
+Note that this is the form of a  $(2,1)$-order system described in the last chapter:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-83"></a>
+$$ g(s)\;=\;\frac{\mathbf{\nabla}K(\xi s+1)}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{6.83} $$
+
+<!-- OCR source: page-0255.md -->
+
+with
+
+<a class="textbook-anchor equation-anchor" id="eq-7-8a"></a>
+$$ K=K_{1}-K_{2} \tag{7.8a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-7-8b"></a>
+$$ \xi=\frac{K_{1}\tau_{2}-K_{2}\tau_{1}}{(K_{1}-K_{2})}=\left(\frac{K_{1}}{\tau_{1}}-\frac{K_{2}}{\tau_{2}}\right)\frac{\tau_{1}\tau_{2}}{(K_{1}-K_{2})} \tag{7.8b} $$
+
+To obtain the inverse response shown in Figure 7.2(a), we required both  $K_1$,  $K_2$ positive,  $K_1 > K_2$, and also  $K_2/\tau_2 > K_1/\tau_1$ (see Eq. (7.7)). This means that in Eqs. (6.83) and (7.8),  $K > 0$,  $\xi < 0$.
+
+Alternatively, the opposite response in Figure 7.2(b) occurs if  $|K_1| > |K_2|$ with both  $K_1, K_2$ negative and  $|K_2/\tau_2| > |K_1/\tau_1|$. This results in  $K < 0$ and  $\xi < 0$ in Eqs. (6.83) and (7.8).
+
+Thus we see that while the overall process gain can be of either sign,  $\xi < 0$ is a requirement for inverse response of  $g(s)$ in Eq. (6.93); i.e.,  $g(s)$ must have a positive (right-half plane) zero.
+
+With this as background, we will now look into some physical processes that exhibit inverse-response characteristics. We should now be in a position to understand, on purely physical grounds, why such behavior is inevitable in such processes. Once we can identify two opposing mechanisms as being responsible for the dynamic behavior of a physical process, especially if one of them exercises greater influence on the process output than the other, it should no longer come as a surprise if we find that such a process exhibits inverse response.
+
+## 7.2 INVERSE RESPONSE IN PHYSICAL PROCESSES {#sec-7-2}
+
+### 1. The Drum Boiler {#sec-1-the-drum-boiler}
+
+The drum boiler shown schematically in Figure 7.3 is the process currently under consideration. It is typically used for producing steam as a plant utility. The boiler contains boiling liquid, vapor bubbles, and steam, and the level of nongaseous liquid material accumulated in the drum is the key variable of interest desired to be kept under control.
+
+The observed level of material in the drum is due to both the liquid and the entrained vapor bubbles that, because of their higher specific volumes, rise through the boiling liquid and temporarily "settle" on the boiling liquid surface.
+
+<a class="textbook-anchor figure-anchor" id="fig-7-3"></a>
+![](../images/page-0255-bbox_261_751_571_911.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 7.3.** Schematic diagram of the drum boiler process.
+:::
+
+This fact is central to the dynamic behavior of the level in the drum boiler.
+
+Let us now consider how the level in the drum boiler will respond to a positive step change in the input; i.e., an increase in the cold feedwater flowrate. First, we note that in the long run, the addition of more feed material into the drum boiler must ultimately result in an increase in the process inventory (the heat supply to the reboiler has not been changed). However, the same action of adding more cold feedwater sets in motion, simultaneously, an opposing phenomenon: for observe that the entrance of cold water immediately results in a drop in drum liquid temperature, causing vapor bubbles to collapse, thus reducing the observed level in the boiler drum.
+
+The overall result is that shown in Figure 7.2(a), where a step change in the cold feedwater rate initially causes a drop in the boiler level before we ultimately see the expected increase, a typical inverse response.
+
+The two opposing dynamic modes in the boiler drum process are now fairly easy to identify:
+
+1. The ultimate material increase in the boiler drum as a result of material input into the process,
+
+2. The initial reduction in the volume of entrained vapor bubbles as a result of the decrease in temperature brought about by the addition of colder material into the drum.
+
+Observe carefully that the influence exerted on the drum boiler level by the first mode is by far the greater, in the long run; but this influence is exerted on a much slower timescale than the less influential second mode. However, despite the fact that the influence of collapsing bubbles on the boiler drum level is, in the long run, obviously far less significant, it is nevertheless exerted on a much swifter timescale. These factors combine to make the drum boiler process a prime candidate for inverse-response behavior as is well known (see also Shinskey [1] and Smith and Corripio [2]).
+
+### 2. The Reboiler Section of a Distillation Column {#sec-2-the-reboiler-section-of-a-distillation-column}
+
+In operating a distillation column, it is well known that without intervention from a level controller, an increase in the reboiler steam duty will result ultimately in a decrease in the level of material in the reboiler. This is because such an action will cause more low boiling material to be boiled off from the inventory in the reboiler. It is also important to note that there will be an increase in the vapor rate through the entire column as a result.
+
+However, the immediate effect of an increase in the vapor rate is to cause increased frothing and subsequent liquid spillage from the trays immediately above the reboiler, sending more liquid back to the reboiler from these trays. This will result in an initial increase in the reboiler liquid level prior to the ultimate, and inevitable, reduction brought about by the more substantial influence of the vapor boil-up mechanism.
+
+Again we see two opposing mechanisms in action here: the more substantial boil up, steadily (but slowly) causing a reduction in the inventory in the reboiler, pitted against the frothing and subsequent liquid spillage (caused by the same action responsible for the boil-up) responsible for the less substantial, but rapidly executed, initial increase in the reboiler material. The first mode exerts the more substantial influence but on a much slower timescale; the influence of the second mode is less substantial in the long run, but it is exerted on a much swifter timescale. The inevitable result of such a combination is inverse response of the form shown in Figure 7.2(b). (See also Luyben[3].)
+
+<!-- OCR source: page-0257.md -->
+
+### 3. An Exothermic Tubular Catalytic Reactor {#sec-3-an-exothermic-tubular-catalytic-reactor}
+
+When the temperature of the reactants in the feed stream to a tubular catalytic reactor is increased, the temperature of product material at the reactor exit exhibits inverse-response behavior if the reaction is exothermic. The reason for this observation is as follows.
+
+The increase in the feed temperature has the initial effect of increasing the conversion in the region near the entrance of the reactor, thereby depleting, for a short period, the amount of reactants that will reach the region around the exit. This results in a temporary reduction in the exit temperature.
+
+However, the catalyst in the bed begins to increase in temperature so that eventually the reactants reaching the exit region do so at a higher temperature, promoting an increase in the reaction rates in this region, and ultimately resulting in an increase in the exit temperature.
+
+Once more, we see the initial reduction in the amount of unreacted material reaching the exit region as the less significant, yet fast mode, standing in opposition against the increase in reactant temperature, the mode that has the more significant influence on exit temperature but whose influence, even though steady, is on a slower timescale. Thus the reactor exit temperature will respond as shown in Figure 7.2(a). Reference [2] (p. 391) reports an example of another chemical reactor that exhibits inverse-response characteristics.
+
+## 7.3 DYNAMIC BEHAVIOR OF SYSTEMS WITH SINGLE, RIGHT-HALF PLANE ZEROS {#sec-7-3}
+
+Recall from Section 7.1 that for first-order processes in opposition, inverse response required that the overall transfer function  $g(s)$ have a right-half plane zero. Let us now consider the dynamic behavior of the process whose transfer function is as shown below:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-9"></a>
+$$ g(s)=\frac{K\left(-\eta s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)} \tag{7.9} $$
+
+where  $\eta > 0$. Note also that this is just the  $(2,1)$-order system discussed in Chapter 6, with  $\xi = -\eta$.
+
+Observe that this transfer function has two poles located at  $s = -1/\tau_1$ and  $s = -1/\tau_2$, but its only zero is located as  $s = +1/\eta$; i.e., it is a positive zero. Because of the location of the zero in the right-half of the complex s plane, such zeros are commonly referred to as right-half plane (RHP) zeros.
+
+<!-- OCR source: page-0258.md -->
+
+### 7.3.1 Unit Step Response {#sec-7-3-1}
+
+The unit step response for this system may be obtained using Eq. (7.9) and the usual transfer function model with,  $u(s) = 1/s$, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-10"></a>
+$$ y(s)=\frac{K\left(-\eta s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)}\frac{1}{s} \tag{7.10} $$
+
+We find it more instructive first to investigate certain limiting behavior of this response before obtaining the entire  $y(t)$.
+
+## Ultimate Response {#sec-ultimate-response}
+
+Employing the final-value theorem of Laplace transform:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-17"></a>
+$$ \lim_{t\to\infty}y(t)=\lim_{s\to0}[s y(s)] $$
+
+we have in this case from Eq. (7.10) that:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-11"></a>
+$$ \lim_{t\to\infty}y(t)=\lim_{s\to0}\frac{K\left(-\eta s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)}=K \tag{7.11} $$
+
+that is the process gain, K; i.e., the ultimate response is positive if K is positive and negative if K is negative.
+
+## Initial Slope {#sec-initial-slope}
+
+Let  $dy(t)/dt$ represent the derivative of the unit step response function. We may now employ the initial value theorem of Laplace transforms to obtain the initial value of  $dy(t)/dt$, the value of the initial response slope at the origin.
+
+In this case, we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-12"></a>
+$$ \lim_{t\to0}\frac{dy(t)}{dt}=\lim_{s\to\infty}\left[sL\left\{\frac{dy}{dt}\right\}\right]=\lim_{s\to\infty}[s^{2}y(s)] \tag{7.12} $$
+
+Using Eq. (7.10) in Eq. (7.12) now gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-20"></a>
+$$ \lim_{t\to0}\frac{dy(t)}{dt}=\lim_{s\to\infty}\left[\frac{s K\left(-\eta s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)}\right] $$
+
+The right-hand side limit is easier to evaluate if the numerator and denominator terms are divided by  $s^{2}$; i.e.:
+
+<!-- OCR source: page-0259.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-7-13"></a>
+$$ \lim_{t\to0}\frac{dy(t)}{dt}=\lim_{s\to\infty}\left[\frac{K\left(-\eta+\frac{1}{s}\right)}{\left(\tau_{1}+\frac{1}{s}\right)\left(\tau_{2}+\frac{1}{s}\right)}\right] \tag{7.13} $$
+
+finally giving:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-14"></a>
+$$ \lim_{t\to0}\frac{dy(t)}{dt}=\frac{-K\eta}{\tau_{1}\tau_{2}} \tag{7.14} $$
+
+Since  $\eta$,  $\tau_{1}$,  $\tau_{2}$ are all positive, then the initial slope takes the opposite sign of the process gain. This fact combined with the results of Eq. (7.11) prove that the system Eq. (7.9) will always show an inverse response.
+
+We may now obtain the complete unit step response from Eq. (7.10) in the usual manner, yielding:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-15"></a>
+$$ y(t)\;=\;K\left[1\;-\left(\frac{\tau_{1}+\eta}{\tau_{1}-\tau_{2}}\right)e^{-t/\tau_{1}}-\left(\frac{\tau_{2}+\eta}{\tau_{2}-\tau_{1}}\right)e^{-t/\tau_{2}}\;\right] \tag{7.15} $$
+
+This is similar in every respect to the solution to Eq. (6.84) but with the singular and most important exception that the substitution  $\xi = -\eta < 0$ has been made in Eq. (6.87).
+
+Figure 7.4 shows this response for the system with  $K = 1$,  $\tau_1 = 2$ min,  $\tau_2 = 5$ min, and  $\eta = 3$ min; i.e., the system whose transfer function is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-16"></a>
+$$ g(s)=\frac{(-3s+1)}{(2s+1)(5s+1)} \tag{7.16} $$
+
+The plotted response is:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-17"></a>
+$$ y(t)=\left(1+\frac{5}{3}e^{-t/2}-\frac{8}{3}e^{-t/5}\right) \tag{7.17} $$
+
+The response of this system to other input functions can be found using the same principles and is left as an exercise for the reader (also see problems at the end of the chapter).
+
+<a class="textbook-anchor figure-anchor" id="fig-7-4"></a>
+![](../images/page-0259-bbox_191_706_659_874.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 7.4.** Unit step response of a system with one right-half plane zero.
+:::
+
+<!-- OCR source: page-0260.md -->
+
+### 7.3.2 Additional Characteristics of the Unit Step Response {#sec-7-3-2}
+
+The most prominent feature of the unit step response of the inverse-response system is its initial inversion and subsequent reversal, necessitating that the response pass through a minimum at some time  $t_m > 0$. By differentiating Eq. (7.15), setting the result to zero, and solving the expression for  $t$, we find that the response passes through a minimum at  $t = t_m$ given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-18"></a>
+$$ t_{m}=\frac{\tau_{1}\tau_{2}}{\left(\tau_{2}-\tau_{1}\right)}\ln\left(\frac{\mu_{1}}{\mu_{2}}\right) \tag{7.18} $$
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-7-19"></a>
+$$ \mu_{i}=\frac{\tau_{i}+\eta}{\tau_{i}}\quad;\quad i=1,2 \tag{7.19} $$
+
+A second differentiation of Eq. (7.15) establishes that this is truly a minimum point.
+
+### Example 7.1 CHARACTERIZING THE UNIT STEP RESPONSE OF AN INVERSE-RESPONSE SYSTEM {#sec-example-7-1-characterizing-the-unit-step-response-of-an-inverse-response-system}
+
+For the system whose transfer function is given in Eq. (7.16) and whose step response is given in Eq. (7.17) show from this step-response expression that this is an inverse-responding system and find the time at which the response experiences "turn around."
+
+Solution:
+
+The first characteristic of the response obtained from systems of the type indicated in Eq. (7.6) is that the initial slope possesses a different sign from that of the ultimate value. From Eq. (7.17) we see immediately that:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-28"></a>
+$$ y(\infty)\;=\;1 $$
+
+which is positive.
+
+Differentiating Eq. (7.17) gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-20"></a>
+$$ \frac{dy}{dt}=-\frac{5}{6}e^{-t/2}+\frac{8}{15}e^{-t/5} \tag{7.20} $$
+
+which, upon setting t = 0 gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-30"></a>
+$$ \frac{dy}{dt}\left|\begin{array}{c} \\ \\ \\ \\ t=0\end{array}\right.=\left.\begin{array}{c} \\ \\ \\ \\ \end{array}\right.-0.3 $$
+
+so that with the negative initial slope and a positive final value, the response is identified as an inverse response.
+
+The process response experiences “turn around” at the point where the response passes through a minimum. By setting the expression in Eq. (7.20) to zero, we observe that this occurs when:
+
+<!-- OCR source: page-0261.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-31"></a>
+$$ \frac{5}{6}e^{-t/2}=\frac{8}{15}e^{-t/5} $$
+
+which when solved for t gives the time of the minimum  $t_{m}$:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-32"></a>
+$$ t_{m}=\frac{10}{3}\left[\ln\left(\frac{5}{6}\right)-\ln\left(\frac{8}{15}\right)\right] $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-33"></a>
+$$ t_{m}=1.488\mathrm{~m i n} $$
+
+Alternatively, one could substitute directly into the general result Eqs. (7.18) and (7.19) to obtain  $t_{m}$.
+
+### 7.3.3 Effect of Additional Poles and Zeros {#sec-7-3-3}
+
+We have shown that the system in Eq. (7.9), whose transfer function has a single RHP zero and two poles, exhibits inverse-response behavior. Let us now consider the more general system whose transfer function is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-21"></a>
+$$ g(s)=\frac{K\left(-\eta s+1\right)\left(\xi_{1}s+1\right)\left(\xi_{2}s+1\right)\cdots\left(\xi_{q}s+1\right)}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)\cdots\left(\tau_{p}s+1\right)} \tag{7.21} $$
+
+or, more compactly:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-22"></a>
+$$ g(s)=\frac{K\left(-\eta s+1\right)\prod_{i=1}^{q}\left(\xi_{i}s+1\right)}{\prod_{i=1}^{p}\left(\tau_{i}s+1\right)} \tag{7.22} $$
+
+which is a system with p poles, q regular, negative zeros, and a single RHP zero (with  $p > q + 1$; i.e., total number of zeros less than the number of poles). It can be shown readily that this system will also exhibit inverse response. The issue now is: how will the presence of the additional poles and zeros influence the dynamic behavior of such systems?
+
+In our previous study of the dynamic behavior of higher order systems (in Chapter 6), we discovered that the addition of lag terms (which contribute the poles) has the net effect of slowing down the response; on the other hand, the addition of lead terms (contributing the zeros) has the net effect of speeding up the system response. The same is true for the inverse-response system whose transfer function has a single RHP zero: additional poles will tend to slow the response down while additional zeros will tend to speed up the response.
+
+To illustrate this point, the unit step responses of higher order systems (which we shall call Systems B and C) are compared with the unit step response of the system given in Eq. (7.16), which we shall call System A, i.e.:
+
+<!-- OCR source: page-0262.md -->
+
+• System A:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-16-2"></a>
+$$ g(s)=\frac{(-3s+1)}{(2s+1)(5s+1)} \tag{7.16} $$
+
+the system with one RHP zero and two poles, whose unit step response was presented in Eq. (7.17) and in Figure 7.4.
+
+• System B:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-23"></a>
+$$ g(s)=\frac{(-3s+1)}{(2s+1)(5s+1)(4s+1)} \tag{7.23} $$
+
+a system with one RHP zero and three poles, one more than System A.
+
+• System C:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-24"></a>
+$$ g(s)=\frac{(-3s+1)(s+1)}{(2s+1)(5s+1)(4s+1)} \tag{7.24} $$
+
+a system with one RHP zero, one regular, negative zero, and three poles, one zero more than System B, and one pole and one zero more than System A.
+
+Figure 7.5 shows the unit step responses of Systems A and B. Right away, we clearly see that the influence of the additional pole possessed by System B is to slow down its response in comparison to that of System A. Observe also that as a result of the increased sluggishness of System B, the inverse response it exhibits is less pronounced than that of System A. Thus the effect of an additional pole is to slow down the overall response while reducing the strength of the initial inverse response.
+
+When one zero is added to the System B transfer function, the result is System C. A comparison of the unit step responses of these two systems is shown in Figure 7.6. As expected, the additional zero causes the System C response to be somewhat swifter than that of System B. The effect of a simultaneous addition of a pole and a zero to the transfer function of System A, to produce System C, is demonstrated by the unit step responses shown in Figure 7.7.
+
+<a class="textbook-anchor figure-anchor" id="fig-7-5"></a>
+![](../images/page-0262-bbox_346_701_763_891.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 7.5.** Unit step responses of systems A and B, demonstrating the effect of an additional pole.
+:::
+
+<!-- OCR source: page-0263.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-7-6"></a>
+![](../images/page-0263-bbox_239_64_623_221.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 7.6.** Unit step responses of systems B and C, demonstrating the effect of an additional zero.
+:::
+
+<a class="textbook-anchor figure-anchor" id="fig-7-7"></a>
+![](../images/page-0263-bbox_229_296_634_466.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 7.7.** Unit step responses of systems A and C, demonstrating the effect of an additional zero and pole.
+:::
+
+Because the additional lag term,  $(4s + 1)$, contributing the pole has a stronger effect than the added lead term,  $(s + 1)$, contributing the zero, the overall effect is biased towards that due to the added pole; the system response is slowed down, and the strength of the initial inverse response is reduced.
+
+## 7.4 DYNAMIC BEHAVIOR OF SYSTEMS WITH MULTIPLE, RIGHT-HALF PLANE ZEROS {#sec-7-4}
+
+The discussion in the preceding section centered around the influence of additional poles and zeros on the dynamic behavior of an inverse-response system, with the understanding that the inverse-response characteristics are due to the presence of a single RHP zero. Note carefully that the additional zeros have been regular, negative zeros, so that in the midst of all the multiple zeros contained in the system transfer function, we still find only one RHP zero.
+
+At this point, we might well ask the question: what effect would the addition of another RHP zero have on the dynamic behavior of a system already exhibiting inverse response? Or, more generally: what are the main characteristics of the dynamic behavior of a system with multiple RHP zeros?
+
+In this regard, we have the following results:
+
+The initial portion of the step response of a system with multiple RHP zeros will exhibit as many inversions as there are RHP zeros.
+
+<!-- OCR source: page-0264.md -->
+
+From this general result, we may now make the following deductions:
+
+1. The step response of a system with one RHP zero exhibits (as we now know) one inversion. If the step response is therefore to end up in the right direction, it must first start out in the wrong direction; this, of course, is what we have seen in the examples presented thus far.
+
+2. The step response of the system with two RHP zeros exhibits two inversions in the initial portion, with the following consequences: for this response to end in the direction of the final steady state (as it must) after executing two inversions, it must start out heading in the right direction first, take a first inversion and temporarily head in the wrong direction, and return to the right direction upon the second and final inversion.
+
+3. The step response of the system with three RHP zeros exhibits three inversions in the initial portion. Consequently, we observe once again that such a response must start out in a direction opposite to that of the final steady state. The first inversion temporarily turns the response in the right direction, and the second inversion reverses the trend; the third and final inversion is what puts the response in the direction of the final steady state.
+
+In taking such arguments as these to their logical conclusions, we may thus deduce the qualitative nature of the step responses upon consecutive additions of RHP zeros. The following is a summary of these conclusions:
+
+The system with an odd number of RHP zeros exhibits true inverse response in the sense that the initial direction of the step response will always be opposite to the direction of the final steady state, regardless of the number of inversions involved in this response.
+
+On the other hand, the initial portion of the step response of a system with an even number of RHP zeros exhibits the same even number of inversions before heading in the direction of the final steady state, but the initial direction is always the same as the direction of the final steady state.
+
+To demonstrate these results, the unit step responses of the following systems are plotted in Figures 7.8, 7.9, and 7.10.
+
+• System D:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-25"></a>
+$$ g(s)=\frac{(-3s+1)(-s+1)}{(2s+1)(5s+1)(4s+1)} \tag{7.25} $$
+
+a system with two RHP zeros (Figure 7.8);
+
+<!-- OCR source: page-0265.md -->
+
+• System E:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-26"></a>
+$$ g(s)=\frac{(-3s+1)(-s+1)(-2.5s+1)}{(2s+1)(5s+1)(4s+1)(3.5s+1)} \tag{7.26} $$
+
+a system with three RHP zeros (Figure 7.9); and finally
+
+• System F:
+
+<a class="textbook-anchor equation-anchor" id="eq-7-27"></a>
+$$ g(s)=\frac{(-3s+1)(-s+1)(-2.5s+1)(-6s+1)}{(2s+1)(5s+1)(4s+1)(3.5s+1)(1+7s)} \tag{7.27} $$
+
+a system with four RHP zeros (Figure 7.10).
+
+<a class="textbook-anchor figure-anchor" id="fig-7-8"></a>
+![](../images/page-0265-bbox_223_294_631_460.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 7.8.** Dynamic behavior of System D with two RHP zeros.
+:::
+
+<a class="textbook-anchor figure-anchor" id="fig-7-9"></a>
+![](../images/page-0265-bbox_231_495_624_668.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 7.9.** Dynamic behavior of System E with three RHP zeros.
+:::
+
+<a class="textbook-anchor figure-anchor" id="fig-7-10"></a>
+![](../images/page-0265-bbox_219_706_634_879.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 7.10.** Dynamic behavior of System F with four RHP zeros.
+:::
+
+<!-- OCR source: page-0266.md -->
+
+## 7.5 SUMMARY {#sec-7-5}
+
+We have been concerned in this chapter with investigating the dynamic behavior of systems exhibiting inverse-response behavior. We have found that such responses are possible whenever there are two (or more) opposing mechanisms (operating on two different timescales) responsible for the overall system behavior. Several examples of real processes that exhibit these unusual dynamic characteristics were presented.
+
+It was shown that the transfer functions of inverse-response systems are usually characterized by the presence of a RHP zero; the presence of additional poles and regular, negative zeros may modify the dynamic behavior, but the inverse-response characteristics will still be in evidence. The presence of multiple RHP zeros, however, introduces some more interesting characteristics, bringing about multiple inversions in the initial portions of the step responses, a phenomenon that is rarely observed in practice.
+
+With the material covered in this chapter, we have now completed the discussion of the dynamic behavior of higher (but finite) order systems with zeros. The dynamic behavior of time-delay systems, perhaps the most important of the infinite-order systems will be discussed in the next chapter.
+
+## REFERENCES AND SUGGESTED FURTHER READING {#sec-references-and-suggested-further-reading}
+
+1. Shinskey, F.G., Process Control Systems (2nd ed.), McGraw-Hill, New York (1979)
+
+2. Smith, C.A. and A.B. Corripio, Principles and Practice of Automatic Process Control, J. Wiley, New York (1985)
+
+3. Luyben, W.L., Process Modeling, Simulation, and Control for Chemical Engineers (2nd ed.), McGraw-Hill, New York (1991)
+
+## REVIEW QUESTIONS {#sec-review-questions}
+
+1. Describe the phenomenon of inverse response in a process.
+
+2. When a system is made up of two opposing modes of different magnitudes, each operating on different characteristic timescales, will the faster mode have to be smaller or larger in magnitude for the system to exhibit inverse response?
+
+3. What characterizes the transfer function of an inverse-response system?
+
+4. Can a series arrangement of two first-order systems exhibit inverse response?
+
+5. If two inverse-response systems A and B are otherwise identical, except that the system A transfer function has an additional (left-half plane) pole, how will one system's step response differ from the other?
+
+6. What aspect of the transfer function determines the number of inversions exhibited by a system's initial step response?
+
+7. Why is it that a system whose transfer function has an even number of right-half plane zeros is, strictly speaking, not really an "inverse-response" system in the strictest possible sense of the term "inverse response"?
+
+<!-- OCR source: page-0267.md -->
+
+## PROBLEMS {#sec-problems}
+
+7.1 (a) Derive individual expressions for the response obtained when the system whose transfer function is given in Eq. (7.16) is subjected to the following inputs:
+
+1.  $u(t) = \delta(t)$; a unit impulse function
+
+2.  $u(t) = \begin{cases} 0; & t < 0 \\ A; & 0 < t < b; \\ 0; & t \geq b \end{cases}$ a pulse input of magnitude A and duration b
+
+(b) For the two distinct situations in which the magnitude and duration of the pulse input investigated above are given as:
+
+1.  $A = 1/8$,  $b = 8$, and
+
+2.  $A = 1/2$,  $b = 2$
+
+obtain plots of the resulting pulse responses and compare them with a plot of the unit impulse response.
+
+(c) Compare the unit impulse response obtained in part (a) with that of the system whose transfer function is given as:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-1"></a>
+$$ g(s)=\frac{(3s+1)}{(2s+1)(s+1)} \tag{P7.1} $$
+
+7.2 From the expression given in Eq. (7.15), show that the inherent reluctance factor for this inverse-response system — defined in the usual fashion as:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-43"></a>
+$$ J=\int_{0}^{\infty}\left[y^{*}-y(t)\right]dt $$
+
+(where  $y^* = K$ in this case) — is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-2"></a>
+$$ J_{(IR)}=K\Big(\tau_{1}+\tau_{2}+\eta\Big) \tag{P7.2} $$
+
+Compare this with the expression given in Chapter 6 for  $J_{(2,1)}$, for the corresponding system with a left-half plane zero.
+
+7.3 While the dynamic behavior of a system with a "strong" left-half plane zero is expected to be different from that of a system with a "strong" right-half plane zero, the nature of such differences are, in themselves, quite informative. Plot the unit step responses of the two systems whose transfer functions are given as follows:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-45"></a>
+$$ g_{1}(s)=\frac{(3s+1)}{(2s+1)(s+1)};\mathrm{a n d}g_{2}(s)=\frac{(-3s+1)}{(2s+1)(s+1)} $$
+
+Compare and contrast the two responses.
+
+7.4 Two systems, each with individual transfer functions  $g_{1}(s)$ and  $g_{2}(s)$ are connected in a parallel arrangement such that the resulting composite system has a transfer function given by:
+
+<!-- OCR source: page-0268.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-46"></a>
+$$ g(s)\;=\;g_{1}(s)+g_{2}(s) $$
+
+In the specific case with:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-3"></a>
+$$ g_{1}(s)\;=\;\frac{K_{1}(-\eta s+1)}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{P7.3} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-4"></a>
+$$ g_{2}(s)\;=\;\frac{K_{2}}{\lambda s\;+\;1} \tag{P7.4} $$
+
+(a) How many poles and how many zeros will the resulting composite system possess?
+
+(b) Assuming that both  $K_1$ and  $K_2$ are positive, what conditions must be satisfied by  $K_2$, and  $\lambda$ so that  $g(s)$ will no longer be an inverse-response system? (You may find it useful to know that: A necessary and sufficient condition for the quadratic equation  $ax^2 + bx + c = 0$ to have no roots with positive real parts is that all its coefficients,  $a$,  $b$, and  $c$ be strictly positive.)
+
+(c) It has been proposed that the inverse response exhibited by the system in Eq. (7.16) be “compensated” by augmenting it with the following first-order system in a parallel arrangement:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-5"></a>
+$$ g_{2}(s)\;=\;\frac{1}{3s\;+\;1} \tag{P7.5} $$
+
+i.e., the parallel arrangement of this first-order system and the inverse-response system in Eq. (7.16) will result in a composite system that does not exhibit inverse response. Confirm or refute this proposition.
+
+7.5 (a) A system consisting of a first-order mode in opposition to the main pure capacity mode, with respective transfer functions  $g_2(s) = K_2 / (\tau_2 s + 1)$ and  $g_1(s) = K_1 / s$, can exhibit inverse response only if  $K_1 < K_2 / \tau_2$. Establish this result.
+
+(b) The level in a certain drum boiler process is known to exhibit inverse response. In identifying a dynamic model for this process, input/output data were collected in accordance with a planned experimental procedure supposedly designed so that the two opposing modes of the overall process can be identified independently. After carrying out the appropriate data analysis, the following candidate transfer function model was obtained:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-6"></a>
+$$ g(s)\;=\;g_{1}(s)-g_{2}(s) \tag{P7.6} $$
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-7"></a>
+$$ g_{1}(s)\;=\;\frac{5.3}{s} \tag{P7.7} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-8"></a>
+$$ g_{2}(s)\;=\;\frac{10.1}{2.2s\;+\;1} \tag{P7.8} $$
+
+It is known that the experimental procedure is much better at identifying the ultimate behavior, characterized mostly by  $g_{1}(s)$, than at identifying the initial transient behavior, characterized mostly by  $g_{2}(s)$. In fact, an independent researcher has suggested that this model identification procedure tends to overestimate the first-order time constant in each typical  $g_{2}(s)$ by as much as 20%. In light of the identified transfer functions given above, provide your own assessment of the identification procedure.
+
+7.6 Show that a system composed of a critically damped second-order system in opposition to a first-order system, whose transfer function is given as:
+
+<!-- OCR source: page-0269.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-9"></a>
+$$ g(s)=\frac{K_{1}}{\tau_{1}s+1}-\frac{K_{2}}{\left(\tau_{2}s+1\right)^{2}} \tag{P7.9} $$
+
+will exhibit inverse response only if:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-10"></a>
+$$ \frac{K_{2}}{\tau_{2}}>2\left(\frac{K_{1}}{\tau_{1}}\right) \tag{P7.10} $$
+
+given that:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-11"></a>
+$$ K_{1}>K_{2} \tag{P7.11} $$
+
+Compare this result with Eq. (7.7).
+
+7.7 In the science of immunology, it is known that the process of vaccination results in responses from two subsystems in opposition: the "disease-causing" mode promotes the growth and replication of the intruding "disease-causing" cells; the immune system, on the other hand, produces the appropriate antibodies required to fight off the intruding cells. The antibodies produced by the healthy immune system ultimately overwhelm and completely destroy the disease-causing cells, and then remain behind in the bloodstream as prophylactic sentries against future attacks. A dynamic systems approach to the analysis of this process shows that immunization in the human body is an inverse-response process.
+
+Let  $x_{1}$ represent the “disease-causing cell count” (in total number of cells per standard sample volume); in general its “isolated” response to the amount of injected vaccine  $u$ (in  $cm^{3}$) is reasonably well approximated by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-12"></a>
+$$ x_{1}(s)=\frac{K_{1}}{s(\tau_{1}s+1)}u(s) \tag{P7.12} $$
+
+The corresponding “isolated” response of the “antibodies cell count,” say,  $x_{2}$, is reasonably well approximated by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-13"></a>
+$$ x_{2}(s)=\frac{K_{2}}{s(\tau_{2}s+1)(\tau_{3}s+1)}u(s) \tag{P7.13} $$
+
+Define a normalized “extent-of-immunization index” y as a weighted average of the disease-causing cell count and the antibodies cell count according to:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-14"></a>
+$$ y=w_{1}x_{1}+w_{2}x_{2} \tag{P7.14} $$
+
+with the weights given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-15a"></a>
+$$ w_{1}=\frac{-1}{|K_{2}-K_{1}|} \tag{P7.15a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-15b"></a>
+$$ w_{2}=\frac{1}{|K_{2}-K_{1}|} \tag{P7.15b} $$
+
+With regards to the approximate models given above, the following two facts are pertinent to the analysis:
+
+1. For the healthy immune system:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-16"></a>
+$$ K_{2}>K_{1} \tag{P7.16} $$
+
+2. For effective vaccines:
+
+<!-- OCR source: page-0270.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-17"></a>
+$$ \frac{\tau_{1}}{\tau_{2}+\tau_{3}}<\frac{K_{1}}{K_{2}} \tag{P7.17} $$
+
+(a) Show that under the conditions represented in Eqs. (P7.16) and (P7.17), the transfer function relating y to u has precisely one — not two — right-half plane zeros and therefore that the response of the “extent-of-immunization index” y to the amount of injected vaccine u will exhibit true inverse response.
+
+(b) For the specific situation in which a  $5 \, cm^3$ ampoule of a certain vaccine was injected into an individual for whom:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-18a"></a>
+$$ K_{1}\;=\;0.5\;K_{2} \tag{P7.18a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-18b"></a>
+$$ \tau_{1}\;=\;2\;\mathrm{h r},\;\tau_{2}\;=\;3\;\mathrm{h r},\;\tau_{3}\;=\;5\;\mathrm{h r} \tag{P7.18b} $$
+
+first establish that this is a situation in which the individual's immune system is healthy and the vaccine is effective; then approximate this vaccination input as  $u(t) = 5\delta(t)$ and obtain a plot of the response of the "extent-of-immunization index" y.
+
+(c) Provide your own interpretation of what the “extent-of-immunization index” y measures. Explain carefully what you think a value of y = 0, a value of y < 0, and a value of y = 1 mean.
+
+7.8 Revisit Problem 7.7. Establish from the general expression obtained there for the overall transfer function relating y to u that:
+
+(a) For the unhealthy immune system (with  $K_1 > K_2$) into which a unit impulse  $u(t) = \delta(t)$ of an otherwise effective vaccine has been introduced, the “extent-of-immunization index” y will settle ultimately to a value of -1 (as opposed to the desired value of +1) without exhibiting inverse response.
+
+(b) When a healthy immune system receives a unit impulse  $u(t) = \delta(t)$ of a vaccine that is considered less effective because:
+
+<a class="textbook-anchor equation-anchor" id="eq-p7-19"></a>
+$$ \frac{K_{1}}{K_{2}}\Big(\tau_{2}+\tau_{3}\Big)<\tau_{1}, \tag{P7.19} $$
+
+as compared to the condition indicated in Eq. (P7.17), the “extent-of-immunization index” y will still settle ultimately to the desired value of +1, and still exhibit inverse response.
+
+(c) When an unhealthy immune system receives a unit impulse  $u(t) = \delta(t)$ of the less effective vaccine considered in part (b), the “extent-of-immunization index” y will still settle ultimately to the undesired value of -1, and its initial response will show two inversions.
+
+(d) Given the following three specific cases in which the parameters are given as:
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-66"></a>
+$$ 1.K_{1}=2K_{2};\tau_{1}=2\mathrm{hr},\tau_{2}=3\mathrm{hr},\tau_{3}=5\mathrm{hr} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-67"></a>
+$$ 2.K_{1}=0.5K_{2};\tau_{1}=4\mathrm{hr},\tau_{2}=3\mathrm{hr},\tau_{3}=2\mathrm{hr} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-08-inverse-response-systems-68"></a>
+$$ 3.K_{1}=3K_{2};\tau_{1}=7\mathrm{hr},\tau_{2}=1\mathrm{hr},\tau_{3}=1/3\mathrm{hr} $$
+
+In each case determine the “health” of the immune system and the “effectiveness” of the vaccine, and then obtain a plot of the response of the “extent-of-immunization index” y to an idealized unit impulse input of vaccine,  $u(t) = \delta(t)$. In terms of the two components of y, provide a qualitative explanation for the observed response in each case particularly with respect to the immune system’s state, and the effectiveness of the vaccine.

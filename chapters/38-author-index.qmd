@@ -1,0 +1,737 @@
+# Author Index {#chapter-38-author-index}
+
+<!-- OCR source: page-1277.md -->
+
+## A {#sec-a}
+
+Abramowitz, 1207
+
+Aitolahti, 1029
+
+Albert, 62
+
+Altpeter, 620
+
+Alvarez, 807
+
+Amundson, 1248
+
+Ardell, 1146
+
+Aris, 401
+
+Arkun, 328, 1029, 1030
+
+Arnold, K. J., 401
+
+Arnold, V. I., 328
+
+Arulalan, 1028
+
+Ash, 980
+
+Åström, 558, 586, 639, 877, 943, 980
+
+Ayral, 1029
+
+## B {#sec-b}
+
+Baker, 1094
+
+Bard, 401
+
+Beck, 401
+
+Bellman, 1248
+
+Beudat, 450
+
+Berry, 717
+
+Bhat, 1095
+
+Biegler, 1028, 1094
+
+Bimonet, 1030
+
+Bird, 135, 212
+
+Bischoff, 401
+
+Bode, 167, 620
+
+Bodson, 639
+
+Bongiorno, 1031
+
+Box, 843, 1028, 1059
+
+Boyce, 1174
+
+Bracewell, 135, 450
+
+Bristol, 764, 807
+
+Brogan, 10
+
+Brosilow, 1028
+
+Brown, D. W., 1060
+
+Brown, J. W., 1174
+
+Bruns, 808
+
+Bryson, 1094
+
+Buckley, 31, 1146
+
+## C {#sec-c}
+
+Cadzow, 943
+
+Caldwell, 1028, 1029
+
+Camp, 1031
+
+Caracotsios, 401
+
+Carbonell, 1095
+
+Carnahan, 1175
+
+Ceaglske, 31
+
+Champetier, 639
+
+Chang, 1028
+
+Chen, 1250
+
+Chien, 1146
+
+Churchill, 1174, 1207
+
+Cinar, 1147
+
+Clarke, 1028
+
+Coddington, 1174
+
+Coggan, 62
+
+Cohen, 557
+
+Collar, 1248
+
+Congalidis, 1146
+
+Conle, 1178
+
+Considine, 557
+
+Coon, 557
+
+Copson, 1174
+
+Corripio, 240, 557
+
+Coughanowr, 31, 268, 355
+
+Cozewith, 1146
+
+Crosier, 1059
+
+Cutler, 808, 1028
+
+## D {#sec-d}
+
+de Boor, 1175
+
+Del Toro, 31
+
+Deshpande, 980, 1028, 1146
+
+Di Prima, 1174
+
+Doss, 1059
+
+Downs, 807, 1059
+
+Doyle, F. J., 1147
+
+Doyle, J. C., 808, 1094
+
+Driver, 1174
+
+Duncan, 1248
+
+## E {#sec-e}
+
+Eckman, 31
+
+Economou, 1028
+
+Edgar, 980
+
+Engell, 1146
+
+English, 1059
+
+Erickson, 1028
+
+Eykhoff, 450
+
+## F {#sec-f}
+
+Flannery, 1175
+
+Francis, 808
+
+Frank, 676, 1028
+
+Franks, 401
+
+Franklin, 877, 943, 980
+
+Frazer, 1248
+
+Friedly, 327, 401
+
+## G {#sec-g}
+
+Gagnepain, 764
+
+Gantmacher, 1248
+
+Garcia, 676, 807, 1028, 1030, 1094
+
+Gay, 1094
+
+Gear, 1175
+
+Georgiou, 1029
+
+Georgakis, 1029
+
+Gerstle, 1029
+
+Gillette, 1030
+
+1251
+
+<!-- OCR source: page-1278.md -->
+
+1252
+
+INDEX
+
+Goldberg, 1174
+
+Golubitzky, 327
+
+Gould, 1030
+
+Greenberg, 1174
+
+Grosdidier, 764, 1029
+
+Grossmann, 1094
+
+Guckenheimer, 327, 355
+
+Gumowski, 1146
+
+## H {#sec-h}
+
+Hagglund, 558
+
+Hahn, 355
+
+Hanus, 586
+
+Harris, 1059, 1060
+
+Harrison, 62
+
+Hashimoto, 1030, 1031
+
+Hawkins, 1028
+
+Henrici, 1175
+
+Henrotte, 586
+
+Hernandez, 1029, 1030
+
+Hillier, 1094
+
+Himmelblau, 401
+
+Ho, 1094
+
+Hoffman, 1060
+
+Hokanson, 1029
+
+Holmes, 327, 355
+
+Holt, 764, 1250
+
+Hoo, 639
+
+Hopf, 315
+
+Hopfield, 1095
+
+Hornbeck, 1175
+
+Horowitz, 1029
+
+Hubele, 1059
+
+Hulburt, 807
+
+Hummel, 1030
+
+Hunt, 328, 639
+
+Hunter, 1059, 1060
+
+## I {#sec-i}
+
+Iinoya, 620
+
+Ince, 1174
+
+Iooss, 327, 355
+
+Isermann, 980
+
+Isidori, 328
+
+## J {#sec-j}
+
+Jabr, 1031
+
+Jazwinski, 1094
+
+Jenkins, 843, 1028, 1059
+
+Jensen, 807
+
+Jerome, 808, 1146
+
+Joseph, 327, 355
+
+## K {#sec-k}
+
+Kaiser, 1030
+
+Kantor, 639
+
+Kaspar, 1146
+
+Keats, 1059
+
+Kinnaert, 586
+
+Klatt, 1146
+
+Koppel, 31, 268, 355, 764
+
+Kramer, 1094
+
+Kravaris, 328
+
+Kresta, 1059
+
+Kreyszig, 1174, 1248
+
+Krishnamurthi, 1059
+
+Kuo, 980, 1175, 1207
+
+## L {#sec-l}
+
+Landau, 639
+
+Lapidus, 401, 450
+
+Lasdon, 1094
+
+Lau, 807
+
+Lecamus, 1030
+
+Lectique, 1029
+
+Lee, J. H., 1029, 1030
+
+Lee, P. L., 676, 1029
+
+Lee, W., 31
+
+Lemaire, 764, 808, 1147
+
+LeRoux, 1030
+
+Levinson, 1174
+
+Lieberman, 1094
+
+Lightfoot, 135, 212
+
+Linkens, 1250
+
+Littnaun, 1030
+
+Longwell, 327
+
+Lopez, 557
+
+Lucas, 1059
+
+Luther, 1175
+
+Luyben, 31, 240, 327, 401, 717, 1029, 1146
+
+Ljung, 450
+
+## M {#sec-m}
+
+Maarleveld, 1147
+
+Maciejowski, 808
+
+Marlin, 1059
+
+Martens, 943
+
+Martin, 1028, 1029
+
+MacGregor, 1029, 1059, 1060, 1146
+
+Mahmood, 808, 1029
+
+Marchetti, 1029
+
+Marquardt, 1094
+
+Mason, 1029
+
+McAuley, 1146
+
+McAvoy, 764, 807, 1029, 1095, 1146
+
+Matsko, 1029
+
+Maurath, 1029
+
+Meadows, 1029
+
+Mehra, 808, 1029, 1030
+
+Mellichamp, 62, 980, 1029
+
+Meyer, 328, 639
+
+Michalski, 1095
+
+Mitchell, 1095
+
+Milne-Thompson, 1174
+
+Mohtadi, 1028
+
+Monopoli, 639
+
+Montague, 1095
+
+Moore, 807, 1094
+
+Morari, 557, 620, 676, 717, 764, 808, 980, 1028, 1029, 1030, 1094, 1147
+
+Moreau, 1030
+
+Morris, 1095
+
+Morshadi, 1029
+
+Murrill, 557
+
+Muske, 1029, 1030
+
+## N {#sec-n}
+
+Narenda, 639
+
+Newell, 676, 1029
+
+Newton, 1030
+
+Nichols, 557
+
+Niederlinski, 764
+
+Niida, 1094
+
+Nisenfeld, 1146
+
+Nygardas, 620
+
+## O {#sec-o}
+
+Ogata, 877, 943, 980, 1207
+
+Ogunnaike, 450, 639, 764, 808, 1030, 1146, 1147
+
+Ohno, 1030
+
+Ohshima, 1030
+
+Otto, 1028, 1030
+
+Owen, 1095
+
+## P {#sec-p}
+
+Page, 1060
+
+Palsson, 1028
+
+Papon, 1030
+
+Parher, 31
+
+Pearson, 1147
+
+Penlidis, 1146
+
+Piovoso, 1095
+
+<!-- OCR source: page-1279.md -->
+
+1253
+
+Pouliquen, 1030
+
+Powell, 877, 943
+
+Prett, 807, 1029, 1030, 1094
+
+Propoi, 1030
+
+## Q {#sec-q}
+
+Qin, 1095
+
+## R {#sec-r}
+
+Rademacher, 1147
+
+Ragazzi, 980
+
+Ramaker, 808, 1028, 1030
+
+Ranz, 401
+
+Rao, 1028
+
+Rault, 1029, 1030
+
+Rawlings, 1028, 1029, 1030
+
+Ray, 31, 62, 401, 557, 676, 717, 764, 808, 1028, 1094, 1095, 1146, 1147
+
+Reboulet, 639
+
+Redheffer, 1174
+
+Richalet, 1030
+
+Richards, 1146
+
+Ricker, 1030
+
+Rijnsdorp, 1147
+
+Rivera, 557, 1030
+
+Roberts, 1060
+
+Roffel, 1060
+
+Rosenbrock, 808
+
+Ross, 1059
+
+Rouhani, 1030
+
+Routh, 504
+
+Rovira, 557
+
+## S {#sec-s}
+
+Sastri, 1059
+
+Sastry, 639
+
+Schaeffer, 327
+
+Schork, 1030
+
+Schuler, 1147
+
+Scott, 1095
+
+Schwedock, 1147
+
+Seborg, 764, 980, 1028, 1029, 1031
+
+Seemann, 1146
+
+Seinfeld, 401, 450
+
+Semino, 558
+
+Shewart, 1060
+
+Shinskey, 240, 586, 807, 1147
+
+Shunta, 1146
+
+Sim, 1030
+
+Simminger, 1030
+
+Skogestad, 557, 1030, 1147
+
+Smith, C. A., 240, 557
+
+Smith, C. L., 557
+
+Smith, C. R., 808
+
+Smith, O. J. M., 620, 1030, 1031
+
+Smith, R. E., 557, 1095
+
+Sokolnikoff, 1174
+
+Stein, 1094
+
+Stephanopoulos, 212, 1095
+
+Stephenson, 1174
+
+Stewart, 135, 212, 401
+
+Stone, 1095
+
+Su, 328, 639
+
+Subramanian, 1030
+
+Sullivan, 676, 1029
+
+## T {#sec-t}
+
+Takamatsu, 1030
+
+Tannenbaum, 808
+
+Taylor, 1094
+
+Tessier, 1029
+
+Testud, 1029, 1030, 1031
+
+Teukolsky, 1175
+
+Tham, 1095
+
+Truxal, 31
+
+Tsing, 1031
+
+Tu, 1031
+
+Tuffs, 1028
+
+Tyreus, 764
+
+## U {#sec-u}
+
+Umeda, 1094
+
+## V {#sec-v}
+
+Vanhamäki, 1029
+
+Vellering, 1175
+
+Venkatsubramanian, 1095
+
+Verhey, 1174
+
+Vinante, 717
+
+Vogel, 980
+
+## W {#sec-w}
+
+Waller, 620
+
+Wassick, 1031
+
+Weber, 31
+
+Weekman, 31
+
+Wetherill, 1060
+
+Whalen, 1031
+
+Wilkes, 1175
+
+Williams, 31, 1031
+
+Windes, 1147
+
+Wittenmark, 586, 639, 877, 943, 980
+
+Wood, 717
+
+Woodburn, 807
+
+Wylie, 1174, 1248
+
+## Y {#sec-y}
+
+Yamamoto, 1031
+
+Yeo, 1031
+
+Yocum, 1028
+
+Youla, 1031
+
+Yuan, 1031
+
+## Z {#sec-z}
+
+Zadeh, 1031
+
+Zafiriou, 558, 620, 676, 717, 808, 980, 1029, 1031, 1094
+
+Zames, 1031
+
+Zhang, 1147
+
+Zhao, 1028
+
+Ziegler, 557
+
+<!-- OCR source: page-1280.md -->

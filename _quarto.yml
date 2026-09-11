@@ -1,0 +1,64 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Process dynamics, modeling, and control"
+
+  author: "Babatunde A. Ogunnaike and W. Harmon Ray"
+  search: true
+  sidebar:
+    style: docked
+    collapse-level: 1
+  chapters:
+    - index.qmd
+    - chapters/01-introduction.qmd
+    - chapters/02-introductory-concepts-of-process-control.qmd
+    - chapters/03-introduction-to-control-system-implementation.qmd
+    - chapters/04-basic-elements-of-dynamic-analysis.qmd
+    - chapters/05-the-process-model.qmd
+    - chapters/06-dynamic-behavior-of-linear-low-order-systems.qmd
+    - chapters/07-dynamic-behavior-of-linear-higher-order-systems.qmd
+    - chapters/08-inverse-response-systems.qmd
+    - chapters/09-time-delay-systems.qmd
+    - chapters/10-frequency-response-analysis.qmd
+    - chapters/11-nonlinear-systems.qmd
+    - chapters/12-stability.qmd
+    - chapters/13-part-iii.qmd
+    - chapters/14-theoretical-process-modeling.qmd
+    - chapters/15-process-identification-empirical-process-modeling.qmd
+    - chapters/16-part-iv.qmd
+    - chapters/17-feedback-control-systems.qmd
+    - chapters/18-conventional-feedback-controller-design.qmd
+    - chapters/19-design-of-more-complex-control-structures.qmd
+    - chapters/20-controller-design-for-processes-with-difficult-dynamics.qmd
+    - chapters/21-controller-design-for-nonlinear-systems.qmd
+    - chapters/22-model-based-control.qmd
+    - chapters/23-introduction-to-multivariable-systems.qmd
+    - chapters/24-interaction-analysis-and-multiple-single-loop-designs.qmd
+    - chapters/25-design-of-multivariable-controllers.qmd
+    - chapters/26-introduction-to-sampled-data-systems.qmd
+    - chapters/27-tools-of-discrete-time-systems-analysis.qmd
+    - chapters/28-dynamic-analysis-of-discrete-time-systems.qmd
+    - chapters/29-design-of-digital-controllers.qmd
+    - chapters/30-model-predictive-control.qmd
+    - chapters/31-statistical-process-control.qmd
+    - chapters/32-selected-topics-in-advanced-process-control.qmd
+    - chapters/33-process-control-system-synthesis-some-case-studies.qmd
+    - chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.qmd
+    - chapters/35-complex-variables-differential-equations-and-difference-equations.qmd
+    - chapters/36-review-of-matrix-algebra.qmd
+    - chapters/37-computer-aided-control-system-design.qmd
+    - chapters/38-author-index.qmd
+    - chapters/39-subject-index.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    include-in-header: navigation.html
+    lightbox: true
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    smooth-scroll: true

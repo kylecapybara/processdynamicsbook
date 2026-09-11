@@ -1,0 +1,1974 @@
+# Review Of Matrix Algebra {#chapter-36-review-of-matrix-algebra}
+
+<!-- OCR source: page-1235.md -->
+
+D
+
+
+The convenience of representing systems of several equations in compact, vector-matrix form — and how such representations facilitate further analysis — combine to make a working knowledge of matrix methods virtually indispensable to a proper study of multivariable control systems. Although most readers will have encountered matrix methods before, it is perhaps useful to briefly review the essential concepts here. Those readers who feel confident of their skills in this area may prefer to skip over this material and move on to another topic.
+
+### D.1 DEFINITION, ADDITION AND SUBTRACTION {#sec-d-1-definition-addition-and-subtraction}
+
+A matrix is an array of numbers arranged in rows and columns, written with the following notation:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-1"></a>
+$$ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\&&\\a_{21}&a_{22}&a_{23}\end{array}\right] $$
+
+(D.1)
+
+Here because A contains 2 rows and 3 columns, it is called a  $2 \times 3$ matrix. The elements  $a_{11}, a_{12}, \ldots$, etc., have the notation that  $a_{ij}$ is the element of the ith row and jth column of A.
+
+In general, a matrix with m rows and n columns is said to have dimension  $m \times n$. In the special case when  $n = m$ (i.e., the number of rows and columns are identical) the matrix, for obvious reasons, is said to be square; otherwise the matrix is said to be rectangular or nonsquare.
+
+As in the case of scalar quantities, matrices can also be added, subtracted, multiplied, etc., but special rules of algebra must be followed.
+
+Only matrices having the same dimensions (i.e., same number of rows and columns) can be added or subtracted. For example, given the matrices A, B, C:
+
+1209
+
+<!-- OCR source: page-1236.md -->
+
+1210
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-2"></a>
+$$ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\ &\\ a_{21}&a_{22}&a_{23}\end{array}\right];\mathbf{B}=\left[\begin{array}{ccc}b_{11}&b_{12}&b_{13}\\ &\\ b_{21}&b_{22}&b_{23}\\ &\\ b_{31}&b_{32}&b_{33}\end{array}\right];\mathbf{C}=\left[\begin{array}{ccc}c_{11}&c_{12}&c_{13}\\ &\\ c_{21}&c_{22}&c_{23}\end{array}\right](D.2) $$
+
+only A and C can be added or subtracted; because its dimensions are different, B cannot be added to, or subtracted from, either A or C. The sum of  $A + C = D$ can be written:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-3"></a>
+$$ \begin{aligned}\mathbf{D}&=\mathbf{A}+\mathbf{C}=\begin{bmatrix}a_{11}&a_{12}&a_{13}\\ &\\ a_{21}&a_{22}&a_{23}\end{bmatrix}+\begin{bmatrix}c_{11}&c_{12}&c_{13}\\ &\\ c_{21}&c_{22}&c_{23}\end{bmatrix}\\ &=\begin{bmatrix}a_{11}+c_{11}&a_{12}+c_{12}&a_{13}+c_{13}\\ a_{21}+c_{21}&a_{22}+c_{22}&a_{23}+c_{23}\end{bmatrix}\end{aligned} $$
+
+(D.3)
+
+Thus addition (or subtraction) of two matrices is accomplished by adding (or subtracting) the corresponding elements of the two matrices. These operations may, of course, be extended to any number of matrices of the same order. In particular observe that adding k identical matrices A (equivalent to scalar multiplication of A by k) results in a matrix in which each element is merely the corresponding element of A multiplied by the scalar k. Thus, when a matrix is to be multiplied by a scalar, the required operation is done by multiplying each element of the matrix by the scalar; for example, for A given in Eq. (D.2):
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-4"></a>
+$$ k\mathbf{A}=k\left[\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\ &\\ a_{21}&a_{22}&a_{23}\end{array}\right]=\left[\begin{array}{ccc}ka_{11}&ka_{12}&ka_{13}\\ &\\ ka_{21}&ka_{22}&ka_{23}\end{array}\right] $$
+
+(D.4)
+
+Example D.1 MATRIX ADDITION, SUBTRACTION, AND SCALAR MULTIPLICATION.
+
+The following are some simple numerical examples of matrix addition, subtraction, and scalar multiplication:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-5"></a>
+$$ \left[\begin{array}{cc}{{{1}}}&{{{4}}} \\{{{6}}}&{{{9}}}\end{array}\right]+\left[\begin{array}{cc}{{{2}}}&{{{3}}} \\{{{9}}}&{{{5}}}\end{array}\right]=\left[\begin{array}{cc}{{{3}}}&{{{7}}} \\{{{15}}}&{{{14}}}\end{array}\right] $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-6"></a>
+$$ 4\left[\begin{array}{cc}{{{1}}}&{{{4}}} \\{{{6}}}&{{{9}}}\end{array}\right]-3\left[\begin{array}{cc}{{{2}}}&{{{3}}} \\{{{9}}}&{{{5}}}\end{array}\right]=\left[\begin{array}{cc}{{{-2}}}&{{{7}}} \\{{{-3}}}&{{{21}}}\end{array}\right] $$
+
+<!-- OCR source: page-1237.md -->
+
+1211
+
+### D.2 MULTIPLICATION {#sec-d-2-multiplication}
+
+Matrix multiplication can be performed on two matrices A and B to form the product AB only if the number of columns of A is equal to the number of rows in B. If this condition is satisfied, the matrices A and B are said to be conformable in the order AB.
+
+Let us consider that A is an  $m \times n$ matrix (m rows and n columns); then to form the product P = AB, B must be an  $n \times r$ matrix (n rows and r columns). The resulting product P is then an  $m \times r$ matrix (m rows and r columns) whose elements  $p_{ij}$ are determined from the elements of A and B according to the following rule:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-7"></a>
+$$ p_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}\quad i=1,2,\ldots,m;j=1,2,\ldots,r $$
+
+(D.5)
+
+For example, if A and B are defined by Eq. (D.2), then A is a  $2 \times 3$ matrix, B a  $3 \times 3$ matrix, and the product P = AB a  $2 \times 3$ matrix is obtained as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-8"></a>
+$$ \mathbf{P}=\left[\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\ &\\ a_{21}&a_{22}&a_{23}\end{array}\right]\left[\begin{array}{ccc}b_{11}&b_{12}&b_{13}\\ &\\ b_{21}&b_{22}&b_{23}\\ &\\ b_{31}&b_{32}&b_{33}\end{array}\right] $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-9"></a>
+$$ \begin{aligned}=\left[\begin{array}{l}\left(a_{11}b_{11}+a_{12}b_{21}+a_{13}b_{31}\right)\left(a_{11}b_{12}+a_{12}b_{22}+a_{13}b_{32}\right)\left(a_{11}b_{13}+a_{12}b_{23}+a_{13}b_{33}\right)\\\end{array}\right]\\ \left(a_{21}b_{11}+a_{22}b_{21}+a_{23}b_{31}\right)\left(a_{21}b_{12}+a_{22}b_{22}+a_{23}b_{32}\right)\left(a_{21}b_{13}+a_{22}b_{23}+a_{23}b_{33}\right)\end{aligned} $$
+
+(D.6)
+
+### Example D.2 MATRIX MULTIPLICATION {#sec-example-d-2-matrix-multiplication}
+
+The following are some simple examples to illustrate how matrix multiplication is carried out.
+
+1.
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-10"></a>
+$$ \begin{aligned}\left[\begin{array}{cc}{{{3}}}&{{{4}}} \\{{{-2}}}&{{{-1}}}\end{array}\right]\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{2}}}&{{{5}}}\end{array}\right]\\=\left[\begin{array}{cc}{{{(3\times1+4\times2)}}}&{{{(3\times2+4\times5)}}} \\{{{(-2\times1-1\times2)}}}&{{{(-2\times2-1\times5)}}}\end{array}\right]=\left[\begin{array}{cc}{{{11}}}&{{{26}}} \\{{{-4}}}&{{{-9}}}\end{array}\right]\end{aligned} $$
+
+<!-- OCR source: page-1238.md -->
+
+1212
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-11"></a>
+$$ \left[x\ y\ z\right]\begin{bmatrix}a\\ b\\ c\end{bmatrix}=ax+by+cz;a scalar quantity $$
+
+3.
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-12"></a>
+$$ \begin{bmatrix}x\\ y\\ z\end{bmatrix}\begin{bmatrix}a\ b\ c\end{bmatrix}=\begin{bmatrix}ax\ b x\ c x\\ a y\ b y\ c y\\ a z\ b z\ c z\end{bmatrix} $$
+
+Unlike in scalar algebra, the fact that AB exists does not imply that BA exists. For example, if A is  $m \times n$ and B is  $n \times r$, then AB exists and is of order  $m \times r$, but BA does not exist since the dimension  $n \times r$ is not conformable with  $m \times n$.
+
+But if instead B had been an  $n \times m$ matrix, then both AB and BA exist. Thus, only in cases where the number of columns of A (n in this case) equals the number of rows of B, and the number of rows of A (m in this case) equals the number of columns of B, can we form both the products AB and BA. Note, however, that in this case, the order of AB will be  $m \times m$ while BA will be of order  $n \times n$, so that, in general:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-13"></a>
+$$ \mathbf{A}\mathbf{B}\neq\mathbf{B}\mathbf{A} $$
+
+(D.7)
+
+In matrix algebra, therefore, unlike in scalar algebra, the order of multiplication is very important.
+
+Those special matrices for which AB = BA are said to commute or to be permutable.
+
+### Example D.3 NONCOMMUTATIVITY OF MATRIX MULTIPLICATION {#sec-example-d-3-noncommutativity-of-matrix-multiplication}
+
+Let us illustrate Eq. (D.7) with the following two matrices:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-14"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{4}}}\end{array}\right];\qquad\mathbf{B}=\left[\begin{array}{cc}{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}\end{array}\right] $$
+
+Since A and B have the same number of rows and columns one may compute both AB:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-15"></a>
+$$ \begin{aligned}\mathbf{A}\mathbf{B}&=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{4}}}\end{array}\right]\left[\begin{array}{cc}{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}\end{array}\right]=\left[\begin{array}{cc}{{{(5+14)}}}&{{{(6+16)}}} \\{{{(15+28)}}}&{{{(18+32)}}}\end{array}\right]\\&=\left[\begin{array}{cc}{{{19}}}&{{{22}}} \\{{{43}}}&{{{50}}}\end{array}\right]\end{aligned} $$
+
+and BA:
+
+<!-- OCR source: page-1239.md -->
+
+1213
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-16"></a>
+$$ \begin{aligned}\mathbf{B}\mathbf{A}&=\begin{bmatrix}{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}\end{bmatrix}\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{3}}}&{{{4}}}\end{bmatrix}=\begin{bmatrix}{{{(5+18)}}}&{{{(10+24)}}} \\{{{(7+24)}}}&{{{(14+32)}}}\end{bmatrix}\\&=\begin{bmatrix}{{{23}}}&{{{34}}} \\{{{31}}}&{{{46}}}\end{bmatrix}\end{aligned} $$
+
+from where we see that, indeed,  $AB \neq BA$.
+
+### D.3 TRANSPOSE OF A MATRIX {#sec-d-3-transpose-of-a-matrix}
+
+The transpose of the matrix A, denoted  $A^{T}$, is the matrix formed by interchanging the rows with the columns. For example, if:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-17"></a>
+$$ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\&&\\a_{21}&a_{22}&a_{23}\end{array}\right] $$
+
+then
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-18"></a>
+$$ \mathbf{A}^{T}=\left[\begin{array}{cc}a_{11}&a_{21}\\&\\a_{12}&a_{22}\\&\\a_{13}&a_{23}\end{array}\right] $$
+
+(D.8)
+
+Thus if A is an  $m \times n$ matrix, then  $A^T$ is an  $n \times m$ matrix. Observe therefore that both products  $A^T A$ and  $AA^T$ can be formed, and that each will be a square matrix. However, we note again, that in general:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-19"></a>
+$$ \mathbf{A}^{T}\mathbf{A}\neq\mathbf{A}\mathbf{A}^{T} $$
+
+(D.9)
+
+The transpose of a matrix made up of the product of other matrices may be expressed by the relation:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-20"></a>
+$$ (\mathbf{A}\mathbf{B}\mathbf{C}\mathbf{D})^{T}=\mathbf{D}^{T}\mathbf{C}^{T}\mathbf{B}^{T}\mathbf{A}^{T} $$
+
+(D.10)
+
+which is valid for any number of matrices A, B, C, D, ...
+
+### Example D.4 TRANSPOSE OF A MATRIX PRODUCT {#sec-example-d-4-transpose-of-a-matrix-product}
+
+To illustrate relation Eq. (D.10), let us define:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-21"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{4}}}\end{array}\right]\qquad\mathbf{B}=\left[\begin{array}{cc}{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}\end{array}\right] $$
+
+and from Example D.3 we recall that:
+
+<!-- OCR source: page-1240.md -->
+
+1214
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-22"></a>
+$$ \mathbf{A}\mathbf{B}=\left[\begin{array}{cc}{{{19}}}&{{{22}}} \\ \\{{{43}}}&{{{50}}}\end{array}\right] $$
+
+so that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-23"></a>
+$$ \left(\mathbf{A}\mathbf{B}\right)^{T}=\left[\begin{array}{cc}{{{19}}}&{{{43}}} \\ \\{{{22}}}&{{{50}}}\end{array}\right] $$
+
+Now:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-24"></a>
+$$ \mathbf{A}^{T}=\left[\begin{array}{cc}{{{1}}}&{{{3}}} \\{{{2}}}&{{{4}}}\end{array}\right];\mathbf{B}^{T}=\left[\begin{array}{cc}{{{5}}}&{{{7}}} \\{{{6}}}&{{{8}}}\end{array}\right] $$
+
+so that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-25"></a>
+$$ \mathbf{B}^{T}\mathbf{A}^{T}=\left[\begin{array}{cc}{{{5}}}&{{{7}}} \\{{{6}}}&{{{8}}}\end{array}\right]\left[\begin{array}{cc}{{{1}}}&{{{3}}} \\{{{2}}}&{{{4}}}\end{array}\right]=\left[\begin{array}{cc}{{{19}}}&{{{43}}} \\{{{22}}}&{{{50}}}\end{array}\right] $$
+
+and Eq. (D.10) may be seen to hold.
+
+### D.4 SOME SCALAR PROPERTIES OF MATRICES {#sec-d-4-some-scalar-properties-of-matrices}
+
+Associated with each matrix are several scalar quantities that are quite useful for characterizing matrices in general; the following are some of the most important.
+
+#### D.4.1 Trace of a Matrix {#sec-d-4-1-trace-of-a-matrix}
+
+If A is a square,  $n \times n$ matrix, the trace of A, sometimes denoted  $\text{Tr}(A)$, is defined as the sum of the elements on the main diagonal, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-26"></a>
+$$ \mathrm{Tr}(\mathbf{A})=\sum_{i=1}^{n}a_{ii} $$
+
+(D.11)
+
+For example, given:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-27"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{4}}}\end{array}\right];\quad\mathbf{C}=\left[\begin{array}{rrr}{{{0}}}&{{{2}}}&{{{1}}} \\{{{-1}}}&{{{2}}}&{{{-1}}} \\{{{3}}}&{{{0}}}&{{{1}}}\end{array}\right] $$
+
+we have that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-28"></a>
+$$ \mathrm{Tr}(\mathbf{A})=(1+4)=5 $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-29"></a>
+$$ \mathrm{Tr}(\mathbf{C})=(0+2+1)=3 $$
+
+<!-- OCR source: page-1241.md -->
+
+1215
+
+#### D.4.2 Determinants and Cofactors {#sec-d-4-2-determinants-and-cofactors}
+
+Of all the scalar properties of a matrix, none is perhaps more important than the determinant. By way of definition, the “absolute value” of a square matrix A, denoted  $|A|$, is called its determinant. For a simple  $2 \times 2$ matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-30"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}a_{11}&a_{12}\\ &\\ a_{21}&a_{22}\end{array}\right] $$
+
+(D.12)
+
+the determinant is defined by:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-31"></a>
+$$ |\mathbf{A}|=a_{11}a_{22}-a_{21}a_{12} $$
+
+(D.13)
+
+For higher order matrices, the determinant is more conveniently defined in terms of cofactors.
+
+## Cofactors {#sec-cofactors}
+
+The cofactor of the element  $a_{ij}$ is defined as the determinant of the matrix left when the ith row and the jth column are removed, multiplied by the factor  $(-1)^{i+j}$. For example, let us consider the  $3 \times 3$ matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-32"></a>
+$$ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\ &\\ a_{21}&a_{22}&a_{23}\\ &\\ a_{31}&a_{32}&a_{33}\end{array}\right] $$
+
+(D.14)
+
+The cofactor,  $C_{12}$, of element  $a_{12}$ is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-33"></a>
+$$ C_{12}=(-1)^{3}\left|\begin{array}{cc}a_{21}&a_{23}\\ &\\ a_{31}&a_{33}\end{array}\right|=-\left(a_{21}a_{33}-a_{31}a_{23}\right) $$
+
+(D.15)
+
+Similarly, the cofactor  $C_{23}$ is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-34"></a>
+$$ C_{23}=(-1)^{5}\left|\begin{array}{cc}a_{11}&a_{12}\\ &\\ a_{31}&a_{32}\end{array}\right|=-\left(a_{11}a_{32}-a_{31}a_{12}\right) $$
+
+(D.16)
+
+## The General  $n \times n$ Determinant {#sec-the-general-n-times-n-determinant}
+
+For the general  $n \times n$ matrix A whose elements  $a_{ij}$ have corresponding cofactors  $C_{ij}$, the determinant  $|A|$ is defined as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-35"></a>
+$$ |\mathbf{A}|=\sum_{i=1}^{n}a_{ij}C_{ij}\qquad(for any column j) $$
+
+(D.17)
+
+<!-- OCR source: page-1242.md -->
+
+1216
+
+APPENDIX D
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-36"></a>
+$$ |\mathbf{A}|=\sum_{j=1}^{n}a_{ij}C_{ij}\qquad(for any row i) $$
+
+(D.18)
+
+Eqs. (D.17) and (D.18) are known as the Laplace expansion formulas; they imply that to obtain  $|A|$:
+
+1. Choose any row or column of A
+
+2. Evaluate the n cofactors corresponding to the elements in the chosen row or column.
+
+3. The sum of the n products of elements and cofactors will give the required determinant. (It is important to note that the same answer is obtained regardless of the row or column chosen.)
+
+To illustrate, let us evaluate the determinant of the  $3 \times 3$ matrix given by Eq. (D.14) by expanding in the first row. In this case, we have that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-37"></a>
+$$ |\mathbf{A}|=a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13} $$
+
+That is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-38"></a>
+$$ \begin{aligned}&\begin{vmatrix} \\{{{a_{11}}}}&{{{a_{12}}}}&{{{a_{13}}}} \\{{{a_{21}}}}&{{{a_{22}}}}&{{{a_{23}}}} \\{{{a_{31}}}}&{{{a_{32}}}}&{{{a_{33}}}} \\\end{vmatrix}=\begin{vmatrix} \\{{{a_{22}}}}&{{{a_{23}}}} \\{{{a_{32}}}}&{{{a_{33}}}} \\\end{vmatrix}-a_{12}\begin{vmatrix} \\{{{a_{21}}}}&{{{a_{23}}}} \\{{{a_{31}}}}&{{{a_{33}}}} \\\end{vmatrix}+a_{13}\begin{vmatrix} \\{{{a_{21}}}}&{{{a_{22}}}} \\{{{a_{31}}}}&{{{a_{32}}}} \\\end{vmatrix}\\ &=a_{11}a_{22}a_{33}-a_{11}a_{32}a_{23}+a_{12}a_{31}a_{23}-a_{12}a_{21}a_{33}+a_{13}a_{21}a_{32}-a_{13}a_{31}a_{22}\\ \end{aligned} $$
+
+(D.19)
+
+It is easily shown that the expansion by any other row or column yields the same result.
+
+Example D.5 DETERMINANT OF A  $3 \times 3$ MATRIX.
+
+The determinant of the  $3 \times 3$ matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-39"></a>
+$$ \mathbf{A}=\left[\begin{array}{ccc}{{{1}}}&{{{2}}}&{{{3}}} \\{{{4}}}&{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}&{{{9}}}\end{array}\right] $$
+
+may be evaluated as indicated above: by expanding in row 1, for example, we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-40"></a>
+$$ \begin{aligned}|\mathbf{A}|&=1\left|\begin{array}{cc}{{{5}}}&{{{6}}} \\{{{8}}}&{{{9}}}\end{array}\right|-2\left|\begin{array}{cc}{{{4}}}&{{{6}}} \\{{{7}}}&{{{9}}}\end{array}\right|+3\left|\begin{array}{cc}{{{4}}}&{{{5}}} \\{{{7}}}&{{{8}}}\end{array}\right|\\&=1\left(45-48\right)-2\left(36\wedge42\right)+\left(32-35\right)\\&=-3+12-9=0\end{aligned} $$
+
+Thus for this matrix,  $|A| = 0$. We will have cause to refer to this matrix later on.
+
+<!-- OCR source: page-1243.md -->
+
+1217
+
+## Properties of Determinants {#sec-properties-of-determinants}
+
+The following are some important properties of determinants frequently used to simplify determinant evaluation.
+
+1. Interchanging the rows with the columns leaves the value of a determinant unchanged.
+
+The main implications of this property are twofold:
+
+(a)  $|A| = |A^T|$;
+
+(b) Since rows and columns of a determinant are interchangeable, any statement that holds true for rows is also true for columns, and vice versa.
+
+2. If any two rows (columns) are interchanged, the sign of the determinant is reversed.
+
+3. If any two rows (columns) are identical, the determinant is zero.
+
+4. Multiplying the elements of any one row (column) by the same constant results in the value of the determinant being multiplied by this constant factor; i.e., if, for example:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-41"></a>
+$$ D_{1}=\left|\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\\\end{array}\right|\quad \text{and}\quad D_{2}=\left|\begin{array}{ccc}ka_{11}&a_{12}&a_{13}\\ka_{21}&a_{22}&a_{23}\\ka_{31}&a_{32}&a_{33}\\\end{array}\right| $$
+
+then  $D_{2}=kD_{1}$
+
+5. If, for any i and j ( $i \neq j$) the elements of row (column) i are related to the elements of row (column) j by a constant multiplicative factor, the determinant is zero; i.e., if, for example:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-42"></a>
+$$ D_{1}=\left|\begin{array}{ccc}ka_{12}&a_{12}&a_{13}\\ &\\ ka_{22}&a_{22}&a_{23}\\ &\\ ka_{32}&a_{32}&a_{33}\end{array}\right| $$
+
+where we observe that column 1 is k times column 2, then  $D_{1}=0$.
+
+6. Adding a constant multiple of the elements of one row (column) to corresponding elements of another row (column) leaves the value of the determinant unchanged; i.e., if, for example:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-43"></a>
+$$ D_{1}=\left|\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\\\end{array}\right|\quad \text{and}\quad D_{2}=\left|\begin{array}{ccc}(a_{11}+ka_{12})&a_{12}&a_{13}\\(a_{21}+ka_{22})&a_{22}&a_{23}\\(a_{31}+ka_{32})&a_{32}&a_{33}\\\end{array}\right| $$
+
+then  $D_{2}=D_{1}$
+
+<!-- OCR source: page-1244.md -->
+
+1218
+
+APPENDIX D
+
+7. The value of a determinant that contains a whole row (column) of zeros is zero.
+
+8. The determinant of a diagonal matrix (a matrix with nonzero elements only on the main diagonal; see Section D.5 below) is the product of the elements on the main diagonal. The determinant of a triangular matrix (a matrix for which all elements below the main diagonal, or above the main diagonal are zero; see Section D.5 below) is also equal to the product of the elements on the main diagonal.
+
+## Alien Cofactors {#sec-alien-cofactors}
+
+As indicated in Eqs. (D.17) and (D.18), any expansion in which the elements of any row (column) in a matrix are combined with their corresponding cofactors (i.e., a Laplace expansion) gives rise to the determinant of the matrix in question. Any other expansion in which the elements of one row (column) are combined with cofactors of elements of another row (column) is called an expansion by alien cofactors, and its value is always zero.
+
+Thus, for example, while the Laplace expansion using row 1 of Eq. (D.14) gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-44"></a>
+$$ a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13}=|\mathbf{A}| $$
+
+the expansion combining the elements of row 1 with the cofactors of row 2 gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-45"></a>
+$$ a_{11}C_{21}+a_{12}C_{22}+a_{13}C_{23}=0 $$
+
+and similarly:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-46"></a>
+$$ a_{11}C_{31}+a_{12}C_{32}+a_{13}C_{33}=0 $$
+
+In general, therefore, for any column j:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-47"></a>
+$$ \sum_{i=1}^{n}a_{ij}C_{ik}=\begin{cases}|A|;&j=k\\ 0;&j\neq k\end{cases} $$
+
+(D.20)
+
+and for any row i:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-48"></a>
+$$ \sum_{j=1}^{n}a_{ij}C_{kj}=\begin{cases}|A|;&i=k\\ 0;&i\neq k\end{cases} $$
+
+(D.21)
+
+Thus Laplace expansion by corresponding cofactors gives  $|A|$; expansion by alien cofactors always gives zero.
+
+A very important implication of these facts is that if we form a matrix C from the cofactors of A, then:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-49"></a>
+$$ \mathbf{A}\mathbf{C}^{T}=\mathbf{C}^{T}\mathbf{A}=\left[\begin{array}{c c c c c}{{{|\mathbf{A}|}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{|\mathbf{A}|}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{0}}}&{{{|\mathbf{A}|}}}&{{{\ldots}}}&{{{0}}} \\{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{|\mathbf{A}|}}}\end{array}\right] $$
+
+(D.22)
+
+<!-- OCR source: page-1245.md -->
+
+1219
+
+a diagonal matrix with the determinant of A on the main diagonal. We shall refer to this result later.
+
+#### D.4.3 Minors and Rank of a Matrix {#sec-d-4-3-minors-and-rank-of-a-matrix}
+
+Let A be a general  $m \times n$ matrix with  $m < n$. Many  $m \times m$ determinants may be formed from the m rows and any m of the n columns of A. These  $m \times m$ determinants are called minors (of order m) of the matrix A. We may similarly obtain several  $(m-1) \times (m-1)$ determinants from the various combinations of  $(m-1)$ rows and  $(m-1)$ columns chosen from the m rows and n columns of A. These determinants are also minors, but of order  $(m-1)$.
+
+Minors may also be categorized as 1st minor, 2nd minor, etc. The minor of the highest order is referred to the 1st minor, the next highest minor is the 2nd minor, etc., until we get to the lowest order minor, the one containing a single element. In the special case of a square  $n \times n$ matrix, there is, of course, one and only one minor of order n, and there is no minor of higher order than this. Observe, therefore, that the 1st minor of a square matrix is what we have referred to as the determinant of the matrix. The second minor will be of order  $(n-1)$. Note, therefore, that the cofactors of the elements of a square matrix are intimately related to the 2nd minors of the matrix.
+
+## Rank of a Matrix {#sec-rank-of-a-matrix}
+
+The rank of a matrix is defined as the order of the highest nonvanishing minor of that matrix (or, equivalently, the order of the highest square submatrix having a nonzero determinant). In Example D.5, for instance, the 1st minor (of order 3) vanished, but none of the 2nd minors (of order 2) vanished; the single elements of the matrix — nine in all — are themselves minors (of order 1), and all are nonzero. Of the nonvanishing minors, therefore, the highest order is 2. Thus, A in Example D.5 is of rank 2. A square  $n \times n$ matrix is said to be of full rank if its rank = n; the matrix is said to be rank deficient if its rank is less than n.
+
+In several practical applications of matrix methods, the rank of the matrix involved provides valuable information about the nature of the problem at hand. For example, in the solution of a system of linear algebraic equations by matrix methods (see Section D.7 below), the number of independent solutions that can be found is directly related to the rank of the matrix involved.
+
+### D.5 SOME SPECIAL MATRICES {#sec-d-5-some-special-matrices}
+
+### 1. The Diagonal Matrix {#sec-1-the-diagonal-matrix}
+
+If all the elements of a square matrix are zero except those on the main diagonal from the top left-hand corner to the bottom right-hand corner, the matrix is said to be diagonal. Some examples are:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-50"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{a_{11}}}}&{{{0}}} \\{{{0}}}&{{{a_{22}}}}\end{array}\right];\quad\mathbf{B}=\left[\begin{array}{ccc}{{{b_{11}}}}&{{{0}}}&{{{0}}} \\{{{0}}}&{{{b_{22}}}}&{{{0}}} \\{{{0}}}&{{{0}}}&{{{b_{33}}}}\end{array}\right] $$
+
+<!-- OCR source: page-1246.md -->
+
+1220
+
+APPENDIX D
+
+### 2. The Triangular Matrix {#sec-2-the-triangular-matrix}
+
+A square matrix in which all the elements below the main diagonal are zero is called an upper triangular matrix. By the same token, a lower triangular matrix is one for which all the elements above the main diagonal are zero. Thus:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-51"></a>
+$$ \left[\begin{array}{ccc}{{{b_{11}}}}&{{{b_{12}}}}&{{{b_{13}}}} \\{{{0}}}&{{{b_{22}}}}&{{{b_{23}}}} \\{{{0}}}&{{{0}}}&{{{b_{33}}}}\end{array}\right]\quad \text{and}\quad\left[\begin{array}{ccc}{{{b_{11}}}}&{{{0}}}&{{{0}}} \\{{{b_{21}}}}&{{{b_{22}}}}&{{{0}}} \\{{{b_{31}}}}&{{{b_{32}}}}&{{{b_{33}}}}\end{array}\right] $$
+
+are, respectively, examples of upper and lower triangular matrices.
+
+### 3. The Identity Matrix {#sec-3-the-identity-matrix}
+
+A diagonal matrix in which the nonzero elements on the main diagonal are all unity is called the identity matrix; it is frequently denoted by I, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-52"></a>
+$$ \mathbf{I}=\left[\begin{array}{ccccc}{{{1}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{1}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{0}}}&{{{1}}}&{{{\ldots}}}&{{{0}}} \\{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{1}}}\end{array}\right] $$
+
+The significance of the identity matrix will be obvious later, but for now, we note that it has the unique property that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-53"></a>
+$$ \mathbf{I}\mathbf{Q}=\mathbf{Q}=\mathbf{Q}\mathbf{I} $$
+
+(D.23)
+
+for any general matrix Q of conformable order with the multiplying identity matrix.
+
+### 4. Orthogonal Matrices {#sec-4-orthogonal-matrices}
+
+If  $\mathbf{A}^{T}\mathbf{A}=\mathbf{I}$, the identity matrix, then  $\mathbf{A}$ is an orthogonal (or orthonormal, or unitary) matrix. For example, as the reader may easily verify:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-54"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{\frac{3}{5}}}}&{{{\frac{4}{5}}}} \\{{{-\left(\frac{4}{5}\right)}}}&{{{\frac{3}{5}}}}\end{array}\right] $$
+
+is an orthogonal matrix.
+
+### 5. Symmetric and Skew-Symmetric Matrices {#sec-5-symmetric-and-skew-symmetric-matrices}
+
+When every pair of (real) elements that are symmetrically placed in a matrix with respect to the main diagonal are equal, the matrix is said to be a (real) symmetric matrix. That is, for a (real) symmetric matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-55"></a>
+$$ a_{ij}=a_{ji} $$
+
+(D.24a)
+
+Some examples of symmetric matrices are:
+
+<!-- OCR source: page-1247.md -->
+
+1221
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-56"></a>
+$$ \mathbf{A}=\left[\begin{array}{ll}{{{1}}}&{{{3}}} \\{{{3}}}&{{{4}}}\end{array}\right];\qquad\mathbf{B}=\left[\begin{array}{rrr}{{{2}}}&{{{1}}}&{{{5}}} \\{{{1}}}&{{{0}}}&{{{-2}}} \\{{{5}}}&{{{-2}}}&{{{4}}}\end{array}\right] $$
+
+Thus a symmetric matrix and its transpose are identical, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-57"></a>
+$$ \mathbf{A}=\mathbf{A}^{T} $$
+
+(D.24b)
+
+A skew-symmetric matrix is one for which:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-58"></a>
+$$ a_{ij}=-a_{ji} $$
+
+(D.25a)
+
+The following are some examples of such matrices:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-59"></a>
+$$ \mathbf{A}=\left[\begin{array}{rrr}{{{0}}}&{{{-3}}} \\{{{3}}}&{{{0}}}\end{array}\right];\mathbf{B}=\left[\begin{array}{rrr}{{{0}}}&{{{1}}}&{{{5}}} \\{{{-1}}}&{{{0}}}&{{{-2}}} \\{{{-5}}}&{{{2}}}&{{{0}}}\end{array}\right] $$
+
+For skew-symmetric matrices:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-60"></a>
+$$ \mathbf{A}=-\mathbf{A}^{T} $$
+
+(D.25b)
+
+By noting that  $a_{ij}$ can be expressed as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-61"></a>
+$$ a_{ij}=\frac{1}{2}\left(a_{ij}+a_{ij}\right)+\frac{1}{2}\left(a_{ij}-a_{ij}\right) $$
+
+(D.26a)
+
+it is easily established that every square matrix A can be resolved into the sum of a symmetric matrix  $A^{0}$ and a skew-symmetric matrix  $A'$, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-62"></a>
+$$ \mathbf{A}=\mathbf{A}^{0}+\mathbf{A}^{^{\prime}} $$
+
+(D.26b)
+
+### 6. Hermitian Matrices {#sec-6-hermitian-matrices}
+
+When symmetrically situated elements in a matrix of complex numbers are complex conjugates, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-63"></a>
+$$ a_{ji}=\overline{a_{ij}} $$
+
+(D.27)
+
+the matrix is said to be Hermitian. For example:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-64"></a>
+$$ \left[\begin{array}{cc}3&(2-3j)\\ &(2+3j)\quad5\end{array}\right] $$
+
+is a Hermitian matrix. Note that the (real) symmetric matrix is a special form of a Hermitian matrix in which the coefficients of j are absent.
+
+### 7. Singular Matrices {#sec-7-singular-matrices}
+
+A matrix whose determinant is zero is said to be singular. Thus, for example, the matrix encountered in Example D.5 is a singular matrix. A matrix whose determinant is not zero is said to be nonsingular.
+
+<!-- OCR source: page-1248.md -->
+
+1222
+
+APPENDIX D
+
+### 8. Idempotent Matrices {#sec-8-idempotent-matrices}
+
+A matrix A is said to be idempotent if:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-65"></a>
+$$ \mathbf{A}\mathbf{A}=\mathbf{A} $$
+
+(D.28)
+
+It is easily verified, for example, that the matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-66"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{3}}}&{{{2}}} \\ \\{{{-3}}}&{{{-2}}}\end{array}\right]. $$
+
+is idempotent. Note that the identity matrix is a special type of an idempotent matrix. It is easy to establish that the only nonsingular idempotent matrix is the identity matrix; all other idempotent matrices are singular.
+
+### D.6 INVERSE OF A MATRIX {#sec-d-6-inverse-of-a-matrix}
+
+The matrix counterpart of division is the inverse operation. Thus, corresponding to the reciprocal of a number in scalar algebra is the inverse of the matrix A, denoted by  $A^{-1}$, (read as "A inverse"): a matrix for which both  $AA^{-1}$ and  $A^{-1}A$ give I, the identity matrix, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-67"></a>
+$$ \mathbf{A}\mathbf{A}^{-1}=\mathbf{A}^{-1}\mathbf{A}=\mathbf{I} $$
+
+(D.29)
+
+The inverse matrix  $A^{-1}$ does not exist for all matrices; it exists only if:
+
+1. A is square,  $\dagger$ and
+
+2. Its determinant is not zero (i.e., the matrix is non-singular).
+
+The inverse of A is defined by:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-68"></a>
+$$ \mathbf{A}^{-1}=\frac{\mathbf{C}^{T}}{|\mathbf{A}|}=\frac{\mathrm{adj}\left(\mathbf{A}\right)}{|\mathbf{A}|} $$
+
+(D.30)
+
+where C is the matrix of cofactors, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-69"></a>
+$$ \mathbf{C}=\left[\begin{array}{c c c c c}C_{11}&C_{12}&C_{13}&\cdots&C_{1n}\\ C_{21}&C_{22}&C_{23}&\cdots&C_{2n}\\ \cdots&\cdots&\cdots&\cdots&\cdots\\ C_{n1}&C_{n2}&C_{n3}&\cdots&C_{n n}\end{array}\right] $$
+
+and, as defined previously,  $C_{ij}$ is the cofactor of the element  $a_{ij}$ of the matrix A.  $C^{T}$, the transpose of this matrix of cofactors, is termed the adjoint of A and often abbreviated adj (A). This expression for the matrix inverse may be seen to follow directly from Eq. (D.22) and the definition of the inverse in Eq. (D.29).
+
+$^{\dagger}$Generalizing the concept of an inverse to include nonsquare matrices will be discussed shortly.
+
+<!-- OCR source: page-1249.md -->
+
+1223
+
+Clearly because  $|A| = 0$ for singular matrices, the matrix inverse as expressed in Eq. (D.30) does not exist for such matrices.
+
+It should be noted that:
+
+1. The inverse of a matrix composed of a product of other matrices may be written in the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-70"></a>
+$$ (\mathbf{A}\mathbf{B}\mathbf{C}\mathbf{D})^{-1}=\mathbf{D}^{-1}\mathbf{C}^{-1}\mathbf{B}^{-1}\mathbf{A}^{-1} $$
+
+2. For the simple  $2 \times 2$ matrix, the general definition in Eq. (D.30) simplifies to a form easy to remember. Thus given:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-71"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}a_{11}&a_{12}\\ &\\ a_{21}&a_{22}\end{array}\right] $$
+
+we have that  $|A| = a_{11}a_{22} - a_{12}a_{21}$, and it is easily shown that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-72"></a>
+$$ \mathbf{A}^{-1}=\frac{1}{|\mathbf{A}|}\left[\begin{array}{cc}a_{22}&-a_{12}\\ -a_{21}&a_{11}\end{array}\right] $$
+
+(D.31)
+
+### Example D.6 OBTAINING MATRIX INVERSES {#sec-example-d-6-obtaining-matrix-inverses}
+
+Let us illustrate the foregoing discussion by obtaining the inverses of the following three matrices:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-73"></a>
+$$ \mathbf{A}_{1}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{1}}}&{{{3}}}\end{array}\right];\mathbf{A}_{2}=\left[\begin{array}{ccc}{{{1}}}&{{{2}}}&{{{3}}} \\{{{4}}}&{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}&{{{9}}}\end{array}\right];\mathbf{A}_{3}=\left[\begin{array}{ccc}{{{2}}}&{{{2}}}&{{{3}}} \\{{{4}}}&{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}&{{{9}}}\end{array}\right] $$
+
+The first is a  $2 \times 2$ matrix whose determinant is easily obtained as  $\left| A_1 \right| = 3 - 2 = 1$; according to Eq. (D.31) therefore, we easily have that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-74"></a>
+$$ \left(\mathbf{A}_{1}\right)^{-1}=\left[\begin{array}{cc}{{{3}}}&{{{-2}}} \\ \\{{{-1}}}&{{{1}}}\end{array}\right] $$
+
+from where the reader may want to verify by direct multiplication that  $\mathbf{A}_1(\mathbf{A}_1)^{-1} = (\mathbf{A}_1)^{-1}\mathbf{A}_1 = \mathbf{I}$.
+
+Next we observe that determinant of the  $3 \times 3$ matrix  $A_2$ was obtained in Example D.5 as zero; thus it is a singular matrix, and therefore  $(A_2)^{-1}$ does not exist.
+
+The determinant of  $A_{3}$ may be obtained by expanding in the cofactors of the first row, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-75"></a>
+$$ \begin{aligned}\left|\mathbf{A}_{3}\right|&=2\left|\begin{array}{cc}{{{5}}}&{{{6}}} \\{{{8}}}&{{{9}}}\end{array}\right|-2\left|\begin{array}{cc}{{{4}}}&{{{6}}} \\{{{7}}}&{{{9}}}\end{array}\right|+3\left|\begin{array}{cc}{{{4}}}&{{{5}}} \\{{{7}}}&{{{8}}}\end{array}\right|\\&=2\left(45-48\right)-2\left(36-42\right)+3\left(32-35\right)=-3\end{aligned} $$
+
+Thus the matrix is nonsingular, and we may proceed to compute the inverse. We recall from the definition of cofactors that the nine cofactors of A are obtained as:
+
+<!-- OCR source: page-1250.md -->
+
+1224
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-76"></a>
+$$ C_{11}=\left|\begin{array}{cc}{{{5}}}&{{{6}}} \\{{{8}}}&{{{9}}}\end{array}\right|=-3;\ C_{12}=(-1)\left|\begin{array}{cc}{{{4}}}&{{{6}}} \\{{{7}}}&{{{9}}}\end{array}\right|=6;\ C_{13}=\left|\begin{array}{cc}{{{4}}}&{{{5}}} \\{{{7}}}&{{{8}}}\end{array}\right|=-3 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-77"></a>
+$$ C_{21}=(-1)\left|\begin{array}{cc}{{{2}}}&{{{3}}} \\{{{8}}}&{{{9}}}\end{array}\right|=6;\ C_{22}=\left|\begin{array}{cc}{{{2}}}&{{{3}}} \\{{{7}}}&{{{9}}}\end{array}\right|\rightleftharpoons-3;\ C_{23}=(-1)\left|\begin{array}{cc}{{{2}}}&{{{2}}} \\{{{7}}}&{{{8}}}\end{array}\right|=-2 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-78"></a>
+$$ C_{31}=\left|\begin{array}{cc}{{{2}}}&{{{3}}} \\{{{5}}}&{{{6}}}\end{array}\right|=-3;\ C_{32}=(-1)\left|\begin{array}{cc}{{{2}}}&{{{3}}} \\{{{4}}}&{{{6}}}\end{array}\right|=0;\ C_{33}=\left|\begin{array}{cc}{{{2}}}&{{{2}}} \\{{{4}}}&{{{5}}}\end{array}\right|=2 $$
+
+Thus the matrix of cofactors is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-79"></a>
+$$ \mathbf{C}=\left[\begin{array}{ccc}{{{-3}}}&{{{6}}}&{{{-3}}} \\{{{6}}}&{{{-3}}}&{{{-2}}} \\{{{-3}}}&{{{0}}}&{{{2}}}\end{array}\right] $$
+
+so that the adjoint of  $A_{3}$ is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-80"></a>
+$$ \mathrm{adj}\left(\mathbf{A}_{3}\right)=\mathbf{C}^{T}=\left[\begin{array}{ccc}{{{-3}}}&{{{6}}}&{{{-3}}} \\{{{6}}}&{{{-3}}}&{{{0}}} \\{{{-3}}}&{{{-2}}}&{{{2}}}\end{array}\right] $$
+
+The inverse  $(A_{3})^{-1}$ is then:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-81"></a>
+$$ \left(\mathbf{A}_{3}\right)^{-1}=\frac{\mathrm{adj}\left(\mathbf{A}_{3}\right)}{\left|\mathbf{A}_{3}\right|}=-\left(\frac{1}{3}\right)\left[\begin{array}{ccc}{{{-3}}}&{{{6}}}&{{{-3}}} \\{{{6}}}&{{{-3}}}&{{{0}}} \\{{{-3}}}&{{{-2}}}&{{{2}}}\end{array}\right]=\left[\begin{array}{ccc}{{{1}}}&{{{-2}}}&{{{1}}} \\{{{-2}}}&{{{1}}}&{{{0}}} \\{{{1}}}&{{{\frac{2}{3}}}}&{{{-\left(\frac{2}{3}\right)}}}\end{array}\right] $$
+
+To check, we see by matrix multiplication that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-82"></a>
+$$ \mathbf{A}_{3}(\mathbf{A}_{3})^{-1}=\left[\begin{array}{ccc}{{{2}}}&{{{2}}}&{{{3}}} \\{{{4}}}&{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}&{{{9}}}\end{array}\right]\left[\begin{array}{ccc}{{{1}}}&{{{-2}}}&{{{1}}} \\{{{-2}}}&{{{1}}}&{{{0}}} \\{{{1}}}&{{{\frac{2}{3}}}}&{{{-\left(\frac{2}{3}\right)}}}\end{array}\right]=\left[\begin{array}{ccc}{{{1}}}&{{{0}}}&{{{0}}} \\{{{0}}}&{{{1}}}&{{{0}}} \\{{{0}}}&{{{0}}}&{{{1}}}\end{array}\right]=\mathbf{I} $$
+
+and the reader may in similar fashion verify that  $(A_{3})^{-1}A_{3}$ is also equal to I.
+
+### D.7 LINEAR ALGEBRAIC EQUATIONS {#sec-d-7-linear-algebraic-equations}
+
+Much of the motivation behind developing matrix operations is due to their particular usefulness in handling sets of linear algebraic equations. For example, the three linear equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-83"></a>
+$$ \begin{aligned}a_{11}x_{1}+a_{12}x_{2}+a_{13}x_{3}&=b_{1}\\a_{21}x_{1}+a_{22}x_{2}+a_{23}x_{3}&=b_{2}\\a_{31}x_{1}+a_{32}x_{2}+a_{33}x_{3}&=b_{3}\end{aligned} $$
+
+(D.32)
+
+<!-- OCR source: page-1251.md -->
+
+1225
+
+containing the unknowns  $x_{1}$,  $x_{2}$,  $x_{3}$ can be represented by the single matrix equation:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-84"></a>
+$$ \mathbf{A}\mathbf{x}=\mathbf{b} $$
+
+(D.33)
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-85"></a>
+$$ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{array}\right];\quad\mathbf{x}=\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\end{array}\right];\quad\mathbf{b}=\left[\begin{array}{c}b_{1}\\b_{2}\\b_{3}\end{array}\right] $$
+
+(D.34)
+
+The solution to these equations can be obtained very simply by premultiplying Eq. (D.33) by  $A^{-1}$ to yield:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-86"></a>
+$$ \mathbf{A}^{-1}\mathbf{A}\mathbf{x}=\mathbf{A}^{-1}\mathbf{b} $$
+
+which becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-87"></a>
+$$ \mathbf{x}=\mathbf{A}^{-1}\mathbf{b} $$
+
+(D.35)
+
+upon recalling the property of a matrix inverse, that  $\mathbf{A}^{-1}\mathbf{A} = \mathbf{I}$, and recalling Eq. (D.23) for the property of the identity matrix.
+
+There are several standard, computer-oriented numerical procedures for performing the operation  $A^{-1}$ to produce the solution given in Eq. (D.35). Indeed, the availability of these computer subroutines makes the use of matrix techniques very attractive from a practical viewpoint.
+
+It should be noted that the solution Eq. (D.35) exists only if A is nonsingular, as only then will  $A^{-1}$ exist. When A is singular,  $A^{-1}$ ceases to exist and Eq. (D.35) will be meaningless. The singularity of A of course implies that  $|A| = 0$, and from property 5 given for determinants in Section D.4, this indicates that some of the rows and columns of A are linearly dependent. Thus the singularity of A means that only a subset of the equations we are trying to solve are truly linearly independent; as such, linearly independent solutions can be found only for this subset. It can be shown that the actual number of such linearly independent solutions is equal to the rank of A.
+
+### Example D.7 SOLUTION OF LINEAR ALGEBRAIC EQUATIONS {#sec-example-d-7-solution-of-linear-algebraic-equations}
+
+To illustrate the use of matrices in the solution of linear algebraic equations, let us consider the set of equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-88"></a>
+$$ 2x_{1}\;+\;2x_{2}\;+\;3x_{3}\;=\;1 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-89"></a>
+$$ 4\dot{x}_{1}\;+\;5x_{2}\;+\;6x_{3}\;=\;3 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-90"></a>
+$$ 7x_{1}\;+\;8x_{2}\;+\;9x_{3}\;=\;5 $$
+
+which in matrix notation is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-91"></a>
+$$ \mathbf{A}\mathbf{x}=\mathbf{b} $$
+
+<!-- OCR source: page-1252.md -->
+
+1226
+
+APPENDIX D
+
+where A, b, x are:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-92"></a>
+$$ \mathbf{A}=\begin{bmatrix}{{{2}}}&{{{2}}}&{{{3}}} \\{{{4}}}&{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}&{{{9}}}\end{bmatrix},\quad\mathbf{b}=\begin{bmatrix}{{{1}}} \\{{{3}}} \\{{{5}}}\end{bmatrix},\quad\mathbf{x}=\begin{bmatrix}{{{x_{1}}}} \\{{{x_{2}}}} \\{{{x_{3}}}}\end{bmatrix} $$
+
+Notice that A is simply the third matrix whose inverse was computed in Example D.6, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-93"></a>
+$$ \mathbf{A}^{-1}=\begin{bmatrix}{{{1}}}&{{{-2}}}&{{{1}}} \\{{{-2}}}&{{{1}}}&{{{0}}} \\{{{1}}}&{{{\frac{2}{3}}}}&{{{-\left(\frac{2}{3}\right)}}}\end{bmatrix} $$
+
+Thus, from Eq. (D.35), the solution to this set of algebraic equations is obtained as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-94"></a>
+$$ \mathbf{x}=\mathbf{A}^{-1}\mathbf{b}=\begin{bmatrix}{{{1}}}&{{{-2}}}&{{{1}}} \\{{{-2}}}&{{{1}}}&{{{0}}} \\{{{1}}}&{{{\frac{2}{3}}}}&{{{-\left(\frac{2}{3}\right)}}}\end{bmatrix}\begin{bmatrix}{{{1}}} \\{{{3}}} \\{{{5}}}\end{bmatrix}=\begin{bmatrix}{{{(1-6+5)}}} \\{{{(-2+3+0)}}} \\{{{\left(1+\frac{6}{3}-\frac{10}{3}\right)}}}\end{bmatrix}=\begin{bmatrix}{{{0}}} \\{{{1}}} \\{{{-\frac{1}{3}}}}\end{bmatrix} $$
+
+Thus  $x_{1}=0$,  $x_{2}=1$,  $x_{3}=-1/3$ is the required solution.
+
+Let us now alter the coefficient of  $x_{1}$ in the first equation from 2 to 1 so that we now have the following set of equations to solve for the three unknowns:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-95"></a>
+$$ \begin{aligned}x_{1}&+2x_{2}+3x_{3}=1\\4x_{1}&+5x_{2}+6x_{3}=3\\7x_{1}&+8x_{2}+9x_{3}=5\end{aligned} $$
+
+Observe in this case that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-96"></a>
+$$ \mathbf{A}=\begin{bmatrix}{{{1}}}&{{{2}}}&{{{3}}} \\{{{4}}}&{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}&{{{9}}}\end{bmatrix} $$
+
+a matrix whose determinant had previously been obtained as 0 and whose rank was later identified as 2. The immediate implication is that since A is singular, we cannot solve this new set of equations for all the three unknowns.
+
+Observe now that by adding the first and third equations we obtain an equation that is exactly twice the second equation; thus, the three equations are in fact not completely independent. It is easily shown that we can solve these equations independently only for two of the unknowns; the third unknown can only be obtained as a linear combination of these two. Thus there are only two linearly independent solutions to this new set of equations, exactly the same as the rank of A.
+
+<!-- OCR source: page-1253.md -->
+
+1227
+
+### D.8 GENERALIZED INVERSES {#sec-d-8-generalized-inverses}
+
+Consider the general problem of solving m linear algebraic equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-97"></a>
+$$ \begin{aligned}&a_{11}x_{1}+a_{12}x_{2}+\ldots+a_{1n}x_{n}=b_{1}\\ &\\ &a_{21}x_{1}+a_{22}x_{2}+\ldots+a_{2n}x_{n}=b_{2}\\ &\\ &\cdots\quad\cdots\quad\cdots\quad\cdots\quad\cdots\\ &\\ &a_{m1}x_{1}+a_{m2}x_{2}+\ldots+a_{mn}x_{n}=b_{m}\\ \end{aligned} $$
+
+(D.36)
+
+containing the $n$ unknowns $x_{1}, x_{2}, x_{3}, \ldots, x_{n}$. Observe that this system of equations, as in Eq. (D.32) can also be represented by the single matrix equation:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-98"></a>
+$$ \mathbf{A}\mathbf{x}=\mathbf{b} $$
+
+(D.33)
+
+except that in this case, A is an  $m \times n$ matrix, x is an n-dimensional vector, and b is an m-dimensional vector:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-99"></a>
+$$ \mathbf{A}=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ a_{31}&a_{32}&\cdots&a_{3n}\\ \cdots&\cdots&\cdots&\cdots\\ a_{m1}&a_{m2}&\cdots&a_{mn}\end{bmatrix};\quad\mathbf{x}=\begin{bmatrix}x_{1}\\ x_{2}\\ \cdots\\ x_{n}\end{bmatrix};\quad\mathbf{b}=\begin{bmatrix}b_{1}\\ b_{2}\\ \cdots\\ b_{m}\end{bmatrix} $$
+
+(D.37)
+
+Three distinct cases of this general problem can be identified:
+
+CASE 1: m = n
+
+• Equal number of equations and unknowns (well-defined system).
+
+• if A is nonsingular then n independent solutions exist.
+
+This is the case discussed in Section D.7.
+
+CASE 2: m > n
+
+• More equations than unknowns (overdefined system).
+
+- No “regular” solutions exist (in the sense that no set of values for the unknowns will exactly satisfy all the equations simultaneously).
+
+CASE 3: m < n
+
+• Fewer equations than unknowns (underdefined system).
+
+- An infinite set of solutions exist (in the sense that the excess n - m unknowns can be assigned any arbitrary set of values and the remaining m unknowns solved for in terms of these arbitrary values).
+
+<!-- OCR source: page-1254.md -->
+
+1228
+
+APPENDIX D
+
+For the Case 1 problem, as discussed in Section D.7, whenever  $|A| \neq 0$, the required solution is obtained as given in Eq. (D.35):
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-100"></a>
+$$ \mathbf{x}=\mathbf{A}^{-1}\mathbf{b} $$
+
+(D.35)
+
+(It is easy to establish that whenever the  $n \times n$ matrix A is singular, the problem reduces to a Case 3 problem with m — now less than n — being equal to the rank of the rank-deficient A.)
+
+In each of the other two cases, solutions of the form given in Eq. (D.35) can be obtained but only after imposing additional conditions as we now show.
+
+## Overdefined Systems {#sec-overdefined-systems}
+
+The problem here is that there is no vector x for which Ax exactly equals b. However, it is possible to obtain a solution in which Ax is “closest” to b in the “least square” sense by finding a vector  $\hat{x}$ that minimizes:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-101"></a>
+$$ \boldsymbol{\varPhi}=(\mathbf{A}\mathbf{x}-\mathbf{b})^{T}(\mathbf{A}\mathbf{x}-\mathbf{b}) $$
+
+(D.38)
+
+By applying the usual techniques of calculus, it is easy to show that provided  $(A^{T}A)$ is nonsingular, this “least squares solution” vector is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-102"></a>
+$$ \hat{\mathbf{x}}=(\mathbf{A}^{T}\mathbf{A})^{-1}\mathbf{A}^{T}\mathbf{b} $$
+
+(D.39a)
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-103"></a>
+$$ \hat{\mathbf{x}}=\mathbf{A}^{L}\mathbf{b} $$
+
+(D.39b)
+
+which is of the form in Eq. (D.35) with  $A^{L}$ defined by:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-104"></a>
+$$ \mathbf{A}^{L}=(\mathbf{A}^{T}\mathbf{A})^{-1}\mathbf{A}^{T} $$
+
+(D.40)
+
+now playing the role of  $A^{-1}$
+
+Note the following about  $A^{L}$ defined by Eq. (D.40):
+
+1.  $A^{L}$ is an  $n \times m$ matrix while  $A$ is  $m \times n$
+
+2.  $\mathbf{A}^L \mathbf{A} = \mathbf{I}_n$, the  $n \times n$ identity matrix, but  $\mathbf{A} \mathbf{A}^L \neq \mathbf{I}$
+
+3.  $\mathbf{A}\mathbf{A}^{L} = \mathbf{L}_{1}$ an  $m \times m$ idempotent matrix for which  $\mathbf{L}_{1}\mathbf{L}_{1} = \mathbf{L}_{1}$
+
+4. Premultiplying in (2) above by A gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-105"></a>
+$$ \mathbf{A}\mathbf{A}^{L}\mathbf{A}=\mathbf{A} $$
+
+(D.41)
+
+while postmultiplying by  $A^{L}$ gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-106"></a>
+$$ \mathbf{A}^{L}\mathbf{A}\mathbf{A}^{L}=\mathbf{A}_{1}^{L} $$
+
+(D.42)
+
+Because only when A is multiplied on the left by  $A^{L}$ do we get an identity matrix,  $A^{L}$ is called a left inverse.
+
+<!-- OCR source: page-1255.md -->
+
+1229
+
+## Underdefined Systems {#sec-underdefined-systems}
+
+The problem here is that there is an infinite set of vectors x for which Ax exactly equals b. However, it is possible to obtain a solution vector x of minimum norm by posing the following constrained optimization problem:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-107"></a>
+$$ \begin{aligned}Min\quad&\Phi=\frac{1}{2}\left(\mathbf{x}^{T}\mathbf{x}\right)\\ \text{subject to }:\quad&\mathbf{A}\mathbf{x}=\mathbf{b}\end{aligned} $$
+
+By the usual methods of solving such problems (for example, using Lagrange multipliers) we find that provided  $(AA^{T})$ is nonsingular the required “minimum norm solution” is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-108"></a>
+$$ \mathbf{x}=\mathbf{A}^{T}(\mathbf{A}\mathbf{A}^{T})^{-1}\mathbf{b} $$
+
+(D.43a)
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-109"></a>
+$$ \mathbf{x}=\mathbf{A}^{R}\mathbf{b} $$
+
+(D.43b)
+
+which, once again, is of the form in Eq. (D.35) with  $A^{R}$ defined by:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-110"></a>
+$$ \mathbf{A}^{R}=\mathbf{A}^{T}(\mathbf{A}\mathbf{A}^{T})^{-1} $$
+
+(D.44)
+
+now playing the role of  $A^{-1}$.
+
+Again, we note the following about  $A^{R}$ defined by Eq. (D.44):
+
+1.  $A^{R}$ is an  $n \times m$ matrix while  $A$ is  $m \times n$
+
+2.  $AA^{R} = I_{n'}$, the  $m \times m$ identity matrix, but  $A^{R}A \neq I$
+
+3.  $A^{R}A = L_{2}$ another  $n \times n$ idempotent matrix for which, as usual,  $L_{2}L_{2} = L_{2}$
+
+4. Postmultiplying the expression in item 2 above by A gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-111"></a>
+$$ \mathbf{A}\mathbf{A}^{R}\mathbf{A}=\mathbf{A} $$
+
+(D.45)
+
+while premultiplying by  $A^{R}$ gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-112"></a>
+$$ \mathbf{A}^{R}\mathbf{A}\mathbf{A}^{R}=\mathbf{A}^{R} $$
+
+(D.46)
+
+In this case, we obtain an identity matrix only when A is multiplied on the right by  $A^{R}$; therefore  $A^{R}$ is called a right inverse.
+
+Noting the similarities between Eqs. (D.41) and (D.45), and also the similarities between Eqs. (D.42) and (D.46), we can now state the following results:
+
+The general system of linear algebraic equations in Eq. (D.33):
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-113"></a>
+$$ \mathbf{A}\mathbf{x}=\mathbf{b} $$
+
+(D.33)
+
+with A as a general  $m \times n$ matrix (for which m is not necessarily equal to n) has the solution:
+
+<!-- OCR source: page-1256.md -->
+
+1230
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-114"></a>
+$$ \mathbf{x}=\mathbf{A}^{+}\mathbf{b} $$
+
+(D.47)
+
+Here  $A^{+}$is referred to as a generalized (or pseudo) inverse of A, and it satisfies the following conditions:
+
+1.  $AA^{+}A = A$
+
+2.  $A^{+}A A^{+}=A^{+}$
+
+3. Either:  $A^{+}A = I$ (for the left inverse)
+
+or:  $AA^{+} = I$ (for the right inverse)
+
+Observe that  $A^{-1}$, the regular inverse of a square, nonsingular matrix satisfies all these conditions. Thus  $A^{-1}$ is actually a special case of  $A^{+}$, and the above is therefore the most general description of the inverse of any matrix. Note, finally, that only  $A^{-1}$ is both a left and a right inverse; if Eq. (D.33) is an overdefined system of equations, then a least squares solution can be found only via a left inverse; for an underdefined system of equations, a minimum norm solution can be found only via a right inverse.
+
+### Example D.8 SOLVING AN OVERDEFINED SYSTEM OF EQUATIONS BY GENERALIZED INVERSES {#sec-example-d-8-solving-an-overdefined-system-of-equations-by-generalized-inverses}
+
+To illustrate the use of generalized inverses in the solution of a system of linear algebraic equations, let us consider the set of equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-115"></a>
+$$ \begin{aligned}x_{1}&+2x_{2}=25\\2x_{1}&-x_{2}=-25\\-2x_{1}&-x_{2}=-25\end{aligned} $$
+
+a set of three equations in two unknowns. Observe right away that the system is overdefined by one equation, and there is no single set of values for  $x_{1}$ and  $x_{2}$ that will simultaneously satisfy all three equations. These equations may be written in the form Eq. (D.33):
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-116"></a>
+$$ \mathbf{A}\mathbf{x}=\mathbf{b} $$
+
+(D.33)
+
+In this case:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-117"></a>
+$$ \mathbf{A}=\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{2}}}&{{{-1}}} \\{{{-2}}}&{{{-1}}}\end{bmatrix};\quad\mathbf{x}=\begin{bmatrix}{{{x_{1}}}} \\{{{x_{2}}}}\end{bmatrix};\quad\mathbf{b}=\begin{bmatrix}{{{25}}} \\{{{-25}}} \\{{{-25}}}\end{bmatrix} $$
+
+(D.48)
+
+and from Eq. (D.47), the "least squares" solution is obtained from:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-118"></a>
+$$ \mathbf{x}=\mathbf{A}^{+}\mathbf{b} $$
+
+(D.47)
+
+where, recalling Eq. (D.40):
+
+<!-- OCR source: page-1257.md -->
+
+1231
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-119"></a>
+$$ \mathbf{A}^{+}\;=\;(\mathbf{A}^{T}\mathbf{A})^{-1}\mathbf{A}^{T} $$
+
+Now,  $A^{T}A$ is obtained by direct multiplication as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-120"></a>
+$$ \mathbf{A}^{T}\mathbf{A}=\left[\begin{array}{cc}{{{9}}}&{{{2}}} \\{{{2}}}&{{{6}}}\end{array}\right] $$
+
+a nonsingular matrix whose determinant is 50; thus:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-121"></a>
+$$ \left(\mathbf{A}^{T}\mathbf{A}\right)^{-1}=\frac{1}{50}\left[\begin{array}{cc}{{{6}}}&{{{-2}}} \\{{{-2}}}&{{{9}}}\end{array}\right] $$
+
+so that  $A^{+}$is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-122"></a>
+$$ \mathbf{A}^{+}=\frac{1}{50}\left[\begin{array}{ccc}2&14&-10\\16&-13&-5\end{array}\right] $$
+
+(D.49)
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-123"></a>
+$$ \mathbf{x}=\mathbf{A}^{+}\mathbf{b}=\frac{1}{50}\left[\begin{array}{ccc}2&14&-10\\16&-13&-5\end{array}\right]\left[\begin{array}{c}25\\-25\\-25\end{array}\right] $$
+
+which, upon evaluation, gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-124"></a>
+$$ \mathbf{x}=\begin{bmatrix}x_{1}\\ x_{2}\end{bmatrix}=\begin{bmatrix}-1\\ 17\end{bmatrix} $$
+
+(D.50)
+
+We now note that the solution in Eq. (D.50) “satisfies” the system of equations only in the least squares sense; i.e., of all possible x choices, this particular x given in Eq. (D.50) provides an Ax that comes closest to b in the least squares sense.
+
+We may also observe that, as asserted earlier:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-125"></a>
+$$ \begin{aligned}\mathbf{A}^{+}\mathbf{A}&=\frac{1}{50}\begin{bmatrix}{{{2}}}&{{{14}}}&{{{-10}}} \\{{{16}}}&{{{-13}}}&{{{-5}}}\end{bmatrix}\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{2}}}&{{{-1}}} \\{{{-2}}}&{{{-1}}}\end{bmatrix}\\&=\begin{bmatrix}{{{1}}}&{{{0}}} \\{{{0}}}&{{{1}}}\end{bmatrix}\end{aligned} $$
+
+a  $2 \times 2$ identity matrix; also:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-126"></a>
+$$ \mathbf{A}\mathbf{A}^{+}=\frac{1}{50}\left[\begin{array}{rr}{{{1}}}&{{{2}}} \\{{{2}}}&{{{-1}}} \\{{{-2}}}&{{{-1}}}\end{array}\right]\left[\begin{array}{rrr}{{{2}}}&{{{14}}}&{{{-10}}} \\{{{16}}}&{{{-13}}}&{{{-5}}}\end{array}\right] $$
+
+<!-- OCR source: page-1258.md -->
+
+1232
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-127"></a>
+$$ =\left[\begin{array}{ccc}0.68&-0.24&-0.4\\-0.24&0.82&-0.3\\-0.4&-0.3&0.5\end{array}\right] $$
+
+(D.51)
+
+It will be a particularly worthwhile exercise for the reader to carefully multiply this matrix given in Eq. (D.51) by itself and therefore confirm that it is indeed an idempotent matrix.
+
+### Example D.9 SOLVING AN UNDERDEFINED SYSTEM OF EQUATIONS BY GENERALIZED INVERSES {#sec-example-d-9-solving-an-underdefined-system-of-equations-by-generalized-inverses}
+
+Let us now consider the problem of solving the following set of equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-128"></a>
+$$ x_{1}+2x_{2}+3x_{3}+4x_{4}=10 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-129"></a>
+$$ x_{1}+x_{2}+x_{3}+x_{4}=2 $$
+
+a set of two equations in four unknowns, clearly underdefined. Observe right away that we can arbitrarily assign any values to, say,  $x_{1}$, and  $x_{2}$, and solve the resulting equations for  $x_{3}$ and  $x_{4}$. There is thus an infinite number of solutions.
+
+If these equations are written in the form Eq. (D.33):
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-130"></a>
+$$ \mathbf{A}\mathbf{x}=\mathbf{b} $$
+
+(D.33)
+
+we would have:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-131"></a>
+$$ \mathbf{A}=\left[\begin{array}{cccc}{{{1}}}&{{{2}}}&{{{3}}}&{{{4}}} \\{{{1}}}&{{{1}}}&{{{1}}}&{{{1}}}\end{array}\right];\quad\mathbf{x}=\left[\begin{array}{l}{{{x_{1}}}} \\{{{x_{2}}}} \\{{{x_{3}}}} \\{{{x_{4}}}}\end{array}\right];\quad\mathbf{b}=\left[\begin{array}{l}{{{10}}} \\{{{2}}}\end{array}\right] $$
+
+(D.52)
+
+and from Eq. (D.47), the “minimum norm” solution is obtained from:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-132"></a>
+$$ \mathbf{x}=\mathbf{A}^{+}\mathbf{b} $$
+
+(D.47)
+
+where we now recall from Eq. (D.44) that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-133"></a>
+$$ \mathbf{A}^{+}=\mathbf{A}^{T}(\mathbf{A}\mathbf{A}^{T})^{-1} $$
+
+By direct multiplication, we obtain  $AA^{T}$ as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-134"></a>
+$$ \mathbf{A}\mathbf{A}^{T}=\left[\begin{array}{cc}{{{30}}}&{{{10}}} \\{{{10}}}&{{{4}}}\end{array}\right] $$
+
+and hence:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-135"></a>
+$$ (\mathbf{A}\mathbf{A}^{T})^{-1}=\frac{1^{1}}{20}\left[\begin{array}{cc}4&-10\\ -10&30\end{array}\right] $$
+
+<!-- OCR source: page-1259.md -->
+
+1233
+
+Thus, we have that  $A^{+}$is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-136"></a>
+$$ \mathbf{A}^{+}=\frac{1}{20}\left[\begin{array}{cc}{{{1}}}&{{{1}}} \\{{{2}}}&{{{1}}} \\{{{3}}}&{{{1}}} \\{{{4}}}&{{{1}}}\end{array}\right]\left[\begin{array}{cc}{{{4}}}&{{{-10}}} \\{{{-10}}}&{{{30}}}\end{array}\right] $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-137"></a>
+$$ \mathbf{A}^{+}=\left[\begin{array}{cc}{{{-0.3}}}&{{{1}}} \\{{{-0.1}}}&{{{0.5}}} \\{{{0.1}}}&{{{0}}} \\{{{0.3}}}&{{{-0.5}}}\end{array}\right] $$
+
+(D.53)
+
+and therefore:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-138"></a>
+$$ \mathbf{x}=\mathbf{A}^{+}\mathbf{b}=\left[\begin{array}{cc}{{{-0.3}}}&{{{1}}} \\{{{-0.1}}}&{{{0.5}}} \\{{{0.1}}}&{{{0}}} \\{{{0.3}}}&{{{-0.5}}}\end{array}\right]\left[\begin{array}{c}{{{10}}} \\{{{2}}}\end{array}\right] $$
+
+which, upon evaluation, gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-139"></a>
+$$ \mathbf{x}=\begin{bmatrix}x_{1}\\ x_{2}\\ x_{3}\\ x_{4}\end{bmatrix}=\begin{bmatrix}-1\\ 0\\ 1\\ 2\end{bmatrix} $$
+
+(D.54)
+
+The reader may now wish to verify that Eq. (D.54) does in fact satisfy the system of equations exactly, and that for the A given in Eq. (D.52) and  $A^{+}$ given in Eq. (D.53),  $AA^{+}$ results in the  $2 \times 2$ identity matrix, while  $A^{+}A$ results in the  $4 \times 4$ idempotent matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-140"></a>
+$$ \mathbf{A}^{+}\mathbf{A}=\left[\begin{array}{cccc}0.7&0.4&0.1&-0.2\\0.4&0.3&0.2&0.1\\0.1&0.2&0.3&0.4\\-0.2&0.1&0.4&0.7\end{array}\right] $$
+
+### D.9 EIGENVALUES, EIGENVECTORS, AND MATRIX DIAGONALIZATION {#sec-d-9-eigenvalues-eigenvectors-and-matrix-diagonalization}
+
+The eigenvalue/eigenvector problem arises in the determination of the values of a constant  $\lambda$ for which the following set of n linear algebraic equations has nontrivial solutions:
+
+<!-- OCR source: page-1260.md -->
+
+1234
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-141"></a>
+$$ \begin{aligned}&a_{11}x_{1}+a_{12}x_{2}+\ldots+a_{1n}x_{n}=\lambda x_{1}\\ &\\ &a_{21}x_{1}+a_{22}x_{2}+\ldots+a_{2n}x_{n}=\lambda x_{2}\\ &\\ &\ldots\quad\ldots\quad\ldots\quad\ldots\quad\ldots\\ &\\ &a_{n1}x_{1}+a_{n2}x_{2}+\ldots+a_{nn}x_{n}=\lambda x_{n}\\ \end{aligned} $$
+
+(D.55)
+
+This can be reexpressed as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-142"></a>
+$$ \mathbf{A}\mathbf{x}=\lambda\mathbf{x} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-143"></a>
+$$ (\mathbf{A}-\lambda\mathbf{I})\mathbf{x}=0 $$
+
+(D.56)
+
+Being a system of linear homogeneous equations, the solution to Eq. (D.55) or equivalently Eq. (D.56) will be nontrivial (i.e.,  $x \neq 0$) if and only if:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-144"></a>
+$$ \left|\mathbf{A}-\lambda\mathbf{I}\right|=0 $$
+
+(D.57)
+
+Expanding this determinant results in a polynomial of order n in  $\lambda$:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-145"></a>
+$$ a_{0}\lambda^{n}+a_{1}\lambda^{n-1}+a_{2}\lambda^{n-2}\ldots+a_{n-1}\lambda+a_{n}=0 $$
+
+(D.58)
+
+This equation (or its determinant form in Eq. (D.57)) is called the characteristic equation of the  $n \times n$ matrix A; its  $n$ roots,  $\lambda_1, \lambda_2, \lambda_3, \ldots, \lambda_n$ — which may be real or imaginary, and may or may not be distinct — are the eigenvalues of the matrix.
+
+### Example D.10 EIGENVALUES OF A  $2 \times 2$ MATRIX {#sec-example-d-10-eigenvalues-of-a-2-times-2-matrix}
+
+Let us illustrate the computation of eigenvalues by considering the matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-146"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{-4}}}\end{array}\right] $$
+
+In this case, the matrix  $(A - \lambda I)$ is obtained as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-147"></a>
+$$ \left(\mathbf{A}-\lambda\mathbf{I}\right)=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{-4}}}\end{array}\right]-\left[\begin{array}{cc}{{{\lambda}}}&{{{0}}} \\{{{0}}}&{{{\lambda}}}\end{array}\right]=\left[\begin{array}{cc}{{{(1-\lambda)}}}&{{{2}}} \\{{{3}}}&{{{(-4-\lambda)}}}\end{array}\right] $$
+
+from which the characteristic equation is obtained as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-148"></a>
+$$ \left|\mathbf{A}-\lambda\mathbf{I}\right|=-\left(1-\lambda\right)(4+\lambda)-6=\lambda^{2}+3\lambda-10=0 $$
+
+a second-order polynomial (quadratic) with the solution:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-149"></a>
+$$ \lambda_{1},\lambda_{2}=-5,2 $$
+
+<!-- OCR source: page-1261.md -->
+
+1235
+
+Thus in this case the eigenvalues are both real. Note that  $\lambda_1 + \lambda_2 = -3$, and that  $\lambda_1 \lambda_2 = -10$; also note that  $\text{Tr}(\mathbf{A}) = 1 - 4 = -3$ and  $|\mathbf{A}| = -10$. Thus, we see that  $\lambda_1 + \lambda_2 = \text{Tr}(\mathbf{A})$ and  $\lambda_1 \lambda_2 = |\mathbf{A}|$.
+
+If we change A slightly to:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-150"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\ \\{{{-3}}}&{{{4}}}\end{array}\right] $$
+
+then the characteristic equation becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-151"></a>
+$$ \left|\mathbf{A}-\lambda\mathbf{I}\right|=\left|\begin{array}{cc}{{{1-\lambda}}}&{{{2}}} \\ \\{{{-3}}}&{{{4-\lambda}}}\end{array}\right|=\lambda^{2}-5\lambda+10=0 $$
+
+whose roots are:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-152"></a>
+$$ \lambda_{1},\lambda_{2}=\frac{1}{2}\left[5\pm\left(\sqrt{15}\right)j\right] $$
+
+which are complex conjugates. Note again that  $\mathrm{Tr}(\mathbf{A}) = 5 = \lambda_1 + \lambda_2$ and  $|\mathbf{A}| = 10 = \lambda_1 \lambda_2$.
+
+Finally if we make another small change in A, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-153"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\ \\{{{-3}}}&{{{-1}}}\end{array}\right] $$
+
+then the characteristic equation is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-154"></a>
+$$ \left|\mathbf{A}-\lambda\mathbf{I}\right|=\lambda^{2}-1+6=0 $$
+
+which has solutions:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-155"></a>
+$$ \lambda_{1},\lambda_{2}=\pm\left(\sqrt{5}\right)j $$
+
+so that the eigenvalues are purely imaginary in this case. Once again  $\mathrm{Tr}(\mathbf{A}) = 0 = \lambda_1 + \lambda_2$ and  $|\mathbf{A}| = 5 = \lambda_1 \lambda_2$.
+
+Returning now to the original problem in Eqs. (D.55) and (D.56), we note that every distinct eigenvalue  $\lambda$ when substituted into Eq. (D.56) gives rise to a corresponding nontrivial solution  $x_j$ for which:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-156"></a>
+$$ (\mathbf{A}-\lambda_{j}\mathbf{I})\mathbf{x}_{j}\;=\;0 $$
+
+(D.59)
+
+These nontrivial solution vectors are called the eigenvectors of A. Thus every distinct eigenvalue  $\lambda_{j}$ of A has associated with it a corresponding eigenvector  $x_{j}$,  $j = 1, 2, \ldots, n$. When some eigenvalues are repeated, some specialized considerations — which we will not discuss here — are required. (See the bibliography at the end of the appendix for more details.) We shall restrict ourselves here to the case of distinct eigenvalues.
+
+The following are some useful properties of eigenvectors:
+
+<!-- OCR source: page-1262.md -->
+
+1236
+
+APPENDIX D
+
+1. Eigenvectors associated with separate, distinct eigenvalues are linearly independent.
+
+2. The eigenvectors  $x_j$ are solutions of a set of homogeneous linear equations Eq. (D.59) and are thus determined only up to a scalar multiplier; i.e.,  $x_j$ and  $kx_j$ will both be a solution to Eq. (D.59), if  $k$ is a scalar constant. We obtain a normalized eigenvector  $\bar{x}_j$ when the eigenvector  $x_j$ is scaled by the vector norm  $\|x_j\|$, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-157"></a>
+$$ \overline{\mathbf{x}}_{j}=\frac{\mathbf{x}_{j}}{\left\|\mathbf{x}_{j}\right\|} $$
+
+3. The normalized eigenvector  $\bar{x}_j$ is a valid eigenvector since it is a scalar multiple of  $x_j$; it enjoys the sometimes desirable property that it has unity norm, i.e.,  $\|\bar{x}_j\| = 1$.
+
+4. The eigenvectors  $x_{j}$ may be calculated by resorting to methods of solution of homogeneous linear equations.
+
+It can be shown that the eigenvector  $x_j$ associated with the eigenvalue  $\lambda_j$ is given by any nonzero column of  $adj(\mathbf{A} - \lambda_j\mathbf{I})$; it can also be shown that there will always be one and only one independent, nonzero column of  $adj(\mathbf{A} - \lambda_j\mathbf{I})$.
+
+### Example D.11 EIGENVECTORS OF A  $2 \times 2$ MATRIX {#sec-example-d-11-eigenvectors-of-a-2-times-2-matrix}
+
+Let us illustrate the computation of eigenvectors by considering the  $2 \times 2$ matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-158"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{-4}}}\end{array}\right] $$
+
+for which eigenvalues,  $\lambda_{1} = -5$,  $\lambda_{2} = 2$ were computed in Example D.10. For  $\lambda_{1}$:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-159"></a>
+$$ \left(\mathbf{A}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{cc}{{{6}}}&{{{2}}} \\{{{3}}}&{{{1}}}\end{array}\right] $$
+
+and the adjoint is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-160"></a>
+$$ \mathrm{adj}\left(\mathbf{A}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{cc}{{{1}}}&{{{-2}}} \\{{{-3}}}&{{{6}}}\end{array}\right] $$
+
+We may now choose either column of the adjoint as the eigenvector  $\mathbf{x}$, since one is a scalar multiple of the other; let us choose:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-161"></a>
+$$ \mathbf{x}_{1}=\begin{bmatrix}1\\ -3\end{bmatrix} $$
+
+as the eigenvector for  $\lambda_1 = -5$. Since the norm of this vector is  $\sqrt{1^2 + (-3)^2} = \sqrt{10}$, the normalized eigenvector corresponding to  $\lambda_1 = -5$ will be:
+
+<!-- OCR source: page-1263.md -->
+
+1237
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-162"></a>
+$$ \overline{\mathbf{x}}_{1}=\begin{bmatrix}\frac{1}{\sqrt{10}}\\ \frac{-3}{\sqrt{10}}\end{bmatrix} $$
+
+Similarly for  $\lambda_{2}=2$:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-163"></a>
+$$ \left(\mathbf{A}-\lambda_{2}\mathbf{I}\right)=\left[\begin{array}{r r}{{{-1}}}&{{{2}}} \\{{{3}}}&{{{-6}}}\end{array}\right] $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-164"></a>
+$$ \mathrm{adj}\left(\mathbf{A}-\lambda_{2}\mathbf{I}\right)=\left[\begin{array}{r r}{{{-6}}}&{{{-2}}} \\{{{-3}}}&{{{-1}}}\end{array}\right] $$
+
+Thus:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-165"></a>
+$$ \mathbf{x}_{2}=\begin{bmatrix}2\\ 1\end{bmatrix} $$
+
+can be chosen as the eigenvector for eigenvalue  $\lambda_{2}=2$. The normalized eigenvector in this case is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-166"></a>
+$$ \overline{\mathbf{x}}_{2}=\begin{bmatrix}\frac{2}{\sqrt{5}}\\ \frac{1}{\sqrt{5}}\end{bmatrix} $$
+
+Let us return again to the original eigenvalue/eigenvector problem, and choose the calculated $n$ linearly independent eigenvectors $\mathbf{x}_j$, $j=1,2,\ldots,n$ to be the columns of a matrix $\mathbf{M}$, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-167"></a>
+$$ \mathbf{M}=\left[\mathbf{x}_{1}\vdots\mathbf{x}_{2}\vdots\ldots\vdots\mathbf{x}_{n}\right] $$
+
+(D.60)
+
+M is called a modal matrix. Obviously, if the eigenvalues  $\lambda_j$ are distinct, then the eigenvectors  $x_j$ are all independent, and the modal matrix M will be nonsingular, and  $M^{-1}$ will always exist.
+
+This modal matrix is very useful in converting a matrix A to diagonal form. Recall the eigenvalue/eigenvector problem: to determine the values of  $\lambda_{j}$ for which nontrivial solutions vectors  $x_{j}$ can be found for:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-168"></a>
+$$ \mathbf{A}\mathbf{x}_{j}=\lambda_{j}\mathbf{x}_{j};\qquad j=1,2,\ldots,n $$
+
+(D.61)
+
+For each j, the complete set of equations may be written more compactly as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-169"></a>
+$$ \mathbf{A}[\mathbf{x}_{1}\vdots\mathbf{x}_{2}\vdots\ldots\vdots\mathbf{x}_{n}]=\left[\lambda_{1}\mathbf{x}_{1}\vdots\lambda_{2}\mathbf{x}_{2}\vdots\ldots\vdots\lambda_{n}\mathbf{x}_{n}\right] $$
+
+(D.62)
+
+If we define the diagonal matrix  $\Lambda$ as:
+
+<!-- OCR source: page-1264.md -->
+
+1238
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-170"></a>
+$$ \Lambda=\left[\begin{array}{c c c c c}{{{\lambda_{1}}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{\lambda_{2}}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{\lambda_{n}}}}\end{array}\right] $$
+
+(D.63)
+
+a matrix whose diagonal elements are the n eigenvalues of A, and observe that the square bracket on the left-hand side in Eq. (D.62) is just the modal matrix M, then we see immediately that the square bracket on the right-hand side is just MΛ. Thus Eq. (D.62) may be written as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-171"></a>
+$$ \mathbf{A}\mathbf{M}=\mathbf{M}\boldsymbol{\Lambda} $$
+
+(D.64)
+
+and premultiplying both sides by  $M^{-1}$ thus yields:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-172"></a>
+$$ \mathbf{M}^{-1}\mathbf{A}\mathbf{M}=\boldsymbol{\Lambda} $$
+
+(D.65)
+
+The  $n \times n$ matrix A is thus reduced to what is known as the diagonal canonical form by using the transformation Eq. (D.65). By pre- and postmultiplying both sides of Eq. (D.65) by M and  $M^{-1}$ respectively, one obtains the companion relation:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-173"></a>
+$$ \mathbf{A}=\mathbf{M}\boldsymbol{\Lambda}\mathbf{M}^{-1} $$
+
+(D.66)
+
+These two relations are very useful in the solution of linear algebraic and differential equations as shall be seen later. Note that the latter relation in Eq. (D.66) indicates that a square matrix A can be decomposed into three matrices involving only its eigenvalues and eigenvectors.
+
+### Example D.12 MATRIX DIAGONALIZATION {#sec-example-d-12-matrix-diagonalization}
+
+To illustrate matrix diagonalization, let us consider the  $2 \times 2$ matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-174"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{-4}}}\end{array}\right] $$
+
+discussed in Examples D.10 and D.11. Recall that the eigenvalues and eigenvectors were determined to be:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-175"></a>
+$$ \lambda_{1}=-5,\mathbf{x}_{1}=\begin{bmatrix}1\\ -3\end{bmatrix} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-176"></a>
+$$ \lambda_{2}=2,\mathbf{x}_{2}=\begin{bmatrix}2\\ 1\end{bmatrix} $$
+
+Thus the modal matrix M is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-177"></a>
+$$ \mathbf{M}=\left[\mathbf{x}_{1}\vdots\mathbf{x}_{2}\right]=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{-3}}}&{{{1}}}\end{array}\right] $$
+
+<!-- OCR source: page-1265.md -->
+
+1239
+
+while
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-178"></a>
+$$ \mathbf{M}^{-1}=\left[\begin{array}{cc}{{{\frac{1}{7}}}}&{{{-\frac{2}{7}}}} \\ \\{{{\frac{3}{7}}}}&{{{\frac{1}{7}}}}\end{array}\right] $$
+
+and the diagonal eigenvalue matrix is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-179"></a>
+$$ \Lambda=\left[\begin{array}{cc}{{{-5}}}&{{{0}}} \\{{{0}}}&{{{2}}}\end{array}\right] $$
+
+Evaluation of the LHS of Eq. (D.65) yields:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-180"></a>
+$$ \begin{aligned}\mathbf{M}^{-1}\mathbf{A}\mathbf{M}&=\begin{bmatrix}{{{\frac{1}{7}}}}&{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&{{{\frac{1}{7}}}}\end{bmatrix}\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{3}}}&{{{-4}}}\end{bmatrix}\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{-3}}}&{{{1}}}\end{bmatrix}\\ &=\begin{bmatrix}{{{\frac{1}{7}}}}&{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&{{{\frac{1}{7}}}}\end{bmatrix}\begin{bmatrix}{{{-5}}}&{{{4}}} \\{{{15}}}&{{{2}}}\end{bmatrix}=\begin{bmatrix}{{{-5}}}&{{{0}}} \\{{{0}}}&{{{2}}}\end{bmatrix}\end{aligned} $$
+
+which verifies Eq. (D.65). Similarly, evaluation of the RHS of Eq. (D.66) gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-181"></a>
+$$ \begin{aligned}\mathbf{M}\boldsymbol{\Lambda}\mathbf{M}^{-1}&=\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{-3}}}&{{{1}}}\end{bmatrix}\begin{bmatrix}{{{-5}}}&{{{0}}} \\{{{0}}}&{{{2}}}\end{bmatrix}\begin{bmatrix}{{{\frac{1}{7}}}}&{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&{{{\frac{1}{7}}}}\end{bmatrix}\\ &=\begin{bmatrix}{{{-5}}}&{{{4}}} \\{{{15}}}&{{{2}}}\end{bmatrix}\begin{bmatrix}{{{\frac{1}{7}}}}&{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&{{{\frac{1}{7}}}}\end{bmatrix}=\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{3}}}&{{{-4}}}\end{bmatrix}\end{aligned} $$
+
+verifying the equation.
+
+The following are some general properties of eigenvalues worth noting:
+
+1. The sum of the eigenvalues of a matrix is equal to the trace of that matrix, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-182"></a>
+$$ \mathrm{Tr}(\mathbf{A})=\sum_{j=1}^{n}\lambda_{j} $$
+
+2. The product of the eigenvalues of a matrix is equal to the determinant of that matrix, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-183"></a>
+$$ |\mathbf{A}|=\prod_{j=1}^{n}\lambda_{j} $$
+
+<!-- OCR source: page-1266.md -->
+
+1240
+
+APPENDIX D
+
+3. A singular matrix has at least one zero eigenvalue.
+
+4. If the eigenvalues of A are  $\lambda_{1}, \lambda_{2}, \lambda_{3}, \ldots, \lambda_{n}$, then the eigenvalues of  $A^{-1}$ are  $1/\lambda_{1}, 1/\lambda_{2}, 1/\lambda_{3}, \ldots, 1/\lambda_{n}$.
+
+5. The eigenvalues of a diagonal or a triangular matrix are identical to the elements on the main diagonal.
+
+6. Given any nonsingular matrix T, the matrices A, and  $\tilde{A} = TAT^{-1}$ have identical eigenvalues. In this case, such matrices A and  $\tilde{A}$ are called similar matrices.
+
+### D.10 SINGULAR VALUE DECOMPOSITION {#sec-d-10-singular-value-decomposition}
+
+The concept of matrix diagonalization indicated in Eq. (D.65) and the companion relation in Eq. (D.66) can be extended to all matrices, square and nonsquare, by singular value decomposition (SVD). The main SVD result may be summarized as follows:
+
+For any real  $m \times n$ matrix A, it is always possible to find orthogonal (i.e., unitary) matrices W and V such that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-184"></a>
+$$ \mathbf{W}^{T}\mathbf{A}\mathbf{V}=\boldsymbol{\Sigma} $$
+
+(D.67)
+
+Here,  $\Sigma$ is the  $m \times n$ matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-185"></a>
+$$ \Sigma=\left[\begin{array}{l l}{{{\mathbf{S}}}}&{{{\mathbf{0}}}} \\{{{0}}}&{{{\mathbf{0}}}}\end{array}\right];\mathrm{w i t h}\mathbf{S}=\left[\begin{array}{c c c c c}{{{\sigma_{1}}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{\sigma_{2}}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{\sigma_{r}}}}\end{array}\right] $$
+
+(D.68)
+
+where, for  $p = \min(m, n)$, the diagonal elements of  $\mathbf{S}$,  $\sigma_1 \geq \sigma_2 \geq \ldots \geq \sigma_r \geq 0$, ( $r \leq p$), together with  $\sigma_{r+1} = 0$, ...,  $\sigma_p = 0$ are called the singular values of  $\mathbf{A}$; these are the positive square roots of the eigenvalues of  $\mathbf{A}^T \mathbf{A}$;  $r$ is the rank of  $\mathbf{A}$.
+
+W is the  $m \times m$ matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-186"></a>
+$$ \mathbf{W}=\left[\mathbf{w}_{1}\vdots\mathbf{w}_{2}\vdots\ldots\vdots\mathbf{w}_{m}\right] $$
+
+(D.69)
+
+whose $m$ columns, $\mathbf{w}_i, i = 1, 2, \ldots, m$, are called the left singular vectors of $\mathbf{A}$; these are the normalized (orthonormal) eigenvectors of $\mathbf{A}\mathbf{A}^T$. $\mathbf{V}$ is the $n \times n$ matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-187"></a>
+$$ \mathbf{V}=\left[\mathbf{v}_{1}\vdots\mathbf{v}_{2}\vdots\ldots\vdots\mathbf{v}_{n}\right] $$
+
+(D.70)
+
+whose $n$ columns $\mathbf{v}_{i}, i = 1, 2, \ldots, n$, are called the right singular vectors of $\mathbf{A}$; these are the normalized (orthonormal) eigenvectors of $\mathbf{A}^{T}\mathbf{A}$.
+
+By virtue of their being composed of orthonormal vectors, the matrices W and V are orthogonal (or unitary) matrices, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-188"></a>
+$$ \mathbf{W}^{T}\mathbf{W}=\mathbf{I}=\mathbf{W}\mathbf{W}^{T} $$
+
+<!-- OCR source: page-1267.md -->
+
+1241
+
+so that
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-189"></a>
+$$ \mathbf{W}^{-1}=\mathbf{W}^{T} $$
+
+Also:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-190"></a>
+$$ \mathbf{V}^{T}\mathbf{V}=\mathbf{I}=\mathbf{V}\mathbf{V}^{T} $$
+
+so that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-191"></a>
+$$ \mathbf{V}^{-1}=\mathbf{V}^{T} $$
+
+By applying these properties of unitary matrices, we easily obtain from Eq. (D.67) the companion relation:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-192"></a>
+$$ \mathbf{A}=\mathbf{W}\Sigma\mathbf{V}^{T} $$
+
+(D.71)
+
+It can be shown that analogously to the eigenvalue/eigenvector expression for square matrices in Eq. (D.61), we have the more general pair of expressions:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-193"></a>
+$$ \mathbf{A}\mathbf{v}_{i}\;=\;\sigma_{i}\mathbf{w}_{i} $$
+
+(D.72a)
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-194"></a>
+$$ \mathbf{A}^{T}\mathbf{w}_{i}\;=\;\sigma_{i}\mathbf{v}_{i} $$
+
+(D.72b)
+
+The ratio of the largest to the smallest singular value is designated the condition number of A, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-195"></a>
+$$ \kappa(\mathbf{A})=\frac{\sigma_{1}}{\sigma_{p}} $$
+
+(D.73)
+
+and it provides the most reliable indication of how close A is to being singular. Note that for a singular matrix,  $\kappa(\mathbf{A}) = \infty$; thus nearness to singularity is indicated by excessively large — but finite — values for  $\kappa(\mathbf{A})$.
+
+There are several important applications of SVD, particularly in numerical linear algebra. Its applications in process control (discussed in Chapters 20 and 22) typically involves square, invertible matrices. It should be noted however, that the full benefit of SVD is realized in dealing with problems requiring the analysis of nonsquare, possibly rank-deficient matrices. The following example illustrates SVD applied to a nonsquare matrix; keep in mind, however, that efficient computer programs are available for SVD calculations.
+
+### Example D.13 SINGULAR VALUE DECOMPOSITION OF A  $3 \times 2$ MATRIX {#sec-example-d-13-singular-value-decomposition-of-a-3-times-2-matrix}
+
+To illustrate SVD, let us consider the  $3 \times 2$ matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-196"></a>
+$$ \mathbf{A}=\left[\begin{array}{rrr}{{{1}}}&{{{2}}} \\{{{2}}}&{{{-1}}} \\{{{-2}}}&{{{1}}}\end{array}\right] $$
+
+(D.74)
+
+a slightly modified version of which was studied in Example D.8. For this matrix:
+
+<!-- OCR source: page-1268.md -->
+
+1242
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-197"></a>
+$$ \mathbf{A}^{T}\mathbf{A}=\begin{bmatrix}9&-2\\ -2&6\end{bmatrix} $$
+
+whose eigenvalues are obtained as 10, and 5; thus the singular values of A are:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-198"></a>
+$$ \sigma_{1},\sigma_{2}=\sqrt{10},\sqrt{5} $$
+
+ordered such that  $\sigma_1 > \sigma_2$ as required by SVD analysis. Thus, the  $3 \times 2$ matrix  $\Sigma$ in this case is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-199"></a>
+$$ \Sigma=\left[\begin{array}{ccc}{{{\sqrt{10}}}}&{{{0}}} \\ \\{{{0}}}&{{{\sqrt{5}}}} \\ \\{{{0}}}&{{{0}}}\end{array}\right] $$
+
+(D.75)
+
+## Right Singular Vectors {#sec-right-singular-vectors}
+
+The first eigenvector of  $A^T A$ corresponding to  $\lambda_1$ is obtained as usual from adj  $(\mathbf{A}^T \mathbf{A} - \lambda_1 \mathbf{I})$, and since:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-200"></a>
+$$ \mathrm{adj}\left(\mathbf{A}^{T}\mathbf{A}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{cc}{{{-4}}}&{{{2}}} \\{{{2}}}&{{{-1}}}\end{array}\right] $$
+
+a possible choice for the eigenvector is the second column. Normalizing this with  $\sqrt{2^2 + 1^2} = \sqrt{5}$, the norm of the vector, we obtain the first right singular vector  $\mathbf{v}_1$ corresponding to  $\sigma_1 = \sqrt{10}$ as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-201"></a>
+$$ \mathbf{v}_{1}=\begin{bmatrix}\frac{2}{\sqrt{5}}\\ \frac{-1}{\sqrt{5}}\end{bmatrix} $$
+
+In similar fashion, the second normalized eigenvector corresponding to  $\lambda_{2}=5$ is obtained as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-202"></a>
+$$ \mathbf{v}_{2}=\begin{bmatrix}\frac{1}{\sqrt{5}}\\ \frac{2}{\sqrt{5}}\end{bmatrix} $$
+
+Thus:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-203"></a>
+$$ \mathbf{V}=\left[\begin{array}{cc}\frac{2}{\sqrt{5}}&\frac{1}{\sqrt{5}}\\ \frac{-1}{\sqrt{5}}&\frac{2}{\sqrt{5}}\end{array}\right] $$
+
+<!-- OCR source: page-1269.md -->
+
+1243
+
+and therefore:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-204"></a>
+$$ \mathbf{V}^{T}=\left[\begin{array}{cc}\frac{2}{\sqrt{5}}&\frac{-1}{\sqrt{5}}\\\frac{1}{\sqrt{5}}&\frac{2}{\sqrt{5}}\end{array}\right] $$
+
+(D.76)
+
+The reader may want to verify that this V is truly a unitary matrix by evaluating  $V^{T}V$ as well as  $VV^{T}$ and confirming that each matrix product gives the  $2 \times 2$ identity matrix.
+
+## Left Singular Vectors {#sec-left-singular-vectors}
+
+For the given matrix A:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-205"></a>
+$$ \mathbf{A}\mathbf{A}^{T}=\left[\begin{array}{ccc}{{{5}}}&{{{0}}}&{{{0}}} \\{{{0}}}&{{{5}}}&{{{-5}}} \\{{{0}}}&{{{-5}}}&{{{5}}}\end{array}\right] $$
+
+The eigenvalues of this  $3 \times 3$ matrix are obtained from the characteristic equation which in this case is:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-206"></a>
+$$ (5-\lambda)\left[(5-\lambda)^{2}-25\right]=0 $$
+
+i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-207"></a>
+$$ \lambda_{1},\lambda_{2},\lambda_{3}=10,5,0 $$
+
+Note that the nonzero eigenvalues of  $AA^{T}$ are identical to the eigenvalues of  $A^{T}A$.
+
+For  $\lambda_{1}=10$:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-208"></a>
+$$ \left(\mathbf{A}\mathbf{A}^{T}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{ccc}{{{-5}}}&{{{0}}}&{{{0}}} \\{{{0}}}&{{{-5}}}&{{{-5}}} \\{{{0}}}&{{{-5}}}&{{{-5}}}\end{array}\right] $$
+
+To find the adjoint of this matrix, we first find the cofactors and take the transpose of the matrix of cofactors. In this case, this is easily obtained as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-209"></a>
+$$ \mathrm{adj}\left(\mathbf{A}\mathbf{A}^{T}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{ccc}{{{0}}}&{{{0}}}&{{{0}}} \\{{{0}}}&{{{25}}}&{{{-25}}} \\{{{0}}}&{{{-25}}}&{{{25}}}\end{array}\right] $$
+
+and by normalizing any of the nonzero columns, we obtain the first left singular vector of A as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-210"></a>
+$$ \mathbf{w}_{1}=\begin{bmatrix}0\\ \frac{1}{\sqrt{2}}\\ \frac{-1}{\sqrt{2}}\end{bmatrix} $$
+
+<!-- OCR source: page-1270.md -->
+
+1244
+
+APPENDIX D
+
+By a similar procedure the second and third left singular vectors respectively corresponding to the eigenvalues  $\lambda_{2}=5$, and  $\lambda_{3}=0$ are obtained as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-211"></a>
+$$ \mathbf{w}_{2}=\begin{bmatrix}1\\ 0\\ 0\end{bmatrix};\quad\mathbf{w}_{3}=\begin{bmatrix}0\\ \frac{1}{\sqrt{2}}\\ \frac{1}{\sqrt{2}}\end{bmatrix} $$
+
+with the result that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-212"></a>
+$$ \mathbf{W}=\left[\begin{array}{ccc}{{{0}}}&{{{1}}}&{{{0}}} \\{{{\frac{1}{\sqrt{2}}}}}&{{{0}}}&{{{\frac{1}{\sqrt{2}}}}} \\{{{\frac{-1}{\sqrt{2}}}}}&{{{0}}}&{{{\frac{1}{\sqrt{2}}}}}\end{array}\right] $$
+
+(D.77)
+
+Once again, the reader may wish to verify that this is also a unitary matrix.
+
+The matrices given in Eqs. (D.75), (D.76), and (D.77) constitute the singular value decomposition of the matrix A in Eq. (D.71). We now observe that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-213"></a>
+$$ \begin{aligned}\mathbf{W}\Sigma\mathbf{V}^{T}&=\begin{bmatrix}{{{0}}}&{{{1}}}&{{{0}}} \\{{{\frac{1}{\sqrt{2}}}}}&{{{0}}}&{{{\frac{1}{\sqrt{2}}}}} \\{{{\frac{-1}{\sqrt{2}}}}}&{{{0}}}&{{{\frac{1}{\sqrt{2}}}}}\end{bmatrix}\begin{bmatrix}{{{\sqrt{10}}}}&{{{0}}} \\{{{0}}}&{{{\sqrt{5}}}} \\{{{0}}}&{{{0}}}\end{bmatrix}\begin{bmatrix}{{{\frac{2}{\sqrt{5}}}}}&{{{\frac{-1}{\sqrt{5}}}}} \\{{{\frac{1}{\sqrt{5}}}}}&{{{\frac{2}{\sqrt{5}}}}}\end{bmatrix}\\&=\begin{bmatrix}{{{0}}}&{{{\sqrt{5}}}} \\{{{\sqrt{5}}}}&{{{0}}} \\{{{-\sqrt{5}}}}&{{{0}}}\end{bmatrix}\begin{bmatrix}{{{\frac{2}{\sqrt{5}}}}}&{{{\frac{-1}{\sqrt{5}}}}} \\{{{\frac{1}{\sqrt{5}}}}}&{{{\frac{2}{\sqrt{5}}}}}\end{bmatrix}=\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{2}}}&{{{-1}}} \\{{{-2}}}&{{{1}}}\end{bmatrix}=\mathbf{A}\end{aligned} $$
+
+as in Eq. (D.74). As an exercise, the reader may also wish to verify Eq. (D.67) for this example.
+
+### D.11 SOLUTION OF LINEAR DIFFERENTIAL EQUATIONS AND THE MATRIX EXPONENTIAL {#sec-d-11-solution-of-linear-differential-equations-and-the-matrix-exponential}
+
+It is possible to use the results of matrix algebra to provide general solutions to sets of linear ordinary differential equations. Let us recall a dynamic system with control and disturbances neglected:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-214"></a>
+$$ \frac{d\mathbf{x}}{dt}=\mathbf{A}\mathbf{x};\quad\mathbf{x}(0)=\mathbf{x}_{0} $$
+
+(D.78)
+
+Here A is a constant  $n \times n$ matrix with distinct eigenvalues, and  $\mathbf{x}(t)$ is a time-varying solution vector. Let us define a new set of  $n$ variables,  $\mathbf{z}(t)$, as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-215"></a>
+$$ \mathbf{z}(t)=\mathbf{M}^{-1}\mathbf{x}(t) $$
+
+so that:
+
+(D.79)
+
+<!-- OCR source: page-1271.md -->
+
+1245
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-216"></a>
+$$ \mathbf{x}(t)\;=\;\mathbf{M}\mathbf{z}(t) $$
+
+(D.80)
+
+Here M is the modal matrix described above. Substituting Eq. (D.80) into Eq. (D.78) yields:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-217"></a>
+$$ \mathbf{M}\frac{d\mathbf{z}(t)}{dt}=\mathbf{A}\mathbf{M}\mathbf{z}(t)\;;\quad\mathbf{z}(0)=\mathbf{M}^{-1}\mathbf{x}_{0} $$
+
+(D.81)
+
+Premultiplying both sides by  $M^{-1}$ gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-218"></a>
+$$ \mathbf{M}^{-1}\mathbf{M}\frac{d\mathbf{z}(t)}{dt}=\mathbf{M}^{-1}\mathbf{A}\mathbf{M}\mathbf{z}(t) $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-219"></a>
+$$ \frac{d\mathbf{z}(t)}{dt}=\Lambda\mathbf{z}(t);\quad\mathbf{z}(0)=\mathbf{z}_{0}=\mathbf{M}^{-1}\mathbf{x}_{0} $$
+
+(D.82)
+
+Because  $\Lambda$ is diagonal, these equations may now be written as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-220"></a>
+$$ \frac{d z_{1}(t)}{d t}=\lambda_{1}z_{1}(t);\qquad z_{1}(0)=z_{10} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-221"></a>
+$$ \frac{d z_{2}(t)}{d t}=\lambda_{2}z_{2}(t);\qquad z_{2}(0)=z_{20} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-222"></a>
+$$ \cdots\cdots\cdots\cdots\cdots\cdots $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-223"></a>
+$$ \frac{d z_{n}(t)}{d t}=\lambda_{n}z_{n}(t);\qquad z_{n}(0)=z_{n0} $$
+
+Thus the transformation Eq. (D.80) has converted the original Eqs. (D.78) into n completely decoupled equations, each of which has a solution of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-224"></a>
+$$ z_{j}(t)\;=\;e^{\lambda_{j}t}\;z_{j0}\;;\;j=1,2,...,n $$
+
+This may be expressed in matrix notation as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-225"></a>
+$$ \mathbf{z}(t)\;=\;e^{\Lambda t}\mathbf{z}_{0} $$
+
+(D.83)
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-226"></a>
+$$ e^{\Lambda t}=\left[\begin{array}{c c c c c}{{{e^{\lambda_{1}t}}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{e^{\lambda_{2}t}}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{e^{\lambda_{n}t}}}}\end{array}\right] $$
+
+(D.84)
+
+is the matrix exponential for the diagonal matrix,  $\Lambda$. The solution Eq. (D.83) may be put back in terms of the original variables,  $\mathbf{x}(t)$, by using Eq. (D.79):
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-227"></a>
+$$ \mathbf{M}^{-1}\mathbf{x}(t)\;=\;e^{\Lambda t}\mathbf{M}^{-1}\mathbf{x}_{0} $$
+
+<!-- OCR source: page-1272.md -->
+
+1246
+
+APPENDIX D
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-228"></a>
+$$ \mathbf{x}(t)\;=\;\mathbf{M}e^{\Lambda t}\mathbf{M}^{-1}\mathbf{x}_{0} $$
+
+(D.85)
+
+This is often written:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-229"></a>
+$$ \mathbf{x}(t)\;=\;e^{\Lambda t}\mathbf{x}_{0}\;, $$
+
+(D.86)
+
+where the matrix  $e^{At}$, defined as:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-230"></a>
+$$ e^{\Lambda t}=\mathbf{M}e^{\Lambda t}\mathbf{M}^{-1} $$
+
+(D.87)
+
+is called the matrix exponential of At. It is very important to note that Eqs. (D.86) and (D.87) provide the general solution to any set of homogeneous equations Eq. (D.78) provided A has distinct eigenvalues.
+
+### Example D.14 SOLUTION OF LINEAR MATRIX DIFFERENTIAL EQUATIONS {#sec-example-d-14-solution-of-linear-matrix-differential-equations}
+
+To illustrate the solution of linear, constant coefficient, homogeneous differential equations, let us consider the system:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-231"></a>
+$$ \frac{d\mathbf{x}}{dt}=\mathbf{A}\mathbf{x}\ ;\quad\mathbf{x}=\mathbf{x}_{0} $$
+
+(D.88)
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-232"></a>
+$$ \mathbf{A}=\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{3}}}&{{{-4}}}\end{bmatrix},\quad\mathbf{x}_{0}=\begin{bmatrix}{{{1}}} \\{{{2}}}\end{bmatrix} $$
+
+Observe that A is the same matrix we have analyzed in Examples D.10, D.11, and D.12 so we already know its eigenvalues,  $\lambda_{1}, \lambda_{2}$, and modal matrix, M. Thus, we have that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-233"></a>
+$$ \Lambda=\left[\begin{array}{cc}{{{-5}}}&{{{0}}} \\{{{0}}}&{{{2}}}\end{array}\right],\mathbf{M}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{-3}}}&{{{1}}}\end{array}\right],\mathbf{M}^{-1}=\left[\begin{array}{cc}{{{\frac{1}{7}}}}&{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&{{{\frac{1}{7}}}}\end{array}\right] $$
+
+Using Eq. (D.87) we have that:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-234"></a>
+$$ e^{\Lambda t}=\mathbf{M}e^{\Lambda t}\mathbf{M}^{-1}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{-3}}}&{{{1}}}\end{array}\right]\left[\begin{array}{cc}{{{e^{-5t}}}}&{{{0}}} \\{{{0}}}&{{{e^{2t}}}}\end{array}\right]\left[\begin{array}{cc}{{{\frac{1}{7}}}}&{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&{{{\frac{1}{7}}}}\end{array}\right] $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-235"></a>
+$$ e^{\Lambda t}=\left[\begin{array}{cc}\frac{e^{-5t}+6e^{2t}}{7}&\frac{-2e^{-5t}+2e^{2t}}{7}\\\frac{-3e^{-5t}+3e^{2t}}{7}&\frac{6e^{-5t}+e^{2t}}{7}\end{array}\right] $$
+
+Thus the solution given by Eq. (D.86) is:
+
+<!-- OCR source: page-1273.md -->
+
+1247
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-236"></a>
+$$ \mathbf{x}(t)=e^{\mathbf{A}t}\mathbf{x}_{0}=\begin{bmatrix}\frac{e^{-5t}+6e^{2t}}{7}&\frac{-2e^{-5t}+2e^{2t}}{7}\\ \frac{-3e^{-5t}+3e^{2t}}{7}&\frac{6e^{-5t}+e^{2t}}{7}\end{bmatrix}\begin{bmatrix}1\\ 2\end{bmatrix} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-237"></a>
+$$ \mathbf{x}(t)=\begin{bmatrix}x_{1}(t)\\ x_{2}(t)\end{bmatrix}=\begin{bmatrix}\frac{-3e^{-5t}+10e^{2t}}{7}\\ \frac{9e^{-5t}+5e^{2t}}{7}\end{bmatrix} $$
+
+The extension of these ideas to provide solutions for the case of nonhomogeneous linear differential equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-238"></a>
+$$ \frac{d\mathbf{x}(t)}{dt}=\mathbf{A}\mathbf{x}(t)+\mathbf{B}\mathbf{u}(t)+\Gamma\mathbf{d}(t);\quad\mathbf{x}(t_{0})=\mathbf{x}_{0} $$
+
+(D.89)
+
+is straightforward. Here  $\mathbf{u}(t)$,  $\mathbf{d}(t)$ represent control variables and disturbances respectively. When the matrices A, B,  $\Gamma$ are constant matrices, a derivation completely similar to the one just given leads to the solution:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-239"></a>
+$$ \mathbf{x}(t)~=~e^{\mathbf{A}(t-t_{0})}\mathbf{x}_{0}+\int_{t_{0}}^{t}e^{\mathbf{A}(t-\tau)}\left[\mathbf{B}\mathbf{u}(\tau)+\Gamma\mathbf{d}(\tau)\right]d\tau $$
+
+(D.90)
+
+where the matrix exponentials,  $e^{\mathbf{A}(t-t_0)}$,  $e^{\mathbf{A}(t-\tau)}$, may be evaluated using the relation Eq. (D.87).
+
+### Example D.15 SOLUTION OF LINEAR NONHOMOGENEOUS MATRIX DIFFERENTIAL EQUATIONS {#sec-example-d-15-solution-of-linear-nonhomogeneous-matrix-differential-equations}
+
+To illustrate the solution of nonhomogeneous equations using Eq. (D.90), let us suppose we have a system Eq. (D.89) with A the same as the last example:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-240"></a>
+$$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{-4}}}\end{array}\right] $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-241"></a>
+$$ \mathbf{B}=\left[\begin{array}{cc}{{{1}}}&{{{0}}} \\{{{0}}}&{{{1}}}\end{array}\right],\quad\Gamma=\left[\begin{array}{l}{{{1}}} \\{{{0}}}\end{array}\right],\quad\mathbf{x}_{0}=\left[\begin{array}{l}{{{1}}} \\{{{2}}}\end{array}\right],\quad\mathbf{u}=\left[\begin{array}{l}{{{u_{1}}}} \\{{{u_{2}}}}\end{array}\right],\quad\mathbf{d}=d_{1}\left(\mathrm{a~scalar}\right) $$
+
+In addition assume  $u_{1}=u_{2}=0, d_{1}=1$ (a constant disturbance) and that  $t_{0}=0$. In this case Eq. (D.90) takes the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-242"></a>
+$$ \mathbf{x}(t)~=~e^{\mathbf{A}t}\mathbf{x}_{0}+\int_{0}^{t}e^{\mathbf{A}(t-\tau)}\Gamma\mathbf{d}(\tau)d\tau $$
+
+Substituting for  $e^{At}$, and  $e^{At}x_{0}$ calculated in the Example D.14, we obtain the solution:
+
+<!-- OCR source: page-1274.md -->
+
+1248
+
+APPENDIX D
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-243"></a>
+$$ \mathbf{x}(t)=\begin{bmatrix}\frac{-3e^{-5t}+10e^{2t}}{7}\\ \frac{9e^{-5t}+5e^{2t}}{7}\end{bmatrix}+\int_{0}^{t}\begin{bmatrix}\frac{e^{-5(t-\tau)}+6e^{2(t-\tau)}}{7}\\ \frac{-3e^{-5(t-\tau)}+3e^{2(t-\tau)}}{7}\end{bmatrix}d\tau $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-244"></a>
+$$ \mathbf{x}(t)=\begin{bmatrix}x_{1}(t)\\ x_{2}(t)\end{bmatrix}=\begin{bmatrix}-\frac{2}{5}-\frac{16}{35}e^{-5t}+\frac{13}{7}e^{2t}\\ -\frac{21}{70}+\frac{48}{35}e^{-5t}+\frac{13}{14}e^{2t}\end{bmatrix} $$
+
+For the situation where the matrices A, B,  $\Gamma$ may themselves be functions of time, the solution requires a bit more computation. In this case:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-245"></a>
+$$ \mathbf{x}(t)=\Phi(t,t_{0})\mathbf{x}_{0}+\Phi(t,t_{0})\int_{t_{0}}^{t}\Phi(\tau,t_{0})^{-1}\left[\mathbf{B}\mathbf{u}(\tau)+\Gamma\mathbf{d}(\tau)\right]d\tau $$
+
+(D.91)
+
+Here  $\Phi(t, t_0)$ is an  $n \times n$ time-varying matrix known as the fundamental matrix solution which may be found from:
+
+<a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-246"></a>
+$$ \frac{d\Phi(t,t_{0})}{d t}=\mathbf{A}(t)\Phi(t,t_{0});\Phi(t_{0},t_{0})=\mathbf{I} $$
+
+(D.92)
+
+Because  $\mathbf{A}(t)$,  $\mathbf{B}(t)$,  $\Gamma(t)$ may have arbitrary time dependence, the fundamental matrix solution is usually obtained by numerical methods. Nevertheless, once  $\Phi(t,t_0)$ is determined, the solution  $\mathbf{x}(t)$, may be readily calculated for a variety of control and disturbance inputs,  $\mathbf{u}(t)$,  $\mathbf{d}(t)$, using Eq. (D.91).
+
+### D.12 SUMMARY {#sec-d-12-summary}
+
+In this appendix, the techniques of matrix algebra have been reviewed. These methods find particularly useful application in providing very general solutions to sets of linear algebraic and linear ordinary differential equations. The importance of matrices as a tool for analyzing the dynamics of physical processes should not be undervalued by the reader. As an aid to further study, a bibliography is provided below.
+
+## REFERENCES AND SUGGESTED FURTHER READING $^{\dagger}$ {#sec-references-and-suggested-further-reading-dagger}
+
+1. Kreysig, E., Advanced Engineering Mathematics (2nd ed.), J. Wiley, New York (1967), Chap. 7
+
+2 Amundson, N. R., Mathematical Methods in Chemical Engineering, Prentice-Hall, Englewood Cliffs, NJ (1966)
+
+3. Wylie, C. R., Advanced Engineering Mathematics, J. Wiley, New York (1966)
+
+4. Duncan, W. J., A. R. Collar, and R.Q. Frazer, Elementary Matrices, Cambridge University Press (1963)
+
+5. Bellman, R., Introduction to Matrix Analysis, McGraw-Hill, New York (1960)
+
+6. Gantmacher, F. R., The Theory of Matrices, (Vols. 1 and 2), Chelsea Publishing Company, New York (1960)
+
+$^{\dagger}$Listed in increasing order of depth.

@@ -1,0 +1,1767 @@
+# Interaction Analysis And Multiple Single-Loop Designs {#chapter-24-interaction-analysis-and-multiple-single-loop-designs}
+
+<!-- OCR source: page-0749.md -->
+
+In designing controllers for multivariable systems, a typical starting point is the use of multiple, independent single-loop controllers, with each controller using one input variable to control a preassigned output variable. Since such a control system will consist of several individual, single-loop feedback systems of the type we studied in Part IVA, it has the obvious advantage of building on familiar material. However, as shown in Chapter 20, primarily because of the interactions among the process variables, multivariable systems cannot, in general, be treated like multiple, independent, single-loop systems. Thus, a multiple single-loop control strategy for multivariable systems must take these interactions into consideration, and should be applied with care.
+
+This chapter is concerned with discussing how interaction analysis is carried out and how the results of such analysis are used for multiple single-loop controller designs. The main questions regarding when to use this control strategy and how to design the multiple single-loop controllers will be answered in this chapter; what to do to obtain improved performance when this strategy proves ineffective will be discussed in the next chapter.
+
+## 21.1 INTRODUCTION {#sec-21-1}
+
+As introduced in Chapter 20, a multivariable system has multiple inputs and multiple outputs. When confronted with the task of using the multiple inputs to control the multiple output variables of such processes, it seems natural to start out by considering the possibility of pairing the input and output variables and assigning one feedback controller to link each input/output variable pair, resulting in several feedback control loops, as illustrated in Figure 20.3(c).
+
+<!-- OCR source: page-0750.md -->
+
+With this approach, the issues to be resolved are twofold:
+
+• How to pair the input and output variables
+
+• How to design the individual single-loop controllers
+
+Consider, as an example, the transfer function model for a  $2 \times 2$ system, which in its expanded form is given by the following equations:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-1"></a>
+$$ y_{1}(s)\;=\;g_{11}(s)\;u_{1}(s)+g_{12}(s)\;u_{2}(s) \tag{21.1} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-21-2"></a>
+$$ y_{2}(s)\;=\;g_{21}(s)\;u_{1}(s)+g_{22}(s)\;u_{2}(s) \tag{21.2} $$
+
+where we clearly see how each input variable is capable of influencing each output variable.
+
+Here, we have a situation in which if  $u_{1}$ has been assigned to  $y_{1}$ (and, by default,  $u_{2}$ to  $y_{2}$), each of these control loops will experience interactions from the other loop; Loop 1 (the  $u_{1}-y_{1}$ loop) will experience interactions coming from Loop 2 (the  $u_{2}-y_{2}$ loop) via the  $g_{12}$ element, since it is by this that  $y_{1}$ is influenced by  $u_{2}$. In the same manner, Loop 2 experiences interactions coming from Loop 1 via the  $g_{21}$ element. This situation is clearly illustrated, once again, in Figure 20.3(c).
+
+If the input/output pairing were switched — giving a second, alternative configuration — each loop will still be subject to interactions from the other loop, but this time, the interactions will come about via the  $g_{11}$ and  $g_{22}$ elements in Eqs. (21.1) and (21.2).
+
+It seems reasonable that, as long as we intend to use two single-loop controllers for this  $2 \times 2$ system, we should pair the input and output variables such that the resulting interaction is “minimum”; in other words, since there are two possible input/output pairing configurations for this particular system, it would be to our advantage to choose that configuration that results in smaller net interaction among the variables. This strategy works well for the great majority of processes; however, one should be aware that there are more complex control system designs that try to use the interactions rather than eliminate them.
+
+To proceed logically to determine which input/output pairing configuration to use for the multiple, single-loop control strategy, we must have a means of discriminating between the N! different configurations possible with an  $N \times N$ system. This means we must be able to quantify the interactions experienced by the process under each configuration.
+
+## 21.2 PRELIMINARY CONSIDERATIONS OF INTERACTION ANALYSIS AND LOOP PAIRING {#sec-21-2}
+
+### 21.2.1 A Measure of Control Loop Interactions {#sec-21-2-1}
+
+Consider an example  $2 \times 2$ system (see Figure 21.1) with two output variables,  $y_{1}$ and  $y_{2}$, and two input variables that we will now refer to as  $m_{1}$ and  $m_{2}$, because we do not yet know which one will be paired with which output variable.
+
+<!-- OCR source: page-0751.md -->
+
+Loop 1
+
+<a class="textbook-anchor figure-anchor" id="fig-21-1"></a>
+![](../images/page-0751-bbox_121_71_803_386.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 21.1.** Loop interactions for a $2 \times 2$ system.
+:::
+
+Note that each loop can be opened or closed. When both loops are open, then  $m_{1}$ and  $m_{2}$ can be manipulated independently and the effect of each of these inputs on each of the outputs is represented by the following transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-3"></a>
+$$ y_{1}(s)\;=\;g_{11}(s)\;m_{1}(s)+g_{12}(s)\;m_{2}(s) \tag{21.3} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-21-4"></a>
+$$ y_{2}(s)\;=\;g_{21}(s)\;m_{1}(s)+g_{22}(s)\;m_{2}(s) \tag{21.4} $$
+
+where each transfer function element consists of an unspecified dynamic portion, and a steady-state gain term  $K_{ij}$.
+
+Let us now consider  $m_{1}$ as a candidate input variable to pair with  $y_{1}$. In order to evaluate this choice against the alternative of using  $m_{2}$ instead, we will perform two “experiments” on the system.
+
+• Experiment 1: Unit step change in  $m_{1}$ with all loops open.
+
+When a unit step change is made in the input variable  $m_{1}$, with all the loops open, the output variable  $y_{1}$ will change, and so will  $y_{2}$, but for now we are primarily interested in the response in  $y_{1}$.
+
+After steady state has been achieved, let the change observed in  $y_{1}$ as a result of this change in  $m_{1}$ be referred to as  $\Delta y_{1m}$; this represents the main effect of  $m_{1}$ on  $y_{1}$. Observe from Eq. (21.3) that:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-5"></a>
+$$ \Delta y_{1m}\;=\;K_{11} \tag{21.5} $$
+
+Keep in mind that no other input variable apart from  $m_{1}$ has been changed, and all the control loops are opened so that there is no feedback control involved.
+
+<!-- OCR source: page-0752.md -->
+
+• Experiment 2: Unit step change in  $m_{1}$ with Loop 2 closed.
+
+In this “experiment,” the same unit step change implemented in  $m_{1}$ in the first “experiment” will be implemented; however, this time, Loop 2 is closed, and the controller  $g_{C2}$ is charged with the responsibility of using the other input variable  $m_{2}$ to ward off any upset in  $y_{2}$ occurring as a result of this step change in  $m_{1}$. Note that Figure 21.1 shows that  $m_{1}$ has both a direct influence on  $y_{1}$ and an indirect influence with the path given by the dotted line. In particular the following things happen to the process due to the change in  $m_{1}$:
+
+1. Obviously  $y_{1}$ changes because of  $g_{11}$, but because of interactions via the  $g_{21}$ element, so does  $y_{2}$.
+
+2. Under feedback control, Loop 2 wards off this interaction effect on  $y_{2}$ by manipulating  $m_{2}$ until  $y_{2}$ is restored to its initial state before the occurrence of the “disturbance.”
+
+3. The changes in  $m_{2}$ now return to affect  $y_{1}$ via the  $g_{12}$ transfer function element.
+
+Thus, the changes observed in  $y_{1}$ are from two different sources: (1) the direct influence of  $m_{1}$ on  $y_{1}$ (which we already know from “experiment” 1 to be  $\Delta y_{1m}$), and (2) the additional, indirect influence, precipitated by the retaliatory action from the Loop 2 controller in warding off the interaction effect of  $m_{1}$ on  $y_{2}$, say,  $\Delta y_{1r}$. Note that this quantity,  $\Delta y_{1r}$, is indicative of how much interaction  $m_{1}$ is able to provoke from the other control loop in its attempt to control  $y_{2}$.
+
+After the dynamic transients die away and steady state has been achieved, there will be a net change observed in  $y_{1}, \Delta y_{1}^{*}$ given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-6"></a>
+$$ \Delta y_{1}^{*}\;=\;\Delta y_{1m}+\Delta y_{1r} $$
+
+a sum of the main effect of  $m_{1}$ on  $y_{1}$ and that of the interactive effect provoked by  $m_{1}$ interacting with the other loop.
+
+As we will show below, the quantity  $\Delta y_{1}^{*}$ will be given by, say:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-6"></a>
+$$ \Delta y_{1}^{*}\;=\;K_{11}\left(1-\frac{K_{12}\;K_{21}}{K_{11}\;K_{22}}\right)=\;K_{11}^{*} \tag{21.6} $$
+
+Observe now that a good measure of how well the process can be controlled if  $m_{1}$ is used to control  $y_{1}$ is:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-8"></a>
+$$ \lambda_{11}=\frac{\Delta y_{1m}}{\Delta y_{1}^{*}} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-21-7"></a>
+$$ \lambda_{11}=\frac{\Delta y_{1m}}{\Delta y_{1m}+\Delta y_{1r}} \tag{21.7} $$
+
+<!-- OCR source: page-0753.md -->
+
+This quantity is a measure of the main effect of  $m_{1}$ on  $y_{1}$ compared to the total effect including the effect it provokes from the other controller, since it cannot control  $y_{1}$ without upsetting  $y_{2}$. Thus the quantity,  $\lambda_{11}$, provides a measure of the extent of interaction in using  $m_{1}$ to control  $y_{1}$ while using  $m_{2}$ to control  $y_{2}$.
+
+Observe that we can now perform a similar set of “experiments” that, this time, investigate the candidacy of  $m_{2}$ as the input variable to use in controlling  $y_{1}$. By properly interpreting the measures calculated from Eq. (21.7), we can quantify the degree of steady-state interaction involved with each control configuration, and thus determine which configuration minimizes steady-state interaction.
+
+### 21.2.2 Loop Pairing on the Basis of Interaction Analysis {#sec-21-2-2}
+
+Let us return to the results of the “experiments” performed on the example  $2 \times 2$ system of the previous subsection and now interpret the quantity  $\lambda_{11}$ as a measure of loop interaction. We will do this by evaluating the consequences of having various values  $\lambda_{11}$.
+
+### 1. The case when  $\lambda_{11}=1$ {#sec-1-the-case-when-lambda-11-1}
+
+This can happen only if  $\Delta y_{1r}$ is zero; in physical terms, it means that the main effect of  $m_{1}$ on  $y_{1}$, measured when all the loops are opened, and the total effect, measured when the other loop is closed, are identical.
+
+This will be the case only if:
+
+-  $m_{1}$ does not affect  $y_{2}$, in which case there is no retaliatory control action from  $m_{2}$, or
+
+-  $m_{1}$ does affect  $y_{2}$, but the retaliatory control action from  $m_{2}$ does not cause any changes in  $y_{1}$ because  $m_{2}$ does not affect  $y_{1}$.
+
+Under such circumstances, observe that  $m_{1}$ is the perfect input variable to use in controlling  $y_{1}$, because we will then have no interaction problems.
+
+### 2. The case when  $\lambda_{11}=0$ {#sec-2-the-case-when-lambda-11-0}
+
+This indicates a condition in which  $m_{1}$ has no effect on  $y_{1}$, for only then will  $\Delta y_{1m}$ be zero in response to a change in  $m_{1}$. Observe that under these circumstances,  $m_{1}$ is the perfect input variable for controlling not  $y_{1}$ but  $y_{2}$: since  $m_{1}$ does not affect  $y_{1}$, we can therefore control  $y_{2}$ with  $m_{1}$ without interacting with  $y_{1}$ at all.
+
+### 3. The case when  $0 < \lambda_{11} < 1$ {#sec-3-the-case-when-0-lambda-11-1}
+
+This corresponds to the condition in which the direction of the interaction effect is the same as that of the main effect. In this case the total effect is greater than the main effect. For  $\lambda_{11} > 0.5$, the main effect contributes more to the total effect than the interaction effect, and as the main effect contribution increases,  $\lambda_{11}$ becomes closer to 1. For  $\lambda_{11} < 0.5$, the contribution from the interaction effect dominates, and as this contribution increases,  $\lambda_{11}$ moves closer to zero. For  $\lambda_{11} = 0.5$, the contributions from the main effect and the interactive effect are exactly equal.
+
+<!-- OCR source: page-0754.md -->
+
+### 4. The case when  $\lambda_{11} > 1$ {#sec-4-the-case-when-lambda-11-1}
+
+This corresponds to the condition where  $\Delta y_{1r}$ (the interaction effect) is opposite in sign to  $\Delta y_{1m}$ (the main effect), but smaller in absolute value. In this case the total effect,  $\Delta y_{1}^{*}$, is less than the main effect,  $\Delta y_{1m}$, and thus a larger controller action  $m_{1}$ is required to achieve a given change in  $y_{1}$ in the closed loop than in the open loop. Obviously for  $\lambda_{11}$ very large and positive, the interactive effect almost cancels the main effect and closed-loop control of  $y_{1}$ by  $m_{1}$ will be very difficult to achieve.
+
+### 5. The case when  $\lambda_{11} < 0$ {#sec-5-the-case-when-lambda-11-0}
+
+This case arises when  $\Delta y_{1r}$ (the interaction effect) is not only opposite in sign to  $\Delta y_{1m}$ (the main effect), but is larger in absolute value. The pairing of  $m_{1}$ with  $y_{1}$ in this case is not very desirable because the direction of the effect of  $m_{1}$ on  $y_{1}$ in the open loop is opposite to the direction in the closed loop. The consequences of using such a pairing could be catastrophic as we shall demonstrate below.
+
+With these preliminary ideas in mind, it is possible to generalize the interaction analysis to multivariable systems of arbitrary dimension.
+
+## 21.3 THE RELATIVE GAIN ARRAY (RGA) {#sec-21-3}
+
+The quantity  $\lambda_{11}$ introduced in the last section is known as the relative gain between output  $y_{1}$ and input  $m_{1}$, and as we have seen, it provides a measure of the extent of the influence of process interactions when  $m_{1}$ is used to control  $y_{1}$. Even though we introduced this quantity in reference to a  $2 \times 2$ system, it can be generalized to any other multivariable system of arbitrary dimension.
+
+Let us define  $\lambda_{ij}$, the relative gain between output variable  $y_i$ and input variable  $m_j$, as the ratio of two steady-state gains:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-8"></a>
+$$ \begin{aligned}\lambda_{ij}&=\frac{\left(\frac{\partial y_{i}}{\partial m_{j}}\right)_{all loops open}}{\left(\frac{\partial y_{i}}{\partial m_{j}}\right)_{loop m_{j} open;all other loops closed with perfect control}}\\&=\left(\frac{open-loop gain}{closed-loop gain}\right)for loop i under the control of m_{j}\end{aligned} \tag{21.8} $$
+
+When the relative gain is calculated for all the input/output combinations of a multivariable system, and the results are presented in an array of the form shown below:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-9"></a>
+$$ \Lambda=\begin{bmatrix}\lambda_{11}&\lambda_{12}&\ldots&\lambda_{1n}\\ \lambda_{21}&\lambda_{22}&\ldots&\lambda_{2n}\\ \ldots&\ldots&\ldots&\ldots\\ \lambda_{n1}&\lambda_{n2}&\ldots&\lambda_{nn}\end{bmatrix} \tag{21.9} $$
+
+<!-- OCR source: page-0755.md -->
+
+the result is what is known as the relative gain array (RGA) or the Bristol array. The RGA was first introduced by Bristol [1] and has become the most widely used measure of interaction.
+
+### 21.3.1 Properties of the RGA {#sec-21-3-1}
+
+The following are some of the most important properties of the RGA; they provide the bases for its utility in studying and quantifying interactions among the control loops of a multivariable system.
+
+1. The elements of the RGA across any row, or down any column, sum up to 1, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-10"></a>
+$$ \sum_{i=1}^{n}\lambda_{ij}=\sum_{j=1}^{n}\lambda_{ij}=1 \tag{21.10} $$
+
+2.  $\lambda_{ij}$ is dimensionless; therefore, neither the units, nor the absolute values actually taken by the variables  $m_{j}$, or  $y_{i}$, affect it.
+
+3. The value of  $\lambda_{ij}$ is a measure of the steady-state interaction expected in the ith loop of the multivariable system if its output  $y_i$ is paired with  $m_j$; in particular,  $\lambda_{ij} = 1$ implies that  $m_j$ affects  $y_i$ without interacting with, and/or eliciting interaction from, the other control loops. By the same token,  $\lambda_{ij} = 0$ implies that  $m_j$ has absolutely no effect on  $y_i$.
+
+4. Let  $K_{ij}^{*}$ represent the loop i steady-state gain when all the other loops — excepting this one — are closed, (i.e., a generalization of Eq. (21.6) for the example  $2 \times 2$ system), whereas  $K_{ij}$ represents the normal, open-loop gain. By the definition of  $\lambda_{ij}$, observe that:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-11"></a>
+$$ K_{ij}^{*}=\frac{1}{\lambda_{ij}}K_{ij} \tag{21.11} $$
+
+with the following, very important implication:  $1/\lambda_{ij}$ tells us by what factor the open-loop gain between output  $y_i$ and input  $m_j$ will be altered when the other loops are closed.
+
+5. When  $\lambda_{ij}$ is negative, it is indicative of a situation in which loop i, with all loops open, will produce a change in  $y_i$ in response to a change in  $m_j$ totally opposite in direction to that when the other loops are closed. Such input/output pairings are potentially unstable and should be avoided.
+
+Before discussing the general principles of how the RGA is actually used for loop pairing, it seems appropriate first to discuss the methods by which it is computed.
+
+### 21.3.2 Calculating the RGA {#sec-21-3-2}
+
+There are two basic methods used for calculating the RGA for a square, linear system, whose transfer function matrix  $\mathbf{G}(s)$ is available: (1) the "first principles" method, and (2) the matrix method.
+
+<!-- OCR source: page-0756.md -->
+
+## Calculating RGA's from First Principles {#sec-calculating-rga-s-from-first-principles}
+
+We will illustrate this procedure with the  $2 \times 2$ system of Eqs. (21.3) and (21.4).
+
+First, we observe that, by definition, the RGA is concerned with steady-state conditions, thus we only need the steady-state form of this model, which is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-12"></a>
+$$ y_{1}\;=\;K_{11}\;m_{1}+K_{12}\;m_{2} \tag{21.12} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-21-13"></a>
+$$ y_{2}\;=\;K_{21}\;m_{1}+K_{22}\;m_{2} \tag{21.13} $$
+
+To obtain  $\lambda_{11}$ from the definition in Eq. (21.8), we need to evaluate both of the indicated partial derivatives from Eqs. (21.12) and (21.13) as follows: Eqs. (21.12) and (21.13) represent steady-state, open-loop conditions; therefore, the numerator partial derivative in Eq. (21.8) is obtained from Eq. (21.12) by straightforward differentiation:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-14"></a>
+$$ \left(\frac{\partial y_{1}}{\partial m_{1}}\right)_{\mathrm{a l l~l o o p s~o p e n}}=K_{11} \tag{21.14} $$
+
+The second partial derivative calls for Loop 2 to be closed, so that in response to changes in  $m_{1}$, the second control variable  $m_{2}$ can be used ultimately to restore  $y_{2}$ to its initial value of 0. Thus, to obtain the second partial derivative, we first find, from Eq. (21.13), the value  $m_{2}$ must take to keep  $y_{2}=0$ in the face of changes in  $m_{1}$; what effect this will have on  $y_{1}$ is deduced by substituting this value for  $m_{2}$ in Eq. (21.12).
+
+Setting  $y_{2}=0$ and solving for  $m_{2}$ in Eq. (21.13) gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-15"></a>
+$$ m_{2}\;=\;-\frac{K_{21}}{K_{22}}m_{1} \tag{21.15} $$
+
+and substituting this into Eq. (21.12) gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-16"></a>
+$$ y_{1}\;=\;K_{11}\;m_{1}\;-\;\frac{K_{12}K_{21}}{K_{22}}m_{1} \tag{21.16} $$
+
+Having thus “eliminated”  $m_{2}$ we may then differentiate, so that now:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-17"></a>
+$$ \left(\frac{\partial y_{1}}{\partial m_{1}}\right)_{\mathrm{loop~2~closed}}=K_{11}\left(1-\frac{K_{12}K_{21}}{K_{11}K_{22}}\right) \tag{21.17} $$
+
+and we obtain, finally, that:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-18"></a>
+$$ \lambda_{11}=\frac{1}{1-\zeta} \tag{21.18} $$
+
+where
+
+<a class="textbook-anchor equation-anchor" id="eq-21-19"></a>
+$$ \zeta=\frac{K_{12}K_{21}}{K_{11}K_{22}} \tag{21.19} $$
+
+<!-- OCR source: page-0757.md -->
+
+As an exercise, the reader is encouraged to follow the illustrated procedure and confirm that the other relative gains,  $\lambda_{12}$,  $\lambda_{21}$, and  $\lambda_{22}$, are given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-20"></a>
+$$ \lambda_{12}=\lambda_{21}=\frac{-\zeta}{1-\zeta} \tag{21.20} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-21-21"></a>
+$$ \lambda_{22}=\lambda_{11}=\frac{1}{1-\zeta} \tag{21.21} $$
+
+Thus the RGA for the  $2 \times 2$ system is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-22"></a>
+$$ \Lambda=\left[\begin{array}{cc}\frac{1}{1-\zeta}&\frac{-\zeta}{1-\zeta}\\\frac{-\zeta}{1-\zeta}&\frac{1}{1-\zeta}\end{array}\right] \tag{21.22} $$
+
+Note carefully that the elements add up to unity across any row as well as down any column.
+
+It is useful to observe that if we define:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-23"></a>
+$$ \lambda=\lambda_{11}=\frac{1}{1-\zeta} \tag{21.23} $$
+
+for this  $2 \times 2$ system, then the RGA may be written:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-24"></a>
+$$ \Lambda=\left[\begin{array}{cc}\lambda&1-\lambda\\1-\lambda&\lambda\end{array}\right] \tag{21.24} $$
+
+The immediate consequence is that the single element  $\lambda$ is sufficient to determine the RGA for a  $2 \times 2$ system. Thus for  $2 \times 2$ systems,  $\lambda$ is often called the relative gain parameter.
+
+If we realistically assess this first-principles method of obtaining the RGA, it will not be difficult to come to the conclusion that it will be too tedious to apply in cases where the system is of higher dimension than  $2 \times 2$. The problem is not with the numerator partial derivatives — these are always easy to obtain. The problem is with the denominator partial derivatives: the procedure for their evaluation in higher dimensional systems will involve solving several systems of linear algebraic equations.
+
+The fact that linear algebraic equations are quite conveniently solved by matrix methods should then alert us to the possibility of using matrix methods to simplify the tedium involved in calculating RGA's, especially for higher dimensional systems.
+
+## The Matrix Method for Calculating RGA's {#sec-the-matrix-method-for-calculating-rga-s}
+
+Let K be the matrix of steady-state gains of the transfer function matrix G(s), i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-25"></a>
+$$ \lim_{s\to0}\mathbf{G}(s)=\mathbf{K} \tag{21.25} $$
+
+<!-- OCR source: page-0758.md -->
+
+whose elements are  $K_{ij}$; further, let R be the transpose of the inverse of this steady-state gain matrix, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-28"></a>
+$$ \mathbf{R}=\left(\mathbf{K}^{-1}\right)^{\mathrm{T}} $$
+
+with elements  $r_{ij}$. Then, it is possible to show that the elements of the RGA can be obtained from the elements of these two matrices according to:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-26"></a>
+$$ \lambda_{i j}=K_{i j}r_{i j} \tag{21.26} $$
+
+It is important to note that the above equation indicates an element-by-element multiplication of the corresponding elements of the two matrices K and R; it has nothing to do with the standard matrix product.
+
+Let us illustrate this procedure with the following examples.
+
+Example 21.1 RGA FOR A GENERAL  $2 \times 2$ SYSTEM USING MATRIX METHODS.
+
+Find the RGA for the  $2 \times 2$ system whose transfer function matrix model is given in Eqs. (21.3) and (21.4) and compare the results with those obtained earlier in Eqs. (21.18) through (21.22).
+
+Solution:
+
+For this system, the steady-state gain matrix is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-27"></a>
+$$ \mathbf{K}=\left[\begin{array}{cc}K_{11}&K_{12}\\ &\\ K_{21}&K_{22}\end{array}\right] \tag{21.27} $$
+
+and from the definition of the inverse of a matrix, we have that:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-31"></a>
+$$ \mathbf{K}^{-1}=\frac{1}{|\mathbf{K}|}\left[\begin{array}{cc}K_{22}&-K_{12}\\ -K_{21}&K_{11}\end{array}\right] $$
+
+where  $|K|$, the determinant of K, is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-28"></a>
+$$ |\mathbf{K}|=K_{11}K_{22}-K_{12}K_{21} \tag{21.28} $$
+
+and taking the transpose of the matrix given in Eq. (21.27), we obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-29"></a>
+$$ \mathbf{R}=\left(\mathbf{K}^{-1}\right)^{\mathrm{T}}=\frac{1}{|\mathbf{K}|}\left[\begin{array}{cc}K_{22}&-K_{21}\\ -K_{12}&K_{11}\end{array}\right] \tag{21.29} $$
+
+If we now carry out a term-by-term multiplication of the elements of the matrices K (in Eq. (21.26)) and R (in Eq. (21.29)) we obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-30"></a>
+$$ \lambda_{11}=\frac{K_{11}K_{22}}{|\mathbf{K}|} \tag{21.30} $$
+
+<!-- OCR source: page-0759.md -->
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-21-31"></a>
+$$ \lambda_{11}=\frac{K_{11}K_{22}}{K_{11}K_{22}-K_{12}K_{21}} \tag{21.31} $$
+
+which, for  $K_{11}K_{22} \neq 0$ simplifies to:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-32"></a>
+$$ \lambda_{11}=\frac{1}{1-\zeta} \tag{21.32} $$
+
+with
+
+<a class="textbook-anchor equation-anchor" id="eq-21-33"></a>
+$$ \zeta=\frac{K_{12}K_{21}}{K_{11}K_{22}} \tag{21.33} $$
+
+exactly as we earlier obtained in Eqs. (21.18) and (21.19). By considering each element of the K and R matrices, we can generate an expression for each of the other  $\lambda_{ij}$.
+
+The following are examples of how to calculate the RGA for some specific systems.
+
+#### Example 21.2 RGA FOR THE WOOD AND BERRY DISTILLATION COLUMN OF EXAMPLE 20.6 USING MATRIX METHODS {#sec-example-21-2-rga-for-the-wood-and-berry-distillation-column-of-example-20-6-using-matrix-methods}
+
+Find the RGA for the Wood and Berry binary distillation column whose transfer function matrix is as given in Eq. (20.26).
+
+Solution:
+
+For this system, the steady-state gain matrix is easily extracted from the transfer function matrix by setting s = 0, giving:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-34"></a>
+$$ \mathbf{K}=\mathbf{G}(0)=\left[\begin{array}{cc}12.8&-18.9\\ 6.6&-19.4\end{array}\right] \tag{21.34} $$
+
+and its inverse is obtained, in the usual manner, as:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-35"></a>
+$$ \mathbf{K}^{-1}=\left[\begin{array}{cc}0.157&-0.153\\ 0.053&-0.104\end{array}\right] \tag{21.35} $$
+
+from where, upon taking the transpose of this matrix, we obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-36"></a>
+$$ \mathbf{R}=\left(\mathbf{K}^{-1}\right)^{\mathrm{T}}=\left[\begin{array}{cc}0.157&0.053\\ -0.153&-0.104\end{array}\right] \tag{21.36} $$
+
+and a term-by-term multiplication of  $K_{ij}$ and  $r_{ij}$ now gives the RGA as:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-37"></a>
+$$ \Lambda=\left[\begin{array}{cc}2.0&-1.0\\ -1.0&2.0\end{array}\right] \tag{21.37} $$
+
+The following example is computationally more burdensome because it involves a  $3 \times 3$ system, but the basic principles are the same.
+
+<!-- OCR source: page-0760.md -->
+
+### Example 21.3 RGA FOR A BINARY DISTILLATION COLUMN WITH A SIDESTREAM DRAW-OFF USING MATRIX METHODS {#sec-example-21-3-rga-for-a-binary-distillation-column-with-a-sidestream-draw-off-using-matrix-methods}
+
+In Ref. [2], the transfer function model for a pilot scale, binary distillation column used to separate ethanol and water was given as in Eq. (21.38) below, where the process variables are (in terms of deviations from their respective steady-state values):
+
+$y_{1} = \text{overhead mole fraction ethanol}$
+
+$y_{2} = \text{mole fraction of ethanol in the side stream}$
+
+$y_{3} = \text{temperature on Tray #19}$
+
+$u_{1} = \text{overhead reflux flowrate}$
+
+$u_{2} = \text{side stream draw-off rate}$
+
+$u_{3} = \text{reboiler steam pressure}$
+
+<a class="textbook-anchor equation-anchor" id="eq-21-38"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\\ y_{3}\end{bmatrix}=\begin{bmatrix}\frac{0.66e^{-2.6s}}{6.7s+1}&\frac{-0.61e^{-3.5s}}{8.64s+1}&\frac{-0.0049e^{-s}}{9.06s+1}\\\frac{1.11e^{-6.5s}}{3.25s+1}&\frac{-2.36e^{-3s}}{5s+1}&\frac{-0.012e^{-1.2s}}{7.09s+1}\\\frac{-33.68e^{-9.2s}}{8.15s+1}&\frac{46.2e^{-9.4s}}{10.9s+1}&\frac{0.87(11.61s+1)e^{-s}}{(3.89s+1)(18.8s+1)}\end{bmatrix}\begin{bmatrix}u_{1}\\ u_{2}\\ u_{3}\end{bmatrix} \tag{21.38} $$
+
+Find the RGA for this  $3 \times 3$ system.
+
+Solution:
+
+The steady-state gain matrix in this case is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-39"></a>
+$$ \mathbf{K}=\mathbf{G}(0)=\left[\begin{array}{ccc}0.66&-0.61&-0.0049\\1.11&-2.36&-0.012\\-33.68&46.2&0.87\end{array}\right] \tag{21.39} $$
+
+The procedure for obtaining the inverse of this matrix is long and tedious: first the determinant is found, by using any of the methods indicated in Appendix D (the value is -0.5037), and then all the nine cofactors for this matrix are found; since the adjoint is the transpose of the matrix of cofactors, the inverse is easily found thereafter. The result is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-40"></a>
+$$ \mathbf{K}^{-1}=\left[\begin{array}{ccc}2.955&-0.6&0.0083\\1.066&-0.797&-0.005\\61.157&18.405&1.748\end{array}\right] \tag{21.40} $$
+
+so that:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-41"></a>
+$$ \mathbf{R}=\left(\mathbf{K}^{-1}\right)^{\mathrm{T}}=\left[\begin{array}{ccc}2.955&1.066&61.157\\-0.6&-0.797&18.405\\0.0083&-0.005&1.748\end{array}\right] \tag{21.41} $$
+
+From here, a term-by-term multiplication of the elements in Eqs. (21.39) and (21.41), as indicated in Eq. (21.26), now gives the complete RGA for this system as:
+
+<!-- OCR source: page-0761.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-21-42"></a>
+$$ \Lambda=\left[\begin{array}{ccc}1.95&-0.65&-0.3\\-0.66&1.88&-0.22\\-0.29&-0.23&1.52\end{array}\right] \tag{21.42} $$
+
+Observe carefully that the elements sum to unity across any row, and down any column.
+
+## 21.4 LOOP PAIRING USING THE RGA {#sec-21-4}
+
+Having established the RGA as a reasonable means of quantifying control loop interactions at steady state, and having illustrated how it is usually obtained, we will now consider how it may be used as a guide for pairing input and output variables in order to obtain the control configuration with minimal loop interaction.
+
+### 21.4.1 Interpreting the RGA Elements {#sec-21-4-1}
+
+It is important to know how to interpret the RGA elements properly before we can use the RGA for loop pairing.
+
+For the purpose of properly interpreting the RGA element  $\lambda_{ij}$, it is convenient to classify all the possible values it can take into five categories, and in each case, investigate the implications for loop interaction, and what such implications suggest regarding input/output pairing.
+
+1.  $\lambda_{ij} = 1$, indicating that the open-loop gain between  $y_i$ and  $m_j$ is identical to the closed-loop gain:
+
+• Implication for loop interactions: loop i will not be subject to retaliatory action from other control loops when they are closed, therefore  $m_{j}$ can control  $y_{i}$ without interference from the other control loops. If, however, any of the  $g_{ik}$ elements in the transfer function matrix are nonzero, then the ith loop will experience some disturbances from control actions taken in the other loops, but these are not provoked by control actions taken in the ith loop.
+
+• Pairing recommendation: pairing  $y_{i}$ with  $m_{j}$ will therefore be ideal.
+
+2.  $\lambda_{ij} = 0$, indicating that the open-loop gain between  $y_i$ and  $m_j$ is zero:
+
+• Implication for loop interactions:  $m_{j}$ has no direct influence on  $y_{i}$ (even though it may affect other output variables).
+
+• Pairing recommendation: do not pair  $y_{i}$ with  $m_{j}$; pairing  $m_{j}$ with some other output will however be advantageous, since we are sure that at least  $y_{i}$ will be immune to interaction from this loop.
+
+3.  $0 < \lambda_{ij} < 1$, indicating that the open-loop gain between  $y_i$ and  $m_j$ is smaller than the closed-loop gain:
+
+<!-- OCR source: page-0762.md -->
+
+• Implication for loop interactions: since the closed-loop gain is the sum of the open-loop gain and the retaliatory effect from the other loops:
+
+(a) The loops are definitely interacting, but
+
+(b) They do so in such a way that the retaliatory effect from the other loops is in the same direction as the main effect of  $m_{j}$ on  $y_{i}$.
+
+Thus the loop interactions “assist”  $m_{j}$ in controlling  $y_{i}$. The extent of the “assistance” from other loops is indicated by how close  $\lambda_{ij}$ is to 0.5.
+
+When  $\lambda_{ij} = 0.5$, the main effect of  $m_j$ on  $y_i$ is exactly identical to the retaliatory (but complementary) effect it provokes from other loops; when  $\lambda_{ij} > 0.5$ (but still less than 1) this retaliatory effect from the other interacting loops is lower than the main effect of  $m_j$ on  $y_i$; if, however,  $0 < \lambda_{ij} < 0.5$, then the retaliatory effect is actually more substantial than the main effect.
+
+• Pairing recommendation: If possible, avoid pairing  $y_i$ with  $m_j$ whenever  $\lambda_{ij} \leq 0.5$.
+
+4.  $\lambda_{ij} > 1$, indicating that the open-loop gain between  $y_i$ and  $m_j$ is larger than the closed-loop gain:
+
+• Implication for loop interactions: the loops interact, and the retaliatory effect from the other loops acts in opposition to the main effect of  $m_{j}$ on  $y_{i}$ (thus reducing the loop gain when the other loops are closed); but the main effect is still dominant, otherwise  $\lambda_{ij}$ will be negative. For large  $\lambda_{ij}$ values, the controller gain for loop i will have to be chosen much larger than when all the other loops are open. This could cause loop i to become unstable when the other loops are open.
+
+• Pairing recommendation: The higher the value of  $\lambda_{ij}$, the greater the opposition  $m_j$ experiences from the other control loops in trying to control  $y_i$; therefore, where possible, do not pair  $m_j$ with  $y_i$ if  $\lambda_{ij}$ takes a very high value.
+
+5.  $\lambda_{ij} < 0$; indicating that the open-loop and closed-loop gains between  $y_i$ and  $m_j$ have opposite signs:
+
+• Implication for loop interactions: the loops interact, and the retaliatory effect from the other loops is not only in opposition to the main effect of  $m_{j}$ on  $y_{i}$, it is also the more dominant of the two effects. This is a potentially dangerous situation because opening the other loops will likely cause loop i to become unstable.
+
+• Pairing recommendation: because the retaliatory effect that  $m_{j}$ provokes from the other loops acts in opposition to, and in fact dominates, its main effect on  $y_{i}$, avoid pairing  $m_{j}$ with  $y_{i}$.
+
+<!-- OCR source: page-0763.md -->
+
+### 21.4.2 Basic Loop Pairing Rules {#sec-21-4-2}
+
+In light of the foregoing discussion, we are led first to the conclusion that the ideal situation occurs when the RGA takes the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-47"></a>
+$$ \Lambda=\left[\begin{array}{c c c c c}{{{1}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{1}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{0}}}&{{{1}}}&{{{\ldots}}}&{{{0}}} \\{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{1}}}\end{array}\right] $$
+
+in which each row, and each column, contains one and only one nonzero element whose value is unity. Such an RGA is obtained when the process transfer function matrix is diagonal, or triangular; the first indicates no interaction among the loops, while the latter indicates one-way interaction (see example below and problems at the end of the chapter). It is easy to pair the input and output variables under these circumstances.
+
+The case of one-way interaction requires some further discussion. Consider the  $2 \times 2$ system with the following lower triangular transfer function:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-43"></a>
+$$ \mathbf{G}(s)=\left[\begin{array}{cc}{{{\frac{1}{s+1}}}}&{{{0}}} \\{{{\frac{3}{3s+1}}}}&{{{\frac{4}{4s+1}}}}\end{array}\right] \tag{21.43} $$
+
+Calculation of the RGA yields:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-44"></a>
+$$ \Lambda=\left[\begin{array}{cc}{{{1}}}&{{{0}}} \\{{{0}}}&{{{1}}}\end{array}\right] \tag{21.44} $$
+
+Note that because the element  $g_{12}(s)$ is zero, the input  $m_{2}$ has no effect on output  $y_{1}$ and thus any control action in Loop 2 has no effect at all on Loop 1 (cf. Figure 21.1). However, the input  $m_{1}$ does influence the output  $y_{2}$ through the nonzero  $g_{21}(s)$ element. Thus upsets in Loop 1 requiring control action by  $m_{1}$ would appear as a disturbance,  $g_{21}(s) m_{1}(s)$, which would have to be handled by the feedback controller of Loop 2. Hence, even though the RGA of Eq. (21.44) is ideal, Loop 2 would be at a disadvantage. Thus in deciding on loop pairing one should distinguish between loop pairings having ideal RGA's resulting from diagonal transfer functions and those arising from triangular transfer functions. The latter case will always have poorer performance under feedback control.
+
+In the more common nonideal cases, the following pairing rule originally published by Bristol [1] should be used:
+
+## • Rule 1 {#sec-rule-1}
+
+Pair input and output variables that have positive RGA elements that are closest to 1.0.
+
+<!-- OCR source: page-0764.md -->
+
+Thus, for a  $2 \times 2$ system with output variables  $y_1$ and  $y_2$, to be paired with input variables  $m_1$ and  $m_2$, if the RGA is:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-50"></a>
+$$ \Lambda=\left[\begin{array}{cc}0.8&0.2\\ 0.2&0.8\end{array}\right] $$
+
+then it is recommended pair to pair  $y_{1}$ with  $m_{1}$, and  $y_{2}$ with  $m_{2}$, quite often referred to as the 1-1/2-2 pairing. On the other hand, for the  $2 \times 2$ system whose RGA is:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-51"></a>
+$$ \Lambda=\left[\begin{array}{cc}0.3&0.7\\ 0.7&0.3\end{array}\right] $$
+
+the recommended pairing is  $y_{1}$ with  $m_{2}$ and  $y_{2}$ with  $m_{1}$, or the 1-2/2-1 pairing, while the following RGA:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-52"></a>
+$$ \Lambda=\left[\begin{array}{cc}1.5&-0.5\\ -0.5&1.5\end{array}\right] $$
+
+recommends the 1-1/2-2 pairing in order to avoid pairing on a negative RGA element. (Despite the fact that pairing on RGA values greater than 1 is not very desirable, to pair on a negative RGA value is worse still.)
+
+Thus, for the  $2 \times 2$ Wood and Berry distillation column whose RGA was calculated in Example 21.2 as:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-53"></a>
+$$ \Lambda=\left[\begin{array}{cc}2.0&-1.0\\ -1.0&2.0\end{array}\right] $$
+
+the 1-1/2-2 pairing is recommended; in terms of the actual process variables, (see Example 20.6) this translates to using the overhead reflux flowrate to control overhead mole fraction of methanol ( $y_{1}-m_{1}$), and the bottoms steam flowrate to control the bottoms mole fraction methanol ( $y_{2}-m_{2}$).
+
+For the  $3 \times 3$ distillation column of Example 21.3 with the RGA:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-54"></a>
+$$ \Lambda=\left[\begin{array}{ccc}1.95&-0.65&-0.3\\-0.66&1.88&-0.22\\-0.29&-0.23&1.52\end{array}\right] $$
+
+the 1-1/2-2/3-3 pairing is recommended. In physical terms, this gives rise to a control configuration which uses the overhead reflux flowrate to control  $y_{1}$, the overhead mole fraction ethanol; the side stream draw-off rate to control  $y_{2}$, the mole fraction of ethanol in the side stream, and the reboiler steam pressure to control  $y_{3}$, the temperature on Tray #19.
+
+## Niederlinski Index {#sec-niederlinski-index}
+
+Even though pairing rule 1 is usually sufficient in most cases, it is often necessary (especially with  $3 \times 3$ and higher dimensional systems) to use this rule in conjunction with stability considerations provided by the following theorem originally due to Niederlinski (Ref. [3]), and later modified by Grosdidier et al. (Ref. [4]):
+
+<!-- OCR source: page-0765.md -->
+
+Consider the  $n \times n$ multivariable system whose input and output variables have been paired as follows:  $y_1 - u_1, y_2 - u_2, \ldots, y_n - u_n$, resulting in a transfer function model of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-55"></a>
+$$ \mathbf{y}(s)\;=\;\mathbf{G}(s)\;\mathbf{u}(s) $$
+
+Further let each element of  $\mathbf{G}(s)$,  $g_{ij}(s)$, be
+
+1. Rational, and
+
+2. Open-loop stable,
+
+and let n individual feedback controllers (which have integral action) be designed for each loop so that each one of the resulting n feedback control loops is stable when all the other n - 1 loops are open.
+
+Under closed-loop conditions in all n loops, the multiloop system will be unstable for all possible values of controller parameters (i.e., it will be "structurally monotonic unstable") if the Niederlinski index N defined below is negative, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-45"></a>
+$$ N\equiv\frac{\left|\mathbf{G}(0)\right|}{\displaystyle\prod_{i=1}^{n}g_{ii}(0)}<0 \tag{21.45} $$
+
+The following important points help us utilize this result properly:
+
+1. This result is both necessary and sufficient only for  $2 \times 2$ systems; for higher dimensional systems, it provides only sufficient conditions: i.e., if Eq. (21.45) holds then the system is definitely unstable; however, if Eq. (21.45) does not hold, the system may, or may not be unstable: the stability, will, in this case, depend on the values taken by the controller parameters.
+
+2. For  $2 \times 2$ systems the Niederlinski index becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-57"></a>
+$$ N=1-\zeta $$
+
+where  $\zeta$ is given by Eq. (21.19). Thus for a  $2 \times 2$ with a negative relative gain,  $\zeta > 1$, the Niederlinski index is always negative; hence  $2 \times 2$ systems paired with negative relative gains are always structurally unstable.
+
+3. The theorem is for systems with rational transfer function elements, thereby technically excluding time-delay systems. However, since Eq. (21.45) depends only on steady-state gains (which are independent of time delays), the results of this theorem provide useful information about time-delay systems also, but the analysis is no longer rigorous (see Ref. [4].) Thus Eq. (21.45) should therefore be applied with caution when time delays are involved.
+
+<!-- OCR source: page-0766.md -->
+
+This leads to loop pairing rule 2:
+
+• Rule 2
+
+Any loop pairing is unacceptable if it leads to a control system configuration for which the Niederlinski index is negative.
+
+Thus, the strategy for using the RGA for loop pairing may be summarized as follows:
+
+1. Given the transfer function matrix  $\mathbf{G}(s)$, obtain the steady-state gain matrix  $\mathbf{K} = \mathbf{G}(0)$, and from this, obtain the RGA,  $\Lambda$; also obtain the determinant of  $\mathbf{K}$, and the product of the elements on its main diagonal.
+
+2. Use Rule #1 to obtain tentative loop pairing suggestions from the RGA, by pairing on positive elements which are closest to 1.0.
+
+3. Use Niederlinski's condition of Eq. (21.45) to verify the stability status of the control configuration resulting from 2; if the pairing is unacceptable, select another.
+
+### 21.4.3 Some Applications of the Loop Pairing Rules {#sec-21-4-3}
+
+As we have shown above, for a  $2 \times 2$ system, the Niederlinski stability condition is exactly equivalent to requiring that we pair only on positive RGA elements. Thus as long as we are dealing with  $2 \times 2$ systems, Rule #1 is sufficient for obtaining appropriate loop pairing.
+
+This is, however, not the case for  $3 \times 3$ and higher dimensional systems; it is possible to pair on positive RGA elements and still have a structurally unstable system, as the following example illustrates.
+
+Example 21.4 LOOP PAIRING FOR A  $3 \times 3$ SYSTEM.
+
+Calculate the RGA for the system whose steady-state gain matrix is given below, and investigate the loop pairing suggested upon applying Rule #1 (see Koppel, Ref. [5]):
+
+<a class="textbook-anchor equation-anchor" id="eq-21-46"></a>
+$$ \mathbf{K}=\mathbf{G}(0)=\left[\begin{array}{ccc}{{{\frac{5}{3}}}}&{{{1}}}&{{{1}}} \\{{{1}}}&{{{\frac{1}{3}}}}&{{{1}}} \\{{{1}}}&{{{1}}}&{{{\frac{1}{3}}}}\end{array}\right] \tag{21.46} $$
+
+Solution:
+
+By taking the inverse, and calculating the RGA in the usual manner as illustrated in Example 21.3 we obtain the following RGA:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-47"></a>
+$$ \Lambda=\left[\begin{array}{ccc}10&-4.5&-4.5\\&\\-4.5&1&4.5\\-4.5&4.5&1\end{array}\right] \tag{21.47} $$
+
+<!-- OCR source: page-0767.md -->
+
+from which, by Rule #1, the 1-1/2-2/3-3 pairing is recommended.
+
+According to this pairing however, the steady-state gain matrix for the system has determinant given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-48"></a>
+$$ \left|\mathbf{K}\right|=-0.148 \tag{21.48} $$
+
+and the product of the diagonal elements of K is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-49"></a>
+$$ \prod_{i=1}^{3}K_{ii}=\left(\frac{5}{3}\right)\left(\frac{1}{3}\right)\left(\frac{1}{3}\right)=\frac{5}{27} \tag{21.49} $$
+
+Thus, for this system, according to Eq. (21.45) this pairing will lead to a negative Niederlinski index and an unstable configuration.
+
+This example provides a situation in which Rule #2 disqualifies a loop pairing suggested by Rule #1; thus an alternative loop pairing must now be considered. While the available alternatives are not especially attractive, a possible pairing would be 1-1/2-3/3-2 which has the rearranged relative gain array:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-62"></a>
+$$ \Lambda=\left[\begin{array}{ccc}{{{10}}}&{{{-4.5}}}&{{{-4.5}}} \\{{{-4.5}}}&{{{4.5}}}&{{{1}}} \\{{{-4.5}}}&{{{1}}}&{{{4.5}}}\end{array}\right] $$
+
+and new steady-state gain matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-63"></a>
+$$ \mathbf{K}=\left[\begin{array}{ccc}{{{\frac{5}{3}}}}&{{{1}}}&{{{1}}} \\{{{1}}}&{{{1}}}&{{{1/3}}} \\{{{1}}}&{{{1/3}}}&{{{1}}}\end{array}\right] $$
+
+with determinant  $|K| = \frac{4}{27}$ and Niederlinski index:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-64"></a>
+$$ N=\frac{4/27}{5/3}=\frac{4}{45} $$
+
+so that with this pairing the system is no longer structurally unstable.
+
+In higher dimensional systems, it is possible to pair on negative RGA values and still have a stable system, something of an impossibility in a  $2 \times 2$ system. However, for such systems, it has been shown (see also Gagnepain and Seborg [6]) that if the loop which is paired on the negative RGA element is opened, the lower dimensional subsystem will be unstable.
+
+An example system that illustrates this (see Koppel [5] and McAvoy [7]) has steady-state gain matrix:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-50"></a>
+$$ \mathbf{K}=\mathbf{G}(0)=\left[\begin{array}{ccc}1&1&-0.1\\0.1&2&-1\\-2&-3&1\end{array}\right] \tag{21.50} $$
+
+<!-- OCR source: page-0768.md -->
+
+with a determinant,  $|K| = 0.53$. The RGA for this system is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-51"></a>
+$$ \Lambda=\left[\begin{array}{ccc}-1.89&3.59&-0.7\\-0.13&3.02&-1.89\\3.02&-5.61&3.59\end{array}\right] \tag{21.51} $$
+
+from which one finds that the only feasible pairing has to involve a negative RGA element for the first loop because the other pairing configurations are disqualified by Rule #2.
+
+The suggested 1-1/2-2/3-3 pairing gives rise to a configuration for which the system, according to Niederlinski's theorem, is not structurally unstable despite pairing on the negative (1,1) RGA element.
+
+However, if the first loop is opened (i.e., the  $y_{1}-m_{1}$ variables are dropped from the process model) the resulting subsystem will have a steady-state gain matrix relating the remaining two output variables  $y_{2}$ and  $y_{3}$, to the remaining two input variables,  $m_{2}$ and  $m_{3}$, given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-52"></a>
+$$ \tilde{\mathbf{K}}=\left[\begin{array}{cc}2&-1\\ -3&1\end{array}\right] \tag{21.52} $$
+
+and it is easy to verify that the  $y_{2}-m_{2}, y_{3}-m_{3}$ pairing will violate the Niederlinski theorem and thus give rise to an unstable system.
+
+Such a system that is stable when all loops are closed, but that goes unstable should one of them become open, is said to have a low degree of integrity.
+
+Thus, in the final analysis, after we put all the foregoing factors into consideration, we come to the following conclusion about using the RGA for loop pairing:
+
+Always pair on positive RGA elements that are closest to 1.0 in value; thereafter use Niederlinski's condition to check the resulting configuration for structural instability. Wherever possible, avoid pairing on negative RGA elements; for  $2 \times 2$ systems such pairings always lead to an unstable configuration, while for higher dimensional systems, they lead to a configuration which at best has a low degree of integrity.
+
+## 21.5 LOOP PAIRING FOR NONLINEAR SYSTEMS {#sec-21-5}
+
+So far, we have discussed how to obtain the RGA essentially from transfer function models, which, as we know, represent only linear systems. By virtue of the fact that most chemical processes of importance are nonlinear, it is pertinent at this stage to consider whether Bristol's RGA technique can be used for pairing the input/output variables of nonlinear systems.
+
+The reader should have noted by now that interaction analysis by means of the RGA is based only on steady-state information. While this is often considered a limitation (see Section 21.8), this particular aspect is in fact what makes the RGA technique easily applicable to nonlinear systems:
+
+<!-- OCR source: page-0769.md -->
+
+Assuming that a process model is available, any of the following two approaches will enable us obtain RGA's for nonlinear systems:
+
+1. From first principles (i.e., taking partial derivatives), using the steady-state version of the nonlinear model, because only steady-state models are involved, it is sometimes possible to obtain analytical expressions.
+
+2. By linearizing the nonlinear model around a specific steady state and using the approximate K matrix to obtain the RGA.
+
+The second approach is usually less tedious than the first one, and is therefore more popular.
+
+It should not come as a surprise that RGA's for nonlinear systems are distinguished by their dependence on specific steady-state process conditions. As we may recall from Chapter 10, it is the nature of nonlinear process systems for characteristic process parameters to be different at different steady-state operating conditions. Thus, while RGA's for linear systems consist only of constant elements, the RGA's for nonlinear systems are functions of process steady-state operating conditions and will therefore change as these operating conditions change.
+
+We shall now present examples to illustrate these two procedures for obtaining RGA's for nonlinear systems, and how such RGA's are used for loop pairing.
+
+#### Example 21.5 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 1. THE BLENDING PROCESS {#sec-example-21-5-rga-and-loop-pairing-for-nonlinear-systems-1-the-blending-process}
+
+The process shown in Figure 21.2 below is used to blend two process streams containing pure material A and pure material B, with respective (molal) flowrates,  $F_{A}$ and  $F_{B}$. The objective is to control both the total product flowrate F, and the product composition, represented as x, and calculated in terms of mole fraction of material A in the blend.
+
+The mathematical model for the process, assuming negligible mixing dynamics, is obtained from total and component mass balances as follows:
+
+Total Mass Balance:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-53"></a>
+$$ F=F_{A}+F_{B} \tag{21.53} $$
+
+Component A Mass Balance:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-54"></a>
+$$ x=\frac{F_{A}}{F_{A}+F_{B}} \tag{21.54} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-21-2"></a>
+![](../images/page-0769-bbox_186_799_709_919.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 21.2.** The blending process.
+:::
+
+<!-- OCR source: page-0770.md -->
+
+Obtain the RGA for this process and suggest which input variable to pair with which output variable to achieve good control.
+
+Solution:
+
+Observe that for this process, the two output variables are F and x, and the input (or control) variables are  $F_A$ and  $F_B$; let us refer to these input variables as  $m_1$ and  $m_2$ respectively. The process modeling equations then become:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-55"></a>
+$$ F=m_{1}+m_{2} \tag{21.55} $$
+
+which is linear, and:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-56"></a>
+$$ x=\frac{m_{1}}{m_{1}+m_{2}} \tag{21.56} $$
+
+which is nonlinear. Since this is a  $2 \times 2$ system, we only need to obtain the  $(1,1)$ element of the RGA given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-57"></a>
+$$ \lambda=\frac{\left(\frac{\partial F}{\partial m_{1}}\right)_{\text{both loops open}}}{\left(\frac{\partial F}{\partial m_{1}}\right)_{\text{second loop closed}}} \tag{21.57} $$
+
+From Eq. (21.55), with both loops open:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-58"></a>
+$$ \left(\frac{\partial F}{\partial m_{1}}\right)_{\mathrm{b o t h~l o o p s~o p e n}}=1 \tag{21.58} $$
+
+Now, upon closing the second loop, the question now is: what value will  $m_2$ have to take, in order that, for any change in  $m_1$,  $x$ is restored to its desired steady-state value, say  $x^*$? To answer this question calls for setting  $x = x^*$ in Eq. (21.56) and solving for  $m_2$ in terms of  $m_1$ and  $x^*$; the result is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-59"></a>
+$$ m_{2}=\frac{m_{1}}{x^{*}}-m_{1} \tag{21.59} $$
+
+Thus, when the second loop is closed, to perform its task of maintaining the mole fraction of material A at  $x^{*}$,  $m_{2}$ will respond to any changes in  $m_{1}$ as indicated in Eq. (21.59). If we now introduce this into Eq. (21.55) we will have:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-75"></a>
+$$ F=m_{1}+\frac{m_{1}}{x^{*}}-m_{1} $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-21-60"></a>
+$$ F=\frac{m_{1}}{x^{*}} \tag{21.60} $$
+
+an expression that represents the changes to expect in F as a result of changes in  $m_{1}$, when the second loop is closed. From here, differentiating with respect to  $m_{1}$ now gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-61"></a>
+$$ \left(\frac{\partial F}{\partial m_{1}}\right)_{\mathrm{second loop closed}}=\frac{1}{x^{*}} \tag{21.61} $$
+
+<!-- OCR source: page-0771.md -->
+
+with the final result that:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-62"></a>
+$$ \lambda=\frac{1}{1/x^{*}}=x^{*} \tag{21.62} $$
+
+and therefore, the RGA for this blending system is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-63"></a>
+$$ \Lambda=\left[\begin{array}{ccc}x^{*}&1-x^{*}\\ &\\ 1-x^{*}&x^{*}\end{array}\right] \tag{21.63} $$
+
+where  $x^{*}$ is the desired mole fraction of species A in the blend.
+
+It is now important to observe the following about this result:
+
+1. The RGA is dependent on the particular steady-state value  $x^{*}$ desired for the composition of the blend; it is not constant as was the case with the linear systems we have dealt with so far.
+
+2. The implication here is that the recommended loop pairing will depend on our steady-state operating point.
+
+3. Because  $x^{*}$ is a mole fraction, it is bounded between 0 and 1, i.e.,  $0 \leq x^{*} \leq 1$. Thus, none of the elements of the RGA will ever be negative. The implication here is that the worst we can do is to have severe interactions if the input and output variables are not properly paired; the system cannot be unstable as a result of poor pairing. A little reflection on the nature of the physical blending system will confirm this.
+
+The loop pairing strategy can now be developed as follows:
+
+1. If  $x^{*}$ is close to 1, the first implication, from Eq. (21.56), is that  $m_{1}$ (which represents the flowrate of pure material A) is larger than  $m_{2}$, the other flowrate. From Eq. (21.63) the recommended pairing in this case is  $F - m_{1}$ and  $x - m_{2}$, i.e., the larger flowrate is to be used in controlling total flow, while the smaller flowrate is used to control the composition.
+
+2. That this is the most reasonable pairing can be seen by examining the physical system: when the product composition is close to 1, we have almost pure A in the blend, and the total flowrate can be modified quite easily using the flowrate of A, without affecting the composition too drastically; similarly, if we wish to alter the composition, the addition of small amounts of material B can cause significant changes in the composition without altering the flowrate significantly. Thus, the flow controller will not interact strongly with the composition controller if this  $F - m_{1}$ and  $x - m_{2}$ pairing is used. By contrast, if the alternate pairing configuration is used, the interactions between the two control loops will be quite severe.
+
+3. When the steady-state product composition is closer to 0, the RGA suggests that we switch loop pairings, and use  $m_{2}$ to control F, and  $m_{1}$ to control x. Again, the physics of the problem indicates that this is the best course of action.
+
+4. An interesting situation arises when  $x^{*}=0.5$; in this case, it matters not which input variable is used to control which output variable; the observed interactions will be significant in either case.
+
+<!-- OCR source: page-0772.md -->
+
+Nonlinear system models are not always as easy to deal with as the preceding example appears to indicate. In most cases, the nonlinear steady-state model can be quite tedious to handle, especially in obtaining the denominator partial derivative that almost always requires analytical solutions of several nonlinear algebraic equations.
+
+The technique of utilizing an approximate linear model (obtained by linearization around an operating steady state) is not only more convenient in such cases, it is also consistent with other aspects of nonlinear control system analysis and design we have presented so far.
+
+The following example illustrates this technique.
+
+### Example 21.6 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 2. THE STIRRED MIXING TANK {#sec-example-21-6-rga-and-loop-pairing-for-nonlinear-systems-2-the-stirred-mixing-tank}
+
+The stirred mixing tank introduced in Chapter 20 (see Figure 20.1), is a multivariable system in which the cold and hot stream flowrates are to be used in controlling the liquid level and tank temperature.
+
+The nonlinear modeling equations for this system were obtained in Example 20.3, and an approximate transfer function, obtained by linearizing around some nominal steady-state liquid level  $h_{s}$ and temperature  $T_{s}$, has also been obtained in Example 20.5, and presented in Eqs. (20.23) and (20.24).
+
+Obtain the RGA for this system and use it to recommend which of the input variables should be used to control the liquid level and which should be used to control the tank temperature.
+
+Solution:
+
+From the approximate transfer function matrix given in Example 20.5, we obtain the steady-state gain matrix for the process as:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-64"></a>
+$$ \mathbf{K}=\mathbf{G}(0)=\frac{1}{K}\left[\begin{array}{cc}2\sqrt{h_{s}}&2\sqrt{h_{s}}\\\frac{(T_{H}-T_{s})}{\sqrt{h_{s}}}&\frac{(T_{C}-T_{s})}{\sqrt{h_{s}}}\end{array}\right] \tag{21.64} $$
+
+We recall from our previous encounters with this process that its output variables are represented as follows:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-81"></a>
+$$ y_{1}=\mathrm{liquid level};\quad y_{2}=\mathrm{tank temperature} $$
+
+and the input variables are represented as:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-82"></a>
+$$ m_{1}=\mathrm{hot stream flowrate};\qquad m_{2}=\mathrm{cold stream flowrate} $$
+
+Either by taking advantage of the fact that this is a  $2 \times 2$ system, and therefore using Eqs. (21.32) and (21.33), (this is recommended), or by using the full matrix method, the RGA for this system is obtained as:
+
+<!-- OCR source: page-0773.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-21-65"></a>
+$$ \Lambda=\left[\begin{array}{cc}\frac{T_{C}-T_{s}}{T_{C}-T_{H}}&\frac{-\left(T_{H}-T_{s}\right)}{T_{C}-T_{H}}\\\frac{-\left(T_{H}-T_{s}\right)}{T_{C}-T_{H}}&\frac{T_{C}-T_{s}}{T_{C}-T_{H}}\end{array}\right] \tag{21.65} $$
+
+where we see again that the RGA depends on the steady-state operating temperature  $T_{s}$, and as such, we will expect different loop pairing suggestions for different steady-state operating conditions. (It is interesting to note that the RGA is not directly dependent on the steady-state level  $h_{s}$.)
+
+To illustrate these points, let us introduce numerical values for the parameters of this process as follows:
+
+Hot stream temperature,  $T_{H} = 65^{\circ}C$
+
+Cold stream temperature,  $T_{C} = 15^{\circ}C$
+
+We will now investigate loop pairing for this process under four different steady-state operating conditions:
+
+Condition 1:
+
+$T_s > 40^\circ\text{C}$ (in particular  $T_s = 55^\circ\text{C}$)
+
+Under these conditions, observe that the operating steady-state temperature is closer to the hot stream temperature. Introducing the numerical values into the RGA gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-66"></a>
+$$ \Lambda=\left[\begin{array}{cc}0.8&0.2\\ 0.2&0.8\end{array}\right] \tag{21.66} $$
+
+and the RGA recommends a 1-1/2-2 pairing, i.e.:
+
+Hot stream  $(m_{1})$ to control liquid level,  $(y_{1})$, and Cold stream  $(m_{2})$ to control temperature,  $(y_{2})$.
+
+Upon examining the physical process, we immediately see that this is the only reasonable thing to do: the cold stream temperature (15°C) is much farther away from the steady-state operating tank temperature (55°C) than the hot stream temperature (65°C). As a result, small changes are required in the cold stream flowrate in order to produce noticeable changes in the tank temperature, making it possible for the temperature controller to do its job effectively without causing much upset in the liquid level.
+
+Conversely, because the hot stream temperature is closer to the operating steady-state tank temperature, it can be used to control the level without causing significant changes in the tank temperature.
+
+Note therefore that the alternative pairing (hot stream to control temperature, and cold stream to control level) will cause significantly more pronounced problems due to loop interactions, and will therefore not be as effective.
+
+<!-- OCR source: page-0774.md -->
+
+Condition 2:  $T_s < 40^\circ\text{C}$ (In particular  $T_s = 25^\circ\text{C}$)
+
+We now have a situation in which the operating steady-state temperature is closer to the cold stream temperature. The RGA in this case, upon introducing the numerical values, is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-67"></a>
+$$ \Lambda=\left[\begin{array}{cc}0.2&0.8\\ &\\ 0.8&0.2\end{array}\right] \tag{21.67} $$
+
+and the RGA recommends a pairing which is the reverse of that recommended under condition 1: the 1-2/2-1 pairing, in which:
+
+Liquid level  $(y_{1})$ is controlled by the cold stream  $(m_{2})$, and
+
+Temperature  $(y_{2})$ is controlled by the hot stream  $(m_{1})$.
+
+Again, from physical considerations, this makes perfect sense, since this is the only configuration that minimizes the steady-state interaction effects among the process variables.
+
+Condition 3:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-86"></a>
+$$ T_{s}=40^{\circ}\mathrm{C} $$
+
+In this case, the operating temperature is exactly equidistant from the cold and hot stream temperatures. The RGA in this case is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-68"></a>
+$$ \Lambda=\left[\begin{array}{cc}0.5&0.5\\ &\\ 0.5&0.5\end{array}\right] \tag{21.68} $$
+
+and, as we might also expect from the physics of this situation, either pairing is equally bad.
+
+Condition 4:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-88"></a>
+$$ T_{s}=T_{H} $$
+
+In this case, the tank is to operate at the same temperature as the hot stream. Observe that the RGA in this case is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-69"></a>
+$$ \Lambda=\left[\begin{array}{cc}{{{1}}}&{{{0}}} \\{{{0}}}&{{{1}}}\end{array}\right] \tag{21.69} $$
+
+and it suggests that we can achieve perfect control of the level without interacting with the temperature if we use the hot stream for this purpose. It also indicates the obvious fact that variations in the hot stream flowrate are not able to affect the tank temperature.
+
+These simple examples have therefore demonstrated that the RGA can indeed be used for nonlinear as well as for linear systems. That the RGA sometimes recommends different pairings at different operating conditions confirms to us that even though the analysis has been based on approximate linearized models, this cardinal property of nonlinear systems is not lost.
+
+## 21.6 LOOP PAIRING FOR SYSTEMS WITH PURE INTEGRATOR MODES {#sec-21-6}
+
+Since interaction analysis via the RGA involves using steady-state information, a particularly interesting situation arises when dealing with processes that contain pure integrator elements, since pure integrator elements show no steady state.
+
+<!-- OCR source: page-0775.md -->
+
+Even though McAvoy [7] has several suggestions as to what might be done in such cases, we use the following example to suggest an alternative way of dealing with systems of this nature.
+
+### Example 21.7 RGA FOR AN INDUSTRIAL DE-ETHANIZER {#sec-example-21-7-rga-for-an-industrial-de-ethanizer}
+
+The transfer function for a  $2 \times 2$ subsystem extracted from the  $3 \times 3$ model obtained by Tyreus [8] for an industrial de-ethanizer is given below. Obtain the RGA for this system and use it to recommend loop pairing:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-70"></a>
+$$ \mathbf{G}(s)=\left[\begin{array}{cc}\frac{1.318e^{-2.5s}}{20s+1}&\frac{-e^{-4s}}{3s}\\\frac{0.038(182s+1)}{(27s+1)(10s+1)(6.5s+1)}&\frac{0.36}{s}\end{array}\right] \tag{21.70} $$
+
+Solution:
+
+First we observe that to obtain the steady-state gain matrix K, setting s = 0 in Eq. (21.70) will not work since the (1,2) and (2,2) elements contain the pure integrator mode represented by 1/s.
+
+Let us replace this term by I, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-91"></a>
+$$ I=\frac{1}{s} $$
+
+We then have:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-71"></a>
+$$ \mathbf{K}=\lim_{s\to0}\mathbf{G}(s)=\lim_{I\to\infty}\begin{bmatrix}1.318&\frac{-I}{3}\\ 0.038&0.36I\end{bmatrix} \tag{21.71} $$
+
+Thus the relative gain parameter for this system may be obtained from Eqs. (21.18), (21.19), and (21.71) to yield:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-72"></a>
+$$ \lambda=\lim_{I\to\infty}\left(\frac{1}{1+\frac{0.038\times0.333I}{1.138\times0.36I}}\right) \tag{21.72} $$
+
+Since the variables I cancel, we obtain:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-73"></a>
+$$ \lambda=0.97 \tag{21.73} $$
+
+and the resulting RGA is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-74"></a>
+$$ \Lambda=\left[\begin{array}{cc}0.97&0.03\\ 0.03&0.97\end{array}\right] \tag{21.74} $$
+
+Obviously 1-1/2-2 pairing is recommended.
+
+The approach of representing the integrator element by I, calculating the RGA with this as a parameter, and finally taking the limit as this quantity tends to infinity will work as illustrated in the example whenever the integrating elements occur in such a way that the I terms cancel. When this is not the case, other approaches suggested by McAvoy [7] can be used.
+
+<!-- OCR source: page-0776.md -->
+
+## 21.7 LOOP PAIRING FOR NONSQUARE SYSTEMS {#sec-21-7}
+
+Our discussion so far has centered around how to obtain RGA's, and how to use them for input/output pairing when the process has an equal number of input and output variables. Such systems are referred to as square systems because their transfer function matrices are square.
+
+It is not always true, however, that a multivariable process must have an equal number of input and output variables. Some multivariable systems are nonsquare systems in the sense that they have an unequal number of input and output variables, and therefore their transfer function matrices will not be square.
+
+The most obvious problem with nonsquare systems is that after input/output pairing, there will always be a residual of unpaired input or output variables, depending on which of these are in excess. Thus, quite apart from the nontrivial issue of deciding which input variable to pair with which output variable, we now have to contend with another problem: which variables should be left redundant, and which ones should take active part in the control scheme? These are the questions to be answered in this section.
+
+### 21.7.1 Classifying Nonsquare Systems {#sec-21-7-1}
+
+We start by noting that there are two types of nonsquare systems: systems with fewer input than output variables, and those with more input than output variables. In order to be able to control the output variables arbitrarily, we need at least an equal number of input variables; thus systems that have fewer input than output variables will be referred to as underdefined systems, while the systems with more input than output variables will be referred to as overdefined. The former has a deficiency in input variables; the latter has an excess of input variables. Thus, a multivariable system with n output and m input variables — whose transfer function matrix will therefore be  $n \times m$ in dimension — is underdefined if  $m < n$, and overdefined if  $m > n$.
+
+### 21.7.2 Underdefined Systems {#sec-21-7-2}
+
+For underdefined systems, the main issue is that not all the outputs can be controlled, since we do not have enough input variables. The loop pairing decision is, however, much simpler in this case:
+
+By economic considerations, or other such means, decide which m of the n output variables are the most important; these will be paired with the m available input variables; the less important n - m output variables will not be under any form of control.
+
+Let us illustrate this with an example.
+
+### Example 21.8 RGA AND LOOP PAIRING FOR AN UNDERDEFINED NONSQUARE SYSTEM: A BINARY DISTILLATION COLUMN {#sec-example-21-8-rga-and-loop-pairing-for-an-underdefined-nonsquare-system-a-binary-distillation-column}
+
+Consider the situation in which the binary distillation column used in Example 21.3 has its sidestream draw-off rate set at a fixed amount that cannot be changed, and yet all three of its output variables, the overhead mole fraction of ethanol, the sidestream mole fraction of ethanol, and the Tray #19 temperature are still being monitored, and are to be controlled. Since we have lost one control variable, the process model now becomes:
+
+<!-- OCR source: page-0777.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-21-75"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\\ y_{3}\end{bmatrix}=\begin{bmatrix}\frac{0.66e^{-2.6s}}{6.7s+1}&\frac{-0.0049e^{-s}}{9.06s+1}\\\frac{1.11e^{-6.5s}}{3.25s+1}&\frac{-0.012e^{-1.2s}}{7.09s+1}\\\frac{-33.68e^{-9.2s}}{8.15s+1}&\frac{0.87(11.61s+1)e^{-s}}{(3.89s+1)(18.8s+1)}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{2}\end{bmatrix} \tag{21.75} $$
+
+where the input variables  $m_{1}$ and  $m_{2}$ are, respectively, the overhead reflux rate and the reboiler steam pressure.
+
+It is impossible to control all three output variables with only two input variables; however, the sidestream mole fraction of ethanol is deemed the least important of the output variables, leaving two output variables to be controlled with the two input variables. How should these input and output variables be paired?
+
+Solution:
+
+Upon deciding to leave the control of the sidestream composition out of the control scheme, we may now rewrite the model as:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-76"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{3}\end{bmatrix}=\begin{bmatrix}\frac{0.66e^{-2.6s}}{6.7s+1}&\frac{-0.0049e^{-s}}{9.06s+1}\\\frac{-33.68e^{-9.2s}}{8.15s+1}&\frac{0.87(11.61s+1)e^{-s}}{(3.89s+1)(18.8s+1)}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{2}\end{bmatrix} \tag{21.76} $$
+
+along with the additional relation
+
+<a class="textbook-anchor equation-anchor" id="eq-21-77"></a>
+$$ y_{2}=\frac{1.11e^{-6.5s}}{3.25s+1}m_{1}+\frac{-0.012e^{-1.2s}}{7.09s+1}m_{2} \tag{21.77} $$
+
+The modified (square) subsystem's steady-state gain matrix is obtained from Eq. (21.76) as:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-78"></a>
+$$ \tilde{\mathbf{K}}=\left[\begin{array}{cc}0.66&-0.0049\\ -33.68&0.87\end{array}\right] \tag{21.78} $$
+
+and the RGA is:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-79"></a>
+$$ \Lambda=\left[\begin{array}{cc}1.4&-0.4\\ -0.4&1.4\end{array}\right] \tag{21.79} $$
+
+The recommended input/output pairing scheme is:
+
+$y_{1}-m_{1}$; overhead reflux to control overhead composition
+
+$y_{3}-m_{2}$; reboiler steam pressure to control Tray #19 temperature
+
+Note that according to this control scheme, as indicated in Eq. (21.77), the sidestream composition will drift as the values of  $m_{1}$, and  $m_{2}$ change, but that is the nature of underdefined systems: we can only achieve arbitrarily good control of two out of the three output variables and accept the drift in the third one.
+
+<!-- OCR source: page-0778.md -->
+
+This example has shown that for underdefined systems, the strategy is to choose a square subsystem by dropping off the excess number of output variables on the basis of economic importance; the subsequent analysis is the same as for square systems.
+
+### 21.7.3 Overdefined Systems {#sec-21-7-3}
+
+The real challenge in deciding on loop pairings for nonsquare systems is presented by overdefined systems. In this case, we have an excess of input variables, and therefore we can actually achieve arbitrary control of the fewer output variables in more than one way.
+
+The situation here is as follows: since there are $m$ input variables to $n$ output variables (and $m > n$), there are many more input variables to choose from in pairing the inputs and the outputs, and therefore there will be several different square subsystems from which the pairing possibilities are to be determined; in actual fact, there are exactly $\binom{m}{n}$ possible square subsystems, where we recall that $\binom{m}{n} = m!/n!(m-n)!$.
+
+The strategy is therefore:
+
+1. First determine, from the given process model, all the  $\binom{m}{n}$ possible square subsystems.
+
+2. Obtain the RGA's for each of these square subsystems.
+
+3. Examine these RGA's and pick the best subsystem on the basis of the overall character of its RGA (in terms of how close it is to the ideal RGA).
+
+4. Having thus determined the best subsystem, use its RGA to determine which input variable within this subsystem to pair with which output variable.
+
+This is best illustrated with an example.
+
+### Example 21.9 RGA AND LOOP PAIRING FOR AN OVERDEFINED NONSQUARE SYSTEM {#sec-example-21-9-rga-and-loop-pairing-for-an-overdefined-nonsquare-system}
+
+A certain multivariable system has two outputs  $y_{1}$ and  $y_{2}$ that can be controlled by any of three available inputs  $m_{1}, m_{2}$, and  $m_{3}$. Through pulse testing, the following transfer function model was obtained:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-80"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix}=\begin{bmatrix}\frac{0.5e^{-0.2s}}{3s+1}&\frac{0.07e^{-0.3s}}{2.5s+1}&\frac{0.04e^{-0.03s}}{2.8s+1}\\\frac{0.004e^{-0.5s}}{1.5s+1}&\frac{-0.003e^{-0.2s}}{s+1}&\frac{-0.001e^{-0.4s}}{1.6s+1}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{2}\\ m_{3}\end{bmatrix} \tag{21.80} $$
+
+Which loop pairing is expected to give the best control?
+
+Solution:
+
+This is a  $2 \times 3$ system, and as such, we have a situation in which only two of the three candidate input variables will be used for control, while the third input variable will have to be set at a fixed value, and will therefore be redundant.
+
+<!-- OCR source: page-0779.md -->
+
+To determine which variable should be active and which should be redundant, we first obtain all the possible  $2 \times 2$ subsystems; there are  $\binom{3}{2} = 3$ such subsystems that we now list, complete with their corresponding transfer function matrices, all extracted, of course, from Eq. (21.80).
+
+• Subsystem 1 (Utilizing  $m_{1}$ and  $m_{2}$ for control):
+
+<a class="textbook-anchor equation-anchor" id="eq-21-81"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix}=\begin{bmatrix}\frac{0.5e^{-0.2s}}{3s+1}&\frac{0.07e^{-0.3s}}{2.5s+1}\\ \frac{0.004e^{-0.5s}}{1.5s+1}&\frac{-0.003e^{-0.2s}}{s+1}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{2}\end{bmatrix} \tag{21.81} $$
+
+• Subsystem 2 (Utilizing  $m_{1}$ and  $m_{3}$ for control):
+
+<a class="textbook-anchor equation-anchor" id="eq-21-82"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix}=\begin{bmatrix}\frac{0.5e^{-0.2s}}{3s+1}&\frac{0.04e^{-0.03s}}{2.8s+1}\\ \frac{0.004e^{-0.5s}}{1.5s+1}&\frac{-0.001e^{-0.4s}}{1.6s+1}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{3}\end{bmatrix} \tag{21.82} $$
+
+• Subsystem 3 (Utilizing  $m_{2}$ and  $m_{3}$ for control):
+
+<a class="textbook-anchor equation-anchor" id="eq-21-83"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix}=\begin{bmatrix}\frac{0.07e^{-0.3s}}{2.5s+1}&\frac{0.04e^{-0.03s}}{2.8s+1}\\ \frac{-0.003e^{-0.2s}}{s+1}&\frac{-0.001e^{-0.4s}}{1.6s+1}\end{bmatrix}\begin{bmatrix}m_{2}\\ m_{3}\end{bmatrix} \tag{21.83} $$
+
+Next we obtain the RGA's for each subsystem; the results are:
+
+For Subsystem 1:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-84"></a>
+$$ \Lambda_{1}=\begin{bmatrix}0.843&0.157\\ 0.157&0.843\end{bmatrix} \tag{21.84} $$
+
+For Subsystem 2:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-85"></a>
+$$ \Lambda_{2}=\begin{bmatrix}0.758&0.242\\ 0.242&0.758\end{bmatrix} \tag{21.85} $$
+
+and for Subsystem 3:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-86"></a>
+$$ \Lambda_{3}=\begin{bmatrix}{{{-1.4}}}&{{{2.4}}} \\{{{2.4}}}&{{{-1.4}}}\end{bmatrix} \tag{21.86} $$
+
+Based on inspection of these three RGA's, it appears that Subsystem 1 will offer us the best possible control, because its RGA is the closest to the ideal situation; it is somewhat better than Subsystem 2, and far superior to Subsystem 3.
+
+Having thus decided on Subsystem 1, the implication is that the input variables  $m_{1}$ and  $m_{2}$ are to be used for control and  $m_{3}$ is to be redundant. The final task is to pair the variables of this subsystem; an easy exercise, since from Eq. (21.84) we see that the best possible loop pairing within this subsystem is:  $y_{1} - m_{1}$ and  $y_{2} - m_{2}$.
+
+<!-- OCR source: page-0780.md -->
+
+One must realize, of course, that there may be constraints on some of the manipulated variables or time delays in some of the dynamics or other issues that could be important in choosing the best subsystem or pairing. Thus as will be discussed in more detail below, one must consider these as well as the RGA in the final choice of control system design.
+
+## 21.8 FINAL COMMENTS ON LOOP PAIRING AND THE RGA {#sec-21-8}
+
+### 21.8.1 Loop Pairing in the Absence of Process Models {#sec-21-8-1}
+
+When process models are not available, it is still possible to obtain RGA's from experimental process data. One may adopt either of the following two approaches in such situations:
+
+1. Experimentally determine the steady-state gain matrix K, by implementing step changes in the process input variables, one at a time, and observing the ultimate change in each of the output variables. Let  $\Delta y_{1j}$ be the observed change in the value of output variable 1 in response to a change of  $\Delta m_j$ in the jth input variable  $m_j$; then, by definition of the steady-state gain:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-108"></a>
+$$ k_{1j}=\frac{\Delta y_{1j}}{\Delta m_{j}} $$
+
+and, in general, the steady-state gain between the ith output variable and the jth input variable will be given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-87"></a>
+$$ k_{ij}=\frac{\Delta y_{ij}}{\Delta m_{j}} \tag{21.87} $$
+
+The elements of the K matrix are thus obtained. Of course, once this gain matrix is known, we can easily generate the RGA.
+
+2. It is also possible to determine each element of the RGA directly from experiment. As we may recall, each RGA element  $\lambda_{ij}$ can be determined upon performing two experiments; the first determines the open-loop steady-state gain by measuring the response of  $y_i$ to input  $m_j$, when all the other loops are opened; in the second experiment, all the other loops are closed — using PI controllers to ensure that there will be no steady-state offsets — and the response of  $y_i$ to input  $m_j$ is redetermined. By definition (see Eq. (21.8)), the ratio of these gains gives us the desired relative gain element.
+
+It should be clear that, of these two experimental procedures, the second one is more time consuming, and involves too many upsets to the process; for these reasons it is not likely to be popular in practice. The first procedure is to be preferred.
+
+<!-- OCR source: page-0781.md -->
+
+### 21.8.2 Final Comments on the RGA {#sec-21-8-2}
+
+The following are summary comments about Bristol's relative gain array:
+
+1. The RGA requires only steady-state process information; it is therefore easy to calculate, and easy to use.
+
+2. The RGA provides information only about the steady-state interaction inherent within a process system; dynamic factors are not taken into consideration in Bristol's relative gain analysis. This remains the main criticism of the RGA. As a result of this apparent limitation of the RGA, several modifications, and alternatives, which take dynamic factors into consideration have been proposed (See Gagnepain and Seborg [6] and McAvoy [7]).
+
+3. The RGA (or any of its newer dynamic variations) only suggests input/output pairings for which the interaction effects are minimized; it provides no guidance about other features which may influence the pairing. Thus this is the topic of the next subsection.
+
+### 21.8.3 Other Factors Influencing the Choice of Loop Pairing {#sec-21-8-3}
+
+The RGA and the Niederlinski index provide guidance on the choice of loop pairing in order to minimize steady-state interactions and avoid structural instability. However, there are other factors that influence the choice of loop pairing. Some important ones are:
+
+1. Constraints on the input variable: It may happen that the best RGA pairing results in a choice of input variable for  $y_{i}$ that is severely limited by some constraints (maximum feed concentration, maximum heater power, limited heat duty, etc.) so that it cannot carry out the control task assigned. In this case, another pairing might perform better even with increased steady-state interactions.
+
+2. The presence of time-delay, inverse-response, or other slow dynamics in the best RGA pairing: Since the RGA is based only on steady-state considerations, it can easily happen that the best RGA pairing results in very sluggish closed-loop response because of long time delays, significant inverse response, or large time constants in the diagonal elements of the transfer function for the recommended pairing. In this situation, choosing a pairing with inferior RGA properties but without these sluggish diagonal dynamics could greatly improve the control system performance.
+
+3. Timescale Decoupling of Loop Dynamics: There are often timescale issues that can influence the choice of loop pairing. For example, in a  $2 \times 2$ system it may be that with a certain pairing, the RGA indicates serious loop interactions. However, if at the same time, one of the loops responds very much faster than the other, then there can be timescale decoupling of the loops. This occurs when the fast loop responds so fast that the effect of the slow loop appears as a constant disturbance; conversely the slow loop does not respond at all to the high-frequency disturbances coming from the fast loop. This means that we can safely pair loops with large differences in closed-loop response times even when the RGA is not favorable.
+
+<!-- OCR source: page-0782.md -->
+
+Let us illustrate these ideas with some examples.
+
+### Example 21.10 LOOP PAIRING FOR THE STIRRED MIXING TANK WITH ADDITIONAL HEATER {#sec-example-21-10-loop-pairing-for-the-stirred-mixing-tank-with-additional-heater}
+
+Suppose that the stirred mixing tank of Example 20.3 (Figure 20.1) has added an in-tank heater for temperature control with heater power Q, so that the model becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-110"></a>
+$$ A_{c}\frac{d h}{d t}=F_{H}+F_{C}+F_{d}-K\sqrt{h} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-111"></a>
+$$ \rho C_{p}A_{c}\frac{d(hT)}{dt}=\rho C_{p}\left(F_{H}T_{H}+F_{C}T_{C}+F_{d}T_{d}+\frac{Q}{\rho C_{p}}-K\sqrt{h}T\right) $$
+
+Then we have three inputs  $(F_{C}, F_{H}, Q)$ and only two outputs  $(h, T)$. By linearizing the equations as before we obtain a transfer function model slightly modified from Eq. (20.23):
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-112"></a>
+$$ \mathbf{G}(s)=\left[\begin{array}{ccc}{{{\frac{1}{A_{c}(s+a_{11})}}}}&{{{\frac{1}{A_{c}(s+a_{11})}}}}&{{{0}}} \\{{{\frac{(T_{H}-T_{s})}{A_{c}h_{s}(s+a_{22})}}}}&{{{\frac{(T_{c}-T_{s})}{A_{c}h_{s}(s+a_{22})}}}}&{{{\frac{1/\rho C_{p}}{A_{c}h s_{s}(s+a_{22})}}}}\end{array}\right] $$
+
+where  $a_{11}, a_{22}$ are given by Eq. (20.24).
+
+Now the three possible square subsystems of this overdetermined system yield relative gain arrays as follows:
+
+1. For  $F_{H}, F_{C}$ as manipulate variables, the relative gain array is given in Eq. (21.65).
+
+2. For  $F_{H}$, Q as manipulated variables:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-113"></a>
+$$ \Lambda=\left[\begin{array}{cc}{{{1}}}&{{{0}}} \\{{{0}}}&{{{1}}}\end{array}\right] $$
+
+3.  $F_{C}, Q$ as manipulated variables:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-114"></a>
+$$ \Lambda=\left[\begin{array}{cc}{{{1}}}&{{{0}}} \\{{{0}}}&{{{1}}}\end{array}\right] $$
+
+If we want the steady-state tank temperature to be  $T_s = \frac{T_H + T_C}{2}$, then for Subsystem 1, the RGA is:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-115"></a>
+$$ \Lambda=\left[\begin{array}{cc}{{{0.5}}}&{{{0.5}}} \\{{{0.5}}}&{{{0.5}}}\end{array}\right] $$
+
+<!-- OCR source: page-0783.md -->
+
+so that either Subsystem 2 or 3 using the in-tank heater would be preferred based on RGA analysis. However, suppose that the in-tank heater has limited power and can barely achieve the steady state,  $T_{s}$, at maximum power. Thus it would not be a desirable choice for regulatory temperature control. In this case, Subsystem 1 with the poor RGA pairing would be better than using such a low-power heater.
+
+Suppose that in order to overcome the heater power limitation, a much larger heater was installed in the tank, but because of its massiveness it has a very large time delay between the control signal and the actual power delivery. The poor RGA choice of Subsystem 1 could still be the best choice because of the sluggish closed-loop response with the heater.
+
+### Example 21.11 LOOP PAIRING WITH TIMESCALE DECOUPLING {#sec-example-21-11-loop-pairing-with-timescale-decoupling}
+
+Consider the in-line blending problem of Example 21.5. Recall that when we wish a blend which contains 20% species A, the RGA is:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-116"></a>
+$$ \Lambda=\left[\begin{array}{cc}{{{0.2}}}&{{{0.8}}} \\{{{0.8}}}&{{{0.2}}}\end{array}\right] $$
+
+Based on RGA analysis alone, pairing the total flowrate,  $y_{1}$, to the flowrate of  $A$,  $m_{1}$, and the blend composition,  $y_{2}$, to the flowrate of  $B$,  $m_{2}$, would not be a recommended pairing. However, if the flow measurement and valve dynamics were very rapid, then the closed-loop response of the  $y_{1}-m_{1}$ loop would be extremely fast (on the order of seconds). By contrast, if the composition analyser had a significant time constant (on the order of minutes), then the  $y_{2}-m_{2}$ loop would be 10 - 100 times slower than the  $y_{1}-m_{1}$ loop. In this case, timescale decoupling would mean the control loops could be considered virtually independent of each other, and no serious interactions would occur.
+
+### Example 21.12 ANOTHER FORM OF TIMESCALE DECOUPLING {#sec-example-21-12-another-form-of-timescale-decoupling}
+
+Consider the  $2 \times 2$ system with the transfer function:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-88"></a>
+$$ \mathbf{G}(s)=\left[\begin{array}{cc}\frac{2}{10s+1}&\frac{2}{s+1}\\\frac{1}{s+1}&\frac{-4}{10s+1}\end{array}\right] \tag{21.88} $$
+
+with RGA given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-118"></a>
+$$ \Lambda=\left[\begin{array}{cc}{{{0.8}}}&{{{0.2}}} \\{{{0.2}}}&{{{0.8}}}\end{array}\right] $$
+
+so that the  $y_1 - m_1 / y_2 - m_2$ pairing shown in Eq. (21.88) would definitely be recommended. The closed-loop response for a unit set-point change in  $y_1$ using this pairing and a diagonal PI controller ( $K_{c_1} = 4$,  $\tau_{I_1} = 0.5$;  $K_{c_2} = -4$,  $\tau_{I_2} = 0.3$) is shown in Figure 21.3. The performance is not too bad considering that the open-loop time constants on the diagonal are 10 minutes.
+
+However, note that in spite of an adverse RGA parameter,  $\lambda = 0.2$, the reverse  $y_1 - m_2 / y_2 - m_1$ pairing could have great advantages because with this configuration, the open-loop time constants on the diagonal are only 1 minute.
+<!-- OCR source: page-0784.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-21-3"></a>
+![](../images/page-0784-bbox_251_46_854_340.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 21.3.** Set-point response for RGA recommended pairing in Example 21.12.
+:::
+
+In fact, with this reverse pairing, the closed-loop response for the same set-point change using a diagonal PI controller ( $K_{c_1} = 10$,  $\tau_{I_1} = 0.3$;  $K_{c_2} = 20$,  $\tau_{I_2} = 0.3$) is shown in Figure 21.4. The performance in this case is dramatically better than with the RGA recommended pairing. The reason is that the control loops are able to respond so rapidly that the interactions that appear more slowly are easily dealt with.
+
+The lesson here is that the RGA provides only a guide to steady-state interactions and must be used together with all other engineering considerations in choosing the loop pairing.
+
+<a class="textbook-anchor figure-anchor" id="fig-21-4"></a>
+![](../images/page-0784-bbox_241_558_861_857.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 21.4.** Set-point response for adverse RGA pairing in Example 21.12.
+:::
+
+<!-- OCR source: page-0785.md -->
+
+## 21.9 CONTROLLER DESIGN PROCEDURE {#sec-21-9}
+
+### 21.9.1 Multiloop Controller Design {#sec-21-9-1}
+
+The design of multiple single-loop controllers for multivariable systems proceeds in two stages:
+
+1. Judicious choice of loop pairing
+
+2. Controller tuning for each individual loop
+
+Since our primary objective in this chapter is really the design of effective multiple single-loop controllers for multivariable systems, the amount of time invested in discussing the issue of input/output pairing should give an indication of how important this aspect is in the overall scheme of multiloop control systems design. The crucial point is that if the input and output variables making up the control loops are poorly paired, it will be exceedingly difficult or even impossible to design a successful multiloop control system.
+
+Having covered the first half of this design task in earlier portions of this chapter, it now remains to discuss the issue of tuning the individual controllers. Before we do this, however, it is useful to indicate how the RGA analysis can be used to indicate the expected performance of a multiple single-loop control strategy.
+
+It should not be surprising that when the RGA for the process is close to the ideal, (i.e.,  $\lambda_{ii}$ very close to 1) that multiloop controllers are likely to function very well if carefully designed. However, when the RGA indicates strong interactions for the chosen loop pairing and especially when the input and output variables are paired on values of  $\lambda_{ij}$ that are very large or negative, multiloop controllers are not likely to perform well even for the best possible tuning.
+
+If, based on an analysis of the expected extent of loop interaction, the decision is made to proceed with a multiple single-loop control strategy, one must now consider how to tune the individual controllers.
+
+### 21.9.2 Controller Tuning for Multiloop Systems {#sec-21-9-2}
+
+The main obstacle to proper controller tuning is presented by the interactions that exist between the control loops of a multiloop system. This is what makes it risky to adopt the obvious strategy of tuning the controllers individually, in isolation from the others, with the hope that when all the loops are eventually closed, the overall system performance will still be adequate. (Recall from the stability consideration presented in Chapter 20 that the stability of individual control loops of a multiloop system when operating singly does not guarantee the stability of the complete system when all the loops are closed.)
+
+Although several tuning procedures have been proposed (cf. Niederlinski [3] and McAvoy [7]) the procedure that is typically followed in practice is the following:
+
+<!-- OCR source: page-0786.md -->
+
+1. With the other loops on manual control, tune each control loop independently until satisfactory closed-loop performance is obtained.
+
+2. Restore all the controllers to joint operation under automatic control and readjust the tuning parameters until the overall closed-loop performance is satisfactory in all the loops.
+
+When the interactions between the control loops are not too significant, this procedure can be quite useful. It is clear, however, that for systems with significant interactions, the readjustment of the tuning in Step 2 can be difficult and tedious. It is possible to cut down on the amount of guesswork that goes into such a procedure by noting that in almost all cases, the controllers will need to be made more conservative (i.e., the controller gains reduced, and the integral times increased) when all the loops are closed, in comparison to when operating alone, with all the other loops open.
+
+There are various ways of accomplishing this “detuning” (e.g., Ref. [7–10]). The following procedure is recommended by McAvoy [9] for  $2 \times 2$ problems:
+
+1. Use any of the single-loop tuning rules (Ziegler-Nichols, Cohen and Coon, etc.) to obtain starting values for the individual controllers; let the controller gains be  $K_{ci}^{*}$.
+
+2. These gains should be reduced using the following expressions that depend on the relative gain parameter  $\lambda$:
+
+<a class="textbook-anchor equation-anchor" id="eq-21-89"></a>
+$$ K_{ci}=\begin{cases}\left(\lambda-\sqrt{\lambda^{2}-\lambda}\right)K_{ci}^{*}&\lambda>1.0\\\left|\lambda+\sqrt{\lambda^{2}-\lambda}\right|K_{ci}^{*}&\lambda<1.0\end{cases} \tag{21.89} $$
+
+It may still be necessary to “retune” these controllers after they have been put in operation; however, this will not require as much effort as if one were starting from scratch.
+
+Let us illustrate multiloop controller tuning with the following example.
+
+Example 21.13 MULTIPLE LOOP TUNING FOR THE WOOD AND BERRY DISTILLATION COLUMN.
+
+We wish to design multiloop controllers for the Wood and Berry distillation column of Example 21.2. Recall that this  $2 \times 2$ system has the transfer function:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-120"></a>
+$$ \mathrm{G}(\mathrm{s})=\left[\begin{array}{cc}\frac{12.8e^{-s}}{16.7s+1}&\frac{-18.9e^{-3s}}{21.0s+1}\\\frac{6.6e^{-7s}}{10.9s+1}&\frac{-19.4e^{-3s}}{14.4s+1}\end{array}\right] $$
+
+How do we tune the multiloop controllers?
+
+Solution:
+
+From Example 21.2, the RGA was found to be:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-121"></a>
+$$ \Lambda=\left[\begin{array}{cc}2.0&-1.0\\ -1.0&2.0\end{array}\right] $$
+
+<!-- OCR source: page-0787.md -->
+
+so that 1 - 1/2 - 2 loop pairing is indicated.
+
+<a class="textbook-anchor figure-anchor" id="fig-21-5"></a>
+![](../images/page-0787-bbox_129_59_766_346.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 21.5.** Closed-loop response of Loop 1 when Loop 2 is open.
+:::
+
+If we make use of the loop tuning procedure suggested above, we begin by tuning the individual loops with the other loops open, i.e., tune PI controllers for the two SISO systems:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-122"></a>
+$$ y_{1}(s)\;=\;\frac{12.8\;e^{-s}}{16.7s\;+\;1}\;u_{1}(s) $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-123"></a>
+$$ y_{2}(s)\;=\;\frac{-19.4\;e^{-3s}}{14.4s\;+\;1}u_{2}(s) $$
+
+<a class="textbook-anchor figure-anchor" id="fig-21-6"></a>
+![](../images/page-0787-bbox_131_584_759_871.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 21.6.** Closed-loop response of Loop 2 when Loop 1 is open.
+:::
+
+<!-- OCR source: page-0788.md -->
+
+(a)
+
+<a class="textbook-anchor figure-anchor" id="fig-21-7"></a>
+![](../images/page-0788-bbox_287_50_841_316.jpg){.lightbox}
+
+(b)
+
+![](../images/page-0788-bbox_287_344_841_610.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 21.7.** Closed-loop response when both loops are closed simultaneously: (a) $y_{1}$, (b) $y_{2}$.
+:::
+
+Choosing a PI controller with parameters close to Ziegler-Nichols tuning leads to the following parameters:
+
+Loop 1
+
+Loop 2
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-124"></a>
+$$ K_{c_{1}}=0.80 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-125"></a>
+$$ K_{c_{2}}=-0.15 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-126"></a>
+$$ \tau_{I_{1}}=3.26 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-127"></a>
+$$ \tau_{I_{2}}=9.35 $$
+
+With the other loop open, these tuning parameters lead to the quite good individual closed-loop responses to set-point changes shown in Figures 21.5 and 21.6.
+
+If we close both loops and make the same set-point change in  $y_{1}$ (no set-point change is desired for  $y_{2}$) using these tuning parameters, we see that the process is nearly unstable due to loop interactions and oscillates continuously, as shown in
+
+<!-- OCR source: page-0789.md -->
+
+(a)
+
+<a class="textbook-anchor figure-anchor" id="fig-21-8"></a>
+![](../images/page-0789-bbox_162_56_750_331.jpg){.lightbox}
+
+(b)
+
+![](../images/page-0789-bbox_175_356_756_627.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 21.8.** Closed-loop response with both loops closed and "detuned" controllers: (a) $y_{1}$, (b) $y_{2}$.
+:::
+
+Figure 21.7. Thus we must detune both loops. Using the detuning rule in Eq. (21.89), for  $\lambda = 2$ we see that the original controller gains must be multiplied by a factor of 0.59 so that the new tuning is:
+
+Loop 1
+
+Loop 2
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-128"></a>
+$$ K_{c_{1}}=0.47 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-129"></a>
+$$ K_{c_{2}}=-0.088 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-130"></a>
+$$ \tau_{I_{1}}=3.26. $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-131"></a>
+$$ \tau_{I_{2}}=9.35 $$
+
+The closed-loop performance of the multiloop system with these new parameters is shown in Figure 21.8. Now the process is stable and has better closed-loop response with the new tuning parameters. The response could be further improved by continued adjustment on the tuning parameters.
+
+<!-- OCR source: page-0790.md -->
+
+Other techniques that may be used include optimization procedures that minimize the weighted sum of the integral-squared error for all the loops (recall the discussion of these in Chapter 15) and model-based tuning (to be discussed in Chapter 22).
+
+## 21.10 SUMMARY {#sec-21-10}
+
+A first approach to the design of effective controllers for multivariable systems has been considered in this chapter through the use of rational loop pairing and multiple single-loop controllers. In adopting the multiple single-loop control strategy, we have shown that the first order of business is to determine the best way to pair the input and output variables, and whether or not such a control strategy is indeed viable. It turns out that the principal loop analysis tool for answering both questions is the Bristol RGA, the most popular means of quantifying process interactions and determining the input/output pairing for which the interaction effects are minimized. We have discussed the RGA in great detail, showing how it is calculated and how it is used for input/output pairing for various classes of systems.
+
+The task of designing multiloop controllers for multivariable systems still remains an art, but some guidelines on to how to systematize this task have been given. These multiple single-loop controllers will work well only in situations in which control loop interactions are not very strong. For multivariable systems whose RGA's indicate very strong loop interactions, closed-loop stability will be attained only by sacrificing speed of response, for, as is well known, it will be necessary to reduce the controller gains in each loop significantly (i.e., "detune" the loops) under such circumstances.
+
+When multiple single-loop controllers cannot be made to perform well, control system performance can be improved by considering other more advanced techniques; these will be discussed in the next chapter.
+
+## REFERENCES AND SUGGESTED FURTHER READING {#sec-references-and-suggested-further-reading}
+
+1. Bristol, E. H., "On a New Measure of Interactions for Multivariable Process Control," IEEE Trans. Auto. Cont., AC - 11, 133 (1966)
+
+2. Ogunnaike, B. A., J. P. Lemaire, M. Morari, and W. H. Ray, "Advanced Multivariable Control of a Pilot Plant Distillation Column," AIChE, 29, 632 (1983)
+
+3. Niederlinski, A., "A Heuristic Approach to the Design of Linear Multivariable Interacting Control Systems," Automatica, 7, 691 (1971)
+
+4. Grosdidier, P., M. Morari, and B. R. Holt, "Closed Loop Properties from Steady-State Information," I&EC Fund., 24, 221 (1985)
+
+5. Koppel, L. B., "Input-Output Pairing in Multivariable Control," AIChE J., (1982)
+
+6. Gagnepain, J.-P. D. and E. Seborg, "Analysis of Process Interactions with Applications to Multiloop Control System Design," I&EC Process Des. Dev., 21, 5 (1982)
+
+7. McAvoy, T. J., Interaction Analysis Theory and Application, ISA, Research Triangle Park, NC (1983)
+
+8. Tyreus, B., "Multivariable Control System Design for an Industrial Distillation Column," I&EC Proc. Des. Dev., 18, 177 (1979)
+
+9. McAvoy, T. J., "Connection between Relative Gain and Control Loop Stability and Design," AIChE J., 27, 613 (1981)
+
+10. Marino-Galarraga, M., T. J. McAvoy, and T. E. Marlin, "Short-cut Operability. 2. Estimation of Detuning Parameter for Classical Control Systems," I&EC Res., 26, 511 (1987)
+
+<!-- OCR source: page-0791.md -->
+
+## REVIEW QUESTIONS {#sec-review-questions}
+
+1. In using multiple single-loop feedback controllers to control a multivariable system, what are the two issues to be resolved?
+
+2. What is the relative gain array (RGA); what is it used for?
+
+3. What are some of the important properties of the RGA?
+
+4. Why is a single element of the RGA sufficient to determine the entire array for a  $2 \times 2$ system?
+
+5. Qualitatively, what is the implication for loop interaction when the ijth element of a multivariable system's RGA:
+
+• Is equal to 1?
+
+• Is equal to 0?
+
+• Lies between 0 and 1?
+
+• Is greater than 1?
+
+• Is equal to 1?
+
+• Is negative?
+
+6. What is the ideal RGA, and under what condition can it be obtained?
+
+7. Why is the RGA for a process in which the loops experience no interactions identical to the RGA for a process in which the loops experience one-way interaction?
+
+8. How is the RGA used for loop pairing?
+
+9. What is the Niederlinski index, and how is it useful for loop pairing?
+
+10. How is loop pairing carried out for nonlinear systems using the RGA?
+
+11. What is peculiar about the RGA's for nonlinear systems?
+
+12. What is a nonsquare system?
+
+13. How is the loop pairing problem for underdefined systems fundamentally different from the loop pairing problem for overdefined systems?
+
+14. What is the procedure for applying the RGA for pairing the input and output variables of an overdefined system?
+
+15. How can the RGA be obtained and used for loop pairing in the absence of process models?
+
+16. What is the main criticism of the RGA?
+
+17. Even though the RGA is the most widely used loop pairing tool, what are some other important factors that should guide the final choice in this matter?
+
+18. What is the procedure for designing multiple single-loop controllers for multivariable systems?
+
+19. After designing each individual single-loop controller in a multiloop control system independently, why is it necessary to detune them when all the loops operate simultaneously?
+
+<!-- OCR source: page-0792.md -->
+
+## PROBLEMS {#sec-problems}
+
+21.1 An approximate model identified for an experimental, laboratory scale continuous stirred-tank polymerization reactor is:
+
+<a class="textbook-anchor equation-anchor" id="eq-p21-1"></a>
+$$ \begin{bmatrix}{{{y_{1}}}} \\{{{y_{2}}}}\end{bmatrix}=\begin{bmatrix}{{{\frac{0.81}{2.6s+1}}}}&{{{0}}} \\{{{\frac{0.55}{4.3s+1}}}}&{{{\frac{-0.013}{3.5s+1}}}}\end{bmatrix}\begin{bmatrix}{{{m_{1}}}} \\{{{m_{2}}}}\end{bmatrix} \tag{P21.1} $$
+
+where, in terms of deviations from their respective steady states, the input and output variables are:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-133"></a>
+$$ y_{1}=\mathrm{Polymer production rate(gm/min)} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-134"></a>
+$$ y_{2}=\mathrm{Weight average molecular weight} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-135"></a>
+$$ m_{1}=\mathrm{Monomer flowrate(gm/min)} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-136"></a>
+$$ m_{2}=\mathrm{Chain transfer agent flowrate(gm/min)} $$
+
+Not included in the model is the effect of the catalyst flowrate; for the experimental system this was permanently set at a fixed value.
+
+(a) First study the given transfer function matrix; does it show any evidence of interactions between the process variables? Which output variable is expected to be more susceptible to the effect of interactions and why?
+
+(b) Calculate the RGA for this process. What does this suggest in terms of input/output pairing and the loop interactions resulting from such a pairing scheme? Interpret your results in light of your initial assessment in part (a).
+
+21.2 (a) Assuming a  $y_{1}-m_{1}/y_{2}-m_{2}$ pairing, design two independent single-loop PI controllers for the polymer reactor of Problem 21.1 using Cohen-Coon settings. What are the recommended controller parameters?
+
+(b) Using your favorite simulation package, obtain the response of the overall closed-loop system to a set-point change of 100 gm/min in the polymer production rate (with no change desired in the weight average molecular weight), using the controllers you designed in part (a). Plot the responses of all the process input and output variables. Evaluate the performance of these controllers.
+
+21.3 A pilot scale distillation column used for separating a binary mixture of ethanol and water is modeled by the following transfer function matrix model:
+
+<a class="textbook-anchor equation-anchor" id="eq-p21-2"></a>
+$$ \mathbf{y}(s)~=~\mathbf{G}(s)\mathbf{m}(s)~+~\mathbf{G}_{d}(s)\mathbf{d}(s) \tag{P21.2} $$
+
+with the matrices  $\mathbf{G}(s)$ and  $\mathbf{G}_{d}(s)$ given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p21-3a"></a>
+$$ \mathbf{G}(s)=\left[\begin{array}{cc}\frac{0.7e^{-2.6s}}{6.7s+1}&\frac{-0.005e^{-s}}{9.1s+1}\\\frac{-34.7e^{-9.2s}}{8.2s+1}&\frac{0.9(11.6s+1)e^{-s}}{(3.9s+1)(18.8s+1)}\end{array}\right] \tag{P21.3a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p21-3b"></a>
+$$ \mathbf{G}_{d}(s)=\left[\begin{array}{cc}\frac{0.14e^{-12s}}{6.2s+1},&\frac{-0.0011(26.3s+1)e^{-2.7s}}{(7.9s+1)(14.6s+1)}\\\frac{-11.5e^{-0.6s}}{7.0s+1}&\frac{0.32e^{-2.6s}}{7.8s+1}\end{array}\right] \tag{P21.3b} $$
+
+<!-- OCR source: page-0793.md -->
+
+The process variables are (in terms of deviations from their respective steady-state values):
+
+$y_{1} = \text{Overhead mole fraction ethanol}$
+
+$y_{2} = \text{Temperature on Tray #19}$
+
+$m_{1} = \text{Overhead reflux flowrate}$
+
+$m_{2} = \text{Reboiler steam pressure}$
+
+$d_{1} = \text{Feed flowrate}$
+
+$d_{2} = \text{Feed temperature}$
+
+It is desired to design two single-loop feedback controllers for this process with Controller 1 to regulate  $y_{1}$, and Controller 2 to regulate  $y_{2}$. Which input variable  $(m_{1}, m_{2})$ will be more advantageous to pair with which output variable  $(y_{1}, y_{2})$? Support your decision adequately. Comment on how well you think the best set of single-loop controllers designed for this distillation column will perform.
+
+21.4 The “low-boiler column” in a distillation train used to separate the products of an industrial chemical reactor has the following experimentally determined approximate transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-140"></a>
+$$ \mathbf{y}(s)\;=\;\mathbf{G}(s)\;\mathbf{m}(s)\;+\;\mathbf{G}_{d}(s)\;\mathbf{d}(s) $$
+
+with the matrices  $\mathbf{G}(s)$ and  $\mathbf{G}_{d}(s)$ given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p21-4a"></a>
+$$ \mathbf{G}(s)=\left[\begin{array}{ccc}\frac{-0.012}{0.004s+1}&\frac{0.011}{0.055s+1}&\frac{-0.00175e^{-0.1s}}{0.00525s+1}\\\frac{-0.013}{0.00325s+1}&\frac{0.075}{0.015s+1}&\frac{-0.00012e^{-0.25s}}{0.0141s+1}\\\frac{-0.0043}{s}&\frac{0.04}{s}&\frac{0.000086}{s}\end{array}\right] \tag{P21.4a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p21-4b"></a>
+$$ \mathbf{G}_{d}(s)=\left[\begin{array}{cc}\frac{-0.0041}{0.0041s+1}&\frac{0.185}{0.37s+1}\\\frac{-0.001}{0.000225s+1}&\frac{0.16}{0.4s+1}\\0&0\end{array}\right] \tag{P21.4b} $$
+
+The distillation column variables are (in terms of deviations from their respective steady-state values):
+
+$y_{1} = T_{36}$, temperature on Tray #36 (°C)
+
+$y_{2} = \text{Bottoms temperature (°C)}$
+
+$y_{3} = \text{Reflux receiver level (ft)}$
+
+$m_{1} = \text{Reflux flowrate (lb/hr)}$
+
+$m_{2} = \text{Reboiler heat duty (NHDU}^{\dagger})$
+
+$m_{3} = \text{Condenser cooling water flowrate (lb/hr)}$
+
+$d_{1} = \text{Feed flowrate}$
+
+$d_{2} = \text{Feed temperature}$
+
+$^{\dagger}$ Normalized Heat Duty Units.
+
+<!-- OCR source: page-0794.md -->
+
+(a) Assuming that it has been predetermined that the bottoms temperature is to be controlled with the reboiler heat duty, use the RGA to determine how the remaining variables should be paired.
+
+(b) Using the  $y_{1}-m_{3}/y_{2}-m_{2}/y_{3}-m_{1}$ pairing, and using the following controller parameters:
+
+Loop 1:  $(T_{36} \text{ loop})$;
+
+ $K_{c} = -80.0;$
+
+ $1/\tau_{I} = 3.5$
+
+Loop 2: (Bottoms temperature loop);
+
+ $K_{c} = 2.0;$
+
+ $1/\tau_{I} = 6.0$
+
+Loop 3: (Reflux level loop);
+
+ $K_{c} = -500.0;$
+
+ $1/\tau_{I} = 2.0$
+
+obtain a simulation of the overall column response to a 600 lb/hr step increase in the feed flowrate.
+
+Now, using a “new configuration” obtained from the alternate pairing:  $y_{1}-m_{1}/y_{2}-m_{2}/y_{3}-m_{3}$, along with the new controller parameters:
+
+Loop 1:  $(T_{36} \text{ loop})$;
+
+ $K_{c} = -500.0;$
+
+ $1/\tau_{I} = 1.0$
+
+Loop 2: (Bottoms temperature loop);
+
+ $K_{c} = 4.5;$
+
+ $1/\tau_{I} = 2.0$
+
+Loop 3: (Reflux level loop);
+
+ $K_{c} = 12,000;$
+
+ $1/\tau_{I} = 0.8$
+
+obtain the column response to the same disturbance (600 lb/hr feed rate step change). Compare, on corresponding plots, the responses under both the old and the new configurations.
+
+(c) Given now that for economic and environmental reasons the temperature  $T_{36}$ is the most critical of all the low boiler column variables, and that very tight control is therefore required for this variable, which of the two configurations investigated in part (b) is preferable? Discuss your answer in the light of the RGA results obtained in part (a).
+
+Given that Tray #36 is close to the top of the column, and that the reflux receiver is a 3-ft diameter cylindrical drum into which empties all the material from the (essentially total) condenser, from a consideration of the physics of the problem, which would you expect to be the more effective manipulated variable to use in controlling this temperature: the reflux flowrate or the condenser cooling temperature? Support your answer adequately. Offer an explanation for the results given by the RGA.
+
+(d) Repeat part (b) for a step input disturbance of  $5^{\circ}$C in the feed temperature. Once again, comment on which configuration provides tighter control on the critical  $T_{36}$ variable.
+
+21.5 A certain multivariable system has three outputs  $y_{1}, y_{2}$, and  $y_{3}$ which can be controlled by any of four available inputs  $m_{1}, m_{2}, m_{3}$, and  $m_{4}$. Through pulse testing, the following  $3 \times 4$ transfer function matrix model was obtained:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-143"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\\ y_{3}\end{bmatrix}=\begin{bmatrix}{{{\frac{0.5e^{-0.2s}}{3s+1}}}}&{{{\frac{0.07e^{-0.3s}}{2.5s+1}}}}&{{{\frac{0.04e^{-0.3s}}{2.5s+1}}}}&{{{\frac{0.01e^{-0.5s}}{10s+1}}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\frac{0.5e^{-0.1s}}{2.1s+1}}}} \\{{{\frac{0.004e^{-0.5s}}{1.5s+1}}}}&{{{\frac{-0.003e^{-0.2s}}{s+1}}}}&{{{\frac{-0.006e^{-0.4s}}{1.6s+1}}}}&{{{0}}}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{2}\\ m_{3}\\ m_{4}\end{bmatrix} $$
+
+Which input/output pairing configuration is expected to give the best results for a multiple single-loop control strategy? [Hint: One input/output pair is obvious and can be detected by inspection; eliminate this to reduce the problem to a  $2 \times 3$ loop pairing problem.]
+
+<!-- OCR source: page-0795.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-p21-5"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix}=\begin{bmatrix}\frac{4.05e^{-27s}}{50s+1}&\frac{1.77e^{-28s}}{60s+1}&\frac{5.88e^{-27s}}{50s+1}&\frac{1.44e^{-27s}}{40s+1}\\\frac{4.38e^{-20s}}{33s+1}&\frac{4.42e^{-22s}}{44s+1}&\frac{7.2}{19s+1}&\frac{1.26}{32s+1}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{2}\\ m_{3}\\ m_{4}\end{bmatrix} \tag{P21.5} $$
+
+where, in terms of deviation variables:
+
+$y_{1} = \text{Top end point};$
+
+ $y_{2} = \text{Bottoms reflux temperature};$
+
+ $m_{1} = \text{Top draw rate};$
+
+ $m_{2} = \text{Side draw rate};$
+
+ $m_{3} = \text{Bottoms reflux duty};$
+
+ $m_{4} = \text{Upper reflux duty}.$
+
+Which of these four inputs should be paired with the two outputs?
+
+21.7 (a) The following incomplete RGA was determined experimentally (after four very long and tedious experiments) for a  $3 \times 3$ system with outputs  $y_1, y_2, y_3$, to be paired with the inputs  $m_1, m_2, m_3$. Is there enough information to determine an input/output pairing? If so what input/output pairing is recommended?
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-145"></a>
+$$ \left[\begin{array}{ccc} ? & ? & -0.6 \\ ? & 0.8 & ? \\ -0.2 & -0.2 & ? \end{array}\right] $$
+
+(b) The same strategy as that used in part (a) was used to generate the following incomplete RGA, this time for a  $4 \times 4$ system with outputs  $y_1, y_2, y_3, y_4$ to be paired with the inputs  $m_1, m_2, m_3$ and  $m_4$. What input/output pairing is recommended?
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-146"></a>
+$$ \begin{bmatrix} ? & 0.15 & ? & -0.09 \\ -0.01 & ? & 0.29 & 1.15 \\ ? & 3.31 & 0.27 & ? \\ 0.22 & ? & ? & 1.84 \end{bmatrix} $$
+
+21.8 The following  $4 \times 5$ transfer function matrix model was developed by Congalidis, Richards, and Ray [Proc. ACC, 1986, pp. 1779–1793] for a CSTR used for solution copolymerization of methyl-methacrylate (MMA) and vinyl acetate (VA):
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-147"></a>
+$$ \mathbf{y}(s)~=~\mathbf{G}(s)\mathbf{m}(s) $$
+
+where, in terms of deviations from their respective steady states, the four output variables are:
+
+$y_{1} = \text{polymer production rate (kg/hr)}$
+
+$y_{2} = \text{mole fraction of monomer A (MMA) in copolymer}$
+
+$y_{3} = \text{weight average molecular weight}$
+
+$y_{4} = \text{reactor temperature (°K)}$ the five input variables are:
+
+<!-- OCR source: page-0796.md -->
+
+$m_{1} = \text{flowrate of monomer B (VA) (kg/hr)}$
+
+$m_{2} = \text{flowrate of monomer A (MMA) (kg/hr)}$
+
+$m_{3} = \text{flowrate of initiator (kg/hr)}$
+
+$m_{4} = \text{flowrate of chain transfer agent (kg/hr)}$
+
+$m_{5} = \text{reactor jacket temperature (°K)}$
+
+and the  $4 \times 5$ transfer function matrix itself is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-148"></a>
+$$ \mathbf{G}(s)=\left[\begin{array}{c c c c c}{{{\frac{0.34}{0.85s+1}}}}&{{{\frac{0.21}{0.42s+1}}}}&{{{\frac{0.50(0.50s+1)}{0.12s^{2}+0.40s+1}}}}&{{{0}}}&{{{\frac{6.46(0.90s+1)}{0.07s^{2}+0.30s+1}}}} \\{{{\frac{-0.41}{2.41s+1}}}}&{{{\frac{0.66}{1.51s+1}}}}&{{{\frac{-0.30}{1.45s+1}}}}&{{{0}}}&{{{\frac{-3.72}{0.80s+1}}}} \\{{{\frac{0.30}{2.54s+1}}}}&{{{\frac{0.49}{1.54s+1}}}}&{{{\frac{-0.71}{1.35s+1}}}}&{{{\frac{-0.20}{2.71s+1}}}}&{{{\frac{-4.71}{0.08s^{2}+0.41s+1}}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{0}}}&{{{\frac{1.03(0.23s+1)}{0.07s^{2}+0.31s+1}}}}\end{array}\right] $$
+
+The input and output variables are now to be paired to give the minimum possible (steady-state) interaction. How should this be done? [Hint: Some pairings are obvious upon careful inspection of the transfer function matrix; eliminate these and reduce the problem down before carrying out further analysis.]
+
+## 21.9 The steady-state gain matrices for three multivariable  $(2 \times 2)$ systems are given as follows: {#sec-21-9-2}
+
+SYSTEM A:  $K = \begin{bmatrix} -10.00 & 0.04 \\ -10.00 & -0.04 \end{bmatrix}$
+
+SYSTEM B:  $K = \begin{bmatrix} -1.0 & 0.4 \\ -1.0 & -0.4 \end{bmatrix}$
+
+SYSTEM C:  $K = \begin{bmatrix} 2.30 & 1.10 \\ 1.14 & 0.55 \end{bmatrix}$
+
+(a) What do the RGA's for these systems suggest regarding how well we can expect single-loop controllers to work in each case?
+
+(b) Examine the steady-state gain matrix for system C carefully; what clues does it contain about inherent process characteristics which are reflected in the RGA?
+
+(c) Of the two systems A and B, which would you expect to be easier to control? Support your answer adequately.
+
+21.10 The drug Hydrochlorothiazide (trade name "Diazide") is sometimes used to regulate blood pressure in elderly patients. Because it is also a diuretic, its main side effect is a substantial increase in urine production, an unpleasant problem for the elderly who are quite often already prone to incontinence. To counter this side effect, the antispasmodic drug Oxybutynin (trade name "Ditropan") is often prescribed as well. However, quite apart from the cost of the medication, Oxybutynin is known to increase ocular pressure and can therefore be quite dangerous for those patients.
+
+<!-- OCR source: page-0797.md -->
+
+with glaucoma. As an alternative, a less expensive experimental drug "OGZ" purported to have much milder side effects is being tested under strictly controlled conditions for use in conjunction with Hydrochlorothiazide. Preliminary results show that although the experimental "OGZ" can counteract the increased production of urine, in what appears reminiscent of the type of interactions experienced by multivariable chemical processes, it also causes a slight increase in blood pressure, perhaps as a result of some yet unidentified chemical interaction with the active ingredient in Hydrochlorothiazide.
+
+Tests carried out on a certain patient indicates that the effect of regular doses of Hydrochlorothiazide and the drug "OGZ" may be represented by the following approximate transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-p21-6"></a>
+$$ \begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix}=\begin{bmatrix}\frac{-0.04e^{-0.1s}}{0.11s+1}&\frac{0.0005e^{-0.15s}}{0.21s+1}\\ \frac{0.22}{0.12s+1}&\frac{-0.02}{0.21s+1}\end{bmatrix}\begin{bmatrix}u_{1}\\ u_{2}\end{bmatrix} \tag{P21.6} $$
+
+where, in terms of deviations from their respective steady states, the four variables are:
+
+$y_{1} = \text{normalized (dimensionless) blood pressure}$
+
+$y_{2} = \text{normalized urine production rate}$
+
+$u_{1} = \text{rate of Hydrochlorothiazide ingestion (mg/day)}$
+
+$u_{2} = \text{rate of "OGZ" ingestion (mg/day)}$
+
+Note that the unit of time is in days.
+
+(a) What insight can the process control approach to interaction analysis offer in quantifying the degree of seriousness of the "OGZ" interactions with Hydrochlorothiazide? Interpret and discuss your results carefully.
+
+(b) A particular test involves administering to the patient a one-time dose of 25 mg/day of Hydrochlorothiazide, monitoring the patients normalized blood pressure, inferring urine production rate from some other associated measurements, and administering "OGZ" continuously intravenously, on the basis of the observed urine production rate. Consider the situation in which the "OGZ" flowrate is determined by a proportional-only controller (with  $K_{c} = 0.5$); use your favorite simulation program and the model in Eq. (P21.6) to determine all the responses gathered from this test over the time period of 1 day (24 hr). Plot these responses. You may assume, for simplicity, that the provided model is adequate and that:
+
+1. This particular test program is equivalent to a sustained step change  $u_{1}=25$ over the entire one-day period.
+
+2. The set-point for the urine production rate is zero (in deviations from normal conditions).
+
+3. Whatever flowrate is called for by the "OGZ" flow controller can be achieved with arbitrarily small resolution.
+
+To what final steady-state values do the normalized blood pressure and the urine production settle? What is the maximum value attained by the urine production rate?
+
+(c) The Hydrochlorothiazide ingestion program in part (b) may be more realistically represented as  $u_{1} = 25\delta(t)$ where  $\delta(t)$ is the Dirac delta function. Repeat part (b) with this description of the input function  $u_{1}$. Compare the two sets of responses obtained in each case.
+
+<!-- OCR source: page-0798.md -->

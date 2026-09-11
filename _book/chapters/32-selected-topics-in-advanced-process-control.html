@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Selected Topics In Advanced Process Control – Process dynamics, modeling, and control</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/33-process-control-system-synthesis-some-case-studies.html" rel="next">
+<link href="../chapters/31-statistical-process-control.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/32-selected-topics-in-advanced-process-control.html"><span class="chapter-title">Selected Topics In Advanced Process Control</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introductory Concepts Of Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Control System Implementation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Process Model</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Inverse-Response Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Time-Delay Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Frequency-Response Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nonlinear Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Stability</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Theoretical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Identification: Empirical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feedback Control Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conventional Feedback Controller Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of More Complex Control Structures</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Nonlinear Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model-Based Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Multivariable Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Multivariable Controllers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Sampled-Data Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Digital Controllers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Predictive Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Statistical Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Selected Topics In Advanced Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review Of Matrix Algebra</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Computer-Aided Control System Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Author Index</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Subject Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-29-1" id="toc-sec-29-1" class="nav-link active" data-scroll-target="#sec-29-1">29.1 CONTROL IN THE ABSENCE OF GOOD ON-LINE MEASUREMENTS — STATE ESTIMATION</a>
+  <ul class="collapse">
+  <li><a href="#sec-29-1-1" id="toc-sec-29-1-1" class="nav-link" data-scroll-target="#sec-29-1-1">29.1.1 State Estimator Structure</a></li>
+  <li><a href="#sec-29-1-2" id="toc-sec-29-1-2" class="nav-link" data-scroll-target="#sec-29-1-2">29.1.2 Applications of the State Estimator</a></li>
+  </ul></li>
+  <li><a href="#sec-29-2" id="toc-sec-29-2" class="nav-link" data-scroll-target="#sec-29-2">29.2 CONTROL IN THE FACE OF PROCESS VARIABILITY AND PLANT/MODEL MISMATCH — ROBUST CONTROLLER DESIGN</a>
+  <ul class="collapse">
+  <li><a href="#sec-29-2-1" id="toc-sec-29-2-1" class="nav-link" data-scroll-target="#sec-29-2-1">29.2.1 SISO Sensitivity and Robust Controller Design</a></li>
+  </ul></li>
+  <li><a href="#sec-process-variability" id="toc-sec-process-variability" class="nav-link" data-scroll-target="#sec-process-variability">Process Variability</a></li>
+  <li><a href="#sec-inadequate-modeling" id="toc-sec-inadequate-modeling" class="nav-link" data-scroll-target="#sec-inadequate-modeling">Inadequate Modeling</a></li>
+  <li><a href="#sec-robust-controller-design" id="toc-sec-robust-controller-design" class="nav-link" data-scroll-target="#sec-robust-controller-design">Robust Controller Design</a>
+  <ul class="collapse">
+  <li><a href="#sec-example-29-2-robust-controller-design-for-a-process-with-time-delays" id="toc-sec-example-29-2-robust-controller-design-for-a-process-with-time-delays" class="nav-link" data-scroll-target="#sec-example-29-2-robust-controller-design-for-a-process-with-time-delays">Example 29.2 ROBUST CONTROLLER DESIGN FOR A PROCESS WITH TIME DELAYS</a></li>
+  <li><a href="#sec-29-2-2" id="toc-sec-29-2-2" class="nav-link" data-scroll-target="#sec-29-2-2">29.2.2 MIMO Robust Controller Design</a></li>
+  </ul></li>
+  <li><a href="#sec-29-3" id="toc-sec-29-3" class="nav-link" data-scroll-target="#sec-29-3">29.3 CONTROL OF SPATIAL PROFILES — DISTRIBUTED PARAMETER CONTROLLERS</a></li>
+  <li><a href="#sec-29-4" id="toc-sec-29-4" class="nav-link" data-scroll-target="#sec-29-4">29.4 CONTROL IN A CHANGING ECONOMIC ENVIRONMENT — ON-LINE OPTIMIZATION</a></li>
+  <li><a href="#sec-29-5" id="toc-sec-29-5" class="nav-link" data-scroll-target="#sec-29-5">29.5 CONTROL IN THE FACE OF COMPONENT FAILURE — ABNORMALITY DETECTION, ALARM INTERPRETATION, AND CRISIS MANAGEMENT</a></li>
+  <li><a href="#sec-29-6" id="toc-sec-29-6" class="nav-link" data-scroll-target="#sec-29-6">29.6 SOME EMERGING TECHNOLOGIES FOR ADVANCED PROCESS CONTROL</a>
+  <ul class="collapse">
+  <li><a href="#sec-29-6-1" id="toc-sec-29-6-1" class="nav-link" data-scroll-target="#sec-29-6-1">29.6.1 Dynamic Flowsheet Simulation</a></li>
+  <li><a href="#sec-29-6-2" id="toc-sec-29-6-2" class="nav-link" data-scroll-target="#sec-29-6-2">29.6.2 Artificial Intelligence</a></li>
+  </ul></li>
+  <li><a href="#sec-expert-systems" id="toc-sec-expert-systems" class="nav-link" data-scroll-target="#sec-expert-systems">Expert Systems</a></li>
+  <li><a href="#sec-neural-networks" id="toc-sec-neural-networks" class="nav-link" data-scroll-target="#sec-neural-networks">Neural Networks</a></li>
+  <li><a href="#sec-learning-algorithms" id="toc-sec-learning-algorithms" class="nav-link" data-scroll-target="#sec-learning-algorithms">Learning Algorithms</a>
+  <ul class="collapse">
+  <li><a href="#sec-29-6-3" id="toc-sec-29-6-3" class="nav-link" data-scroll-target="#sec-29-6-3">29.6.3 Parallel Computing</a></li>
+  </ul></li>
+  <li><a href="#sec-29-7" id="toc-sec-29-7" class="nav-link" data-scroll-target="#sec-29-7">29.7 CONCLUDING REMARKS</a></li>
+  <li><a href="#sec-references-and-suggested-further-reading" id="toc-sec-references-and-suggested-further-reading" class="nav-link" data-scroll-target="#sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="chapter-32-selected-topics-in-advanced-process-control" class="quarto-section-identifier"><span class="chapter-title">Selected Topics In Advanced Process Control</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-1089.md -->
+<p>Even after devoting individual chapters to Model Predictive Control and Statistical Process Control here in Part V, there is still a vast array of important advanced process control topics that we have not yet discussed. However, almost all new processes, and many existing processes, are equipped with Distributed Computer Systems (DCS) so that digital computer data logging and control are an integral part of the plant environment. As a consequence, Advanced Process Control methods are now being implemented broadly throughout the process industries. While the engineers designing these advanced control systems usually have advanced degrees and special training, all engineers involved in plant operations must understand the basic concepts behind these methods. Thus in this chapter, we will introduce the jargon and qualitative ideas associated with some of the advanced process control methods being installed in today’s plants.</p>
+<p>Essentially all of the methods of advanced process control involve the use of quantitative process knowledge (e.g., a detailed process model) in order to solve a difficult process control problem. For example, this process knowledge can be used to overcome the lack of on-line measurements, to deal with the problem of processes whose dynamic characteristics change with time, to provide control systems for processes with spatial profiles, to allow optimal economic performance, and to maintain safe process operation in case of failure of a key component of the control system (e.g., pump, valve, sensor). In each of the sections of this chapter, we shall describe a different advanced control method and the special problem it is designed to solve. We conclude with a brief discussion of some emerging process control technologies.</p>
+<section id="sec-29-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-29-1">29.1 CONTROL IN THE ABSENCE OF GOOD ON-LINE MEASUREMENTS — STATE ESTIMATION</h2>
+<p>It is very often the case in the process industry that there are key process variables that cannot be measured on-line at frequent time intervals. It is even possible that no measurements at all are available on a routine basis.</p>
+<p>1063</p>
+<!-- OCR source: page-1090.md -->
+<p>1064</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p>Sometimes these measurements can be taken only very infrequently (as in the case of on-line gas chromatography with long elution times) or perhaps samples must be sent to the lab for analysis. In both these cases the measurement result is known only after a significant delay. For these very common situations, the process time constants may be short relative to the time between measurements, and in addition, the measurement result is delayed, indicating the state of the process some time in the past. Hence, direct feedback control based on these measurements is impractical. In such situations, a State Estimator may be designed to estimate the values of these process variables between measurements. This state estimator is used to “observe” the values of unmeasured variables and is often called an “observer.”</p>
+<p>Another type of problem that arises less frequently in process control is a situation where the process variable is measured on-line, but there is a high level of noise in the measurement signal. If the frequency of the noise is widely separated from the frequency of the process measurement itself (as in the case of 60 cycle noise superimposed on slowly varying temperature measurements), then simple filters such as described in Chapter 2 may be used. However, if there is significant overlap of frequencies in the noise signal and in the process measurement, then more sophisticated model-based filtering may be used as part of the state estimator. The most common of these filters is based on the work of Kalman in 1960 [cf.&nbsp;Refs. 1–3] and is termed a Kalman Filter.</p>
+<section id="sec-29-1-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-29-1-1">29.1.1 State Estimator Structure</h3>
+<p>The general structure of a state estimator is shown in Figure 29.1. The components of the estimator are</p>
+<ol type="1">
+<li>A dynamic model for the states of the system x having dimension n:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-1"></a> <span class="math display">\[ \frac{d\mathbf{x}}{dt}=\mathbf{f}(\mathbf{x},\mathbf{u},\alpha)+\xi(t) \tag{29.1} \]</span></p>
+<p>where <span class="math inline">\(\xi(t)\)</span> is some model error. The model depends on a knowledge of the process inputs u and model parameters <span class="math inline">\(\alpha\)</span>.</p>
+<ol start="2" type="1">
+<li>Initial conditions:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-2"></a> <span class="math display">\[ \mathbf{x}(0)\;=\;\mathbf{x}_{0}\;+\;\xi_{0} \tag{29.2} \]</span></p>
+<p>where <span class="math inline">\(\xi_{0}\)</span> represents initial condition error.</p>
+<ol start="3" type="1">
+<li>Measurement devices producing an l vector of signals y:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-3"></a> <span class="math display">\[ \mathbf{y}=\mathbf{h}(\mathbf{x},\mathbf{u},\beta)+\eta \tag{29.3} \]</span></p>
+<p>where <span class="math inline">\(\eta\)</span> represents measurement error. Usually there are fewer measurements than states <span class="math inline">\((l &lt; n)\)</span>. Here the model for the measurement devices <span class="math inline">\(\mathbf{h}(\mathbf{x}, \mathbf{u}, \beta,)\)</span> depends on a set of parameters <span class="math inline">\(\beta\)</span>. The actual data y and the model <span class="math inline">\(\mathbf{h}(\mathbf{x}, \mathbf{u}, \beta)\)</span> differ by the error term <span class="math inline">\(\eta\)</span>.</p>
+<!-- OCR source: page-1091.md -->
+<p>1065</p>
+<p>When on-line measurements are available continuously (as in the case of a temperature, level, or pressure measurement), these components may combine into a state estimator of the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-4"></a> <span class="math display">\[ \frac{d\hat{\mathbf{x}}}{d t}=\mathbf{f}(\hat{\mathbf{x}},\mathbf{u},\alpha)+\mathbf{K}(t)[\mathbf{y}(t)-\mathbf{h}(\hat{\mathbf{x}},\mathbf{u},\beta)] \tag{29.4} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-5"></a> <span class="math display">\[ \hat{\mathbf{x}}(0)\;=\;\mathbf{x}_{0} \tag{29.5} \]</span></p>
+<p>where <span class="math inline">\(\mathbf{K}(t)\)</span> is an <span class="math inline">\(n \times l\)</span> dimensional correction gain matrix and <span class="math inline">\(\hat{\mathbf{x}}\)</span> denotes an estimate of the true state <span class="math inline">\(\mathbf{x}\)</span>. Note that the last term in the state estimator equation provides a correction to the process model based on the difference between the actual measurement, <span class="math inline">\(\mathbf{y}(t)\)</span>, and the value of the measurement signal predicted by the model, <span class="math inline">\(\mathbf{h}(\hat{\mathbf{x}}, \mathbf{u}, \beta)\)</span>. Figure 29.2(a) illustrates a typical state estimator trajectory in the case when <span class="math inline">\(y(t)\)</span> is continuous and is the measured value of <span class="math inline">\(x(t)\)</span>. When some of the measurements are available only at discrete time intervals <span class="math inline">\(t_1, t_2, t_3, \ldots, t_k\)</span> and may arrive with some significant delay, then the state estimator consists of two parts. The first part has the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-6"></a> <span class="math display">\[ \frac{d\hat{\mathbf{x}}}{d t}=\mathbf{f}(\hat{\mathbf{x}},\mathbf{u},\alpha)+\mathbf{K}_{1}(t)[\mathbf{y}_{1}(t)-\mathbf{h}_{1}(\hat{\mathbf{x}},\mathbf{u},\beta)] \tag{29.6} \]</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-1"></a> <a href="../images/page-1091-bbox_73_451_825_701.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-1091-bbox_73_451_825_701.jpg" class="img-fluid"></a></p>
+<p>Known:</p>
+<p>To be estimated optimally:</p>
+<ol type="1">
+<li><p>Model with uncertain initial condition.</p></li>
+<li><p>Process states <span class="math inline">\(\mathbf{x}(t)\)</span>.</p></li>
+<li><p>Mean and covariance of model errors ( <span class="math inline">\(\xi(t)\)</span>, <span class="math inline">\(\xi_{0}\)</span>).</p></li>
+<li><p>Mean and covariance of output errors ( <span class="math inline">\(\eta(t)\)</span>).</p></li>
+<li><p>Inputs, <span class="math inline">\(\mathbf{u}(t)\)</span>, and outputs, <span class="math inline">\(\mathbf{y}(t)\)</span>.</p></li>
+</ol>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.1.</strong> The structure of a state estimator.</p>
+</div>
+<!-- OCR source: page-1092.md -->
+<p>1066</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-2"></a> <a href="../images/page-1092-bbox_341_43_723_200.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-1092-bbox_341_43_723_200.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li>Continuous data</li>
+</ol>
+<p><a href="../images/page-1092-bbox_341_229_722_399.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-1092-bbox_341_229_722_399.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li>Discrete data</li>
+</ol>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.2.</strong> Typical state estimator trajectories for (a) continuous data, and (b) discrete data.</p>
+</div>
+<p>and provides estimates for the time between discrete samples <span class="math inline">\(t_{k-1} &lt; t &lt; t_k\)</span>. Here <span class="math inline">\(\mathbf{y}_1(t)\)</span> represents those measurements that are continuous. The second part of the estimator is activated when discrete measurement results becomes known at <span class="math inline">\(t = t_k\)</span> to provide an instantaneous correction according to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-7"></a> <span class="math display">\[ \hat{\mathbf{x}}(t_{k}^{+})\;=\;\hat{\mathbf{x}}(t_{k}^{-})\;+\;\mathbf{K}_{2}(t_{k})[\mathbf{y}_{2}(t_{k})-\mathbf{h}_{2}(\hat{\mathbf{x}},\mathbf{u},\beta)] \tag{29.7} \]</span></p>
+<p>Here <span class="math inline">\(\mathbf{y}_2(t_k)\)</span> denotes discrete measurements available at <span class="math inline">\(t = t_k\)</span>. The correction gains <span class="math inline">\(\mathbf{K}_1(t)\)</span>, <span class="math inline">\(\mathbf{K}_2(t_k)\)</span> may be defined according to the type of estimator one employs. Figure 29.2(b) shows a typical state estimation trajectory for the case of no continuous measurements and only discrete data when <span class="math inline">\(y(t_k)\)</span> is a measured value of <span class="math inline">\(x(t)\)</span>.</p>
+</section>
+<section id="sec-29-1-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-29-1-2">29.1.2 Applications of the State Estimator</h3>
+<p>As indicated in the last section, there are two principal functions that can be performed by a state estimator:</p>
+<ol type="1">
+<li><p>Observation of unmeasured process states, and</p></li>
+<li><p>Extraction of the process states from noisy measurements.</p></li>
+</ol>
+<p>The first task requires that certain “observability conditions” be satisfied in order for the unmeasured state to be capable of observation. For example, if we have a closed pressure vessel, and we can measure only the temperature history of the gas inside the vessel, can we also estimate the pressure history inside the vessel? This ought to be possible because of an equation of state such as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-8"></a> <span class="math display">\[ PV=nRT \tag{29.8} \]</span></p>
+<!-- OCR source: page-1093.md -->
+<p>1067</p>
+<p>Thus, by knowing that the volume and quantity of gas in the vessel are fixed, and by measuring the temperature, we may also observe the pressure. In this case the observability condition is satisfied. However, if we also allowed gas flow into the vessel in an unknown way, then the pressure in the vessel could not be estimated based on a temperature measurement because the observability condition is not satisfied. The lesson here is that for successful observation of an unmeasured state, the model must contain enough information to uniquely define that unmeasured state. Many types of observers, as well as Kalman Filters, have been used for observation of unmeasured states. The reader is referred to Refs. [1–3] for further discussion.</p>
+<p>To be successful in using a state estimator to extract process states from noisy data requires detailed information about the statistics of the process. For example, one would require the mean and covariance for all relevant quantities such as process modeling error, <span class="math inline">\(\xi(t)\)</span>; initial condition error, <span class="math inline">\(\xi_{0}\)</span>; and measurement error, <span class="math inline">\(\eta(t)\)</span>. This information would be provided to statistical evolution equations used in the calculation of <span class="math inline">\(\mathbf{K}(t)\)</span> in Eq. (29.4). Through optimal choices of <span class="math inline">\(\mathbf{K}(t)\)</span>, the optimal estimates of <span class="math inline">\(\hat{\mathbf{x}}(t)\)</span> can be extracted from the data <span class="math inline">\(\mathbf{y}(t)\)</span>. The particular state estimator used for this task usually involves some form of Kalman Filter (see Refs. [1–3]).</p>
+<section id="sec-example-29-1-a-continuous-stirred-tank-reactor-adapted-from-ref-1" class="level4">
+<h4 class="anchored" data-anchor-id="sec-example-29-1-a-continuous-stirred-tank-reactor-adapted-from-ref-1">Example 29.1 A CONTINUOUS STIRRED TANK REACTOR (ADAPTED FROM REF. [1])</h4>
+<p>Let us consider an isothermal continuous stirred tank reactor (CSTR) for the reactions:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-9"></a> <span class="math display">\[ A\quad\xrightarrow{r_{1}}\quad B\quad\xrightarrow{r_{2}}\quad C \]</span></p>
+<p>The rates for each of the reactions are given in terms of the concentrations <span class="math inline">\(c_{A}\)</span>, <span class="math inline">\(c_{B}\)</span> in the reactor:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-10"></a> <span class="math display">\[ r_{1}\;=\;k_{1}c_{A} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-11"></a> <span class="math display">\[ r_{2}\;=\;k_{2}c_{B} \]</span></p>
+<p>where <span class="math inline">\(k_{1}, k_{2}\)</span> are rate constants. The modeling equations for the reactor take the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-12"></a> <span class="math display">\[ \dot{V}\frac{d c_{A}}{d t^{\prime}}=F(c_{A f}-c_{A})-V k_{1}c_{A}\ c_{A}(0)=c_{A0} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-13"></a> <span class="math display">\[ V\frac{d c_{B}}{d t}=F(c_{B f}-c_{B})+V(k_{1}c_{A}-k_{2}c_{B})c_{B}(0)=c_{B0} \]</span></p>
+<p>Here <span class="math inline">\(c_{Af}\)</span>, <span class="math inline">\(c_{Bf}\)</span> are the feed concentrations of A and B respectively and <span class="math inline">\(c_{A0}\)</span>, <span class="math inline">\(c_{B0}\)</span> are the initial concentrations in the reactor at start-up. Now suppose that it is possible to measure the concentration of species B continuously on-line, but we cannot measure the concentration of A even though it is important to know its value. Thus we wish to estimate the concentration of species A using a state estimator.</p>
+<p>First let us simplify the equations by noting that <span class="math inline">\(c_{Bf} = 0\)</span> and the quantities <span class="math inline">\(V, F, c_{Af}, k_1, k_2\)</span> are all constant. Then we can define the dimensionless parameters:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-14"></a> <span class="math display">\[ D a_{1}=\frac{k_{1}V}{F};\qquad D a_{2}=\frac{k_{2}V}{F};\qquad t=\frac{t^{\prime}V}{F} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-15"></a> <span class="math display">\[ x_{1}=\frac{c_{A}}{c_{Aref}};\qquad x_{2}=\frac{c_{B}}{c_{Aref}};\qquad u=\frac{c_{Af}}{c_{Aref}} \]</span></p>
+<!-- OCR source: page-1094.md -->
+<p>1068</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p>where <span class="math inline">\(c_{Aref}\)</span> is the nominal initial charge of species A to the reactor.</p>
+<p>With these definitions the model becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-16"></a> <span class="math display">\[ \frac{dx_{1}}{dt}=-(1+Da_{1})x_{1}+u \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-17"></a> <span class="math display">\[ x_{1}(0)=x_{10} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-18"></a> <span class="math display">\[ \frac{dx_{2}}{dt}=Da_{1}x_{1}-(1+Da_{2})x_{2} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-19"></a> <span class="math display">\[ x_{2}(0)=x_{20} \]</span></p>
+<p>If we have a continuous measurement of species B, then our sensor model is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-20"></a> <span class="math display">\[ y(t)\;=\;x_{2}(t)+\;\eta(t) \]</span></p>
+<p>where <span class="math inline">\(\eta(t)\)</span> is the measurement error.</p>
+<p>Then going to Eqs. (29.4) and (29.5) for our state estimator equation, we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-21"></a> <span class="math display">\[ \frac{d\hat{x}_{1}}{dt}=-(1+Da_{1})\hat{x}_{1}+u+k_{11}\left[y(t)-\hat{x}_{2}(t)\right]\qquad\hat{x}_{1}(0)=x_{10} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-22"></a> <span class="math display">\[ \frac{d\hat{x}_{2}}{dt}=Da_{1}\hat{x}_{1}-(1+Da_{2})\hat{x}_{2}+k_{21}[y(t)-\hat{x}_{2}(t)]\qquad\hat{x}_{2}(0)=x_{20} \]</span></p>
+<p>To illustrate the performance of this state estimator, numerical computations were carried out for the parameters <span class="math inline">\(Da_1 = 3.0\)</span>, <span class="math inline">\(Da_2 = 1.0\)</span>, <span class="math inline">\(t_f = 2.0\)</span>, true initial conditions <span class="math inline">\(x_{10} = 1.0\)</span>, <span class="math inline">\(x_{20} = 0\)</span>; and inlet feed concentration <span class="math inline">\(u = 0\)</span>. The state estimator was given erroneous initial conditions <span class="math inline">\(\hat{x}_1 = 0.85\)</span>, <span class="math inline">\(\hat{x}_2 = 0.15\)</span>. The values of <span class="math inline">\(k_{11}\)</span>, <span class="math inline">\(k_{21}\)</span> were determined from Kalman filter equations [1]. Gaussian measurement errors having zero mean and standard deviation <span class="math inline">\(\sigma = 0.05\)</span> were simulated by a random number generator and added to the <span class="math inline">\(x_2\)</span> values to produce the sensor signals, <span class="math inline">\(y(t)\)</span>. The state estimates <span class="math inline">\(\hat{x}_1\)</span>, <span class="math inline">\(\hat{x}_2\)</span> are shown in Figure 29.3 along with the “true” values <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>. Note how the unmeasured and measured states both converge to the “true” values with time.</p>
+<p>Measurement error <span class="math inline">\(\sigma = 0.05\)</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-3"></a> <a href="../images/page-1094-bbox_349_564_725_631.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-1094-bbox_349_564_725_631.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-1094-bbox_344_639_683_849.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-1094-bbox_344_639_683_849.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.3.</strong> Comparison of “true” states and state estimator estimates for continuous data. <span class="math inline">\(\eta(t)\)</span> is the actual measurement error used ( <span class="math inline">\(\sigma = 0.05\)</span>).</p>
+</div>
+<!-- OCR source: page-1095.md -->
+<p>1069</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-4"></a> <a href="../images/page-1095-bbox_84_67_811_200.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../images/page-1095-bbox_84_67_811_200.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.4.</strong> Feedback control loop in which a state estimator is used to provide “measurements” to the controller.</p>
+</div>
+</section>
+<section id="sec-29-1-3" class="level4">
+<h4 class="anchored" data-anchor-id="sec-29-1-3">29.1.3 Use of State Estimation in Feedback Control</h4>
+<p>Now that we understand how to generate state estimates, we may use these estimates in a feedback control loop. For example, suppose that we have the chemical reactor of the last section and we wish to configure a control loop to keep the concentration of species A at its set-point. However, since we cannot measure species A directly, we must use a state estimator to provide these “measurements” to the controller. The control loop is shown in Figure 29.4. Obviously one must have great confidence in the state estimator in order to implement such a control scheme. However, plant experience has shown that with good models, careful instrument calibration and regular control system maintenance, state estimators can be successfully used to improve product quality and control system performance.</p>
+</section>
+</section>
+</section>
+<section id="sec-29-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-29-2">29.2 CONTROL IN THE FACE OF PROCESS VARIABILITY AND PLANT/MODEL MISMATCH — ROBUST CONTROLLER DESIGN</h2>
+<p>One of the issues that has always arisen in control system design is how sensitive the controlled system is to expected variations in the process parameters. For example, if we have tuned a PI controller for a particular loop, how will this control loop behave if the process gain changes by 20% or the time delay changes by 30%? This is a question of process sensitivity and the robustness of the control system design. New design methods have been developed for addressing this issue, and we shall discuss some of them in this section.</p>
+<section id="sec-29-2-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-29-2-1">29.2.1 SISO Sensitivity and Robust Controller Design</h3>
+<p>Let us begin our discussion with SISO systems because we can readily illustrate the important concepts. To have a specific example in mind, suppose that we consider the conventional control loop shown in Figure 29.5. If we were to apply classical tuning of a proportional controller to the loop, we would construct a Bode plot of <span class="math inline">\(g(s)\)</span> and determine the process gain at the crossover frequency <span class="math inline">\(\omega_{c}\)</span> (i.e., when the phase lag is <span class="math inline">\(180^{\circ}\)</span>), as shown in Figure 29.6. The critical process gain takes the value A, and a proportional controller gain of <span class="math inline">\(K_{cu} = 1/A\)</span>, would bring the control loop to the verge of instability. Thus, depending on the</p>
+<!-- OCR source: page-1096.md -->
+<p>1070</p>
+<p>SPECIAL CONTROL TOPICS particular controller tuning strategy selected, we use various phase margin and gain margin rules to select the proportional gain.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-5"></a> <a href="../images/page-1096-bbox_324_49_743_123.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../images/page-1096-bbox_324_49_743_123.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.5.</strong> A conventional SISO control loop.</p>
+</div>
+<p>For example, Ziegler-Nichols tuning would call for a gain margin of 2, so that a proportional gain of <span class="math inline">\(K_{c} = 1/2A\)</span> is recommended. Note that many of our tuning rules involve determining the controller gain which causes the process to go unstable and then reducing the gain by some factor to provide a margin of safety. These time-tested design rules recognize the simple fact that there is always a trade-off between control system performance, and robustness to instability (usually termed robust stability). Higher controller gains to favor control system performance always reduce the margin of safety for stability so that robustness decreases. As shown in Figure 29.7, one must always seek the proper balance between these two factors for the problem at hand.</p>
+<p>In order to determine the best margin of safety for robustness, one would like to know the uncertainty and expected variability in <span class="math inline">\(g(s)\)</span>. Suppose the true process can be represented exactly by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-9"></a> <span class="math display">\[ g(s)\;=\;\frac{K e^{-\alpha s}}{\tau s\;+\;1} \tag{29.9} \]</span></p>
+<p>then we have a process gain K, a time constant <span class="math inline">\(\tau\)</span>, and a time delay <span class="math inline">\(\alpha\)</span>, which can vary. Variations in process gain K will cause the entire curve <span class="math inline">\(|g(s)|\)</span> in Figure 29.6 to move up or down by the same factor; variations in the time constant <span class="math inline">\(\tau\)</span> will cause <span class="math inline">\(|g(s)|\)</span> to vary at high frequencies and <span class="math inline">\(\angle g(s)\)</span> to vary at medium frequencies; finally, variations in the time delay <span class="math inline">\(\alpha\)</span> will have no effect on <span class="math inline">\(|g(s)|\)</span> and will cause the curve <span class="math inline">\(\angle g(s)\)</span> to vary at higher frequencies. This illustrates the sensitivity of the Bode plot to variations in the process parameters. Note that loop stability is threatened only by changes at higher frequency around the crossover frequency. Thus robust stability tends to be determined by process variability at higher frequencies. This means that for the transfer function in Eq. (29.9), variations in the time delay and process gain are most critical, while variations in the time constant are not so important.</p>
+<p>There are two practical situations that lead to problems with robustness. Both could be said to lead to plant/model mismatch and arise as a consequence of the following situations:</p>
+<ol type="1">
+<li><p>Process Variability: in which an otherwise adequate model no longer matches the observed plant behavior because the process itself has changed. Catalyst decay and heat exchanger fouling are two examples of mechanisms underlying such process variability.</p></li>
+<li><p>Inadequate Modeling: in which the model is an inadequate representation of true plant behavior. This may be because the model structure is a fundamentally poor approximation (as is the case, for example, when a linear model is used to represent a severely nonlinear process), or it may be because of poor estimates of the model parameters in an otherwise adequate model structure.</p></li>
+</ol>
+<!-- OCR source: page-1097.md -->
+<p>1071</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-6"></a> <a href="../images/page-1097-bbox_166_61_731_356.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="../images/page-1097-bbox_166_61_731_356.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.6.</strong> Bode plot for <span class="math inline">\(g(s)\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="sec-process-variability" class="level2">
+<h2 class="anchored" data-anchor-id="sec-process-variability">Process Variability</h2>
+<p>Suppose that through trial and error experiment, or the use of a good model, a loop is tuned well with a certain margin of robust stability and put into service. Then, over time, some change occurs in the process to threaten instability. In this case, the changes could be in the process gain (e.g., catalyst decay, heat exchanger surface fouling, etc.), in the time constant, or in the time delay (change in feed pipe diameter, feed flowrate, etc.) In this case let us assume that variations in <span class="math inline">\(\tau\)</span> are insignificant but that the variations <span class="math inline">\(\Delta K\)</span>, <span class="math inline">\(\Delta \alpha\)</span> are significant so that the true process <span class="math inline">\(g(s)\)</span> lies in a fuzzy region given by the bounds on the transfer function</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-10"></a> <span class="math display">\[ g(s)\;=\;\frac{(K+\Delta K)e^{-(\alpha+\Delta\alpha)s}}{\tau s\;+\;1} \tag{29.10} \]</span></p>
+<p>We will assume that the parameter variations <span class="math inline">\(\Delta K\)</span>, <span class="math inline">\(\Delta \alpha\)</span> can be of either sign, and vary between:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-25"></a> <span class="math display">\[ \begin{aligned}&amp;-\left|\Delta K_{\max}\right|\leq\Delta K\leq\left|\Delta K_{\max}\right|\\ &amp;-\left|\Delta\alpha_{\max}\right|\leq\Delta\alpha\leq\left|\Delta\alpha_{\max}\right|\\ \end{aligned} \]</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-7"></a> <a href="../images/page-1097-bbox_227_729_672_899.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="../images/page-1097-bbox_227_729_672_899.jpg" class="img-fluid"></a></p>
+<p>Robustness to instability</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.7.</strong> The ever-present balance between control system performance and robust stability in control system design.</p>
+</div>
+<!-- OCR source: page-1098.md -->
+<p>1072</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p>The bounds of this fuzzy region can be seen in Figure 29.6. The curve for <span class="math inline">\(|g(s)|\)</span> has possible variability <span class="math inline">\(\pm \left| \Delta K_{\max} \right|\)</span>, while the curve for <span class="math inline">\(\angle g(s)\)</span> has possible variability <span class="math inline">\(\pm \omega \left| \Delta \alpha_{\max} \right|\)</span>. Note the large potential variability in the crossover frequency <span class="math inline">\(\omega_c\)</span> and corresponding critical gain, <span class="math inline">\(1/A\)</span>, caused by the variability in <span class="math inline">\(K\)</span> and <span class="math inline">\(\alpha\)</span>.</p>
+<p>It would be useful to have a transfer function for the bounds on this region of variability. Let us call this transfer function the variability factor, <span class="math inline">\(\psi(s)\)</span>. Then we could say that the true process, <span class="math inline">\(g(s)\)</span>, varies from the nominal process, <span class="math inline">\(g_m(s)\)</span>, by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-11"></a> <span class="math display">\[ g(s)\;=\;g_{m}(s)\psi(s) \tag{29.11} \]</span></p>
+<p>Hence for our example here:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-12"></a> <span class="math display">\[ \psi(s)\;=\;\frac{K+\Delta K}{K}\;e^{-\Delta\alpha s} \tag{29.12} \]</span></p>
+<p>Thus, the nominal process when <span class="math inline">\(\Delta K = \Delta \alpha = 0\)</span> has a variability factor of unity. We may view the Bode plot of this variability factor for <span class="math inline">\(\Delta K = \pm \left| \Delta K_{\max} \right|\)</span>, <span class="math inline">\(\Delta \alpha = \pm \left| \Delta \alpha_{\max} \right|\)</span> to see how it influences the frequency response of the nominal process, <span class="math inline">\(g_m(s)\)</span> (cf.&nbsp;Figure 29.8).</p>
+<p>If one were to convert the Bode plot in Figure 29.6 into a Nyquist diagram (see Figure 29.9), then we can see the uncertainty in gain and phase angle in the same graph. Notice that the variability factor <span class="math inline">\(\psi(s)\)</span> causes the possible domain of <span class="math inline">\(g(s)\)</span> to appear as wedge-shaped regions of uncertainty around <span class="math inline">\(g_m(j\omega)\)</span> when there is variability in only K and <span class="math inline">\(\alpha\)</span>. For example, see the wedge formed around the point <span class="math inline">\(g(j\omega_1)\)</span> as a result of the uncertainty in the actual values of <span class="math inline">\(\angle g(j\omega_1)\)</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-8"></a> <a href="../images/page-1098-bbox_201_519_887_684.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="../images/page-1098-bbox_201_519_887_684.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-1098-bbox_201_709_887_875.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="../images/page-1098-bbox_201_709_887_875.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.8.</strong> Bode plot for the variability factor <span class="math inline">\(\psi(s)\)</span> given by Eq. (29.12); <span class="math inline">\(\Delta K = \pm 1\)</span>, <span class="math inline">\(\Delta \alpha = \pm 2\)</span>, <span class="math inline">\(K = \tau = \alpha = 5\)</span>.</p>
+</div>
+<!-- OCR source: page-1099.md -->
+<p>1073 and <span class="math inline">\(|g(j\omega_1)|\)</span>.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-9"></a> <a href="../images/page-1099-bbox_142_65_759_369.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="../images/page-1099-bbox_142_65_759_369.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.9.</strong> Nyquist diagram for <span class="math inline">\(g(s)\)</span>, <span class="math inline">\(g_{m}(s)\)</span> given by Eqs. (29.11) and (29.12).</p>
+</div>
+<p>The envelope of all these regions is the band given by <span class="math inline">\(K \pm |\Delta K_{\max}|\)</span> shown in the figure. Notice that tuning rules involving phase margin and gain margin are designed to make sure that no part of the possible domain of <span class="math inline">\(g(s)\)</span> encompasses the point -1 in the Nyquist diagram. The gain margin rules ensure that the gain variations <span class="math inline">\(K \pm |\Delta K_{\max}|\)</span> do not cause <span class="math inline">\(g(s)\)</span> to include -1 when <span class="math inline">\(\omega = \omega_c\)</span>; the phase margin rules on the other hand ensure that variations in phase lag due to time-delay variability <span class="math inline">\((\alpha \pm |\Delta \alpha_{\max}|) \omega\)</span> do not cause <span class="math inline">\(g(s)\)</span> to encompass -1 for some <span class="math inline">\(\omega &lt; \omega_c\)</span> in the figure. Thus one can see how PID controller tuning rules address the question of robust stability in the face of process variations.</p>
+</section>
+<section id="sec-inadequate-modeling" class="level2">
+<h2 class="anchored" data-anchor-id="sec-inadequate-modeling">Inadequate Modeling</h2>
+<p>Suppose that a linear process model, <span class="math inline">\(g_{m}(s)\)</span>, was developed from a set of experimental data such as step test or pulse test data. However, there are always inadequacies in such experimental data sets. This could be due to unmodeled nonlinearities, poor experimental design, or measurement noise problems that prevent the model from representing all features of the process. In normal process identification experiments it is the high-frequency part of the model which is usually in greatest error. This is the process/model mismatch problem. In this situation, the robust stability of a control system depends on how sensitive the control system design is to model inadequacy.</p>
+<p>In practice, one finds that the variability factor <span class="math inline">\(\psi(s)\)</span> resulting from process identification experiments has the general shape shown in Figure 29.10. Note that the variability factor is close to unity until the failure frequency <span class="math inline">\(\omega_f\)</span> is reached. Above this frequency, the experimental data are inadequate to identify reliable model parameters. If this failure frequency is well beyond the crossover frequency <span class="math inline">\(\omega_f &gt;&gt; \omega_c\)</span>, then obviously the model will be adequate for conventional control system design; however, if the failure frequency is close to <span class="math inline">\(\omega_c\)</span>, then control systems designed using the model may lead to serious stability problems. We shall discuss some possible remedies for this problem below.</p>
+<!-- OCR source: page-1100.md -->
+<p>1074</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-10"></a> <a href="../images/page-1100-bbox_347_46_753_187.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="../images/page-1100-bbox_347_46_753_187.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-1100-bbox_345_202_751_345.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="../images/page-1100-bbox_345_202_751_345.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.10.</strong> Typical frequency dependence of the variability factor, <span class="math inline">\(\Psi(s)\)</span>, resulting from process identification experiments. Here <span class="math inline">\(\omega_{f}\)</span> represents the failure frequency beyond which the identification experiments are inadequate.</p>
+</div>
+<p>For the analysis of more complex systems, it is sometimes useful to neglect the specific shape of the variability region <span class="math inline">\(g(j\omega)\)</span> in Figure 29.9 and to approximate them with a circular disk with radius <span class="math inline">\(\overline{l}_{a}(\omega)\)</span> defined by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-13"></a> <span class="math display">\[ \left|g(j\omega)-g_{m}(j\omega)\right|\leq\overline{l}_{a}(\omega) \tag{29.13} \]</span></p>
+<p>Thus we choose the radius <span class="math inline">\(\overline{l}_{a}(\omega)\)</span> large enough to encompass the exact shape <span class="math inline">\(g(j\omega)\)</span>. Note that for the expected variations in <span class="math inline">\(g(s)\)</span> shown in Figures 29.9 and 29.10, the radius <span class="math inline">\(\overline{l}_{a}(\omega)\)</span> as a fraction of <span class="math inline">\(|g_{m}|\)</span> should be relatively small at low frequencies and increase dramatically at larger frequencies. Hence:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-14"></a> <span class="math display">\[ \overline{{l}}_{m}(\omega)\equiv\frac{\overline{{l}}_{a}(\omega)}{\left|g_{m}(j\omega)\right|} \tag{29.14} \]</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-11"></a> <a href="../images/page-1100-bbox_251_679_834_836.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="../images/page-1100-bbox_251_679_834_836.jpg" class="img-fluid"></a></p>
+<p>ω</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.11.</strong> Frequency dependence of the encompassing disk size <span class="math inline">\(\overline{l}_{a}(\omega)\)</span> as a fraction of the nominal process <span class="math inline">\(|g_{m}(j\omega)|\)</span>.</p>
+</div>
+<!-- OCR source: page-1101.md -->
+<p>1075</p>
+<p>should have the frequency-dependent behavior shown in Figure 29.11. Note from Eqs. (29.13) and (29.14) that in terms of the variability factor <span class="math inline">\(\psi(j\omega)\)</span>, <span class="math inline">\(\overline{l}_{m}(\omega)\)</span> must satisfy:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-15"></a> <span class="math display">\[ \overline{{l}}_{m}(\omega)\geq|\psi(j\omega)-1| \tag{29.15} \]</span></p>
+</section>
+<section id="sec-robust-controller-design" class="level2">
+<h2 class="anchored" data-anchor-id="sec-robust-controller-design">Robust Controller Design</h2>
+<p>With this background on the effects of process variability and of model uncertainty, we are now in a position to consider how one designs a controller THAT provides good performance and robust stability. From Figure 29.7, we recall that increasing the proportional controller gain to improve the performance reduces the robustness to instability. However, there is one factor that allows us to improve this trade-off somewhat. Generally, good control system performance requires high controller gains at low frequencies only. Conversely, the question of stability is determined by the controller gain near the crossover frequency. Thus, if we could shape the frequency response of our controller so as to provide high controller gains at low frequencies and a sharp reduction in controller gain as the crossover frequency is approached, we could then guarantee both high performance and robust stability from our controller. This would correspond to the curved balance beam in Figure 29.12.</p>
+<p>To illustrate this point, let us design a robust PI controller for the system given by Eq. (29.9) with the variability factor <span class="math inline">\(\psi(s)\)</span> given by Eq. (29.12). Let us introduce a frequency-dependent weighting function <span class="math inline">\(W(s)\)</span> in the controller so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-16"></a> <span class="math display">\[ g_{c}(s)\;=\;K_{c}\left(1\;+\frac{1}{\tau_{P}s}\right)W(s) \tag{29.16} \]</span></p>
+<p>We would like <span class="math inline">\(W(s)\)</span> to reduce the controller gain at high frequency in order to guarantee stability under the worst parameter variations <span class="math inline">\(\Delta K, \Delta \alpha\)</span>. This means that ideally <span class="math inline">\(W(s)\)</span> should have a Bode plot of the type shown in Figure 29.13, so that the gain drops off and the phase angle increases at high frequencies.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-12"></a> <a href="../images/page-1101-bbox_195_677_704_846.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="../images/page-1101-bbox_195_677_704_846.jpg" class="img-fluid"></a></p>
+<p>Robustness to instability</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.12.</strong> Altering the balance between control system performance and robust stability by designing the controller to have the proper frequency dependence.</p>
+</div>
+<!-- OCR source: page-1102.md -->
+<p>1076</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-13"></a> <a href="../images/page-1102-bbox_367_50_724_154.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="../images/page-1102-bbox_367_50_724_154.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-1102-bbox_363_183_724_291.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="../images/page-1102-bbox_363_183_724_291.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.13.</strong> Ideal form of controller weighting to achieve high performance at low frequencies and robust stability at high frequencies.</p>
+</div>
+<p>There are difficulties in implementing this ideal controller weighting because simple forms such as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-17"></a> <span class="math display">\[ W(s)\;=\;\frac{e^{\beta_{w}s}}{(\tau_{w}s+1)^{n}} \tag{29.17} \]</span></p>
+<p>whose Bode plots have the desired shape, are not causal. However, there are convenient approximations such as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-18a"></a> <span class="math display">\[ W(s)\;=\;\frac{\beta_{w}s}{(\tau_{w}s+1)^{n}\;(1-e^{-\beta_{w}s})} \tag{29.18a} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-18b"></a> <span class="math display">\[ W(s)\;=\;\frac{(\tau_{w}s+1)^{n}}{(\tau_{w}s+1)^{n}\;+\;K_{w}(1-e^{-\beta_{w}s})} \tag{29.18b} \]</span></p>
+<p>which may be used. Let us illustrate with a particular numerical example.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-14"></a> <a href="../images/page-1102-bbox_299_611_782_751.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="../images/page-1102-bbox_299_611_782_751.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-1102-bbox_299_765_782_901.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="../images/page-1102-bbox_299_765_782_901.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.14.</strong> Bode plots for the control weightings <span class="math inline">\(W(s)\)</span> given by Eq. (29.19).</p>
+</div>
+<!-- OCR source: page-1103.md -->
+<p>1077</p>
+<section id="sec-example-29-2-robust-controller-design-for-a-process-with-time-delays" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-29-2-robust-controller-design-for-a-process-with-time-delays">Example 29.2 ROBUST CONTROLLER DESIGN FOR A PROCESS WITH TIME DELAYS</h3>
+<p>Let us suppose that <span class="math inline">\(K = 5\)</span>, <span class="math inline">\(\tau = 5\)</span>, and <span class="math inline">\(\alpha = 5\)</span> in the process given by Eq. (29.9). If we allow <span class="math inline">\(\Delta K = \pm 1\)</span> and <span class="math inline">\(\Delta \alpha = \pm 2\)</span>, then the process variability has already been plotted in Figures 29.6, 29.8, and 29.9. It can be shown that if we choose <span class="math inline">\(W(s)\)</span> to be of the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-19"></a> <span class="math display">\[ W(s)=\frac{5s+1}{5s+1+2(1-e^{-5s})} \tag{29.19} \]</span></p>
+<p>then <span class="math inline">\(W(s)\)</span> will have the frequency response shown in Figure 29.14. This is similar to the ideal form in Figure 29.13 for frequencies <span class="math inline">\(w &lt; 0.5\)</span>.</p>
+<p>The overall control scheme for the robust controller is represented in Figure 29.15. The actual process is given by the model <span class="math inline">\(g_{m}(s)\)</span> combined with the variability factor as in Eq. (29.11). In a similar way, the controller is a combination of a PI controller and the input weighting function <span class="math inline">\(W(s)\)</span> as in Eq. (29.16).</p>
+<p>For the <span class="math inline">\(W(s)\)</span> chosen (Eq. (29.19)), the Bode plot shown in Figure 29.14 is not as effective in decreasing amplitude and increasing phase lag at high frequencies as the idealized form in Figure 29.13. Nevertheless, as we shall see, it does decrease the process gain and phase lag in the region close to the critical frequency that aids both performance and stability.</p>
+<p>To see the loop shaping effect, the nominal <span class="math inline">\((\psi(s) = 1)\)</span> “effective” process <span class="math inline">\(g_m(s) W(s)\)</span> seen by the PI controller has the Bode plot shown in Figure 29.16 for <span class="math inline">\(W(s) = 1\)</span> and for <span class="math inline">\(W(s)\)</span> given by Eq. (29.17). Note how much the amplitude ratio has decreased at <span class="math inline">\(\omega_c\)</span>. In fact, the gain margin has gone from 0.45 for the uncompensated plant to 1.18 for the compensated plant. This should allow the PI controller gain to be much lower for the same performance or the gain to be increased to improve performance with no deterioration in robust stability.</p>
+<p>To illustrate the control system performance the closed-loop step response of the nominal plant, Eq. (29.9), with uncompensated PI controller ( <span class="math inline">\(W(s) = 1\)</span>) tuned optimally to minimize Integral Time Squared Error (ITSE) for <span class="math inline">\(g_m(s)\)</span> is shown in Figure 29.17(a). The corresponding step responses are shown in Figure 29.17(b) for the PI controller tuned “manually” when the plant is <span class="math inline">\(g_m(s)\)</span> <span class="math inline">\(W(s)\)</span> with <span class="math inline">\(W(s)\)</span> given by Eq. (29.19). Note that for this “nominal” plant with no parameter variations, compensation with <span class="math inline">\(W(s)\)</span> given by Eq. (29.19) gives much better performance as expected. However, one must test the effect of parameter variations on the control system.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-15"></a> <a href="../images/page-1103-bbox_50_661_841_864.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img src="../images/page-1103-bbox_50_661_841_864.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.15.</strong> Block diagram for a robust controller <span class="math inline">\(g_c(s)\)</span> consisting of a PI controller and input weighting, <span class="math inline">\(W(s)\)</span>. The process consists of the nominal process, <span class="math inline">\(g_m(s)\)</span>, and the variability factor <span class="math inline">\(\Psi(s)\)</span>.</p>
+</div>
+<!-- OCR source: page-1104.md -->
+<p>1078</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-16"></a> <a href="../images/page-1104-bbox_201_47_906_216.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="../images/page-1104-bbox_201_47_906_216.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-1104-bbox_201_234_906_409.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img src="../images/page-1104-bbox_201_234_906_409.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.16.</strong> Bode plots of the compensated and uncompensated open-loop frequency response of the nominal plot, <span class="math inline">\(W(s) g_{m}(s)\)</span>.</p>
+</div>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-17"></a> <a href="../images/page-1104-bbox_251_494_887_814.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img src="../images/page-1104-bbox_251_494_887_814.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.17.</strong> Closed-loop step response for the process in Eq. (29.9) under PI control with no parameter variations: (a) uncompensated controller tuned to be ITSE optimal for <span class="math inline">\(W(s) = 1(K_c = 0.184, 1/\tau_I = 0.126)\)</span>; (b) compensated controller tuned “manually” for good response when <span class="math inline">\(W(s)\)</span> is given by Eq. (29.19) ( <span class="math inline">\(K_c = 0.45, 1/\tau_I = 0.06\)</span>).</p>
+</div>
+<!-- OCR source: page-1105.md -->
+<p>1079</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-18"></a> <a href="../images/page-1105-bbox_91_65_806_394.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img src="../images/page-1105-bbox_91_65_806_394.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.18.</strong> Closed-loop step response for the process in Eq. (29.9) under PI control with parameter variations <span class="math inline">\(\Delta K = 1\)</span>, <span class="math inline">\(\Delta \alpha = 2\)</span>; tuning as in Figures 29.17(a) and (b).</p>
+</div>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-19"></a> <a href="../images/page-1105-bbox_111_494_796_854.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-26"><img src="../images/page-1105-bbox_111_494_796_854.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.19.</strong> Closed-loop step response of the process in Eq. (29.9) under PI control with parameter variations <span class="math inline">\(\Delta K = -1\)</span>, <span class="math inline">\(\Delta \alpha = -2\)</span>; tuning as in Figures 29.17(a) and (b).</p>
+</div>
+<!-- OCR source: page-1106.md -->
+<p>1080</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-20"></a> <a href="../images/page-1106-bbox_197_50_913_219.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-27"><img src="../images/page-1106-bbox_197_50_913_219.jpg" class="img-fluid"></a></p>
+<p>ω</p>
+<p><a href="../images/page-1106-bbox_197_237_913_411.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-28"><img src="../images/page-1106-bbox_197_237_913_411.jpg" class="img-fluid"></a></p>
+<p>ω</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.20.</strong> Open-loop frequency response of the compensated plant for various process parameter variations.</p>
+</div>
+<p>For parameter variations that cause the plant to be less stable ( <span class="math inline">\(\Delta K = 1\)</span>, <span class="math inline">\(\Delta \alpha = 2\)</span>), the two closed-loop step responses are shown in Figure 29.18. By contrast, parameter variations that cause the plant to be more sluggish ( <span class="math inline">\(\Delta K = -1\)</span>, <span class="math inline">\(\Delta \alpha = -2\)</span>) are applied and the two closed-loop responses shown in Figure 29.19. Observe that the performance of the compensated PI controller is noticeably better for all parameter variations. Thus the compensator chosen has indeed improved both performance and robust stability when the process gain varies by 20% and the process time delay changes by 40%. The reason can be seen from the Bode plots of the compensated process shown in Figure 29.20. In addition to the fact that the amplitude ratio is reduced by the compensator close to the critical frequency <span class="math inline">\(\omega_c\)</span> there is another valuable feature. Close to the critical frequency <span class="math inline">\(\omega_c\)</span> there is some significant variation in phase lag with parameter variations, but the amplitude ratio is relatively flat. Thus there is robust stability for reasonably large process parameter variations.</p>
+<p>Although there are many possible choices for weighting functions <span class="math inline">\(W(s)\)</span> and optimization methods can be used to find good ones, the choice we made in Eq. (29.19) was found by using the equations for a Smith Predictor linked to a proportional controller. This turns out to have the very nice properties noted above.</p>
+<p>There is a broad literature describing various approaches for synthesis of robust controllers for specific types of set-point changes or disturbances and for specific forms of model uncertainty, <span class="math inline">\(\overline{l}_{m}(\omega)\)</span>. Those wishing more details can begin with Refs. [4–7].</p>
+</section>
+<section id="sec-29-2-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-29-2-2">29.2.2 MIMO Robust Controller Design</h3>
+<p>When we consider the design of multiple input/multiple output (MIMO) systems, it is much more difficult to characterize the uncertainty in the process</p>
+<!-- OCR source: page-1107.md -->
+<p>1081</p>
+<p>and to design robust controllers. To understand the reasons for this, consider the <span class="math inline">\(2 \times 2\)</span> MIMO system with process model:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-36"></a> <span class="math display">\[ \mathbf{y}=\mathbf{G}(s)\mathbf{u} \]</span></p>
+<p>where</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-37"></a> <span class="math display">\[ \mathbf{y}=\begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix},\quad\mathbf{u}=\begin{bmatrix}u_{1}\\ u_{2}\end{bmatrix} \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-20"></a> <span class="math display">\[ \mathbf{G}(s)=\begin{bmatrix}\frac{K_{11}e^{-\alpha_{11}s}}{\tau_{11}s+1}&amp;\frac{K_{12}e^{-\alpha_{12}s}}{\tau_{12}s+1}\\ \frac{K_{21}e^{-\alpha_{21}s}}{\tau_{21}s+1}&amp;\frac{K_{22}e^{-\alpha_{22}s}}{\tau_{22}s+1}\end{bmatrix} \tag{29.20} \]</span></p>
+<p>As compared with the SISO system in Eq. (29.9), where everything could be represented by a Bode or Nyquist plot, this MIMO system has four elements <span class="math inline">\(g_{ij}(s)\)</span>, each one with a different frequency response. Thus, in order to design a MIMO controller <span class="math inline">\(G_{c}\)</span> (as shown in Figure 29.21) that will achieve good performance and robust stability for this system, more complex methods must be applied.</p>
+<p>In keeping with the concept of shaping the frequency response of the control <span class="math inline">\(G_{c}\)</span>, Doyle and Stein [5] proposed the use of the singular values to construct a Bode-like plot for a MIMO system. Recall from Chapter 22 and Appendix D that the singular values of a matrix may be defined as the positive square root of the eigenvalues of the product <span class="math inline">\(G^{H}G\)</span> where <span class="math inline">\(G^{H}\)</span> is the complex conjugate transpose of G — termed the Hermitian of G. That is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-21"></a> <span class="math display">\[ \sigma_{i}(s)\;=\;\sqrt{\lambda_{i}(\mathbf{G}^{H}(s)\mathbf{G}(s))};\;i=1,2,...,N \tag{29.21} \]</span></p>
+<p>Thus there are N singular values for an <span class="math inline">\(N \times N\)</span> matrix, and the largest and smallest of the singular values provide norms for the matrix <span class="math inline">\(\mathbf{G}(s)\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-22"></a> <span class="math display">\[ \sigma_{\max}(s)=\|\mathbf{G}(s)\|_{2} \tag{29.22} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-23"></a> <span class="math display">\[ \sigma_{\min}(s)=\frac{1}{\|\mathbf{G}(s)^{-1}\|_{2}} \tag{29.23} \]</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-21"></a> <a href="../images/page-1107-bbox_215_819_672_900.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-29"><img src="../images/page-1107-bbox_215_819_672_900.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.21.</strong> A conventional block diagram for a MIMO control system.</p>
+</div>
+<!-- OCR source: page-1108.md -->
+<p>1082</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-22"></a> <a href="../images/page-1108-bbox_266_51_824_254.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-30"><img src="../images/page-1108-bbox_266_51_824_254.jpg" class="img-fluid"></a></p>
+<p>ω</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.22.</strong> Use of <span class="math inline">\(\sigma_{\min}, \sigma_{\max}\)</span> to construct a fuzzy “Bode plot” for <span class="math inline">\(\|y\|_2 / \|u\|_2\)</span>.</p>
+</div>
+<p>It can therefore be shown that the “Amplitude Ratios” for this multivariable system may be bounded by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-24"></a> <span class="math display">\[ \sigma_{\min}(s)\leq\frac{\|\mathbf{y}\|_{2}}{\|\mathbf{u}\|_{2}}\leq\sigma_{\max}(s) \tag{29.24} \]</span></p>
+<p>Here <span class="math inline">\(\|y\|_2\)</span>, <span class="math inline">\(\|u\|_2\)</span> denote the <span class="math inline">\(L_2\)</span> norms of the vectors y and u.</p>
+<p>If we plot Eq. (29.24) as if it were the top half of a Bode plot (see Figure 29.22), we see that the “Amplitude Ratio” of the MIMO system lies between <span class="math inline">\(\sigma_{\max}\)</span> and <span class="math inline">\(\sigma_{\min}\)</span> so that we can view the frequency response of <span class="math inline">\(\|y\|_2/\|u\|_2\)</span> as the shaded region between <span class="math inline">\(\sigma_{\max}\)</span> and <span class="math inline">\(\sigma_{\min}\)</span>. Doyle and Stein [5] have worked out a design procedure for MIMO systems that shapes the frequency response of the controller <span class="math inline">\(G_c\)</span> to guarantee that the product <span class="math inline">\(GG_c\)</span> has sufficiently high gains at low frequency for good performance and sufficiently low gains at high frequency to guarantee robust stability for the range of model uncertainty expected. To do this, Doyle and Stein construct a singular value plot for <span class="math inline">\(\|(\mathbf{G}\mathbf{G}_c)\|_2\)</span> (see Figure 29.23). To achieve the proper controller design, <span class="math inline">\(\sigma_{\min}\)</span> at low frequencies must be sufficiently large, and <span class="math inline">\(\sigma_{\max}\)</span> at high frequencies must be sufficiently small. Although Doyle and Stein prove that this design is sufficient for robust</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-23"></a> <a href="../images/page-1108-bbox_256_659_831_855.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img src="../images/page-1108-bbox_256_659_831_855.jpg" class="img-fluid"></a></p>
+<p>ω</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.23.</strong> Use of the singular values of <span class="math inline">\(GG_c\)</span> to construct a fuzzy “Bode plot” for <span class="math inline">\(\|G G_c\|_2\)</span>.</p>
+</div>
+<!-- OCR source: page-1109.md -->
+<p>1083</p>
+<p>stability, it is often too conservative because of all the approximations that are made — this results in controller designs that often give poorer performance than one would want. Obviously, this is even more of a problem the larger the fuzzy region between <span class="math inline">\(\sigma_{\max}\)</span> and <span class="math inline">\(\sigma_{\min}\)</span> for <span class="math inline">\(\mathbf{G}(s)\)</span>. Because of this, the ratio of <span class="math inline">\(\sigma_{\max}\)</span> and <span class="math inline">\(\sigma_{\min}\)</span> for <span class="math inline">\(\mathbf{G}(s)\)</span>, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-25"></a> <span class="math display">\[ \kappa=\frac{\sigma_{\max}}{\sigma_{\min}} \tag{29.25} \]</span></p>
+<p>known as the condition number, is often used as a measure of the sensitivity of the process to uncertainty. In fact, when evaluating possible control structures for MIMO systems, <span class="math inline">\(\kappa\)</span> can be used as a screening variable to eliminate highly sensitive structures.</p>
+<p>To overcome some of the conservatism of the singular value analysis that averages the model uncertainty over all elements of <span class="math inline">\(\mathbf{G}(s)\)</span> (even, for example, when <span class="math inline">\(g_{11}(s)\)</span> might be known very precisely and <span class="math inline">\(g_{12}(s)\)</span> perhaps very poorly), Doyle [6, 7] proposed the use of the “structured uncertainty” and the concept of “structured singular values.” Designs using these as well as other ideas are discussed in detail by Morari and Zafiriou [4]. Unfortunately, the current approaches for robust controller design for MIMO systems still produce rather conservative results in many cases so that controller performance is not the best. Thus, important research remains to be done in order to bring sharper analysis to the problem so that phase lag information and more details of structure can be used in the controller design.</p>
+</section>
+</section>
+<section id="sec-29-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-29-3">29.3 CONTROL OF SPATIAL PROFILES — DISTRIBUTED PARAMETER CONTROLLERS</h2>
+<p>Throughout our discussion of control problems to this point, we have assumed that all states, inputs, and measurements were only functions of time. However, there are process control problems for which the process variables are functions of position in space as well as time. For example, in metallurgical processing operations for steel, aluminum, or other types of metal slabs and sheets there are furnaces for creating the proper temperature profile in the metal. Figure 29.24 shows a typical 3-zone furnace in which a desired longitudinal temperature profile is to be imposed on the slab by manipulation of the firing rates in the individual zones of the furnace. In some operations the slab is motionless, and in some cases it is a continuous strip moving through the furnace with velocity v. Note that there are continuous optical pyrometer measurements of temperature at five fixed positions in the furnace. Figure 29.25 illustrates the desired set-point temperature profile and an actual temperature profile history that could arise through application of a good controller.</p>
+<p>For this problem, the appropriate model for the process would be in the form of partial differential equations of the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-26"></a> <span class="math display">\[ \frac{\partial x(z,t)}{\partial t}=\alpha\frac{\partial^{2}x(z,t)}{\partial z^{2}}+\upsilon\frac{\partial x(z,t)}{\partial z}+\beta x(z,t)+u(z,t);0\leq z\leq L \tag{29.26} \]</span></p>
+<p>with boundary conditions:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-27"></a> <span class="math display">\[ \frac{\partial x(0,t)}{\partial z}=\frac{\partial x(L,t)}{\partial z}=0 \tag{29.27} \]</span></p>
+<!-- OCR source: page-1110.md -->
+<p>1084</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p>3 Furnace Heating Zones</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-24"></a> <a href="../images/page-1110-bbox_339_74_776_206.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-32"><img src="../images/page-1110-bbox_339_74_776_206.jpg" class="img-fluid"></a></p>
+<p>5 Optical Temperature Sensors</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.24.</strong> Heating of a metal slab in a 3-zone furnace having 5 temperature sensors.</p>
+</div>
+<p>Here <span class="math inline">\(\alpha\)</span> is a thermal conduction parameter, u is the velocity of the slab through the furnace, <span class="math inline">\(\beta\)</span> represents the convective cooling heat transfer coefficient, and <span class="math inline">\(u(z,t)\)</span> is the radiant heat flux from the three zones of the furnace. The boundary conditions Eq. (29.27) indicate that there is negligible heat transfer from the ends of the slab. The measurements are taken at five points <span class="math inline">\(z_{i}\)</span> where the optical sensors are located:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-28"></a> <span class="math display">\[ y_{i}(t)\;=\;x(z_{i}^{*},t)\quad i\;=\;1,2,3,4,5 \tag{29.28} \]</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-25"></a> <a href="../images/page-1110-bbox_181_446_931_797.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-33"><img src="../images/page-1110-bbox_181_446_931_797.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.25.</strong> Control of the temperature profile of a slab moving through the 3-zone furnace. Start-up from a cold slab.</p>
+</div>
+<!-- OCR source: page-1111.md -->
+<p>1085</p>
+<p>Note that <span class="math inline">\(u(z,t)\)</span> has the special form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-29"></a> <span class="math display">\[ u(z,t)=\left\{\begin{aligned}u_{1}(t);&amp;0\leq z\leq\frac{L}{3}\\ u_{2}(t);&amp;\frac{L}{3}\leq z\leq\frac{2L}{3}\\ u_{3}(t);&amp;\frac{2L}{3}\leq z\leq L\end{aligned}\right. \tag{29.29} \]</span></p>
+<p>where we can manipulate <span class="math inline">\(u_{1}(t), u_{2}(t), u_{3}(t)\)</span>.</p>
+<p>The task of the distributed parameter controller could be posed in two ways:</p>
+<ol type="1">
+<li><p>The simple-minded approach: Forget that there are spatial profiles and simply design a MIMO controller that adjusts <span class="math inline">\(u_{1}, u_{2}, u_{3}\)</span> in order to bring the five measurements, <span class="math inline">\(y_{i}(t)\)</span>, to their set-point. This approach will work for some problems, but will not in general give the best results because so much information about the spatial structure is neglected.</p></li>
+<li><p>The more enlightened approach: Plan to use all the information at hand to design a distributed parameter controller that will control spatial profiles. There are several ways in which this may be done (see Ref. [1] for a discussion). If the model equation and parameters (such as Eqs. (29.26 – 29.29)) are known, then the first principles PDE model may be used to design the controller (see Ref. [1] for some examples). Alternatively, if the model equations are unknown, then a spatially distributed transfer function model of the form:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-32-selected-topics-in-advanced-process-control-48"></a> <span class="math display">\[ x(z,s)=\sum_{i=1}^{N}w_{i}(z,s)\sigma_{i}(s)\int_{0}^{L}\overline{v}_{i}(\zeta,s)u(\zeta,s)d\zeta \]</span></p>
+<p>(where <span class="math inline">\(\sigma_{i}(s)\)</span> is the singular value and <span class="math inline">\(w_{i}, v_{i}\)</span> are right and left singular functions) may be obtained from experiment. Recent work (Refs. [8, 9]) has shown how this approach to modeling captures all of the spatial structure of the distributed system and allows high-quality control systems to be designed after a few process identification experiments. To illustrate the performance of such an approach, the start-up of a slab furnace was carried out with a controller of this type, and the results are shown in Figure 29.25.</p>
+<p>Another case where the control of spatial profiles is important is the control of concentration and temperature profiles in a tubular reactor. This singular function approach has been shown to perform well in this case also (cf.&nbsp;Ref. [9])</p>
+<!-- OCR source: page-1112.md -->
+<p>1086</p>
+<p>SPECIAL CONTROL TOPICS</p>
+</section>
+<section id="sec-29-4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-29-4">29.4 CONTROL IN A CHANGING ECONOMIC ENVIRONMENT — ON-LINE OPTIMIZATION</h2>
+<p>So far in our discussions of control, we have focused on the individual control loops of a multivariable process unit. In practice, of course, the objective of any process operation is to make a profit for the organization. This requires many levels of process scheduling, optimization, and control. To illustrate this in the context of an oil refining company, let us consider Figure 29.26.</p>
+<p>The activities at the different levels are as follows:</p>
+<p>Level I: At the highest level, the parameters and goals of a multirefinery operation are defined. This could include the expected total production of each product (gasoline, jet fuel, home heating oil, etc.) based on market forecasts, the availability of a variety of crude oils, the capacity of each refinery, operating cost parameters, etc.</p>
+<p>Level II: At the second level, mid- and long-term (e.g., 1 month, 3 month, 6 month, 1 year) economic scheduling is carried out using optimization and optimal scheduling algorithms. This scheduling uses geographic market</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-26"></a> <a href="../images/page-1112-bbox_251_407_921_811.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-34"><img src="../images/page-1112-bbox_251_407_921_811.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.26.</strong> The multilevel nature of process operations for an oil refining company (adapted from Ref. [10]).</p>
+</div>
+<!-- OCR source: page-1113.md -->
+<p>1087</p>
+<p>forecasts, weather predictions, refinery models, cost parameters, crude oil shipments, etc., to set production schedules for each of the refineries for varying time periods into the future. For example, these schedules would call for higher gasoline production rates in the summer and higher home heating oil production in the winter while optimally allocating the manufacture of these products among the various refineries. In this way, an optimal production schedule for each refinery is generated. Because parameters such as crude oil prices and availability, market forecasts, and refinery parameters change frequently, these schedules have to be revised on a weekly to monthly basis.</p>
+<p>Level III: At this level, one begins to use detailed steady-state and dynamic process models to optimize the operation of individual process units based on the parameters and production requirements coming from Level II.</p>
+<p>Thus, multiproduct pipestills, catalytic reforming units subject to catalyst deactivation, and catalytic cracking operations are all optimized so as to meet the production schedules in the most efficient way. This produces the set-points for each process unit during the scheduling cycle.</p>
+<p>Level IV: With the optimization completed in Levels I–III, Level IV is used to implement the more sophisticated advanced process control schemes including multivariable control. These provide set-points to the lower level loops.</p>
+<p>Level V: At this level, individual control loops are tuned and maintained. These loops may be implemented via a distributed control system or through individual analog or digital controller hardware. It is at this level that an understanding of SISO control system design is essential.</p>
+<p>Level VI: The final interface with the plant (Level VII) consists of the instruments for measuring process variables and actuators such as valves, motors, etc., for carrying out control action.</p>
+<p>From this overall picture of process operation, we have only discussed Levels V and VI in any depth in this book; however, we have presented a few examples of advanced process control strategies that would normally be implemented at Level IV.</p>
+<p>The process optimization carried out at Level III can be done off-line and must only provide updates to Level IV from time to time, or alternatively can be implemented in real time with a timescale of hours to days for significant changes in set-points to Level IV. A wide variety of optimization methods are used, including linear programming, various forms of nonlinear programming, peak seeking algorithms, and dynamic optimization methods. A survey of such methods may be found in Refs. [11–13].</p>
+<p>The economic scheduling tasks of Level II often involve mixed Linear, Integer, and Nonlinear Programs. These are implemented off-line and then provide updated parameters to the lower levels. These appear to the control system as “economic” disturbances that the control system design must accommodate. An overview of these ideas may be found in Refs. [13–14].</p>
+<!-- OCR source: page-1114.md -->
+<p>1088</p>
+<p>SPECIAL CONTROL TOPICS</p>
+</section>
+<section id="sec-29-5" class="level2">
+<h2 class="anchored" data-anchor-id="sec-29-5">29.5 CONTROL IN THE FACE OF COMPONENT FAILURE — ABNORMALITY DETECTION, ALARM INTERPRETATION, AND CRISIS MANAGEMENT</h2>
+<p>In all of our discussions of control system design, we have assumed that all sensors worked, actuators did not fail, and electric power outages did not cause pumps and compressors to stop, i.e., we designed our control systems for normal operation. However, an increasingly important aspect of control system design is to design control strategies for contingencies such as sensor failure, sticking valves, burnt-out motors, electric power outages, and other possible but rare occurrences. The principal goals of such crisis control schemes are to maintain safe process operation, to minimize the risk of environmental pollution, to take short-term measures to mitigate the effects of the failure, and to identify those steps necessary to restore normal operation.</p>
+<p>From the accounts of badly managed crises in the past, we are all aware of the catastrophic consequences of a major explosion and fire, and the impact of the release of toxic or polluting materials into the environment. However, even a minor event not felt outside the process unit can damage a process so severely as to put it out of operation for many months. Thus proper response to only one such event can save lives, jobs, and the economic health of the organization. Clearly, crisis control schemes are an important part of process control system design.</p>
+<p>Some aspects of a crisis control scheme would be:</p>
+<ol type="1">
+<li><p>Detection of Abnormal Operation: Some types of abnormal operation do not produce alarms and are difficult to detect. For example, a serious reactor explosion could be traced to the fact that the heat exchange surface had become fouled by solid material over the course of a few hours. The feedback controller on the coolant flowrate had compensated for this for several hours before the coolant flowrate reached its maximum and the reactor temperature began to rise rapidly. By this time it was too late to take any corrective action, and the reactor exploded. Had the control scheme been designed to detect abnormally high-coolant flowrates and raise an alarm, the problem could have been recognized in time and the explosion prevented.</p></li>
+<li><p>Interpretation of Alarm Signals: When there is a crisis, there are usually many alarms that go off cascading one upon the other. For example, a reactor coolant pump failure causes high reactor temperature alarms, high reactor pressure alarms, low reactor feedrate alarms, reactor feedpump failure alarms, cooling jacket pressure alarms, etc. If the plant operators have seen this alarm structure before, then they can identify the primary source of the problem and take the proper corrective action. However, if the situation is new or too complex, the operators might attack a symptom of the problem rather than the source. For example they might try to restart the reactor feedrate pump instead of dealing with the coolant pump failure. Thus, an advisory system to help operators interpret the alarms signals would be a key part of a crisis control system.</p></li>
+</ol>
+<!-- OCR source: page-1115.md -->
+<p>1089</p>
+<ol start="3" type="1">
+<li>Recommendation and Implementation of Control Measures: After the source of the problem has been identified, there is the need to offer the operators recommendations of possible countermeasures and even take some actions automatically. For example, in our runaway reactor, an automatic countermeasure might be to inject a large dose of catalyst poison or reaction inhibitor into the reactor to stop the chemical reaction. Often this must be done quickly to prevent an explosion. Thus the control scheme could implement this countermeasure automatically above a specified reactor temperature.</li>
+</ol>
+<p>Obviously, the design and implementation of such crisis control schemes require a good knowledge of the process so as to be able to determine all possible combinations of failures, their detection and alarm structure, and the appropriate countermeasures in each case. The development of the methodology and software for these control systems is a subject of current research and development in the field of Artificial Intelligence. See Refs. [15, 16] for an overview.</p>
+</section>
+<section id="sec-29-6" class="level2">
+<h2 class="anchored" data-anchor-id="sec-29-6">29.6 SOME EMERGING TECHNOLOGIES FOR ADVANCED PROCESS CONTROL</h2>
+<p>Although there have been powerful tools at hand for applying advanced process control for more than 30 years, the pace of technology is advancing at an accelerating rate, especially in terms of bringing new developments quickly from the research laboratory into industrial practice. In this section, we will briefly introduce some recent and emerging technological developments and indicate how they are being applied in process control.</p>
+<section id="sec-29-6-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-29-6-1">29.6.1 Dynamic Flowsheet Simulation</h3>
+<p>For more than 20 years, students in process design courses and engineers involved in process design have had as a major tool steady-state simulation programs such as FLOWTRAN™, ASPENT™, PROCESS™, HYSIM™, etc. This has removed the drudgery of routine simulation calculations and allowed process designers to test potential designs through flowsheet simulation. Unfortunately, until recently, there was nothing comparable available for dynamic flowsheet simulation. Individual companies have built ad hoc dynamic flowsheet simulators that have been applied to specific processes to great benefit, but nothing very general was commercially available. More recently, several new packages for dynamic flowsheet simulation have become available. These are listed in Table 29.1 together with some of their key attributes. Undoubtedly in the years ahead, others will join this list.</p>
+<p>Such dynamic simulation packages are essential tools for configuring control schemes that span several units in a flowsheet (e.g., measuring a variable in Unit 3 and manipulating a variable in Unit 1), for studying the propagation of upsets and disturbances through a process, for testing control strategies for transition between product grades in a multiproduct plant, and for designing crisis control schemes for handling alarm situations. Clearly dynamic flowsheet simulation will play an important role in the design of future control systems. A survey of current simulators and some important issues in dynamic simulation may be found in Ref. [17].</p>
+<!-- OCR source: page-1116.md -->
+<p>1090</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<p>TABLE 29.1 SOME DYNAMIC FLOWSHEET SIMULATION PACKAGES</p>
+<table border="1">
+<tbody><tr>
+<td>
+Package Name
+</td>
+<td>
+Principal Features
+</td>
+<td>
+Contact
+</td>
+</tr>
+<tr>
+<td>
+DIVA
+</td>
+<td>
+Preconfigured modules include distillation columns, packed bed reactors, CSTR, etc.Successful applications in real time for operator training
+</td>
+<td>
+Prof.&nbsp;E. D. GillesInstitut für Systemdynamik und RegelungstechnikUniversität StuttgartPfaffenwaldring 970550 StuttgartGermany
+</td>
+</tr>
+<tr>
+<td>
+HYSYS
+</td>
+<td>
+Preconfigured modules include most unit operationsIn use by a number of companies
+</td>
+<td>
+Hyptrotech Ltd.300 Hyprotech Centre1110 Centre Street North Calgary, Alberta T2E 2R2Canada
+</td>
+</tr>
+<tr>
+<td>
+PROTISS
+</td>
+<td>
+Preconfigured modules include many unit operationsIn use by a number of companies
+</td>
+<td>
+Simulation Sciences Inc.601 S. Valencia AvenueBrea, CA 92261U. S. A.
+</td>
+</tr>
+<tr>
+<td>
+POLYRED
+</td>
+<td>
+Preconfigured modules include all polymerization kinetics and most types of reactors, distillation, flash separation, etc.Handles solids and particle size distribution for many types of polymerization processesSuccessfully compared to experimental data from many types of polymerization processesIn use by a number of companies
+</td>
+<td>
+Prof.&nbsp;W. H. RayChemical Engineering Dept.University of Wisconsin1415 Johnson DriveMadison, WI 53706U. S. A.
+</td>
+</tr>
+<tr>
+<td>
+SPEEDUP
+</td>
+<td>
+Equations entered interactivelyResults compiled into executable codeIn use by a number of companies
+</td>
+<td>
+AspenTech Inc.Ten Canal ParkCambridge, MA 02141U. S. A.
+</td>
+</tr>
+</tbody></table>
+<!-- OCR source: page-1117.md -->
+<p>1091</p>
+</section>
+<section id="sec-29-6-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-29-6-2">29.6.2 Artificial Intelligence</h3>
+<p>There has been an explosion of media attention, hype, and optimistic discussion of Artificial Intelligence (AI) regarding its role in technologies of the future. However, at the same time there has been serious research and development in AI directed towards many fields of application. Fortunately, process control is one area where there has been a large amount of recent R&amp;D work so that there are many new applications of AI methods to process control problems. We shall discuss some of these below.</p>
+</section>
+</section>
+<section id="sec-expert-systems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-expert-systems">Expert Systems</h2>
+<p>Perhaps the most mature area of AI applications is that of expert systems. An expert system is a computer program with a user-friendly interface, a knowledge base, and a logic system. These combine to allow the program to provide advice and information, and to answer questions based on the knowledge database and logical rules preprogrammed into the system. Today expert systems can be rapidly configured using powerful development tools which aid the creation of the knowledge base and the rules. In process control, expert systems are being used to provide assistance in control system design (cf.&nbsp;Ref. [20]), as well as in guiding data interpretation, alarm handling, failure detection, and controller action in real time (cf.&nbsp;Refs. [15, 21, 22]).</p>
+</section>
+<section id="sec-neural-networks" class="level2">
+<h2 class="anchored" data-anchor-id="sec-neural-networks">Neural Networks</h2>
+<p>A quite different area of AI is that of neural networks. Based on the idea of emulating the human brain, the neural network is a network of input nodes, hidden layers, and output nodes with weighted inputs to each node in the hidden layers (see Figure 29.29(a)). The equation representing the output from a hidden layer is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-30"></a> <span class="math display">\[ y_{i}=f\left(\sum_{j=1}^{n}w_{ij}u_{j}\right)\quad i=1,2,...,n \tag{29.30} \]</span></p>
+<p>Here the function <span class="math inline">\(f(\cdot)\)</span> is called the “squashing” function and usually has a very simple form such as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-29-31"></a> <span class="math display">\[ f(x)=\frac{1}{1+e^{-\alpha x}} \tag{29.31} \]</span></p>
+<p>sketched in Figure 29.27(b). The <span class="math inline">\(w_{ij}\)</span> are the input weights. Through the use of an appropriate number of nodes in each hidden layer, one may model anything with these neural networks. In contrast to normal modeling equations that may involve a specific algebraic form with parameters, neural network models have no fixed functional form. One simply specifies the structure of the network and then fits the input weights as parameters. This has the advantage that if one chooses a sufficiently general neural network structure, the model may be better in some cases than if a conventional algebraic functional form were to be used as a model. See Refs. [23–24] for further details. Neural networks have been applied to process control in many ways. One of the most successful has been in interpreting spectra and other data from on-line instrumentation (cf.&nbsp;Ref. [24]).</p>
+<!-- OCR source: page-1118.md -->
+<p>1092</p>
+<p>SPECIAL CONTROL TOPICS</p>
+<ol type="a">
+<li></li>
+</ol>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-27"></a> <a href="../images/page-1118-bbox_389_51_657_231.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-35"><img src="../images/page-1118-bbox_389_51_657_231.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<p><a href="../images/page-1118-bbox_373_259_727_391.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-36"><img src="../images/page-1118-bbox_373_259_727_391.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.27.</strong> (a) A neural network; (b) a typical squashing function.</p>
+</div>
+<p>Other applications include dynamic modeling, the use of neural networks as controllers, and in-process fault diagnosis (cf.&nbsp;Refs. [25–29]). Fortunately, there is a wide variety of software available to configure neural nets, so that applications are easy to develop.</p>
+</section>
+<section id="sec-learning-algorithms" class="level2">
+<h2 class="anchored" data-anchor-id="sec-learning-algorithms">Learning Algorithms</h2>
+<p>Perhaps the most exciting aspect of AI methods is the ability of these computer programs to learn. Learning (or “training”) is a fundamental part of a neural net. The net is presented with data sets and “trained” by adjusting the weights <span class="math inline">\(w_{ij}\)</span> so as to fit the training data set. Then the net is prepared to recognize the characteristics of new input data and provide appropriate outputs. For example, it is possible to train a neural net to recognize a set of IR spectra for specific compounds and their mixtures. Then the net could be asked to identify the composition of an unknown mixture of these compounds from a new IR spectra (see Ref. [24]). There are many different approaches to training neural nets, but the central feature is that the net is trained to interpret information in a certain way.</p>
+<p>Expert systems can also be endowed with learning capabilities. For example, an expert system for control system design could be configured with some basic knowledge and a fundamental set of rules for designing control systems. However, by “training” the expert system on known successful control system designs, it is possible to add information to the knowledge base and add new rules for decision making. Furthermore, in cases where more than one possible design rule might apply, it is possible to adjust the weights for the most successful rules in order to improve the success of the expert system. Again there are many different algorithms for allowing the expert system to learn. See Refs. [22, 30] for a discussion of these.</p>
+<!-- OCR source: page-1119.md -->
+<p>1093</p>
+<section id="sec-29-6-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-29-6-3">29.6.3 Parallel Computing</h3>
+<p>Although process control systems have frequently involved distributed computer architecture with many different CPU’s throughout the plant assigned different process control tasks, the communication links have generally required relatively infrequent information transfer. In addition, the tasks allocated to the different CPU’s have been well defined and self-contained. More recently, there have been rapid new developments in the field of parallel computing for simple tasks. There are several commercial machines available that allow a network of very fast CPU chips in a single box to be under the control of a single program. The computer architecture can take various forms (see Figure 29.28), but the ideas are the same: the computations for a particular task are divided among the many CPUs operating in parallel and then combined for the final answer. The goal is to increase the speed of the computations by efficient allocation of the subtasks among the various CPU’s. In the process control context, this has the possibility of bringing much higher performance computers into the control room so that all the imaginable real-time tasks can be carried out even for processes with very fast dynamics. With the advent of sophisticated expert systems, real-time dynamic process simulation, state estimation, parameter estimation, etc., as part of the control system, large increases in real-time computing power are essential. The natural division of these real-time tasks makes a parallel architecture particularly attractive. For a projection into the future of real-time parallel computing, see Ref. [31].</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-29-28"></a> <a href="../images/page-1119-bbox_169_521_731_666.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-37"><img src="../images/page-1119-bbox_169_521_731_666.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li></li>
+</ol>
+<p><a href="../images/page-1119-bbox_171_699_745_856.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-38"><img src="../images/page-1119-bbox_171_699_745_856.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<div class="textbook-figure-caption">
+<p><strong>Figure 29.28.</strong> Parallel computing architecture [29]. Two multiprocessor structures: (a) all memory and I/O are remote and shared; (b) all memory and I/O are local and private.</p>
+</div>
+<!-- OCR source: page-1120.md -->
+<p>1094</p>
+<p>SPECIAL CONTROL TOPICS</p>
+</section>
+</section>
+<section id="sec-29-7" class="level2">
+<h2 class="anchored" data-anchor-id="sec-29-7">29.7 CONCLUDING REMARKS</h2>
+<p>In this chapter we have only scratched the surface in providing brief introductions to some areas of advanced process control. It is hoped that the reader will be intrigued and excited by the potential of these methods and will probe deeper into the subject either through individual study or through pursuing advanced study in process control. There is still much to be done in applications, and there are many unsolved research problems as fare for the creative mind.</p>
+</section>
+<section id="sec-references-and-suggested-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</h2>
+<ol type="1">
+<li><p>Ray, W. H., Advanced Process Control, Butterworth, Boston (1989)</p></li>
+<li><p>Bryson, A. E. and Y. C. Ho, Applied Optimal Control, Halsted Press, (1976)</p></li>
+<li><p>Jazwinski, A. H., Stochastic Processes and Filtering Theory, Academic Press, New York (1970)</p></li>
+<li><p>Morari, M. and E. Zafiriou, Robust Process Control, Prentice-Hall, Englewood Cliffs, NJ (1989)</p></li>
+<li><p>Doyle, J. C. and G. Stein, “Multivariable Feedback Design: Concepts for a Classical/Modern Synthesis,” IEEE Trans. Auto. Control, AC-26, 4 (1981)</p></li>
+<li><p>Doyle, J. C., “Analysis of Control Systems with Structured Uncertainty,” IEE Proc., Part D, 129, 242 (1982)</p></li>
+<li><p>Doyle, J. C., “Structured Uncertainty in Control System Design,” Process IEEE Conf. on Decision &amp; Control, Ft. Lauderdale (1985)</p></li>
+<li><p>Gay, D. H. and W. H. Ray, “Identification of Control Linear Distributed Parameter Systems through the Use of Experimentally Determined Singular Functions,” in Control of Distributed Parameter Systems (H.E. Rauch, Ed.), Pergamon (1987)</p></li>
+<li><p>Gay, D. H. and W. H. Ray, “Application of Singular Function Methods for Identification and Model-based Control of Distributed Parameter Systems,” in Model Based Control Workshop, (Y. Arkun and T.J. McAvoy, Ed.), Pergamon (1989)</p></li>
+<li><p>Garcia, C. E. and D.M. Prett, “Design Methodology Based on the Fundamental Control Problem Formulation,” in The Shell Process Control Workshop, (D. M. Prett and M. Morari, Ed.), Butterworths, Boston (1987)</p></li>
+<li><p>Biegler, L. T., “Optimization Strategies for Complex Process Models,” Advances in ChE, 18, (1992)</p></li>
+<li><p>Hillier, F. T. and G.J. Lieberman, Operations Research, Holden-Day, San Francisco (1974)</p></li>
+<li><p>Grossmann, I., “MINLP Optimization Strategies and Algorithms for Process Synthesis,” Foundations of Computer - aided Process Design, FOCAPD – 89, 105 (1989)</p></li>
+<li><p>Lasdon, L. S. and T. E. Baker, “The Integration of Planning, Scheduling, and Process Control,” in Chemical Process Control III, (M. Morari, T. J. McAvoy, Ed.), Elsevier, 579 (1986)</p></li>
+<li><p>Moore, R. L. and M. A. Kramer, “Expert System in On-line Process Control,” in Chemical Process Control III, (M. Morari, T. J. McAvoy, Ed.), Elsevier, 839 (1986)</p></li>
+<li><p>Proceedings IFAC Symposium on On-Line Fault Detection and Supervision in Chemical Process Industries, Newark, April 1992</p></li>
+<li><p>Marquardt, W., “Dynamic Process Stimulation — Recent Progress and Future Challenges,” in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)</p></li>
+<li><p>Taylor, J. H., “Expert Systems for Computer-aided Control Engineering,” in Chemical Process Control III, (M. Morari and T.J. McAvoy, Ed.), Elsevier, 807 (1986)</p></li>
+<li><p>Niida, K. and T. Umeda, “Process Control System Synthesis by an Expert System,” in Chemical Process Control III, (M. Morari and T.J. McAvoy, Ed.), Elsevier, 869 (1986)</p></li>
+</ol>
+<!-- OCR source: page-1121.md -->
+<p>1095</p>
+<ol start="20" type="1">
+<li><p>Smith, R. E. and W. H. Ray, “CONSYDEX — An Expert System for Control System Design,” (in press)</p></li>
+<li><p>Morris, A. J., G. A. Montague, and M.T.Tham, “Towards Improved Process Supervision — Algorithms and Knowledge-based Systems,” in Chemical Process Control IV, (Y. Arkun and W.H. Ray, Ed.), AIChE (1991)</p></li>
+<li><p>Stephanopoulos, G., “Towards the Intelligent Controller — Formal Integration of Pattern Recognition with Control Theory, in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)</p></li>
+<li><p>Hopfield, J., “Neural Networks — Overview, Programming, and Adoption,” in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)</p></li>
+<li><p>Piovoso, M. and A. Owen, “Application of Neural Nets to Sensors and Data Analysis,” in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)</p></li>
+<li><p>Bhat, N. and T. J. McAvoy, “Use of Neural Nets for Dynamic Modelling and Control of Chemical Process Systems,” Comp. Ch.E., 14, 573 (1990)</p></li>
+<li><p>Qin, S. J. and T. J. McAvoy, “A Data-based Process Modeling Approach and its Applications,” Proceedings 3rd IFAC Symposium Dynamics and Control of Chemical Reactors, Distillation Columns and Batch Processes (DYCORD 92), 321 (1992)</p></li>
+<li><p>Scott, G. M. and W. H. Ray, “Creating Efficient Nonlinear Neural Network Process Models that Allow Model Interpretation,” J. Process Control, 3 (1993)</p></li>
+<li><p>Scott, G. M. and W. H. Ray, “Experiences with Model-based Controllers Based on Neural Network Process Models,” J. Process Control, 3 (1993)</p></li>
+<li><p>Venkatsubramanian, V., “A Neural Network Methodology for Process Fault Diagnosis,” in Chemical Process Control IV, (Y. Arkun and W. H. Ray, Ed.), AIChE (1991)</p></li>
+<li><p>Michalski, R. S., J. G. Carbonell, and T. M. Mitchell, Machine Learning, Margen-Kaufman Publishers, New York (1983)</p></li>
+<li><p>Stone, H. S., High Performance Computer Architecture, Addison-Wesley (1989)</p></li>
+</ol>
+<!-- OCR source: page-1122.md -->
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/31-statistical-process-control.html" class="pagination-link" aria-label="Statistical Process Control">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Statistical Process Control</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="pagination-link" aria-label="Process Control System Synthesis — Some Case Studies">
+        <span class="nav-page-text"><span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"selector":".lightbox","openEffect":"zoom","closeEffect":"zoom","descPosition":"bottom","loop":false});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

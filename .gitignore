@@ -1,0 +1,16 @@
+.quarto/
+
+# Scratch copies left by earlier local builds.
+_quarto [0-9]*.yml
+_quarto 7
+book_manifest [0-9]*
+index [0-9]*
+navigation [0-9]*
+styles [0-9]*
+chapters/* [0-9]*.qmd
+
+# Duplicate image copies created when a renderer avoids overwriting a file.
+**/* [0-9].jpg
+**/* [0-9].jpeg
+**/* [0-9].png
+**/* [0-9].webp

@@ -1,0 +1,61 @@
+---
+title: "Process dynamics, modeling, and control"
+---
+
+<div class="book-hero">
+<p class="book-kicker">First edition, 1994 | Oxford University Press</p>
+<h2>Process dynamics, modeling, and control</h2>
+<p class="book-lead">A searchable Quarto edition generated from the alternate scan.</p>
+<p class="book-byline">Babatunde A. Ogunnaike and W. Harmon Ray</p>
+</div>
+
+## About this book {#sec-about-this-book}
+
+<p>This searchable edition covers the scanned instructional content from Chapter 1 through the appendices and indexes. Title pages, publication data, contents, dedication, and preface are omitted.</p>
+
+## Read this digital edition {#sec-read-this-digital-edition}
+
+<p>The scan remains the canonical source. The page OCR and figure handling are generated artifacts, and the deterministic post-processing records structural warnings for later review.</p>
+The page-level OCR keeps the original reading order and preserves visual regions as cropped images. Figure captions are separated by deterministic post-processing. Use the scan as the authority when an exact formula or statement matters.
+
+## Start reading {#sec-start-reading}
+
+- [Introduction](./chapters/01-introduction.html)
+- [Introductory Concepts Of Process Control](./chapters/02-introductory-concepts-of-process-control.html)
+- [Introduction To Control System Implementation](./chapters/03-introduction-to-control-system-implementation.html)
+- [Basic Elements Of Dynamic Analysis](./chapters/04-basic-elements-of-dynamic-analysis.html)
+- [The Process Model](./chapters/05-the-process-model.html)
+- [Dynamic Behavior Of Linear Low-Order Systems](./chapters/06-dynamic-behavior-of-linear-low-order-systems.html)
+- [Dynamic Behavior Of Linear Higher Order Systems](./chapters/07-dynamic-behavior-of-linear-higher-order-systems.html)
+- [Inverse-Response Systems](./chapters/08-inverse-response-systems.html)
+- [Time-Delay Systems](./chapters/09-time-delay-systems.html)
+- [Frequency-Response Analysis](./chapters/10-frequency-response-analysis.html)
+- [Nonlinear Systems](./chapters/11-nonlinear-systems.html)
+- [Stability](./chapters/12-stability.html)
+- [Part III](./chapters/13-part-iii.html)
+- [Theoretical Process Modeling](./chapters/14-theoretical-process-modeling.html)
+- [Process Identification: Empirical Process Modeling](./chapters/15-process-identification-empirical-process-modeling.html)
+- [Part IV](./chapters/16-part-iv.html)
+- [Feedback Control Systems](./chapters/17-feedback-control-systems.html)
+- [Conventional Feedback Controller Design](./chapters/18-conventional-feedback-controller-design.html)
+- [Design Of More Complex Control Structures](./chapters/19-design-of-more-complex-control-structures.html)
+- [Controller Design For Processes With Difficult Dynamics](./chapters/20-controller-design-for-processes-with-difficult-dynamics.html)
+- [Controller Design For Nonlinear Systems](./chapters/21-controller-design-for-nonlinear-systems.html)
+- [Model-Based Control](./chapters/22-model-based-control.html)
+- [Introduction To Multivariable Systems](./chapters/23-introduction-to-multivariable-systems.html)
+- [Interaction Analysis And Multiple Single-Loop Designs](./chapters/24-interaction-analysis-and-multiple-single-loop-designs.html)
+- [Design Of Multivariable Controllers](./chapters/25-design-of-multivariable-controllers.html)
+- [Introduction To Sampled-Data Systems](./chapters/26-introduction-to-sampled-data-systems.html)
+- [Tools Of Discrete-Time Systems Analysis](./chapters/27-tools-of-discrete-time-systems-analysis.html)
+- [Dynamic Analysis Of Discrete-Time Systems](./chapters/28-dynamic-analysis-of-discrete-time-systems.html)
+- [Design Of Digital Controllers](./chapters/29-design-of-digital-controllers.html)
+- [Model Predictive Control](./chapters/30-model-predictive-control.html)
+- [Statistical Process Control](./chapters/31-statistical-process-control.html)
+- [Selected Topics In Advanced Process Control](./chapters/32-selected-topics-in-advanced-process-control.html)
+- [Process Control System Synthesis — Some Case Studies](./chapters/33-process-control-system-synthesis-some-case-studies.html)
+- [Control System Symbols Used In Process And Instrumentation Diagrams](./chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html)
+- [Complex Variables, Differential Equations, And Difference Equations](./chapters/35-complex-variables-differential-equations-and-difference-equations.html)
+- [Review Of Matrix Algebra](./chapters/36-review-of-matrix-algebra.html)
+- [Computer-Aided Control System Design](./chapters/37-computer-aided-control-system-design.html)
+- [Author Index](./chapters/38-author-index.html)
+- [Subject Index](./chapters/39-subject-index.html)

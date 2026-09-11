@@ -1,0 +1,1141 @@
+# Time-Delay Systems {#chapter-09-time-delay-systems}
+
+<!-- OCR source: page-0271.md -->
+
+As diverse as the various classes of systems we have studied so far have been, they do have one characteristic in common: upon the application of an input change, their outputs, even though sluggish in some cases, begin to respond without delay.
+
+In the process industries, one often finds systems in which there is a noticeable delay between the instant the input change is implemented and when the effect is observed, with the process output displaying an initial period of no response. Such systems are aptly referred to as time-delay systems, and their importance is underscored by the fact that a substantial number of processes exhibit these delay characteristics.
+
+This chapter is devoted to studying time-delay systems: how they occur, why they are classifiable as infinite-order systems, their dynamic behavior, and how they are related to other higher order systems.
+
+## 8.1 AN INTRODUCTORY EXAMPLE {#sec-8-1}
+
+Consider the process shown in Figure 8.1, involving the flow of an incompressible fluid, in plug flow, at a constant velocity v, through a perfectly insulated pipe of length L. The fluid is initially at a constant temperature  $T_{0}$, uniformly, throughout the entire pipe length. At time t = 0, the temperature of the fluid coming in at the pipe inlet (z = 0) is changed to  $T_{i}(t)$. We are now interested in investigating how the temperature at the pipe outlet (z = L) responds to such an input change.
+
+### 8.1.1 Physical Considerations {#sec-8-1-1}
+
+On purely physical grounds, it is easy to see that any temperature changes implemented at the pipe inlet will not be registered instantaneously at the outlet. This is because it will take a finite amount of time for an individual fluid element at the new temperature, to traverse the distance L from the inlet to the outlet so that its new temperature can be observed.
+
+<!-- OCR source: page-0272.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-8-1"></a>
+![](../images/page-0272-bbox_264_76_766_182.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.1.** Flow through an insulated pipe.
+:::
+
+Since the fluid velocity is v, and it is assumed constant, the time for each fluid element to traverse the required distance from the pipe inlet to the outlet is L/v. Since the pipe is also assumed to be perfectly insulated, there will be no heat losses, or any other changes for that matter, experienced by each fluid element in the process. Thus, any changes implemented in the inlet will be preserved intact, to be observed at the outlet after the time required to traverse the entire pipe length has elapsed.
+
+From such physical arguments we have arrived at the conclusion that in response to changes in the process input (i.e., the inlet temperature) the process output (i.e., the exit temperature) will have exactly the same form as the input, only delayed by L/v time units.
+
+Let us now show, mathematically, that this is in fact what obtains.
+
+### 8.1.2 Mathematical Model and Analysis {#sec-8-1-2}
+
+Consider an element of fluid of thickness  $\Delta z$ whose boundaries are arbitrarily located at the points  $z$ and  $z + \Delta z$ along the length of the pipe (see Figure (8.2)).
+
+For a pipe of constant, uniform cross-sectional area A, an energy balance over such an element gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-1"></a>
+$$ \rho A C_{p}\Delta z\frac{\partial T}{\partial t}=\rho A\nu C_{p}(T-T^{*})\left|_{z}-\rho A\nu C_{p}(T-T^{*})\right|_{z+\Delta z} \tag{8.1} $$
+
+where  $\rho$,  $C_p$, are, respectively, the fluid density, and specific heat capacity, and  $T^*$ is the usual, reference temperature (see Chapter 4); the notation  $\left|_{z}\right.$ is used to indicate that the quantity in question is evaluated at z.
+
+By dividing through by  $\Delta z$, and taking the limits as  $\Delta z \to 0$, Eq. (8.1) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-2"></a>
+$$ \frac{\partial T(z,t)}{\partial t}+\nu\frac{\partial T(z,t)}{\partial z}=0\;;\quad0<z<L \tag{8.2} $$
+
+<!-- OCR source: page-0273.md -->
+
+a partial differential equation (PDE).
+
+<a class="textbook-anchor figure-anchor" id="fig-8-2"></a>
+![](../images/page-0272-bbox_362_819_704_909.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.2.** A control volume in the pipe of length $\Delta z$.
+:::
+
+When we pause to consider the fact that the fluid temperature within the pipe varies not only just along the length of the pipe but also with time at each point along the pipe, it should not come as a surprise that this process is modeled by a PDE.
+
+As earlier alluded to, the system whose dynamic behavior is represented by PDE's is known as a distributed parameter system. Thus the process currently under consideration is one of such systems.
+
+Let us now define the deviation variable:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-3"></a>
+$$ y(z,t)\;=\;T(z,t)-T(0) \tag{8.3} $$
+
+where we recall that  $T(0) = T_0$ is the initial fluid temperature at  $t = 0$ along the pipe length. In terms of this deviation variable, the process model in Eq. (8.2) is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-4"></a>
+$$ \frac{\partial y(z,t)}{\partial t}+\nu\frac{\partial y(z,t)}{\partial z}=0 \tag{8.4} $$
+
+To develop a transfer function model for this process, we must now take Laplace transforms of the expression in Eq. (8.4). From the definition of the Laplace transform, we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-5"></a>
+$$ \int_{0}^{\infty}e^{-st}\frac{\partial y(z,t)}{\partial t}dt+\nu\int_{0}^{\infty}e^{-st}\frac{\partial y(z,t)}{\partial z}dt=0 $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-8-5"></a>
+$$ s y(z,s)+\nu\int_{0}^{\infty}e^{-s t}\frac{\partial y(z,t)}{\partial z}d t=0 \tag{8.5} $$
+
+since the first term is simply the Laplace transform (with respect to time) of the indicated time derivative.
+
+For the second term in Eq. (8.5), interchanging the order of integration and differentiation (an exercise which can be shown to be valid in this case) gives:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-6"></a>
+$$ \begin{aligned}\int_{0}^{\infty}e^{-st}\frac{\partial y(z,t)}{\partial z}dt&=\frac{d}{dz}\int_{0}^{\infty}e^{-st}y(z,t)dt\\&=\frac{d}{dz}y(z,s)\end{aligned} \tag{8.6} $$
+
+so that Eq. (8.5) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-7"></a>
+$$ s y(z,s)+\nu\frac{d}{d z}y(z,s)=0 \tag{8.7} $$
+
+a first-order, linear, ordinary differential equation in  $y(z, s)$. (It is perhaps of interest at this point to note that while Laplace transformation converts an ordinary differential equation (ODE) to an algebraic equation, it converts the PDE to an ODE).
+
+The solution of the ODE in Eq. (8.7) is easily obtained as:
+
+<!-- OCR source: page-0274.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-8-8"></a>
+$$ y(z,s)\;=\;C_{1}\;e^{-\frac{z}{\nu}s} \tag{8.8} $$
+
+We may evaluate the arbitrary constant  $C_{1}$ by using the entrance condition at z = 0 that:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-10"></a>
+$$ y(z,s)\;=\;y(0,s) $$
+
+so that Eq. (8.8) becomes
+
+<a class="textbook-anchor equation-anchor" id="eq-8-9"></a>
+$$ y(z,s)\;=\;y(0,s)\;e^{-\frac{z}{\nu}s} \tag{8.9} $$
+
+Observe now that Eq. (8.9) represents the relationship between the Laplace transform of the inlet temperature and the Laplace transform of the temperature at any other point z along the length of the pipe. Observe further that the term z/v is the ratio of the distance traveled in arriving at this point, to the flow velocity, a direct measure of the time taken to traverse the indicated distance.
+
+We are particularly concerned with the situation at the pipe exit; i.e., at z = L. In this case, Eq. (8.9) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-12"></a>
+$$ y(L,s)\;=\;y(0,s)\;e^{-\left(\frac{L}{\nu}\right)s} $$
+
+and if we define as  $\alpha$ the time it takes for a fluid element to traverse the entire length of the pipe, i.e.:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-10"></a>
+$$ \alpha=\frac{L}{\nu} \tag{8.10} $$
+
+then we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-11"></a>
+$$ y(L,s)\;=\;e^{-\alpha s}y(0,s) \tag{8.11} $$
+
+Thus the transfer function relating the process input (changes in the inlet temperature,  $y(0,s)$) to the process output (changes in the exit temperature,  $y(L,s)$) is clearly seen from Eq. (8.11) to be given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-12"></a>
+$$ g(s)\;=\;e^{-\alpha s} \tag{8.12} $$
+
+We may now use Eq. (8.12) to investigate how this process will respond to changes in the input function  $u(t) = y(0,t)$.
+
+This task is seen to be very easy once we recall the effect of the translation function of Laplace transforms. We have, for any input  $u(t)$ that:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-13"></a>
+$$ y(L,s)\;=\;e^{-\alpha s}u(s) \tag{8.13} $$
+
+which, when converted back to the time domain gives the result:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-14"></a>
+$$ y(L,t)\;=\;u(t-\alpha) \tag{8.14} $$
+
+<!-- OCR source: page-0275.md -->
+
+indicating that the output is exactly the same as the input, only delayed by  $\alpha$ time units, which, from Eq. (8.10) is the time it takes a fluid element traveling at a velocity v to traverse the pipe length. This, of course, is in perfect agreement with the conclusions we arrived at earlier from purely physical grounds.
+
+The process we have been analyzing is perhaps the most common example of the pure time-delay process. It illustrates the well known fact that the transportation of material and/or energy from one part of a plant to the other is usually accompanied by the phenomenon known variously as transportation lag, dead time, distance-velocity lag, or simply time delay. Thus, recycle loops, flow through connecting pipes, etc., all contribute to the existence of the phenomenon of time delays in the process industries.
+
+In measuring fluid concentrations using such equipment as gas or liquid chromatographs, the finite period it takes for the fluid to flow through the equipment and for the analysis to be completed constitutes another source of time delays in physical processes.
+
+As we will see later, time delays also appear in approximate linear models of complicated processes. However, in such cases the delay is not associated with pipes or other transportation processes; it is simply a more economical means of approximating higher order dynamics.
+
+Let us now formally discuss the dynamic behavior of the pure time-delay process.
+
+## 8.2 THE PURE TIME-DELAY PROCESS {#sec-8-2}
+
+The process whose transfer function is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-15"></a>
+$$ g(s)\;=\;e^{-\alpha s} \tag{8.15} $$
+
+is known as a pure time-delay process because its response to any input is merely a delayed version of the input.
+
+It is important to note that the processes we have considered up until now have all had transfer functions that are ratios of (finite-order) polynomials in s. Obviously, this is not the case with the pure time-delay process whose transfer function, as indicated in Eq. (8.15), is a transcendental function.
+
+An attempt to obtain a rational version of the transfer function in Eq. (8.15) by recasting it as:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-19"></a>
+$$ g(s)\;=\;\frac{1}{e^{\alpha s}} $$
+
+and carrying out a Taylor series expansion for  $e^{\alpha s}$ results in:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-16"></a>
+$$ g(s)=\frac{1}{1+\alpha s+\frac{\alpha^{2}s^{2}}{2!}+\frac{\alpha^{3}s^{3}}{3!}+\ldots+\frac{\alpha^{n}s^{n}}{n!}+\ldots} \tag{8.16} $$
+
+with an infinite-order denominator polynomial. In accordance with our classification of system order, therefore, Eq. (8.16) identifies the pure time-delay system as an infinite-order system.
+
+<!-- OCR source: page-0276.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-8-3"></a>
+![](../images/page-0276-bbox_242_73_461_154.jpg){.lightbox}
+
+a) Step Response
+
+![](../images/page-0276-bbox_476_70_693_149.jpg){.lightbox}
+
+b) Rectangular Pulse Response
+
+![](../images/page-0276-bbox_242_175_463_254.jpg){.lightbox}
+
+c) Impulse Response
+
+![](../images/page-0276-bbox_477_171_694_250.jpg){.lightbox}
+
+d) Ramp Response
+
+::: {.textbook-figure-caption}
+**Figure 8.3.** Response of the pure time-delay process to various inputs.
+:::
+
+### 8.2.1 Response to Various Inputs {#sec-8-2-1}
+
+The nature of the transfer function given in Eq. (8.15) makes it particularly easy to determine the response of the pure time-delay process to any given input. Observe that for any input  $u(t) = f(t)$, where  $f(t)$ is any arbitrary function, the response is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-17"></a>
+$$ y(t)\;=\;f(t-\alpha) \tag{8.17} $$
+
+The response to some of the standard input functions we have been using thus far are summarized in Figure 8.3.
+
+Of special note is the sinusoidal response. In this case, the input is  $A \sin \omega t$ and from Eq. (8.17), the output is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-18"></a>
+$$ y(t)\;=\;A\;\sin\left[\omega(t-\alpha)\right] \tag{8.18} $$
+
+When compared to the input function, Eq. (8.18) indicates that the frequency response of the pure time-delay system has the following amplitude ratio and phase lag characteristics:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-19a"></a>
+$$ \mathrm{AR}=1 \tag{8.19a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-8-19b"></a>
+$$ \phi=-\alpha\omega \tag{8.19b} $$
+
+Again, we postpone a detailed discussion of frequency response until Chapter 9.
+
+### 8.2.2 Limiting Behavior of First-Order Systems in Series {#sec-8-2-2}
+
+In Section 6.4.2 of Chapter 6, we considered a special case of N first-order systems in series in which the individual time constants were all equal to  $\alpha/N$, and the steady-state gains were all unity. Recall from Eq. (6.78) that the transfer function for this process is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-6-78"></a>
+$$ g_{N}(s)=\frac{1}{\left(\frac{\alpha}{N}s+1\right)^{W}} \tag{6.78} $$
+
+<!-- OCR source: page-0277.md -->
+
+Let us now formalize the heuristic arguments with which we earlier attempted to deduce the dynamic behavior of this system in the limit as  $N \to \infty$.
+
+From the expression in Eq. (6.78) we obtain the required limits as:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-20"></a>
+$$ \lim_{N\to\infty}g_{N}(s)=\lim_{N\to\infty}\frac{1}{\left(\frac{\alpha}{N}s+1\right)^{N}} \tag{8.20} $$
+
+To evaluate the limits on the RHS of Eq. (8.20) requires the following arguments:
+
+The definition of the exponential number e is:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-27"></a>
+$$ e=\lim_{m\to\infty}\left(1+\frac{1}{m}\right)^{m} $$
+
+so that:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-28"></a>
+$$ \begin{aligned}e^{-\alpha}&=\lim_{m\to\infty}\left(1+\frac{1}{m}\right)^{-\alpha m}\\&=\lim_{m\to\infty}\frac{1}{\left(1+\frac{1}{m}\right)^{\alpha m}}\end{aligned} $$
+
+If we now let  $N = \alpha m$, we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-21"></a>
+$$ e^{-\alpha}=\lim_{N\to\infty}\frac{1}{\left(1+\frac{\alpha}{N}\right)^{N}} \tag{8.21} $$
+
+from where it becomes very clear that the limit in Eq. (8.20) is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-22"></a>
+$$ \lim_{N\to\infty}g_{N}(s)=e^{-\alpha s} \tag{8.22} $$
+
+which is exactly the same as the transfer function given for the pure time-delay process given in Eq. (8.15).
+
+We now have the following result:
+
+The pure time-delay process with time delay  $\alpha$ is obtained in the limiting case of a sequence of N identical first-order systems (each with time constant  $\alpha/N$) connected in series, as  $N \to \infty$.
+
+The most significant implication of this result is that the pure time-delay system, identified in the more revealing transfer function form in Eq. (8.16) as an infinite-order system, is conceptually equivalent to a system composed of an infinite sequence of first-order systems in series. Of more practical importance is the fact that a high-order system (for example, a large number of first-order processes in series) will therefore tend to behave very much like a pure time-delay system.
+
+<!-- OCR source: page-0278.md -->
+
+## 8.3 DYNAMIC BEHAVIOR OF SYSTEMS WITH TIME DELAYS {#sec-8-3}
+
+### 8.3.1 A Physical Example {#sec-8-3-1}
+
+Consider the system shown in Figure 8.4. This is the same isothermal CSTR discussed in Chapter 5, but this time the feed stream is shown as being transported to the reactor, at a constant velocity v, through a long cylindrical pipe of length L, and uniform cross-sectional area.
+
+The feed is assumed to contain species A diluted with water to achieve a concentration  $c_{0}$. We assume the feed is cold so that no reaction takes place in the pipe; the reaction starts as soon as feed enters the reactor; the concentration of A at the reactor inlet is  $c_{1}$.
+
+We now make the following observations about the dynamic behavior of this process:
+
+1. Its dynamic behavior is that of two processes connected in series: the long pipe, and the reactor; the output of the first system is the input to the second system.
+
+2. From the discussion in Section 8.1, we know that the long pipe behaves like a pure time-delay process, only in this case, it is material, not energy, which is being transported. The relationship between the pipe inlet concentration  $c_{0}$ and the pipe outlet concentration  $c_{1}$ is therefore given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-23a"></a>
+$$ c_{1}(t)=c_{0}(t-\alpha) \tag{8.23a} $$
+
+where  $\alpha = L/v$. In terms of the deviation variables  $w(t) = c_1(t) - c_{1s}(t)$ and  $u(t) = c_0(t) - c_{0s}(t)$ this relationship becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-23b"></a>
+$$ w(t)=u(t-\alpha) \tag{8.23b} $$
+
+and upon taking Laplace transforms, we obtain the transfer function equivalent:
+
+<a class="textbook-anchor figure-anchor" id="fig-8-4"></a>
+![](../images/page-0278-bbox_275_706_786_907.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.4.** A chemical reactor where reactants are mixed a long distance upstream.
+:::
+
+<!-- OCR source: page-0279.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-8-5"></a>
+![](../images/page-0279-bbox_249_67_675_152.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.5.** Block diagrammatic representation of system in Figure 8.4.
+:::
+
+<a class="textbook-anchor equation-anchor" id="eq-8-24"></a>
+$$ w(s)=e^{-\alpha s}u(s) \tag{8.24} $$
+
+3. From Eq. (5.9) and the discussion in Section 5.1 of Chapter 5, the reactor was identified as a first-order system; i.e., if the deviation of the reactor outlet concentration  $c_{A}(t)$ from its steady-state value  $c_{As}$ is designated  $y(t)$, the transfer function relationship between  $w(s)$ (which is the reactor input) and  $y(s)$ is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-25"></a>
+$$ y(s)=\frac{K}{\tau s+1}w(s) \tag{8.25} $$
+
+In block diagrammatic form, we see that this system is represented as shown in Figure 8.5.
+
+The transfer function relationship between the overall system input  $u(s)$ and the output  $y(s)$ is obtained by substituting Eq. (8.24) for  $w(s)$ in Eq. (8.25), giving:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-26"></a>
+$$ y(s)\;=\;\frac{K\;e^{-\alpha s}}{\tau s\;+\;1}\;u(s) \tag{8.26} $$
+
+This is the transfer function representation of a first-order system with delay, sometimes referred to as a first-order-plus-time-delay system.
+
+## Response to Various Inputs {#sec-response-to-various-inputs}
+
+The issue of how this system will respond to changes in the input  $u(t)$ is now easily answered. The key lies in recognizing that the effect of the pipe is merely to delay the input function. The overall response will therefore be exactly like that of the first-order system as already discussed in Chapter 5, only shifted by  $\alpha$ time units.
+
+<a class="textbook-anchor figure-anchor" id="fig-8-6"></a>
+![](../images/page-0279-bbox_261_756_655_890.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.6.** Response of system in Figure 8.4 to a unit step change in pipe inlet concentration.
+:::
+
+<!-- OCR source: page-0280.md -->
+
+Thus, for example, the response to a step change in pipe inlet concentration will be as shown in Figure 8.6; here the period of no response corresponds to the time required for the reactant at the new concentration to travel through the pipe and enter the reactor. It is after this time has elapsed that the first-order dynamic behavior of the reactor (by itself) is observed.
+
+### 8.3.2 General Considerations {#sec-8-3-2}
+
+The ideas illustrated with the aid of the example system considered above may now be generalized.
+
+A time-delay system is a system whose transfer function contains the exponential term  $e^{-\alpha s}$, where  $\alpha$ is the associated time delay; conceptually, it is composed of a pure time-delay process connected in series with a dynamic system represented by rational polynomials of s in the transform domain.
+
+Thus if the transfer function of the nondelay part of the system is designated, in general, as  $g^{*}(s)$, then a general transfer function for the time-delay system is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-27"></a>
+$$ g(s)\;=\;g^{*}(s)e^{-\alpha s} \tag{8.27} $$
+
+and represented by the block diagram in Figure 8.7.
+
+Thus, for example, the transfer function of a first-order system with delay is as shown in Eq. (8.26); for a second-order system with time delay, the transfer function is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-28"></a>
+$$ g(s)\;=\;\frac{K\;e^{-\alpha s}}{\tau^{2}s^{2}+2\zeta\tau s+1} \tag{8.28} $$
+
+and in general, for the  $(p,q)$-order system with associated time delay  $\alpha$, the transfer function is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-29"></a>
+$$ g(s)=\frac{K\left(\xi_{1}s+1\right)\left(\xi_{2}s+1\right)\cdots\left(\xi_{q}s+1\right)e^{-\alpha s}}{\left(\tau_{1}s+1\right)\left(\tau_{2}s+1\right)\cdots\left(\tau_{p}s+1\right)} \tag{8.29} $$
+
+or, more compactly:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-30"></a>
+$$ g(s)=\frac{K\prod_{i=1}^{q}\left(\xi_{i}s+1\right)e^{-\alpha s}}{\prod_{i=1}^{p}\left(\tau_{i}s+1\right)} \tag{8.30} $$
+
+<a class="textbook-anchor figure-anchor" id="fig-8-7"></a>
+![](../images/page-0280-bbox_311_839_749_927.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.7.** Block diagrammatic representation of the general time-delay system.
+:::
+
+<!-- OCR source: page-0281.md -->
+
+In terms of the response of the general time-delay system to various inputs, what is true for the example system we have used above is true in general:
+
+The response of the general time-delay system whose transfer function is represented as  $g(s) = g^{*}(s)e^{-\alpha s}$ is exactly the same as the response of the undelayed portion,  $g^{*}(s)$, shifted by  $\alpha$ time units.
+
+We note that it is possible to have a transfer function involving time-delay processes in parallel, for example:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-31"></a>
+$$ g(s)\;=\;g^{*}_{1}\;e^{-\alpha_{1}s}+g^{*}_{2}\;e^{-\alpha_{2}s}+\ldots+g^{*}_{n}\;e^{-\alpha_{n}s} \tag{8.31} $$
+
+or even more complex forms. The response of such a process is simply a summation of the individual contributing responses and therefore poses no additional complication.
+
+The following example is used to illustrate how to obtain the response of a time-delay system.
+
+### Example 8.1 UNIT STEP RESPONSE OF A FIRST-ORDER SYSTEM WITH TIME DELAY {#sec-example-8-1-unit-step-response-of-a-first-order-system-with-time-delay}
+
+The dynamic behavior of a certain process is well represented as a first-order system with steady-state gain 0.66, time constant 6.7 minutes, and a time delay of 2.6 minutes.
+
+1. What is the transfer function representation of this process?
+
+2. Find the unit step response of this system.
+
+Solution:
+
+1. From the given information, the system transfer function is :
+
+<a class="textbook-anchor equation-anchor" id="eq-8-32"></a>
+$$ g(s)\;=\;\frac{0.66\;e^{-2.6s}}{6.7s\;+\;1} \tag{8.32} $$
+
+2. From our earlier results on the response of first-order systems (see Eq. (5.13)) the unit step response of the nondelay portion of this process is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-42"></a>
+$$ y(t)\;=\;0.66\big(1-e^{-t/6.7}\big) $$
+
+If we now combine with this the effect of the time delay, which is to shift the response by 2.6 minutes, the time-delay system step response is now given by:
+
+<a class="textbook-anchor figure-anchor" id="fig-8-8"></a>
+![](../images/page-0281-bbox_282_773_652_914.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.8.** Unit step response for the system of Example 8.1.
+:::
+
+<a class="textbook-anchor equation-anchor" id="eq-8-33"></a>
+$$ y(t)=\left\{\begin{array}{ll}0;&t<2.6\\0.66(1-e^{-(t-2.6)/6.7});t>2.6\end{array}\right. \tag{8.33} $$
+
+This response is shown in Figure 8.8.
+
+### 8.3.3 Approximate Behavior of Very High Order Systems {#sec-8-3-3}
+
+Our earlier result that the pure time-delay system is equivalent to an infinite sequence of identical first-order systems in series has some useful implications. If the behavior of N first-order systems in series approaches that of a time-delay system in the limit as N becomes very large, it seems plausible to attempt to approximate the behavior of very high-order systems as if they were time-delay systems.
+
+To illustrate this concept, Figure 8.9 shows the step responses of a fourth-order system (consisting of four first-order systems in series) and that of a first-order system with time delay.
+
+The advantage in adopting such an approximation strategy lies in the fact that fewer parameters are required to characterize the approximate model than the full Nth-order model. Observe that the Nth-order system is characterized by  $N+1$ parameters: N time constants and one steady-state gain, whereas the first-order system with time delay is characterized by only three parameters.
+
+In addition, we need to keep in mind that all models are really idealizations of true process behavior; and no one model is capable of perfectly representing reality. It is in this sense that an approximate but simpler model may be preferable.
+
+Approximating the behavior of very high-order systems with that of low-order systems with delays is a common strategy adopted in Process Control practice. As we will see later, this strategy is not only useful for dynamic analysis, it is sometimes an important aspect of controller design.
+
+One system of importance in the process industries whose time-delay characteristics are explicitly due to the physical presence of a flow time delay is the heat exchanger. Let us now briefly examine its dynamic behavior.
+
+<a class="textbook-anchor figure-anchor" id="fig-8-9"></a>
+![](../images/page-0282-bbox_314_703_756_871.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.9.** Comparison of step responses of a high-order system with that of a first-order-plus-time-delay system.
+:::
+
+<!-- OCR source: page-0283.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-8-10"></a>
+![](../images/page-0283-bbox_301_71_654_217.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.10.** The steam-heated heat exchanger process.
+:::
+
+## 8.4 THE STEAM-HEATED HEAT EXCHANGER {#sec-8-4}
+
+As already mentioned in Chapter 4, we do not intend to include a full-scale discussion of the dynamic behavior of distributed parameter systems (DPS) in this book; however, we will present a discussion of some simple processes that fall under this category.
+
+We have already identified the pure time-delay system as one such system (by virtue of its PDE model of Eqs. (8.2) and (8.4)), and its dynamic behavior has been discussed. Another DPS whose importance is based on the fact that it is a very common feature in the process industries is the steam-heated heat exchanger shown schematically in Figure 8.10.
+
+Observe that the difference between this system and that of Figure 8.1 is that the fluid within the pipe is now being heated from the outside by the condensing steam. Once again, we assume that the fluid is flowing at a constant velocity v in plug flow. The other system parameters are indicated in the diagram.
+
+The mathematical model for this process (derived in Chapter 12) is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-34"></a>
+$$ \frac{\partial T(z,t)}{\partial t}+\nu\frac{\partial T(z,t)}{\partial z}=\beta\left[T_{s t}(t)-T(z,t)\right];\quad0<z<L \tag{8.34} $$
+
+where  $\beta$ is a heat transfer parameter (see Chapter 12). In terms of the usual deviation variables, the process model is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-35"></a>
+$$ \frac{\partial y(z,t)}{\partial t}+\nu\frac{\partial y(z,t)}{\partial z}=\beta\left[u(t)-y(z,t)\right];\quad0<z<L \tag{8.35} $$
+
+a first-order, hyperbolic PDE.
+
+To develop the transfer function model for this process, once again we must take Laplace transforms of Eq. (8.35). Using the same strategy as before, the result is:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-46"></a>
+$$ s y(z,s)+\nu\frac{d}{d z}y(z,s)=\beta\left\{\left[u(s)-y(z,s)\right]\right\} $$
+
+which rearranges to give:
+
+<!-- OCR source: page-0284.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-8-36"></a>
+$$ \frac{d y(z,s)}{d z}=-\frac{(s+\beta)}{\nu}y(z,s)+\frac{\beta}{\nu}u(s) \tag{8.36} $$
+
+a linear, first-order ODE easily solved for  $y(z,s)$.
+
+Using the entrance condition that at  $z = 0$,  $y(z, s) = y(0, s)$, it is possible to obtain the solution to Eq. (8.36) as:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-37"></a>
+$$ y(z,s)\;=\;e^{-\left(\frac{s+\beta}{\nu}\right)z}y(0,s)+\left(\frac{\beta}{s+\beta}\right)\left[1-e^{-\left(\frac{s+\beta}{\nu}\right)z}\right]u(s) \tag{8.37} $$
+
+and in particular for  $z = L$ (heat exchanger exit conditions) the transfer function model is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-38"></a>
+$$ y(L,s)\;=\;e^{-\left(\frac{s+\beta}{\nu}\right)L}y(0,s)+\left(\frac{\beta}{s+\beta}\right)\left[1-e^{-\left(\frac{s+\beta}{\nu}\right)L}\right]u(s) \tag{8.38} $$
+
+It is important to now note that this is of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-4-37"></a>
+$$ y(s)\;=\;g(s)\;u(s)+g_{d}(s)d(s) \tag{4.37} $$
+
+so that for this process,
+
+• The disturbance is  $y(0,s)$, the change in the inlet temperature
+
+• The input is  $u(s)$, the steam temperature
+
+• The output is  $y(L,s)$, the heat exchanger outlet temperature
+
+and the associated transfer functions are:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-39"></a>
+$$ g(s)\;=\;\frac{\beta}{s+\beta}\left(1-K_{1}e^{-\alpha s}\right) \tag{8.39} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-8-40"></a>
+$$ g_{d}(s)\;=\;K_{1}e^{-\alpha s} \tag{8.40} $$
+
+where  $\alpha = L/v$, the delay due to fluid transportation. Here:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-41"></a>
+$$ K_{1}\;=\;e^{-\alpha\beta} \tag{8.41} $$
+
+is constant, since  $\alpha$ and  $\beta$ are known constants of the process.
+
+It should be noted that Eq. (8.39) is an example of time-delay process in parallel having the general form of Eq. (8.31). Thus the main process transfer function  $g(s)$ consists of two parts:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-42"></a>
+$$ g(s)\;=\;g_{1}(s)-g_{2}(s) \tag{8.42} $$
+
+where
+
+<!-- OCR source: page-0285.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-8-43a"></a>
+$$ \begin{aligned}g_{1}(s)&=\frac{\beta}{s+\beta}\\&=\frac{1}{(1/\beta)s+1}\end{aligned} \tag{8.43a} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-8-43b"></a>
+$$ g_{2}(s)\;=\;\frac{K_{1}\;e^{-\alpha s}}{(1/\beta)s+1} \tag{8.43b} $$
+
+the first being a pure first-order system with steady-state gain 1, and time constant  $1/\beta$, and the second, a first-order-plus-time-delay system with steady-state gain  $K_{1}$, same time constant  $1/\beta$, and time delay  $\alpha$.
+
+The disturbance transfer function  $g_{d}(s)$ is that of a pure time-delay system with nonunity gain  $K_{1}$. The reader should be convinced from Eq. (8.41) that this gain is positive, and less than 1.
+
+These facts significantly simplify the dynamic analysis of an otherwise complex system. In fact, contrary to popular expectations (see Coughanowr and Koppel, Ref. [1], pp. 356, 357) the dynamic response of this system is now very easy to obtain, as illustrated by the following examples.
+
+### Example 8.2 UNIT STEP RESPONSE OF THE STEAM-HEATED HEAT EXCHANGER PROCESS {#sec-example-8-2-unit-step-response-of-the-steam-heated-heat-exchanger-process}
+
+Obtain an expression for the dynamic behavior of the temperature of the fluid leaving the heat exchanger of Figure 8.10 in response to a unit step change in the steam temperature, assuming the inlet temperature  $T(0,t)$ has remained constant.
+
+Solution:
+
+When the inlet temperature is kept constant, the dynamic behavior of the heat exchanger outlet temperature is obtained from:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-57"></a>
+$$ y\left(s\right)\;=\;g(s)\;u(s) $$
+
+From Eq. (8.42) and the expressions in Eq. (8.43) we observe that  $y(t)$, the unit step response we seek, is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-44"></a>
+$$ y(t)\;=\;y_{1}(t)-y_{2}(t) \tag{8.44} $$
+
+where  $y_{1}(t)$ is the unit step response of the first-order system whose transfer function is given in Eq. (8.43a), and  $y_{2}(t)$ is the unit step response of the system indicated in Eq. (8.43b).
+
+We may now call upon our previous knowledge of the dynamic behavior of such systems; this enables us to write down immediately the expressions for  $y_{1}(t)$ and  $y_{2}(t)$ as:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-45"></a>
+$$ y_{1}(t)\;=\;1-e^{-\beta t} \tag{8.45} $$
+
+and
+
+<!-- OCR source: page-0286.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-8-46"></a>
+$$ \begin{aligned}y_{2}(t)&=\left\{\begin{array}{ll}0;&t<\alpha\\K_{1}\Big(1-e^{-\beta(t-\alpha)}\Big);&t>\alpha\end{array}\right.\\&=\left\{\begin{array}{ll}0;&t<\alpha\\K_{1}-K_{1}e^{\alpha\beta}e^{-\beta t};&t>\alpha\end{array}\right.\end{aligned} \tag{8.46} $$
+
+and now, using Eq. (8.41), Eq. (8.46) becomes:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-47"></a>
+$$ y_{2}(t)=\left\{\begin{array}{ll}0;&t<\alpha\\K_{1}-e^{-\beta t};t>\alpha\end{array}\right. \tag{8.47} $$
+
+If we now subtract Eq. (8.47) from Eq. (8.45), as indicated in Eq. (8.44) we obtain the required unit step response as:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-48"></a>
+$$ y(t)=\left\{\begin{array}{ll}1-e^{-\beta t};&t<\alpha\\1-e^{-\alpha\beta};t>\alpha\end{array}\right. \tag{8.48} $$
+
+where we have made use of Eq. (8.41) in place of the surviving  $K_{1}$ term in the second half of the expression.
+
+The expression in Eq. (8.48) indicates that the change observed in the temperature of the fluid at the heat exchanger outlet (as a deviation from the initial steady-state value) starts out increasing exponentially, with no delay, and after  $\alpha$ time units have elapsed (the time required for any incoming fluid element to travel through the entire inner pipe) the temperature change takes on a constant value,  $1 - e^{-\alpha\beta}$. The response is shown in Figure 8.11. (It is left as an exercise to the reader to confirm that, on purely physical grounds, this response is indeed what we should expect.)
+
+### Example 8.3 RESPONSE OF THE STEAM-HEATED HEAT EXCHANGER PROCESS TO A UNIT STEP CHANGE IN THE DISTURBANCE {#sec-example-8-3-response-of-the-steam-heated-heat-exchanger-process-to-a-unit-step-change-in-the-disturbance}
+
+Obtain the response of the temperature of the fluid leaving the heat exchanger to a unit step change in the inlet temperature  $T(0,t)$ when the steam temperature is kept constant.
+
+Solution:
+
+From Eq. (8.38) (or the simplified, general form in Eq. (4.37)) when u = 0 (for this is the implication of keeping the steam temperature constant) the response to this disturbance input is obtained from:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-63"></a>
+$$ y\left(s\right)\;=\;g_{d}(s)d(s) $$
+
+From Eq. (8.40) we easily see that the response will be that of a pure time-delay system with gain  $K_{1}$; i.e., instead of a repetition of the unit step function shifted in time, we have:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-64"></a>
+$$ y(t)=\left\{\begin{array}{ll}0;&t<\alpha\\K_{1};&t>\alpha\end{array}\right. $$
+
+or
+
+<a class="textbook-anchor equation-anchor" id="eq-8-49"></a>
+$$ y(t)=\left\{\begin{array}{ll}0;&t<\alpha\\e^{-\alpha\beta};&t>\alpha\end{array}\right. \tag{8.49} $$
+
+<!-- OCR source: page-0287.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-8-11"></a>
+![](../images/page-0287-bbox_326_61_644_204.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.11.** Response of the heat exchanger exit temperature to a unit step change in steam temperature.
+:::
+
+## 8.5 RATIONAL TRANSFER FUNCTION APPROXIMATIONS {#sec-8-5}
+
+While it is true that from a certain perspective, it is more advantageous to approximate the dynamic behavior of a high-order system by a lower order system plus a time delay, this exercise, however, replaces a rational transfer function with one that contains the transcendental function  $e^{-\alpha s}$ associated with time-delay systems.
+
+As we shall soon see, because of certain analysis problems which are made easier if the transfer function were completely rational, and because of certain process analysis tools that absolutely require rational transfer functions, the transcendental exponential term is sometimes approximated by rational functions.
+
+### 8.5.1 Padé Approximations {#sec-8-5-1}
+
+Padé approximations have been developed to allow  $e^{-\alpha s}$ to be represented by the ratio of low-order polynomials in s. The most general form is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-50"></a>
+$$ e^{-\alpha s}\cong\frac{a_{p}(\alpha s)^{p}+a_{p-1}(\alpha s)^{p-1}+\ldots+a_{0}}{b_{q}(\alpha s)^{q}+b_{q-1}(\alpha s)^{q-1}+\ldots+b_{0}} \tag{8.50} $$
+
+where the orders of the polynomials, p and q, as well as the coefficients  $a_i$,  $b_j$, are chosen to have the power series expansion for the polynomial ratio (Eq. (8.50)) match the power series expansion for  $e^{-\alpha s}$ as closely as possible. Recall that a Taylor series expansion of  $e^{-\alpha s}$ is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-51"></a>
+$$ e^{-\alpha s}=1-\alpha s+\frac{(\alpha s)^{2}}{2!}-\frac{(\alpha s)^{3}}{3!}+\ldots\ldots \tag{8.51} $$
+
+However, a large number of terms are required to give a good approximation, leading to very high-order systems. A better approach is to use Eq. (8.50), which retains relatively low-order terms, but which can be made equivalent to the leading terms in Eq. (8.51). The coefficient set  $a_i$,  $b_j$ which causes Eqs. (8.50) and (8.51) to be equivalent for the maximum number of terms Eq. (8.51) (for a specific order  $p,q$) is termed a "Padé approximant."
+
+<!-- OCR source: page-0288.md -->
+
+The most commonly employed approximations are the first-, second-, or third-order Padé approximant although even higher order Padé approximations are sometimes employed. The first-order Padé approximation  $(p = q = 1)$ (valid up to  $|\alpha s| \sim 1$) is defined as:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-52"></a>
+$$ e^{-\alpha s}\approx\frac{1-\frac{\alpha}{2}s}{1+\frac{\alpha}{2}s} \tag{8.52} $$
+
+Similarly, the second-order approximation  $(p = q = 2)$ (valid up to  $|\alpha s| \sim 2$) is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-53"></a>
+$$ e^{-\alpha s}\approx\frac{1-\frac{\alpha}{2}s+\frac{\alpha^{2}}{12}s^{2}}{1+\frac{\alpha}{2}s+\frac{\alpha^{2}}{12}s^{2}}; \tag{8.53} $$
+
+and the third-order approximation  $(p = q = 3)$ (valid up to  $|\alpha s| \sim 3$) is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-54"></a>
+$$ e^{-\alpha s}\approx\frac{1-\frac{\alpha}{2}s+\frac{\alpha^{2}}{10}s^{2}-\frac{\alpha^{3}}{120}s^{3}}{1+\frac{\alpha}{2}s+\frac{\alpha^{2}}{10}s^{2}+\frac{\alpha^{3}}{120}s^{3}} \tag{8.54} $$
+
+Obviously even higher order approximations may be used. As is to be expected, the higher the order the better the approximation.
+
+The step responses of the first-, second-, and third-order Padé approximations are shown in Figure 8.12. Note that the number of right-half plane zeros increases with the order of approximation so that the time delay is being approximated by many RHP zeros.
+
+The frequency response of the various Padé approximations is illustrated by a Bode plot in Figure 8.13. Note that the amplitude ratio of the Padé approximation is always exact, but the phase lag is poorly approximated at higher frequencies.
+
+### 8.5.2 High-Order System Approximation {#sec-8-5-2}
+
+Recall from Eqs. (8.20) and (8.22) that one can consider the time delay as the limit of a large number of first-order processes in series:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-55"></a>
+$$ e^{-\alpha s}=\lim_{N\to\infty}\frac{1}{\left(\frac{\alpha s}{N}+1\right)^{N}} \tag{8.55} $$
+
+<!-- OCR source: page-0289.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-8-12"></a>
+![](../images/page-0289-bbox_129_70_791_373.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.12.** Unit step response of a pure time-delay system using first-, second-, and third-order Padé approximations.
+:::
+
+<a class="textbook-anchor figure-anchor" id="fig-8-13"></a>
+![](../images/page-0289-bbox_111_436_810_611.jpg){.lightbox}
+
+![](../images/page-0289-bbox_111_627_810_800.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.13.** Frequency response of a pure time delay and the first-, second-, and third-order Padé approximations.
+:::
+
+<!-- OCR source: page-0290.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-8-14"></a>
+![](../images/page-0290-bbox_291_75_761_252.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.14.** Unit step response of a pure time delay using the N first-order system approximation.
+:::
+
+Therefore it is reasonable to consider approximating the time delay by a finite number of first-order processes:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-56"></a>
+$$ e^{-\alpha s}\cong\frac{1}{\left(\frac{\alpha s}{N}+1\right)^{N}} \tag{8.56} $$
+
+The step response of Eq. (8.56) is shown in Figure 8.14 for N up to the 15th order. The frequency response of this approximation is shown in Figure 8.15. Note that the phase lag can be matched reasonably well, but the amplitude ratio fails badly at high frequencies. In general, the Padé approximation gives much better results for the same model order than the high-order system approximation.
+
+<a class="textbook-anchor figure-anchor" id="fig-8-15"></a>
+![](../images/page-0290-bbox_247_581_821_855.jpg){.lightbox}
+
+::: {.textbook-figure-caption}
+**Figure 8.15.** Frequency response of a pure time-delay using the N first-order system approximation.
+:::
+
+<!-- OCR source: page-0291.md -->
+
+## 8.6 MODEL EQUATIONS FOR SYSTEMS CONTAINING TIME DELAYS {#sec-8-6}
+
+Recall that in Chapter 4 we presented general equations for models in each of the model forms:
+
+1. State space
+
+2. Transform domain
+
+3. Frequency response
+
+4. Impulse response
+
+However, we did not deal explicitly with models containing time delays in that earlier discussion. Now that we have introduced the time delay and reviewed some of its properties, let us indicate how time delays are introduced into each of the linear model forms discussed earlier. We shall consider only continuous-time systems here; discrete-time system models with time delays are discussed in Chapters 23–26.
+
+### 8.6.1 State-Space Models {#sec-8-6-1}
+
+Recall that single-input/single-output (SISO) state-space models without delays take the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-4-29"></a>
+$$ \begin{aligned}\frac{d\mathbf{x}}{dt}&=\mathbf{A}\mathbf{x}(t)+\mathbf{b}u(t)+\gamma d(t)\\y(t)&=\mathbf{c}^{T}\mathbf{x}(t)\end{aligned} \tag{4.29} $$
+
+When there is an input delay  $\alpha$, a state delay  $\beta$, an output delay  $\eta$, and a disturbance delay  $\delta$, then the time-domain model is of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-57"></a>
+$$ \begin{align*}\frac{d\mathbf{x}(t)}{dt}&=\mathbf{A}_{0}\mathbf{x}(t)+\mathbf{A}_{1}\mathbf{x}(t-\beta)+\mathbf{b}_{0}u(t)+\mathbf{b}_{1}u(t-\alpha)+\gamma_{0}d(t)+\gamma_{1}d(t-\delta)\\y(t)&=\mathbf{c}_{0}^{T}\mathbf{x}(t)+\mathbf{c}_{1}^{T}\mathbf{x}(t-\eta)\end{align*} \tag{8.57} $$
+
+Note that if there are multiple delays, then additional terms will appear for each delay.
+
+Usually for SISO systems, the model has only a single delay that can be considered an input delay  $\alpha$.
+
+In the case of multiple-input/multiple-output (MIMO) time delays, the equations are similar except that there will be multiple delays and the quantities u, d, y, will become vectors while  $\mathbf{b}_{0}, \mathbf{b}_{1}, \gamma_{0}, \gamma_{1}, \mathbf{c}_{0}, \mathbf{c}_{1}$ will be matrices. These systems will be considered in more detail in Chapters 20–22.
+
+### 8.6.2 Transform-Domain Models {#sec-8-6-2}
+
+In the transform domain, the transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-4-37-2"></a>
+$$ y(s)\;=\;g(s)u(s)+g_{d}(s)d(s) \tag{4.37} $$
+
+<!-- OCR source: page-0292.md -->
+
+will have the same form as without delays except that  $g(s)$,  $g_d(s)$ will have terms  $e^{-\alpha s}$,  $e^{-\beta s}$,  $e^{-\eta s}$,  $e^{-\delta s}$ to represent the delays in Eq. (8.57). Thus a general form would be:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-58"></a>
+$$ g(s)=\frac{\sum\limits_{n=1}^{N}b_{n}(s)e^{-\alpha_{n}s}}{\sum\limits_{m=1}^{M}a_{m}(s)e^{-\beta_{n}s}} \tag{8.58} $$
+
+where the  $a_{m}(s), b_{n}(s)$ are rational polynomials in s. The more usual form that arises when there is only an input or output delay is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-59"></a>
+$$ g(s)\;=\;g^{*}(s)e^{-\alpha s} \tag{8.59} $$
+
+where  $g^{*}(s)$ is a rational transfer function. We have seen many examples of these forms in this chapter.
+
+For multiple-input/multiple-output (MIMO) systems with time delays, each element of the transfer function matrix  $G(s)$,  $G_d(s)$ in:
+
+<a class="textbook-anchor equation-anchor" id="eq-4-38"></a>
+$$ \mathbf{y}(s)\;=\;\mathbf{G}(s)\mathbf{u}(s)+\mathbf{G}_{\mathbf{d}}(s)\mathbf{d}(s) \tag{4.38} $$
+
+would have the form of Eqs. (8.58) or (8.59). A fuller discussion of this will be in Chapters 20–22.
+
+### 8.6.3 Frequency-Response Models {#sec-8-6-3}
+
+There are no special complications introduced by time delays for this class of models because if one substitutes  $s = jw$ in Eqs. (8.58) and (8.59) one obtains:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-60"></a>
+$$ g(j\omega)\;=\;\frac{\sum\limits_{n=1}^{N}b_{n}(j\omega)e^{-j\alpha_{n}\omega}}{\sum\limits_{m=1}^{M}a_{m}(j\omega)e^{-j\beta_{m}\omega}} \tag{8.60} $$
+
+and
+
+<a class="textbook-anchor equation-anchor" id="eq-8-61"></a>
+$$ g(j\omega)\;=\;g^{*}(j\omega)e^{-j\alpha\omega} \tag{8.61} $$
+
+When one uses the identity:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-81"></a>
+$$ e^{-j\phi}\;=\;\cos\phi-j\sin\phi $$
+
+one sees that the frequency response of Eqs. (8.60) or (8.61) is straightforward to determine.
+
+### 8.6.4 Impulse-Response Models {#sec-8-6-4}
+
+Recall that the impulse-response model for a single-input/single-output system takes the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-4-21"></a>
+$$ y(t)=\int_{0}^{t}g(t-\sigma)u(\sigma)d\sigma+\int_{0}^{t}g_{d}(t-\sigma)d(\sigma)d\sigma \tag{4.21} $$
+
+while for a multiple-input/multiple-output system one has:
+
+<!-- OCR source: page-0293.md -->
+
+<a class="textbook-anchor equation-anchor" id="eq-4-46"></a>
+$$ \mathbf{y}(t)=\int_{0}^{t}\mathbf{G}(t-\sigma)\mathbf{u}(\sigma)d\sigma+\int_{0}^{t}\mathbf{G}_{d}(t-\sigma)\mathbf{d}(\sigma)d\sigma \tag{4.46} $$
+
+where  $\mathbf{G}(t)$,  $\mathbf{G}_{d}(t)$ are matrices of impulse-response functions. Since each of these requires the impulse-response function  $g(t)$ either from data or from the inverse Laplace transform of  $g(s)$, there are no special difficulties when time delays are present.
+
+To illustrate, we recall that for a first-order system with transform-domain transfer function:
+
+<a class="textbook-anchor equation-anchor" id="eq-4-60"></a>
+$$ g(s)\;=\;\frac{K}{\tau s\;+\;1} \tag{4.60} $$
+
+and the impulse response is:
+
+<a class="textbook-anchor equation-anchor" id="eq-4-76"></a>
+$$ g(t)\;=\;\frac{K}{\tau}e^{-t/\tau} \tag{4.76} $$
+
+If we add a time delay to Eq. (4.60) so that:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-62"></a>
+$$ g(s)\;=\;\frac{K e^{-\alpha s}}{\tau s\;+\;1} \tag{8.62} $$
+
+The resulting impulse response is:
+
+<a class="textbook-anchor equation-anchor" id="eq-8-63"></a>
+$$ g(t)=\left\{\begin{array}{c c}0&0<t<\alpha\\ \frac{K}{\tau}e^{-(t-\alpha)/\tau}&t>\alpha\end{array}\right. \tag{8.63} $$
+
+This expression for  $g(t)$ can just as easily be inserted into Eq. (4.21) as the expression in Eq. (4.76). Thus time delays introduce no special problems for impulse-response models.
+
+To summarize, we see that time delays can be introduced into each of the model forms without any special problems.
+
+## 8.7 SUMMARY {#sec-8-7}
+
+We have been mainly concerned in this chapter with studying the characteristics of time-delay systems: those systems for which there is a delay period between when an input change is implemented and when the response is observed. The sources of such behavior in physical processes have been identified, the characterizing factor in their mathematical model identified, and the most salient features of their responses discussed.
+
+We have seen that simple time-delay systems are composed of regular dynamic systems connected in series with pure time-delay elements. Thus their responses are exactly like those of "normal," undelayed systems, only shifted in time. The transfer functions of time-delay systems involve the exponential term  $e^{-\alpha S}$, which accounts for the observed time shift in the process responses.
+
+<!-- OCR source: page-0294.md -->
+
+A very important aspect of the discussion in this chapter is the fact that the dynamic behavior of very high-order systems are often conveniently approximated by lower order models with time delays. This has certain implications as far as controller design is concerned which we will have cause to refer to later on.
+
+When the transcendental nature of the time-delay system's transfer function model is a problem, rational approximations of different types may be used. Both Padé approximations and high-order system approximations have been discussed and their properties analyzed.
+
+We have reviewed each of the linear model forms introduced in Chapter 4 and indicated how these are modified to accommodate the presence of time delays. In each case we saw that no special complications arise.
+
+With this we have completed the discussion of the dynamic behavior of linear systems, be they of low or high-order, finite or infinite. The next logical step will be a discussion of nonlinear systems. However, before undertaking this task, we will examine the issue of frequency response analysis of linear systems more closely in Chapter 9.
+
+## REFERENCES AND SUGGESTED FURTHER READING {#sec-references-and-suggested-further-reading}
+
+1. Coughanowr, D. R. and L. B. Koppel, Process Systems Analysis and Control, McGraw-Hill, New York (1965) (2nd ed., D. R. Coughanowr, McGraw-Hill, New York (1991))
+
+## REVIEW QUESTIONS {#sec-review-questions}
+
+1. What is a time-delay system?
+
+2. What are some aspects of a typical processing plant that will contribute to the existence of time delays?
+
+3. What characterizes the transfer function of a time-delay system?
+
+4. The pure time-delay process may be represented as an infinite sequence of what type of system?
+
+5. What effect does a pure time-delay element have on the response of a dynamic system?
+
+6. What advantage is typically gained by approximating the dynamic behavior of a very high-order system with a low-order model and a time-delay element?
+
+7. What is a Padé approximation?
+
+8. What distinguishes the state-space model of a time-delay system from that of a system with no delay?
+
+9. What is peculiar about the impulse-response function of time-delay system when compared with that of a corresponding system with no delay?
+
+<!-- OCR source: page-0295.md -->
+
+## PROBLEMS {#sec-problems}
+
+## 8.1 Solve Eq. (8.36) and hence confirm Eq. (8.37). {#sec-8-1-2}
+
+## 8.2 The transfer function model of the top portion of a distillation column is given as follows: {#sec-8-2-2}
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-1"></a>
+$$ y(s)=\left(\frac{12.8e^{-s}}{16.7s+1}\right)u(s)+\left(\frac{3.8e^{-8s}}{14.9s+1}\right)d(s) \tag{P8.1} $$
+
+which is of the form:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-89"></a>
+$$ y(s)\;=\;g(s)u(s)+g_{d}(s)d(s) $$
+
+(a) Obtain the response of the output,  $y(t)$, to a unit step change in the disturbance,  $d(t)$, assuming that the input,  $u(t) = 0$.
+
+(b) Given now that the input u is to be determined according to the expression:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-90"></a>
+$$ u(s)\;=\;g_{F F}(s)\;d(s) $$
+
+with  $g_{FF}(s)$ given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-91"></a>
+$$ g_{F F}(s)\;=\;\frac{-g_{d}(s)}{g(s)} $$
+
+for this specific distillation column, obtain an expression for the dynamic behavior observed in  $u(t)$ as a result of a unit step change in the disturbance  $d(t)$ under such a control strategy. Sketch this response showing clearly all important distinguishing factors.
+
+8.3 Revisit Problem 5.6. First obtain  $u(s)$, the Laplace transform of the input "staircase" function of Eq. (P5.7) and Figure P5.3, then use the given transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-p5-6"></a>
+$$ y(s)\;=\;\frac{0.32}{15.5s+1}u(s) \tag{P5.6} $$
+
+to obtain the reactor temperature response,  $y(t)$.
+
+8.4 An industrial furnace studied by Endtz et al. (1957) $^{\dagger}$ has as its input the fuel supply pressure (in psi), with the effluent stream temperature (in °C), as its output. In terms of deviation variables, the transfer function model relating these process variables was given as:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-2"></a>
+$$ y(s)\;=\;\frac{40e^{-20s}}{(900s+1)(25s+1)}u(s) \tag{P8.2} $$
+
+The units of time are in seconds.
+
+(a) Use your favorite control system simulation package to obtain the unit step response of this process. If the smaller time constant of 25 s were ignored (since it seems negligible compared to the other time constant of 900 s) obtain the resulting unit step response and compare it with that obtained for the original system.
+
+†J. Endtz, J. M. Janssen, and J. C. Vermeulen, Plant and Process Dynamic Characteristics, Butterworths, London (1957), p. 176.
+
+<!-- OCR source: page-0296.md -->
+
+(b) The authors also noted that the process could equally well have been described by the transfer function model:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-3"></a>
+$$ y(s)\;=\;\frac{40}{(900s+1)(13s+1)^{3}}u(s) \tag{P8.3} $$
+
+Obtain the unit step response of this new system model and compare it with the two obtained earlier.
+
+8.5 The production end of a certain polymer manufacturing facility consists primarily of the ensemble shown in Figure P8.1: a premixer and a reactor connected in series by a pipe whose length is not negligible.
+
+<a class="textbook-anchor figure-anchor" id="fig-p8-1"></a>
+![](../images/page-0296-bbox_204_291_944_475.jpg){.lightbox}
+
+Figure P8.1.
+
+The premixer is a stirred tank in which a large stream of inert solvent S (flowrate  $F_{S}$) is mixed with a small stream of chain transfer agent T (flowrate  $F_{T}$). By design, a fraction  $\rho$ of the chain transfer agent stream is fed directly to the outlet of the premixer. The monomer M and catalyst C are fed into the continuous stirred tank reactor along with the diluted stream of the chain transfer agent from the premixer. Polymer product is withdrawn from the reactor outlet and separated from the unreacted monomer and solvent in another section which is of no interest at the present time.
+
+The main objective is to control the normalized melt viscosity of the polymer product by adjusting the ratio of  $F_{T}$ to  $F_{S}$. The pertinent process variables are defined as follows, in terms of deviations from appropriate steady-state values:
+
+u = Ratio of the transfer agent flow to inert solvent flow ( $F_{T}/F_{S}$)
+
+v = Concentration of transfer agent measured at the inlet of the connecting pipe
+
+w = Concentration of transfer agent measured at the reactor inlet
+
+y = Normalized melt viscosity of polymer product at reactor exit
+
+Given that the following transfer functions are reasonably accurate for each portion of the ensemble as indicated:
+
+PREMIXER:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-95"></a>
+$$ g_{1}(s)\qquad=\quad\frac{5s+1}{10s+1} $$
+
+CONNECTING PIPE:  $g_{2}(s)$ =  $e^{-6s}$
+
+REACTOR:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-96"></a>
+$$ g_{3}(s)\qquad=\quad\frac{25}{12s+1} $$
+
+<!-- OCR source: page-0297.md -->
+
+(where the time unit is in minutes and all the other units are normalized units conforming with industry standards for this product):
+
+(a) What is the overall transfer function (for the entire polymerization process) that relates — in terms of deviation variables — the process input (the  $(F_T/F_S)$ ratio) to the process output, the normalized polymer melt viscosity?
+
+(b) Obtain individual mathematical expressions for the response of  $v(t)$,  $w(t)$, and  $y(t)$ to a step input of size 0.02 in  $u(t)$. Sketch each of these responses separately, showing clearly all important distinguishing characteristics.
+
+(c) If a modification to the process has the apparent effect of shifting the location of the single zero of  $g_{1}(s)$ from its original location in the complex plane to s = -0.05, sketch the new response of  $v(t)$,  $w(t)$, and  $y(t)$ to the same step input of size 0.02 in  $u(t)$, assuming that only the premixer dynamics have been affected by the modification. Show clearly all the important distinguishing characteristics of each response.
+
+8.6 After linearizing the original set of six coupled, nonlinear, ordinary differential equations that describe the dynamics of an industrial separations process, further simplification and Laplace transformation gave rise to the following transfer function relating the input to the output:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-4"></a>
+$$ y(s)\;=\;\frac{10.3}{(1.5s+1)^{5}(15.2s+1)}u(s) \tag{P8.4} $$
+
+Use your favorite control system simulation package to obtain the unit step response of this process and compare it to the unit step response of the process whose transfer function is given as:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-5"></a>
+$$ g(s)\;=\;\frac{10.3e^{-7.5s}}{(15.2s+1)} \tag{P8.5} $$
+
+How is this transfer function related to the one indicated in Eq. (P8.4)? Assess the reasonableness, or otherwise, of using this transfer function in place of the “more complicated” one in Eq. (P8.4).
+
+## 8.7 A chemical reactor with recycle is modeled by the following differential equation: {#sec-8-7-2}
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-6"></a>
+$$ \frac{d y}{d t}=a y(t)+a_{1}y(t-\alpha_{0})+b u(t)+\gamma d(t) \tag{P8.6} $$
+
+when the feed comes from usual feed tank A. When the alternate feed tank B provides the feed, the reactor model is altered slightly to:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-7"></a>
+$$ \frac{d y}{d t}=a y(t)+a_{1}y(t-\alpha_{0})+b u(t-\alpha_{1})+\gamma d(t) \tag{P8.7} $$
+
+(a) With no additional information given, provide your own speculations as to what might be the difference between tank A and tank B; what u, the input variable to the reactor, might be; and what y, the reactor output variable, might be.
+
+(b) Obtain the transfer functions  $g(s)$ and  $g_d(s)$ for each of the two models. How do they compare to the transfer functions of the time-delay systems of Section 8.3?
+
+(c) Given a specific situation in which  $a = -2$,  $a_1 = 0.5$,  $b = 3.0$,  $\gamma = 0.25$, with  $\alpha_0 = 2$ and  $\alpha_1 = 5$, use a control systems simulation package to obtain the process response to a unit step change in  $u(t)$ when the feed is taken from each of the two feedtanks and compare these two responses. If you had a choice, which feed tank would you rather use? Support your answer as adequately as you can.
+
+<!-- OCR source: page-0298.md -->
+
+<a class="textbook-anchor figure-anchor" id="fig-p8-2"></a>
+![](../images/page-0298-bbox_279_111_832_243.jpg){.lightbox}
+
+Figure P8.2.
+
+The length coordinate z has been normalized so that the total length is 1; heat is added at z = 0, and the z = 1 end is assumed to be perfectly insulated. By defining the following deviation variables:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-8a"></a>
+$$ y(z,t)\;=\;T-T^{*} \tag{P8.8a} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-8b"></a>
+$$ u(t)\;=\;T_{w}-T_{w}^{*} \tag{P8.8b} $$
+
+with (*) representing initial steady-state values, and assuming that heat loss to the atmosphere is negligible, it is possible to show that an appropriate model for this process is given by:†
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-9"></a>
+$$ \frac{\partial y(z,t)}{\partial t}=\frac{\partial^{2}y(z,t)}{\partial z^{2}} \tag{P8.9} $$
+
+along with the following boundary conditions:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-104"></a>
+$$ z=0 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-10"></a>
+$$ \frac{\partial y}{\partial z}=\beta(y-u) \tag{P8.10} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-106"></a>
+$$ z=1 $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-11"></a>
+$$ \frac{\partial y}{\partial z}=0 \tag{P8.11} $$
+
+By taking Laplace transform (with respect to time t) show that the transfer function relating  $y(z,s)$ to  $u(s)$ for any z along the length of the rod is given by:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-12a"></a>
+$$ g(z,s)\;=\;\frac{A(z,s)}{B_{1}(z,s)+B_{2}(s)} \tag{P8.12a} $$
+
+where:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-12b"></a>
+$$ A(z,s)\;=\;e^{-2\sqrt{s}}e^{z\sqrt{s}}+e^{-z\sqrt{s}} \tag{P8.12b} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-12c"></a>
+$$ B_{1}(z,s)\;=\;e^{-2\sqrt{s}}e^{z\sqrt{s}}+e^{-z\sqrt{s}} \tag{P8.12c} $$
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-12d"></a>
+$$ B_{2}(s)\;=\;\frac{\sqrt{s}}{\beta}\Big(1-e^{-2\sqrt{s}}\Big) \tag{P8.12d} $$
+
+$^{\dagger}$ Ray, W. H. Advanced Process Control, Butterworths, Boston (1989), p. 147.
+
+<!-- OCR source: page-0299.md -->
+
+and that, in particular, for z = 0, the transfer function is:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-13"></a>
+$$ g(0,s)=\frac{1}{1+\frac{\sqrt{s}}{\beta}\tanh\sqrt{s}} \tag{P8.13} $$
+
+8.9 Use the first-order Padé approximation:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-113"></a>
+$$ e^{-\alpha s}\approx\frac{1-\frac{\alpha}{2}s}{1+\frac{\alpha}{2}s} $$
+
+in reverse to approximate:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-14"></a>
+$$ g(s)=\frac{(1-3s)}{(2s+1)(5s+1)} \tag{P8.14} $$
+
+with another transfer function which no longer involves a right-half plane zero but a time delay. Obtain a plot of the unit step response of the inverse-response system represented by the original transfer function and compare it with the step response obtained from the approximating time-delay system obtained by using the Padé approximation in reverse.
+
+8.10 By using arguments similar to those employed in Section 8.2.2, or otherwise, show that the time-delay term  $e^{-\beta s}$ in a transfer function may also be represented as:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-15"></a>
+$$ e^{-\beta s}=\lim_{N\to\infty}\left(1+\frac{-\beta s}{N}\right)^{N} \tag{P8.15} $$
+
+i.e., as an infinite set of right-half plane zeros. By writing  $e^{-\alpha s}$ as:
+
+<a class="textbook-anchor equation-anchor" id="eq-09-time-delay-systems-116"></a>
+$$ e^{-\alpha s}=\frac{e^{-\frac{\alpha s}{2}}}{e^{+\frac{\alpha s}{2}}} $$
+
+now show from Eq. (P8.15) that it is also possible to represent the time-delay term as:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-16"></a>
+$$ e^{-\alpha s}=\lim_{N\to\infty}\left[\frac{\left(1+\frac{-\alpha s}{2N}\right)}{\left(1+\frac{\alpha s}{2N}\right)}\right]^{N} \tag{P8.16} $$
+
+i.e., as an infinite set of poles and an infinite set of right-half plane zeros.
+
+## 8.11 Given the following transfer function model for a heat exchanger: {#sec-8-11}
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-17"></a>
+$$ y(s)=\frac{\left(1-0.5e^{-10s}\right)}{(40s+1)(15s+1)}u(s) \tag{P8.17} $$
+
+<!-- OCR source: page-0300.md -->
+
+Obtain the equivalent differential equation model, as well as the equivalent impulse-response model.
+
+8.12 Show that the system whose transfer function is composed as follows:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-18"></a>
+$$ g(s)=\frac{K_{1}e^{-\alpha s}}{\tau s+1}-\frac{K_{2}}{\tau s+1} \tag{P8.18} $$
+
+has a single zero located at:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-19"></a>
+$$ s=\frac{-\ln\left(\frac{K_{2}}{K_{1}}\right)}{\alpha} \tag{P8.19} $$
+
+and hence establish that the system will exhibit inverse response only if:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-20"></a>
+$$ \left|K_{2}\right|<\left|K_{1}\right| \tag{P8.20} $$
+
+## 8.13 (a) Two first-order-plus-time-delay systems in parallel have the composite transfer function given by: {#sec-8-13}
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-21"></a>
+$$ g(s)=\frac{K_{1}e^{-\alpha_{1}s}}{(\tau_{1}s+1)}-\frac{K_{2}e^{-\alpha_{2}s}}{(\tau_{2}s+1)} \tag{P8.21} $$
+
+Why is it that under conditions indicated by  $\alpha_1 > \alpha_2$ and  $K_1 > K_2$, the system will exhibit inverse response regardless of the relative values of  $\tau_1$ and  $\tau_2$? Given the specific situation with  $\alpha_1 = 10$,  $\alpha_2 = 3$;  $K_1 = 5$,  $K_2 = 2$; with  $\tau_1 = 7$ and  $\tau_2 = 6$, obtain a plot of the composite system's unit step response.
+
+(b) Under the situation in which  $\tau_1 = \tau_2 = \tau$, show that the composite transfer function shown in Eq. (P8.21) has a single zero located at:
+
+<a class="textbook-anchor equation-anchor" id="eq-p8-22"></a>
+$$ s=\frac{\ln K_{1}-\ln K_{2}}{\alpha_{1}-\alpha_{2}} \tag{P8.22} $$
+
+an expression that is entirely independent of  $\tau$. From here, deduce the conditions to be satisfied for the composite system to exhibit inverse response when  $\tau_1 = \tau_2$.

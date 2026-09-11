@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Stability – Process dynamics, modeling, and control</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/13-part-iii.html" rel="next">
+<link href="../chapters/11-nonlinear-systems.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12-stability.html"><span class="chapter-title">Stability</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introductory Concepts Of Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Control System Implementation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Process Model</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Inverse-Response Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Time-Delay Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Frequency-Response Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nonlinear Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Stability</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Theoretical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Identification: Empirical Process Modeling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feedback Control Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conventional Feedback Controller Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of More Complex Control Structures</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Nonlinear Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model-Based Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Multivariable Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Multivariable Controllers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Sampled-Data Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Digital Controllers</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Predictive Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Statistical Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selected Topics In Advanced Process Control</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review Of Matrix Algebra</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Computer-Aided Control System Design</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Author Index</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Subject Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-11-1" id="toc-sec-11-1" class="nav-link active" data-scroll-target="#sec-11-1">11.1 INTRODUCTORY CONCEPTS OF STABILITY</a>
+  <ul class="collapse">
+  <li><a href="#sec-11-1-1" id="toc-sec-11-1-1" class="nav-link" data-scroll-target="#sec-11-1-1">11.1.1 Definitions of Stability</a></li>
+  </ul></li>
+  <li><a href="#sec-definition-1" id="toc-sec-definition-1" class="nav-link" data-scroll-target="#sec-definition-1">Definition 1:</a></li>
+  <li><a href="#sec-definition-2" id="toc-sec-definition-2" class="nav-link" data-scroll-target="#sec-definition-2">Definition 2:</a></li>
+  <li><a href="#sec-definition-3" id="toc-sec-definition-3" class="nav-link" data-scroll-target="#sec-definition-3">Definition 3:</a></li>
+  <li><a href="#sec-definition-4" id="toc-sec-definition-4" class="nav-link" data-scroll-target="#sec-definition-4">Definition 4:</a>
+  <ul class="collapse">
+  <li><a href="#sec-11-1-2" id="toc-sec-11-1-2" class="nav-link" data-scroll-target="#sec-11-1-2">11.1.2 Practical Issues in Process Dynamics and Control</a></li>
+  </ul></li>
+  <li><a href="#sec-11-2" id="toc-sec-11-2" class="nav-link" data-scroll-target="#sec-11-2">11.2 STABILITY OF LINEAR SYSTEMS</a>
+  <ul class="collapse">
+  <li><a href="#sec-example-11-1-stability-of-two-linear-systems-the-effect-of-poles-and-zeros" id="toc-sec-example-11-1-stability-of-two-linear-systems-the-effect-of-poles-and-zeros" class="nav-link" data-scroll-target="#sec-example-11-1-stability-of-two-linear-systems-the-effect-of-poles-and-zeros">Example 11.1 STABILITY OF TWO LINEAR SYSTEMS: THE EFFECT OF POLES AND ZEROS</a></li>
+  </ul></li>
+  <li><a href="#sec-11-3" id="toc-sec-11-3" class="nav-link" data-scroll-target="#sec-11-3">11.3 STABILITY OF NONLINEAR SYSTEMS</a>
+  <ul class="collapse">
+  <li><a href="#sec-11-3-1" id="toc-sec-11-3-1" class="nav-link" data-scroll-target="#sec-11-3-1">11.3.1 Some Preliminary Considerations</a></li>
+  <li><a href="#sec-11-3-2" id="toc-sec-11-3-2" class="nav-link" data-scroll-target="#sec-11-3-2">11.3.2 Main Stability Result</a></li>
+  <li><a href="#sec-11-3-3" id="toc-sec-11-3-3" class="nav-link" data-scroll-target="#sec-11-3-3">11.3.3 Some Applications</a></li>
+  </ul></li>
+  <li><a href="#sec-the-pendulum" id="toc-sec-the-pendulum" class="nav-link" data-scroll-target="#sec-the-pendulum">The Pendulum</a></li>
+  <li><a href="#sec-steady-states-or-equilibrium-points" id="toc-sec-steady-states-or-equilibrium-points" class="nav-link" data-scroll-target="#sec-steady-states-or-equilibrium-points">Steady States (or Equilibrium Points)</a></li>
+  <li><a href="#sec-stability-analysis" id="toc-sec-stability-analysis" class="nav-link" data-scroll-target="#sec-stability-analysis">Stability Analysis</a></li>
+  <li><a href="#sec-liquid-level-dynamics-in-a-tank" id="toc-sec-liquid-level-dynamics-in-a-tank" class="nav-link" data-scroll-target="#sec-liquid-level-dynamics-in-a-tank">Liquid Level Dynamics in a Tank</a></li>
+  <li><a href="#sec-11-4" id="toc-sec-11-4" class="nav-link" data-scroll-target="#sec-11-4">11.4 DYNAMIC BEHAVIOR OF OPEN-LOOP UNSTABLE SYSTEMS</a>
+  <ul class="collapse">
+  <li><a href="#sec-11-4-1" id="toc-sec-11-4-1" class="nav-link" data-scroll-target="#sec-11-4-1">11.4.1 Exponential Instability</a></li>
+  </ul></li>
+  <li><a href="#sec-effect-of-additional-poles-and-zeros" id="toc-sec-effect-of-additional-poles-and-zeros" class="nav-link" data-scroll-target="#sec-effect-of-additional-poles-and-zeros">Effect of Additional Poles and Zeros</a>
+  <ul class="collapse">
+  <li><a href="#sec-11-4-2" id="toc-sec-11-4-2" class="nav-link" data-scroll-target="#sec-11-4-2">11.4.2 Oscillatory Instability</a></li>
+  <li><a href="#sec-11-4-3" id="toc-sec-11-4-3" class="nav-link" data-scroll-target="#sec-11-4-3">11.4.3 Systems Displaying Sustained Oscillatory Behavior</a></li>
+  </ul></li>
+  <li><a href="#sec-11-5" id="toc-sec-11-5" class="nav-link" data-scroll-target="#sec-11-5">11.5 STABILITY OF DYNAMIC SYSTEMS UNDER FEEDBACK CONTROL</a></li>
+  <li><a href="#sec-11-6" id="toc-sec-11-6" class="nav-link" data-scroll-target="#sec-11-6">11.6 SUMMARY</a></li>
+  <li><a href="#sec-references-and-suggested-further-reading" id="toc-sec-references-and-suggested-further-reading" class="nav-link" data-scroll-target="#sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</a></li>
+  <li><a href="#sec-review-questions" id="toc-sec-review-questions" class="nav-link" data-scroll-target="#sec-review-questions">REVIEW QUESTIONS</a></li>
+  <li><a href="#sec-problems" id="toc-sec-problems" class="nav-link" data-scroll-target="#sec-problems">PROBLEMS</a></li>
+  <li><a href="#sec-11-1-2" id="toc-sec-11-1-2" class="nav-link" data-scroll-target="#sec-11-1-2">11.1 Given the following system transfer functions:</a></li>
+  <li><a href="#sec-11-4-2" id="toc-sec-11-4-2" class="nav-link" data-scroll-target="#sec-11-4-2">11.4 In Problem 10.9, the model for a free-radical polymerization reactor was given as:</a></li>
+  <li><a href="#sec-11-7" id="toc-sec-11-7" class="nav-link" data-scroll-target="#sec-11-7">11.7 The mathematical model for an exothermic chemical reactor has been reduced by some elementary transformations to:</a></li>
+  <li><a href="#sec-11-9" id="toc-sec-11-9" class="nav-link" data-scroll-target="#sec-11-9">11.9 (a) When an open-loop-unstable system with the transfer function:</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="chapter-12-stability" class="quarto-section-identifier"><span class="chapter-title">Stability</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-0359.md -->
+<p>A very important aspect of the dynamic behavior of a process that so far has not received any formal attention has to do with the following issue: when a (finite) input change is implemented on a physical system, does the resulting transient response ultimately settle to a new steady state, or does it grow indefinitely? This issue did not arise in all our previous discussions because of a deliberate attempt on our part to defer it until all other aspects of dynamic analysis have been discussed.</p>
+<p>If it is indeed possible for a process not to settle eventually to another steady state, but have its output grow indefinitely when disturbed from an initial steady state, what characteristics of the process determine whether or not such behavior will occur? This chapter is primarily concerned with investigating those issues having to do with the stability properties of a dynamic process as represented by its model.</p>
+<section id="sec-11-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-1">11.1 INTRODUCTORY CONCEPTS OF STABILITY</h2>
+<p>When a process is “disturbed” from an initial steady state, say, by implementing a change in the input forcing function, it will, in general, respond in one of three ways:</p>
+<p>• Response 1: Proceed to a steady state and remain there, or</p>
+<p>• Response 2: Fail to attain to steady-state conditions because its output grows indefinitely, or</p>
+<p>• Response 3: Fail to attain steady-state conditions because the process oscillates indefinitely with a constant amplitude.</p>
+<p>These possible patterns of behavior are illustrated in Figure 11.1.</p>
+<!-- OCR source: page-0360.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-11-1"></a> <a href="../images/page-0360-bbox_231_56_811_161.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-0360-bbox_231_56_811_161.jpg" class="img-fluid"></a></p>
+<p>Steady State</p>
+<p><a href="../images/page-0360-bbox_231_164_811_266.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-0360-bbox_231_164_811_266.jpg" class="img-fluid"></a></p>
+<p>Steady State</p>
+<p><a href="../images/page-0360-bbox_233_271_811_376.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-0360-bbox_233_271_811_376.jpg" class="img-fluid"></a></p>
+<p>Steady State</p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.1.</strong> The three possible responses of a dynamic system to a disturbance: (a) returns to a steady state; (b) output grows indefinitely; (c) output oscillates indefinitely with a constant amplitude.</p>
+</div>
+<p>It now seems perfectly logical to consider the process that ultimately settles down after having been disturbed as being “stable” and the one that fails to settle down as being “unstable.” A classic illustration of this concept is provided by the simple pendulum, consisting of a small bob of mass m connected to a fixed point pivot by a rod of length R, considered to be essentially rigid and of negligible mass.</p>
+<p>It can be shown (and we will do this later on) that there are two possible steady-state (equilibrium) positions for the pendulum. These are shown in Figure 11.2(a), where the pivot is above the bob, so that the pendulum is hanging straight down, and in Figure 11.3, where the bob is directly above the pivot.</p>
+<p>The nature of the pendulum is such that when disturbed from an equilibrium position, the bob will swing in a circular arc about the pivot. Its position at any time during this period is indicated by <span class="math inline">\(\theta\)</span>, the angle of deviation from the straight-down equilibrium position. The equilibrium position represented in Figure 11.2(a) therefore corresponds to <span class="math inline">\(\theta = 0\)</span>, while the one in Figure 11.3 corresponds to <span class="math inline">\(\theta = \pi\)</span>.</p>
+<p>Now, if in Figure 11.2(a) the bob is displaced to the left by an angle <span class="math inline">\(\theta\)</span>, as shown in Figure 11.2(b), and then released, we find that this disturbance causes the pendulum to swing back and forth for a while and eventually settle back to the initial equilibrium position. We will then consider Figure 11.2(a) to be a stable configuration for the pendulum system; the point <span class="math inline">\(\theta = 0\)</span> representing a stable equilibrium position or a stable steady state.</p>
+<p>In contrast, for the configuration in Figure 11.3 where the bob is above the pivot, it is easy to see that any perturbation in the position of the bob will cause a change in the pendulum position is such a way that the initial equilibrium position is no longer attainable. This configuration will then be considered as being unstable; that is, <span class="math inline">\(\theta = \pi\)</span> is an unstable steady state. <!-- OCR source: page-0361.md --></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-11-2"></a> <a href="../images/page-0361-bbox_272_67_613_224.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-0361-bbox_272_67_613_224.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.2.</strong> A stable configuration for the pendulum.</p>
+</div>
+<p>Note that the upward pointing configuration is indeed a steady state because all the forces are balanced when <span class="math inline">\(\theta = \pi\)</span> exactly. However, this steady state is in fact unattainable by the system unless some external force is used to hold the pendulum in this position.</p>
+<section id="sec-11-1-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-11-1-1">11.1.1 Definitions of Stability</h3>
+<p>Although there are many slightly different mathematical definitions of the terms stable and unstable, we shall choose to use the concept of stability in the sense of Liapunov (see Refs. [1,2]). In this section we shall introduce several rather precise definitions that will aid in understanding the concepts of stability; we conclude this section with a more restricted definition of stability which is used most frequently in process control.</p>
+<p>For a given process steady state, we have the following definitions.</p>
+</section>
+</section>
+<section id="sec-definition-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-definition-1">Definition 1:</h2>
+<p>A system steady state <span class="math inline">\(x_s\)</span> is said to be stable if for each possible region of radius <span class="math inline">\(\varepsilon &gt; 0\)</span> around the steady state, there is an initial state <span class="math inline">\(x_0\)</span> at <span class="math inline">\(t = t_0\)</span> falling within a radius <span class="math inline">\(\delta &gt; 0\)</span> around the steady state that causes the dynamic trajectory to stay within the region <span class="math inline">\(\left| (x - x_s) \right| &lt; \varepsilon\)</span> for all times <span class="math inline">\(t &gt; t_0\)</span>.</p>
+<p>This is illustrated in Figure 11.4 where we see that Definition 1 simply says that for all possible regions <span class="math inline">\(\varepsilon\)</span> (large or small), there is a corresponding region of initial conditions bounded by <span class="math inline">\(\delta\)</span> so that the dynamic system stays within <span class="math inline">\(\varepsilon\)</span>. This, of course, implies that <span class="math inline">\(\delta &lt; \varepsilon\)</span> and that even for a very small region <span class="math inline">\(\varepsilon\)</span> near the steady state, there must exist an initial radius <span class="math inline">\(\delta &gt; 0\)</span> that keeps the system within <span class="math inline">\(\varepsilon\)</span> of <span class="math inline">\(x_s\)</span>.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-11-3"></a> <a href="../images/page-0361-bbox_399_796_496_919.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-0361-bbox_399_796_496_919.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.3.</strong> An unstable configuration for the pendulum.</p>
+</div>
+<!-- OCR source: page-0362.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-11-4"></a> <a href="../images/page-0362-bbox_331_57_737_239.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../images/page-0362-bbox_331_57_737_239.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.4.</strong> Regions bounded by <span class="math inline">\(\varepsilon\)</span> and <span class="math inline">\(\delta\)</span> in the definition of stability.</p>
+</div>
+</section>
+<section id="sec-definition-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-definition-2">Definition 2:</h2>
+<p>A system steady state <span class="math inline">\(\mathbf{x}_s\)</span> is said to be asymptotically stable if it is both stable and in addition there exists a region of initial conditions of radius <span class="math inline">\(\delta_0 &gt; 0\)</span> around <span class="math inline">\(\mathbf{x}_s\)</span> for which the system approaches <span class="math inline">\(\mathbf{x}_s\)</span> as <span class="math inline">\(t \to \infty\)</span>.</p>
+<p>Thus Definition 2 means that any steady state that is asymptotically stable will return to the steady state <span class="math inline">\(\mathbf{x}_s\)</span> as <span class="math inline">\(t \to \infty\)</span> after some initial perturbation <span class="math inline">\(\mathbf{x}_0\)</span>. Usually for process dynamics and control problems there is no practical difference between steady states that are stable and asymptotically stable.</p>
+</section>
+<section id="sec-definition-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-definition-3">Definition 3:</h2>
+<p>A system steady state is said to be unstable if it is not stable.</p>
+<p>This definition needs no explanation.</p>
+<p>Note that these precise definitions refer to the steady states of the system rather than to the system itself. If we wish to discuss the stability of the system itself we may do so in some domain of the space of state variables x.</p>
+</section>
+<section id="sec-definition-4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-definition-4">Definition 4:</h2>
+<p>A dynamic system is said to be stable on some domain M if for every region of radius <span class="math inline">\(\varepsilon\)</span> in the domain there is a region of radius <span class="math inline">\(\delta\)</span> in the domain such that the system trajectories are bounded by <span class="math inline">\(\varepsilon\)</span> if the initial condition is bounded by <span class="math inline">\(\delta\)</span>.</p>
+<p>Note that this is just the definition of stability (Definition 1) but limited to some domain M. If we allow the domain M to be the whole space, then the system is said to be globally stable. This concept of system stability on a domain is important in interpreting the behavior of nonlinear systems where there may be multiple steady states or domains in the state space that are unstable.</p>
+<p>The precise definitions above are necessary when we consider all the possibilities arising from nonlinear systems; however, the simpler concept of Bounded-Input/Bounded-Output (BIBO) stability is often sufficient for linear systems:</p>
+<!-- OCR source: page-0363.md -->
+<p>Definition 5 (Bounded-Input/Bounded-Output Stability):</p>
+<p>If in response to a bounded input, the dynamic trajectory of a system remains bounded as <span class="math inline">\(t \to \infty\)</span>, then the system is said to be stable; otherwise, it is said to be unstable.</p>
+<p>For the study of linear systems in process control, it is normally the concept of BIBO stability that we shall use.</p>
+<p>Based on these definitions, we can now classify the types of behavior shown in Figure 11.1. Obviously, the steady state in Figure 11.1(a) is stable and probably asymptotically stable, while the steady state in Figure 11.1(b) is clearly unstable. The sustained oscillatory trajectory in Figure 11.1(c) implies that the steady state is unstable because it violates Definition 1; however, it satisfies Definition 5 for BIBO stability of the system. Thus, in this case the steady state is unstable while the system has BIBO stability. It is for situations such as this that we have been so careful in our definitions of stability.</p>
+<p>If we analyze the pendulum shown in Figures 11.2 – 11.3, we see that the downward-pointing configuration ( <span class="math inline">\(\theta_s = 0\)</span>) is stable (Definition 1) and the upward-pointing configuration ( <span class="math inline">\(\theta_s = \pi\)</span>) is unstable. Thus the system is stable on a domain M that excludes the unstable steady state (Definition 4). However, the system remains bounded, so that it has BIBO stability.</p>
+<section id="sec-11-1-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-11-1-2">11.1.2 Practical Issues in Process Dynamics and Control</h3>
+<p>There are several practical questions concerning system stability that arise in process dynamics and control. Some of the most important are:</p>
+<p>• When is a linear system stable?</p>
+<p>• When is a nonlinear system stable?</p>
+<ul>
+<li><p>Can a system that is unstable by itself (i.e., a “naturally unstable” system) be made stable by addition of a control system?</p></li>
+<li><p>Can a “naturally stable” system be made unstable by the addition of a control system?</p></li>
+</ul>
+<p>We will apply the stability concepts just discussed in order to answer these questions in this chapter.</p>
+</section>
+</section>
+<section id="sec-11-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-2">11.2 STABILITY OF LINEAR SYSTEMS</h2>
+<p>For the purpose of establishing conditions for the stability of a linear system, we shall consider the response to bounded inputs such as the unit step. We shall begin by dealing with systems without time delays because these are amenable to exact analytical treatment. Methods for analyzing the stability of systems having time delays are introduced in Chapters 15 and 17. Let us only state here that the open-loop† stability of a linear transfer function <span class="math inline">\(g^{*}(s)\)</span> is not affected by the presence of a time delay <span class="math inline">\(e^{-\alpha s}\)</span>. Thus the open-loop stability character of <span class="math inline">\(g^{*}(s)\)</span> is the same as that of <span class="math inline">\(g^{*}(s)e^{-\alpha s}\)</span>.</p>
+<p>† Here the term open-loop refers to a system without a feedback controller.</p>
+<!-- OCR source: page-0364.md -->
+<p>Let us represent the linear system (without time delays) by the transform-domain transfer function model:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-1"></a> <span class="math display">\[ y(s)\;=\;g(s)\;u(s) \tag{11.1} \]</span></p>
+<p>where <span class="math inline">\(g(s)\)</span> is the system transfer function that consists of a qth-order numerator polynomial and a pth-order denominator polynomial:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-2"></a> <span class="math display">\[ g(s)=\frac{b_{q}s^{q}+b_{q-1}s^{q-1}+\cdots+b_{0}}{a_{p}s^{p}+a_{p-1}s^{p-1}+\cdots+a_{0}}=\frac{B(s)}{A(s)} \tag{11.2} \]</span></p>
+<p>Recall that the polynomials in <span class="math inline">\(g(s)\)</span> can be factored into the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-3"></a> <span class="math display">\[ g(s)=\frac{K(s-z_{1})(s-z_{2})\ldots(s-z_{q})}{(s-r_{1})(s-r_{2})\ldots(s-r_{p})} \tag{11.3} \]</span></p>
+<p>so that <span class="math inline">\(z_k, k = 1, 2, \ldots q\)</span> the roots of the numerator polynomial, <span class="math inline">\(B(s)\)</span>, are the zeros of <span class="math inline">\(g(s)\)</span>. Similarly, <span class="math inline">\(r_i, i = 1, 2, \ldots p\)</span>, the roots of the denominator polynomial, <span class="math inline">\(A(s)\)</span>, are the poles of <span class="math inline">\(g(s)\)</span>.</p>
+<p>To illustrate the response to a bounded input, consider the unit step response given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-4"></a> <span class="math display">\[ y(s)\;=\;g(s)\frac{1}{s} \tag{11.4} \]</span></p>
+<p>Observe that upon partial fraction expansion in the usual manner, Eq. (11.4) may be rewritten as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-5"></a> <span class="math display">\[ y(s)=\frac{A_{0}}{s}+\sum_{i=1}^{p}\left[\frac{A_{i}}{(s-r_{i})}\right] \tag{11.5} \]</span></p>
+<p>where the <span class="math inline">\(r_i\)</span>’s are the <span class="math inline">\(p\)</span> system poles. Recall that the <span class="math inline">\(r_i\)</span> can be either real or complex numbers, <span class="math inline">\(r_i = \gamma_i + j\eta_i\)</span>, where <span class="math inline">\(\gamma_i\)</span> is the real part and <span class="math inline">\(\eta_i\)</span> is the imaginary part of the <span class="math inline">\(i\)</span>th system pole.</p>
+<p>Laplace inversion here immediately yields:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-6"></a> <span class="math display">\[ y(t)\;=\;A_{0}\;+\;\sum_{i=1}^{p}\Big(A_{i}\;e^{r_{i}t}\Big) \tag{11.6} \]</span></p>
+<p>We now note that the stability characteristics of this response is determined entirely by the <span class="math inline">\(p\)</span> poles, <span class="math inline">\(r_{1}, r_{2}, \ldots r_{p}\)</span>: that is, the response will remain bounded if all these poles have negative real parts (<span class="math inline">\(\gamma_{i} &lt; 0\)</span>). If just one of these poles has a positive real part, the exponential terms associated with it will grow indefinitely and the response becomes unbounded. The special case when some of the <span class="math inline">\(\gamma_{i}\)</span> are exactly equal to zero is a singularity requiring more analysis. This case rarely occurs for a real process and is mainly of interest as the point of transition from stability to instability. We therefore have the following stability test:</p>
+<!-- OCR source: page-0365.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-11-5"></a> <a href="../images/page-0365-bbox_306_66_606_249.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../images/page-0365-bbox_306_66_606_249.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.5.</strong> The complex plane showing the location of system poles (×) and system zeros (O).</p>
+</div>
+<p>A linear system is asymptotically stable if and only if all its poles have negative real parts (i.e., in the left half of the complex plane); if any pole has a positive real part, then the system is unstable.</p>
+<p>This is a very powerful result because it clearly states that the stability of a linear system is dependent only on its poles; zeros do not affect system stability. Thus the issue of determining the stability character of a linear system is no more than that of determining the nature of its poles; it is not at all necessary to determine the details of the dynamic process response. Figure 11.5 shows the complex plane with some poles and zeros plotted. Note that from the stability test above, if any pole is in the right-half plane, the system is unstable. Let us illustrate this with an example.</p>
+<section id="sec-example-11-1-stability-of-two-linear-systems-the-effect-of-poles-and-zeros" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-11-1-stability-of-two-linear-systems-the-effect-of-poles-and-zeros">Example 11.1 STABILITY OF TWO LINEAR SYSTEMS: THE EFFECT OF POLES AND ZEROS</h3>
+<p>Investigate the stability properties of the systems whose transfer functions are given as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-7"></a> <span class="math display">\[ g_{1}(s)\;=\;\frac{5}{s^{2}+s-6} \tag{11.7} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-8"></a> <span class="math display">\[ g_{2}(s)\;=\;\frac{5(s\;+\;1)}{s^{2}\;+\;s\;-\;6} \tag{11.8} \]</span></p>
+<p>where the only difference between System 1 and System 2 is that the latter has a zero while the former has none; they both have identical denominator polynomials, i.e., identical poles.</p>
+<p>Solution:</p>
+<p>The denominator polynomials for each of these systems can be factored to obtain the roots, in which case the transfer functions can be represented as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-9"></a> <span class="math display">\[ g_{1}(s)\;=\;\frac{5}{(s+3)(s-2)} \]</span></p>
+<!-- OCR source: page-0366.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-10"></a> <span class="math display">\[ g_{2}(s)\;=\;\frac{5(s\;+\;1)}{(s\;+\;3)(s\;-\;2)} \]</span></p>
+<p>Observe that both systems have identical poles: two each, located at s = -3 and s = +2. According to the stability result given above, therefore, both systems are unstable by virtue of the pole at s = +2. The zero possessed by System 2 exerts absolutely no influence as to whether it is stable or not.</p>
+<p>Let us confirm this further by obtaining each system’s unit step response. For System 1, this is obtained from:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-11"></a> <span class="math display">\[ y_{1}(s)\;=\;\frac{5}{(s+3)(s-2)}\frac{1}{s} \]</span></p>
+<p>while for System 2, it is obtained from:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-12"></a> <span class="math display">\[ y_{2}(s)\;=\;\frac{5(s\;+\;1)}{(s\;+\;3)(s\;-\;2)}\frac{1}{s} \]</span></p>
+<p>Partial fraction expansion of each of these expressions now gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-13"></a> <span class="math display">\[ y_{1}(s)\;=\;\frac{-5/6}{s}+\frac{1/3}{s+3}+\frac{1/2}{s-2} \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-14"></a> <span class="math display">\[ y_{2}(s)\;=\;\frac{-5/6}{s}+\frac{-2/3}{s+3}+\frac{3/2}{s-2} \]</span></p>
+<p>which upon inversion become:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-15"></a> <span class="math display">\[ y_{1}(t)\;=\;-\frac{5}{6}+\frac{1}{3}e^{-3t}+\frac{1}{2}e^{2t} \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-16"></a> <span class="math display">\[ y_{2}(s)\;=\;-\frac{5}{6}-\frac{2}{3}e^{-3t}+\frac{3}{2}e^{2t} \]</span></p>
+<p>It is important to observe the following regarding these responses:</p>
+<p>• They each have the same set of exponential functions, <span class="math inline">\(e^{rt}\)</span>.</p>
+<p>• The constant coefficients of each of the corresponding exponential functions are different for each response.</p>
+<p>Now, each of these responses grows indefinitely with time by virtue of the <span class="math inline">\(e^{2t}\)</span> terms, and therefore both systems are in fact unstable, as we had earlier concluded.</p>
+<p>Thus, the answer to the question “when is a linear system stable?” is: when all the transfer function poles (the roots of the denominator polynomial) have negative real parts; i.e., when they lie in the left half of the complex s-plane.</p>
+<p>If the linear system in Eq. (11.2) were expressed in terms of a pth-order differential equation model of the type:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-9"></a> <span class="math display">\[ a_{p}\frac{d^{p}y}{dt^{p}}+a_{p-1}\frac{d^{p-1}y}{dt^{p-1}}+\cdots+a_{2}\frac{d^{2}y}{dt^{2}}+a_{1}\frac{dy}{dt}+a_{0}y=f[u(t)] \tag{11.9} \]</span></p>
+<!-- OCR source: page-0367.md -->
+<p>where <span class="math inline">\(f[u(t)]\)</span> is some forcing function (which could involve derivatives of <span class="math inline">\(u(t)\)</span>), then it is easy to show (cf.&nbsp;Appendix B) that the solution of Eq. (11.9) is of the same form as Eq. (11.6):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-10"></a> <span class="math display">\[ y(t)\;=\;A_{0}+\sum_{i=1}^{p}\Big(A_{i}\;e^{m_{i}t}\Big) \tag{11.10} \]</span></p>
+<p>where the p characteristic values, <span class="math inline">\(m_{i}\)</span>, are found by using the coefficients of the derivatives in Eq. (11.9) to form the characteristic equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-11"></a> <span class="math display">\[ a_{p}m^{p}+a_{p-1}m^{p-1}+\ldots+a_{2}m^{2}+a_{1}m+a_{0}=0 \tag{11.11} \]</span></p>
+<p>Thus for models in the form of Eq. (11.9) we have the following stability result:</p>
+<p>A linear system in the form of Eq. (11.9) is stable if and only if all its characteristic values <span class="math inline">\(m_{i}\)</span> have negative real parts so that they lie in the left half of the complex plane.</p>
+<p>Recall from Chapter 4 that we could also represent the transform-domain transfer function model Eqs. (11.1) and (11.2) or the high-order equation (11.9) in the state-space:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-12"></a> <span class="math display">\[ \begin{aligned}\dot{\mathbf{x}}&amp;=\mathbf{A}\mathbf{x}+\mathbf{b}u\\y&amp;=\mathbf{c}^{T}\mathbf{x}\end{aligned} \tag{11.12} \]</span></p>
+<p>where x is a p vector of states defined by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-21"></a> <span class="math display">\[ \begin{aligned}\dot{\boldsymbol{x}}_{1}&amp;=\boldsymbol{x}_{2}\\\dot{\boldsymbol{x}}_{2}&amp;=\boldsymbol{x}_{3}\\&amp;\cdot\\&amp;\cdot\\&amp;\cdot\\\dot{\boldsymbol{x}}_{p-1}&amp;=\boldsymbol{x}_{p}\\\dot{\boldsymbol{x}}_{p}&amp;=\frac{1}{a_{p}}\left(-a_{p-1}\boldsymbol{x}_{p}-a_{p-2}\boldsymbol{x}_{p-1}\cdots-a_{0}\boldsymbol{x}_{1}+K\boldsymbol{u}\right)\\ with\boldsymbol{x}_{1}&amp;=\boldsymbol{y}\end{aligned} \]</span></p>
+<p>(Here we consider <span class="math inline">\(f = Ku(t)\)</span> in Eq. (11.9) for simplicity.)</p>
+<p>In this case the quantities A, b, c are given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-22"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{c c c c c c}{{{0}}}&amp;{{{1}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{1}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}} \\{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}} \\{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{1}}} \\{{{\frac{-a_{0}}{a_{p}}}}}&amp;{{{\frac{-a_{1}}{a_{p}}}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\frac{-a_{p-1}}{a_{p}}}}}\end{array}\right] \]</span></p>
+<!-- OCR source: page-0368.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-11-13"></a> <span class="math display">\[ \mathbf{b}=\begin{bmatrix}0\\ 0\\ \cdot\\ \cdot\\ \cdot\\ \underline{K}\\ a_{p}\end{bmatrix}\qquad\mathbf{c}=\begin{bmatrix}1\\ 0\\ 0\\ \cdot\\ \cdot\\ 0\end{bmatrix} \tag{11.13} \]</span></p>
+<p>It is straightforward to show (cf.&nbsp;Appendices B and D) that the system Eq. (11.12) has a solution of the form of Eqs. (11.6) and (11.10); that is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-14"></a> <span class="math display">\[ y(t)\;=\;A_{0}+\sum_{i=1}^{p}\left(A_{i}\;e^{\lambda_{i}t}\right) \tag{11.14} \]</span></p>
+<p>Here the quantities <span class="math inline">\(\lambda_{i}, i = 1, 2, \ldots, p\)</span> are the eigenvalues of the matrix A in Eq. (11.12) found from the roots of the polynomial defined by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-15"></a> <span class="math display">\[ |\mathbf{A}-\lambda\mathbf{I}|=0 \tag{11.15} \]</span></p>
+<p>which when applied to A in Eq. (11.13) results in the characteristic equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-16"></a> <span class="math display">\[ a_{p}\lambda^{p}+a_{p-1}\lambda^{p-1}+a_{p-2}\lambda^{p-2}+\ldots+a_{0}=0 \tag{11.16} \]</span></p>
+<p>Thus for models of the form of Eq. (11.12), stability is determined as follows:</p>
+<p>A linear system in the form of Eq. (11.12) is stable if and only if all of its eigenvalues <span class="math inline">\(\lambda_{i}\)</span> have negative real parts so that they lie in the left half of the complex plane.</p>
+<p>Note that the polynomials in Eqs. (11.11) and (11.16) are identical to the denominator polynomial in Eq. (11.2) so that all three equations have the same roots; i.e., the poles of the transfer function <span class="math inline">\(g(s)\)</span> in Eq. (11.2) are the same as the characteristic values of the high-order Eq. (11.9) and the same as the eigenvalues of the matrix A in Eq. (11.12). Thus <span class="math inline">\(r_i = m_i = \lambda_i\)</span>; <span class="math inline">\(i = 1, 2, ..., p\)</span>.</p>
+<p>From this similarity we know that the stability of a linear system is determined by the sign of the real parts of the poles, characteristic values, or eigenvalues, depending on the system model form we use. These all result from the same polynomial equations.</p>
+<p>It is important at this point to mention that the sign of the real parts of the roots of these polynomials can be determined without explicitly solving the equations. Straightforward and valuable methods for doing this are presented in Chapter 14.</p>
+<p>Example 11.2. STABILITY OF A LINEAR SYSTEM IN THE TIME DOMAIN.</p>
+<p>Using the transfer function <span class="math inline">\(g_{1}(s)\)</span> from Example 11.1, transform the model:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-17"></a> <span class="math display">\[ y(s)\;=\;\left[\frac{5}{(s^{2}+s-6)}\right]u(s) \tag{11.17} \]</span></p>
+<p>into the time domain and investigate the stability character of the time-domain model.</p>
+<!-- OCR source: page-0369.md -->
+<p>Solution:</p>
+<p>Transforming into the time domain, one obtains the model:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-18"></a> <span class="math display">\[ \frac{d^{2}y(t)}{dt^{2}}+\frac{dy(t)}{dt}-6y(t)=5u(t) \tag{11.18} \]</span></p>
+<p>or equivalently letting:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-19"></a> <span class="math display">\[ \begin{aligned}\frac{dx_{1}}{dt}&amp;=x_{2}(t)\\\frac{dx_{2}}{dt}&amp;=-x_{2}(t)+6x_{1}(t)+5u(t)\\y&amp;=x_{1}\end{aligned} \tag{11.19} \]</span></p>
+<p>we have the state-space form of Eq. (11.12) where:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-30"></a> <span class="math display">\[ \mathbf{A}=\begin{bmatrix}{{{0}}}&amp;{{{1}}} \\{{{6}}}&amp;{{{-1}}}\end{bmatrix},\qquad\mathbf{b}=\begin{bmatrix}{{{0}}} \\{{{5}}}\end{bmatrix},\quad\mathbf{c}=\begin{bmatrix}{{{1}}} \\{{{0}}}\end{bmatrix} \]</span></p>
+<p>Now we see that the three model representations Eqs. (11.17), (11.18) and (11.19) produce the set of characteristic equations:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-31"></a> <span class="math display">\[ s^{2}+s-6=0 \]</span></p>
+<p>(from 11.2)</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-32"></a> <span class="math display">\[ m^{2}+m-6=0 \]</span></p>
+<p>(from 11.11)</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-33"></a> <span class="math display">\[ \lambda^{2}+\lambda-6=0 \]</span></p>
+<p>(from 11.16)</p>
+<p>Thus <span class="math inline">\(s_{1}=m_{1}=\lambda_{1}=-3\)</span>, <span class="math inline">\(s_{2}=m_{2}=\lambda_{2}=+2\)</span>, and the system is unstable however it is analyzed.</p>
+</section>
+</section>
+<section id="sec-11-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-3">11.3 STABILITY OF NONLINEAR SYSTEMS</h2>
+<section id="sec-11-3-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-11-3-1">11.3.1 Some Preliminary Considerations</h3>
+<p>In order to have a comprehensive analysis of the stability of nonlinear systems, we must use much more sophisticated tools than are required for linear systems because nonlinear systems offer such a wide range of dynamic phenomena. For an introduction to these deep waters, see Refs. [3, 4].</p>
+<p>Fortunately for us, there are relatively simple results that allow us to make strong statements about the stability of the steady states of nonlinear systems. To demonstrate this, let us recall the rather general nonlinear model from Chapter 10 for the <span class="math inline">\(n\)</span> state variables <span class="math inline">\(x_{i}, i=1,2,\ldots n\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-10-9"></a> <span class="math display">\[ \frac{d x_{i}}{d t}=f_{i}\left(x_{1},x_{2},...,x_{n},u,d,t\right) \tag{10.9} \]</span></p>
+<p>Let us neglect the inputs u, d, t, since the variables have nothing to do with the inherent stability properties of the system, and put Eq. (10.9) into vector notation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-20"></a> <span class="math display">\[ \frac{d\mathbf{x}}{dt}=\mathbf{f}(\mathbf{x}) \tag{11.20} \]</span></p>
+<!-- OCR source: page-0370.md -->
+<p>where x is a time-dependent vector of the n states and f is a vector function:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-21"></a> <span class="math display">\[ \mathbf{x}=\begin{bmatrix}x_{1}\\ x_{2}\\ \cdot\\ \cdot\\ \cdot\\ x_{n}\end{bmatrix},\qquad\mathbf{f}=\begin{bmatrix}f_{1}(\mathbf{x})\\ f_{2}(\mathbf{x})\\ \cdot\\ \cdot\\ \cdot\\ f_{n}(\mathbf{x})\end{bmatrix} \tag{11.21} \]</span></p>
+<p>If we take the Taylor series expansion of each element of f, i.e., <span class="math inline">\(f_i(x), i = 1, 2, ..., n\)</span>, around the steady state <span class="math inline">\(x_s\)</span>, as was done in Eq. (10.16), and neglect all terms higher than first order, we obtain the linearized model:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-22"></a> <span class="math display">\[ \begin{align*}\frac{dx_{i}(t)}{dt}&amp;=f_{i}\left(\mathbf{x}_{s}\right)+\sum_{j=1}^{n}\left[\frac{\partial f_{i}\left(\mathbf{x}\right)}{\partial x_{j}}\right]_{\mathbf{x}=\mathbf{x}_{s}}\left[x_{j}\left(t\right)-x_{js}\right];\\i&amp;=1,2,...,n\end{align*} \tag{11.22} \]</span></p>
+<p>Note that <span class="math inline">\((\partial f_i(\mathbf{x})/\partial x_j)_{\mathbf{x}=\mathbf{x}_s}\)</span> is the partial derivative of <span class="math inline">\(f_i\)</span> with respect to the jth state <span class="math inline">\(x_j\)</span>, evaluated at the steady state <span class="math inline">\(\mathbf{x}_s\)</span>. If we define the deviation variable:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-23"></a> <span class="math display">\[ \widetilde{x}_{i}\left(t\right)\;=\;x_{i}\left(t\right)-x_{is} \tag{11.23} \]</span></p>
+<p>and recall that at steady state</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-24"></a> <span class="math display">\[ f_{i}\left(\mathbf{x}_{s}\right)\;=\;0;\qquad\quad i\;=\;1,2,...,n \tag{11.24} \]</span></p>
+<p>we obtain the linearized model in terms of deviation variables:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-25"></a> <span class="math display">\[ \begin{aligned}\frac{d\widetilde{x}_{i}(t)}{dt}&amp;=\sum_{j=1}^{n}\left[\frac{\partial f_{i}\left(\mathbf{x}\right)}{\partial x_{j}}\right]_{\mathbf{x}=\mathbf{x}_{s}}\widetilde{x}_{j}\left(t\right)\\i&amp;=1,2,...,n\end{aligned} \tag{11.25} \]</span></p>
+<p>This can also be put into vector-matrix notation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-26"></a> <span class="math display">\[ \frac{d\widetilde{\mathbf{x}}}{d t}=\mathbf{A}\widetilde{\mathbf{x}} \tag{11.26} \]</span></p>
+<p>where we define:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-27"></a> <span class="math display">\[ \widetilde{\mathbf{x}}=\begin{bmatrix}\widetilde{x}_{1}\\ \widetilde{x}_{2}\\ \cdot\\ \cdot\\ \cdot\\ \widetilde{x}_{n}\end{bmatrix},\quad\mathbf{A}=\begin{bmatrix}\frac{\partial f_{1}}{\partial x_{1}}\frac{\partial f_{1}}{\partial x_{2}}&amp;\cdots&amp;\cdots&amp;\frac{\partial f_{1}}{\partial x_{n}}\\ \frac{\partial f_{2}}{\partial x_{1}}\frac{\partial f_{2}}{\partial x_{2}}&amp;\cdots&amp;\cdots&amp;\frac{\partial f_{2}}{\partial x_{n}}\\ \cdots&amp;\cdot\\ \frac{\partial f_{n}}{\partial x_{1}}\frac{\partial f_{n}}{\partial x_{2}}&amp;\cdots&amp;\cdots&amp;\frac{\partial f_{n}}{\partial x_{n}}\end{bmatrix}_{\mathbf{x}=\mathbf{x}_{s}} \tag{11.27} \]</span></p>
+<!-- OCR source: page-0371.md -->
+<p>Now, the approximate linear model for the nonlinear system will be adequate in representing the dynamic behavior as long as the system remains in some domain <span class="math inline">\(\Omega\)</span> surrounding the steady state <span class="math inline">\(x_{s}\)</span> (see Figure 11.6). The bounds of this domain <span class="math inline">\(\Omega\)</span> could be, for example, when the maximum error is 1%, or 5%, or some other bound. One thing is clear, however: as the domain shrinks in size, the linear model becomes better and better until there is some region very close to <span class="math inline">\(x_{s}\)</span> where the error is infinitesimal. This fact is illustrated most clearly in Figure 10.3 of the last chapter for the case of n = 1. Thus, analysis of a linearized model for a nonlinear system will give exact results regarding the stability or instability of the steady state <span class="math inline">\(x_{s}\)</span>. This result, originally due to Liapunov [1, 2], is the basis of all steady-state stability analysis of nonlinear systems.</p>
+</section>
+<section id="sec-11-3-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-11-3-2">11.3.2 Main Stability Result</h3>
+<p>The main result is now stated as follows:</p>
+<p>To investigate whether a steady state of a nonlinear process is stable or unstable, linearize the process model around the steady state and analyze the linearized model for stability. If the linearized model indicates stability of the steady state, then the corresponding nonlinear system will also be stable in the vicinity of this point. If the linearized model indicates instability of the steady state, then the steady state of the original nonlinear system will be unstable.</p>
+<p>Note that this result only refers to system behavior in a small region around the steady state in question. The stability behavior of the nonlinear system for perturbations outside this region must be investigated by other means. Therefore, one must be careful in drawing conclusions for strongly nonlinear systems because the domain for system stability for the steady state in question might be quite small.</p>
+</section>
+<section id="sec-11-3-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-11-3-3">11.3.3 Some Applications</h3>
+<p>The application of the nonlinear stability criterion to some example systems will not only help illustrate how it is used, it will also help illustrate its authenticity. We will consider two examples: the pendulum and the liquid level of the tank process from Examples 10.2 and 10.3.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-11-6"></a> <a href="../images/page-0371-bbox_203_717_686_881.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="../images/page-0371-bbox_203_717_686_881.jpg" class="img-fluid"></a></p>
+<p><span class="math inline">\(x_{1}\)</span></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.6.</strong> The domain <span class="math inline">\(\Omega\)</span> around the steady state <span class="math inline">\(x_{s}\)</span> for which the linearized model is a good approximation of the nonlinear system.</p>
+</div>
+<!-- OCR source: page-0372.md -->
+</section>
+</section>
+<section id="sec-the-pendulum" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-pendulum">The Pendulum</h2>
+<p>As is shown in several texts on classical dynamics, as well as in Ref. [5], the mathematical model for this system, obtained on the basis of Newton’s law of motion, is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-28"></a> <span class="math display">\[ \frac{d^{2}\theta}{d t^{2}}+\frac{k}{m}\frac{d\theta}{d t}+\frac{g}{R}\sin\theta=0 \tag{11.28} \]</span></p>
+<p>where k is some positive constant of proportionality; m and R are respectively the mass of the bob and the length of the connecting rod; and g is the acceleration due to gravity. This model is nonlinear because of the presence of the sin <span class="math inline">\(\theta\)</span> term.</p>
+</section>
+<section id="sec-steady-states-or-equilibrium-points" class="level2">
+<h2 class="anchored" data-anchor-id="sec-steady-states-or-equilibrium-points">Steady States (or Equilibrium Points)</h2>
+<p>Since all time derivatives vanish at steady state, we have from Eq. (11.28) that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-29"></a> <span class="math display">\[ \sin\theta_{s}=0 \tag{11.29} \]</span></p>
+<p>an equation that holds true for:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-30"></a> <span class="math display">\[ \theta_{s}=\pm n\pi;n=0,1,2,\ldots \tag{11.30} \]</span></p>
+<p>Observe, however, that on physical grounds only two of the positions represented by this equation — the ones corresponding to <span class="math inline">\(\theta_{s}=0\)</span> and <span class="math inline">\(\theta_{s}=\pi\)</span> — are truly distinct. Note that these correspond to the “straight down” position of Figure 11.2(a) and the “straight up” position of Figure 11.3, as we had earlier asserted.</p>
+</section>
+<section id="sec-stability-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stability-analysis">Stability Analysis</h2>
+<p>Let us now apply the stability results of this chapter to determine the stability of this system close to the two steady states, <span class="math inline">\(\theta_s = 0\)</span> and <span class="math inline">\(\theta_s = \pi\)</span>.</p>
+<p>First let us reduce the second-order model Eq. (11.28) to a set of two first-order equations of the form of Eq. (10.9) by letting <span class="math inline">\(x_1 = \theta\)</span>, <span class="math inline">\(x_2 = d\theta/dt\)</span> so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-31"></a> <span class="math display">\[ \begin{aligned}\frac{dx_{1}}{dt}&amp;=x_{2}=f_{1}\left(x_{1},x_{2}\right)\\\frac{dx_{2}}{dt}&amp;=-\frac{k}{m}x_{2}-\frac{g}{R}\sin x_{1}=f_{2}\left(x_{1},x_{2}\right)\end{aligned} \tag{11.31} \]</span></p>
+<p>We can use this form for stability analysis by defining the deviation variables:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-47"></a> <span class="math display">\[ \begin{aligned}\tilde{x}_{1}&amp;=x_{1}-x_{1s}\\\tilde{x}_{2}&amp;=x_{2}-x_{2s}\end{aligned} \]</span></p>
+<p>and invoking Eq. (11.25):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-32"></a> <span class="math display">\[ \begin{aligned}\frac{d\tilde{x}_{1}}{dt}&amp;=\tilde{x}_{2}\\\frac{d\tilde{x}_{2}}{dt}&amp;=-\frac{g}{R}\left(\cos x_{1}\right)_{x_{1}=x_{1s}}\tilde{x}_{1}-\frac{k}{m}\tilde{x}_{2}\end{aligned} \tag{11.32} \]</span></p>
+<!-- OCR source: page-0373.md -->
+<p>where the two possible steady states are now represented as:</p>
+<p>Steady state 1:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-49"></a> <span class="math display">\[ x_{1s}=0,\;x_{2s}=0 \]</span></p>
+<p>Steady state 2:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-50"></a> <span class="math display">\[ x_{1s}=\pi,\;x_{2s}=0 \]</span></p>
+<p>If we now put Eq. (11.32) in the vector-matrix form of Eq. (11.26), we have:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-26-2"></a> <span class="math display">\[ \frac{d\widetilde{\mathbf{x}}}{dt}=\mathbf{A}\widetilde{\mathbf{x}} \tag{11.26} \]</span></p>
+<p>where</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-33"></a> <span class="math display">\[ \widetilde{\mathbf{x}}=\begin{bmatrix}{{{\widetilde{x}_{1}}}} \\{{{\widetilde{x}_{2}}}}\end{bmatrix},\quad\mathbf{A}=\begin{bmatrix}{{{0}}}&amp;{{{1}}} \\{{{-\frac{g}{R}(\cos x_{1s})}}}&amp;{{{-\frac{k}{m}}}}\end{bmatrix} \tag{11.33} \]</span></p>
+<p>Observe that in the linearized form (either Eqs. (11.32) or (11.26) and (11.33)), the coefficients of <span class="math inline">\(\widetilde{x}_{i}\)</span> can contain the steady state-values <span class="math inline">\(x_{is}\)</span> as parameters. This allows the linearization to be valid for all possible steady states.</p>
+<p>Recall that the condition for stability of a system of linear first-order equations of the form Eq. (11.26) is that all the eigenvalues <span class="math inline">\(\lambda_{i}\)</span> of the matrix A have negative real parts. The eigenvalues of A arise from the characteristic polynomial:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-34"></a> <span class="math display">\[ \left|\mathbf{A}-\lambda\mathbf{I}\right|=\left|\begin{bmatrix}{{{0}}}&amp;{{{1}}} \\{{{-\frac{g}{R}(\cos x_{1s})}}}&amp;{{{-\frac{k}{m}}}}\end{bmatrix}-\begin{bmatrix}{{{\lambda}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{\lambda}}}\end{bmatrix}\right|=0 \tag{11.34} \]</span></p>
+<p>Evaluating the determinant yields:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-35"></a> <span class="math display">\[ \lambda^{2}+\left(\frac{k}{m}\right)\lambda+\left(\frac{g}{R}\right)(\cos x_{1s})=0 \tag{11.35} \]</span></p>
+<p>which has roots:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-36"></a> <span class="math display">\[ \lambda_{1},\lambda_{2}=-\frac{k}{2m}\pm\frac{1}{2}\sqrt{\left(\frac{k}{m}\right)^{2}-\frac{4g}{R}\cos x_{1s}} \tag{11.36} \]</span></p>
+<p>Let us now analyze the stability of each steady state in turn.</p>
+<p>Steady state 1, <span class="math inline">\(x_{1s} = \theta_{s} = 0\)</span> (downward position)</p>
+<p>If we substitute <span class="math inline">\(x_{1s} = 0\)</span> in our general linearized model (Eqs. (11.32), (11.33), (11.36)) we see that <span class="math inline">\(\cos(0) = 1\)</span> and the quantity under the square root sign will be certainly less than <span class="math inline">\((k/m)^2\)</span> so that both <span class="math inline">\(\lambda_1, \lambda_2\)</span> have negative real parts. Thus, steady state 1 is stable.</p>
+<p>Steady state 2, <span class="math inline">\(x_{1s} = \theta_{s} = \pi\)</span> (upward position)</p>
+<p>For this steady state, we see that <span class="math inline">\(\cos \pi = -1\)</span> in the linearized model, and the quantity under the square root sign will always be positive and greater than <span class="math inline">\((k/m)^2\)</span>. Thus we will have the situation where <span class="math inline">\(\lambda_1 &gt; 0\)</span>, <span class="math inline">\(\lambda_2 &lt; 0\)</span>, and the steady state will be unstable.</p>
+<!-- OCR source: page-0374.md -->
+<p>Note that these results confirm our physical intuition and our earlier conclusions.</p>
+<p>Finally, it should be noted that it is also possible simply to linearize the nonlinear model of Eq. (11.28) and analyze the linearized second-order differential equation for stability directly without first converting to the matrix form (see Problem 11.2).</p>
+</section>
+<section id="sec-liquid-level-dynamics-in-a-tank" class="level2">
+<h2 class="anchored" data-anchor-id="sec-liquid-level-dynamics-in-a-tank">Liquid Level Dynamics in a Tank</h2>
+<p>The liquid level in a tank has been modeled by Eq. (10.1), i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-10-1"></a> <span class="math display">\[ A\frac{dh}{dt}=F_{i}-c\sqrt{h} \tag{10.1} \]</span></p>
+<p>whose stability characteristics we now wish to investigate.</p>
+<p>A linearization of this model around some arbitrary steady-state level was carried out in Example 10.3 and the linearized transfer function model can be obtained from Eqs. (10.27) and (10.28) as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-57"></a> <span class="math display">\[ y(s)=\frac{2h_{s}^{1/2}/c}{\left(A\frac{2h_{s}^{1/2}}{c}s+1\right)}u(s) \]</span></p>
+<p>indicating that the linearized model has a single pole located at:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-37"></a> <span class="math display">\[ s~=~-\frac{c/A}{2h_{s}^{1/2}} \tag{11.37} \]</span></p>
+<p>We now observe that there is no <span class="math inline">\(h_{s}\)</span> value for which this pole will lie in the right half of the complex plane; we therefore conclude, on the strength of the stability result given above, that this system is always stable!</p>
+<p>It is truly remarkable that we can come to such a strong conclusion on the basis of a linearized model. It is, however, easy to see from physical grounds that this conclusion is in fact true.</p>
+<p>The nature of the system is such that the flowrate out of the tank is proportional to <span class="math inline">\(\sqrt{h}\)</span>, and when inflow balances outflow, we have a steady state. Now, if there is a disturbance of this equilibrium, say, for example, the inflow is increased, the immediate effect is an increase in the liquid level in the tank; but this increased level now causes the outflow to increase, albeit as a nonlinear function.</p>
+<p>When the level has increased to such a point where the resulting increase in outflow balances the initial inflow increase responsible for the disturbance, we attain another steady state; and the system has regulated itself. Such systems are, therefore, called self-regulating systems.</p>
+<p>Note that this fact holds regardless of the initial steady state in question; it is only the rate at which the new steady state is attained that depends on the actual liquid level at the initial steady state. It is left as an exercise for the reader to confirm that the system attains to a new steady state faster when starting from lower values of the steady-state liquid level.</p>
+<!-- OCR source: page-0375.md -->
+</section>
+<section id="sec-11-4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-4">11.4 DYNAMIC BEHAVIOR OF OPEN-LOOP UNSTABLE SYSTEMS</h2>
+<p>A system which is inherently unstable is called an open-loop-unstable system in the sense that by itself, without the interference from a feedback controller in the closed loop, the system is unstable.</p>
+<p>Such systems are represented by linear (or linearized) transfer function models that contain at least one right-half plane (RHP) pole. Thus, for example, the system whose model is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-38"></a> <span class="math display">\[ g(s)=\frac{K}{\tau s-1} \tag{11.38} \]</span></p>
+<p>is open-loop unstable because its only pole, located at <span class="math inline">\(s = +1/\tau\)</span>, is a RHP pole.</p>
+<p>Thus while the presence of a RHP zero indicates inverse response, the presence of a RHP pole indicates instability.</p>
+<section id="sec-11-4-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-11-4-1">11.4.1 Exponential Instability</h3>
+<p>The unit step response of the system whose transfer function is shown in Eq. (11.38) is easily obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-39"></a> <span class="math display">\[ y(t)\;=\;K\left(-1+e^{t/\tau}\right) \tag{11.39} \]</span></p>
+<p>which grows exponentially, indefinitely. In general, whenever the RHP pole responsible for the instability is real, the system step response shows an exponential increase, a situation classified as exponential instability.</p>
+<p>For the purpose of illustration, Figure 11.7 shows the unit step response of the system whose transfer function is given as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-40"></a> <span class="math display">\[ g(s)=\frac{2}{5s-1} \tag{11.40} \]</span></p>
+</section>
+</section>
+<section id="sec-effect-of-additional-poles-and-zeros" class="level2">
+<h2 class="anchored" data-anchor-id="sec-effect-of-additional-poles-and-zeros">Effect of Additional Poles and Zeros</h2>
+<p>Regardless of whether a system is open-loop stable or not, additional poles (provided they are regular, LHP poles) have the effect of slowing down the system response. For the open-loop-unstable system, having other LHP poles in addition to its RHP pole may slow down the response, but it will not eliminate the instability.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-11-7"></a> <a href="../images/page-0375-bbox_295_724_613_900.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="../images/page-0375-bbox_295_724_613_900.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.7.</strong> Unit step response of an open-loop-unstable system exhibiting exponential instability.</p>
+</div>
+<!-- OCR source: page-0376.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-11-8"></a> <a href="../images/page-0376-bbox_326_61_703_249.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="../images/page-0376-bbox_326_61_703_249.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.8.</strong> Effect of an additional LHP pole on the unit step response of an open-loop-unstable system exhibiting exponential instability.</p>
+</div>
+<p>This fact is demonstrated in Figure 11.8 which compares the step response of the system in Eq. (11.40) (in the dashed line) with the response (in the solid line) of the system whose transfer function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-41"></a> <span class="math display">\[ g(s)=\frac{2}{(5s-1)(3s+1)} \tag{11.41} \]</span></p>
+<p>As we already know, zeros tend to speed up the system response. For open-loop-unstable systems, additional zeros therefore tend to quicken the pace of the observed instability.</p>
+<p>The unit step response of the system whose transfer function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-42"></a> <span class="math display">\[ g(s)=\frac{2(4s+1)}{(5s-1)} \tag{11.42} \]</span></p>
+<p>is plotted in the solid line in Figure 11.9 and compared with the original unit step response for the system in Eq. (11.40), and we can clearly observe the acceleration effect of the zero.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-11-9"></a> <a href="../images/page-0376-bbox_361_676_713_863.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="../images/page-0376-bbox_361_676_713_863.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.9.</strong> Effect of an additional LHP zero on the unit step response of an open-loop-unstable system exhibiting exponential instability.</p>
+</div>
+<!-- OCR source: page-0377.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-11-10"></a> <a href="../images/page-0377-bbox_183_66_721_324.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="../images/page-0377-bbox_183_66_721_324.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.10.</strong> Unit step response of an open-loop-unstable system exhibiting oscillatory instability.</p>
+</div>
+<section id="sec-11-4-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-11-4-2">11.4.2 Oscillatory Instability</h3>
+<p>When the open-loop-unstable system poles occur as complex conjugates having positive real parts, the step response will be sinusoidal with increasing amplitude; thus we have oscillatory instability, as distinct from exponential instability in which no oscillations are involved. We illustrate this phenomenon in Figure 11.10, with the unit step response of the system whose transfer function is given as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-43"></a> <span class="math display">\[ g(s)=\frac{10}{(s^{2}-2s+629)} \tag{11.43} \]</span></p>
+<p>The retardation effect of an additional pole on the step response tends to reduce the amplitude of the oscillations somewhat, but it cannot completely arrest the unstable behavior.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-11-11"></a> <a href="../images/page-0377-bbox_219_631_683_874.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="../images/page-0377-bbox_219_631_683_874.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.11.</strong> Effect of an additional LHP pole on the unit step response of an open-loop-unstable system exhibiting oscillatory instability.</p>
+</div>
+<!-- OCR source: page-0378.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-11-12"></a> <a href="../images/page-0378-bbox_299_61_767_329.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="../images/page-0378-bbox_299_61_767_329.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.12.</strong> Effect of an additional LHP zero on the unit step response of an open-loop-unstable system exhibiting oscillatory instability.</p>
+</div>
+<p>This is illustrated in Figure 11.11 (in the solid line) by the response of the system:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-44"></a> <span class="math display">\[ g(s)=\frac{10}{(s^{2}-2s+629)(s+1)} \tag{11.44} \]</span></p>
+<p>compared to the response of the system of Eq. (11.43) (dashed line).</p>
+<p>The unit step response of the system:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-45"></a> <span class="math display">\[ g(s)=\frac{10(s+1)}{s^{2}-2s+629} \tag{11.45} \]</span></p>
+<p>is shown in Figure 11.12 (solid line), to demonstrate the effect of the additional zero. As expected, the acceleration effect brought about by the zero causes the system instability to become apparent much sooner than in the case of the system Eq. (11.43) without the zero.</p>
+</section>
+<section id="sec-11-4-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-11-4-3">11.4.3 Systems Displaying Sustained Oscillatory Behavior</h3>
+<p>Recall that in Section 11.1 we indicated that one type of dynamic behavior observed for some systems is sustained oscillatory behavior (see Figure 11.1(c) as an example). This type of behavior is quite rare for linear systems not under feedback control. It can result only from processes at the boundary between stability and instability when the system poles (or eigenvalues) are purely imaginary complex conjugates (i.e., having zero real parts). This would correspond to a pair of system poles on the imaginary axis in Figure 11.5. However, as we shall see in the example of the next section, many linear systems under feedback control can exhibit this behavior for controller gains at the point of instability of the process.</p>
+<p>Many nonlinear systems, on the other hand, can display sustained oscillatory behavior for a wide range of operating conditions even without feedback control. Chemical reactors are perhaps the most common processes where such oscillations are seen. The conditions for the onset of these oscillations are quite complex and will not be dealt with in this book. The reader is referred to Refs. [3, 4] for more details.</p>
+<!-- OCR source: page-0379.md -->
+</section>
+</section>
+<section id="sec-11-5" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-5">11.5 STABILITY OF DYNAMIC SYSTEMS UNDER FEEDBACK CONTROL</h2>
+<p>As we shall see in Part IVA, one of the more important applications of the concept of system stability arises from the fact that a system that is stable by itself can be made unstable by the addition of feedback controllers. Thus a device that is supposed to improve the dynamic behavior of a process has the potential to be detrimental. One of the objectives of control systems design is, therefore, to design control systems that do not jeopardize process stability.</p>
+<p>Not to preempt a fuller discussion in Chapters 14 and 15, we only illustrate these ideas here with an example.</p>
+<p>Let us consider the problem of controlling the level in Tank 3 of the three tank process shown in Figure 11.13. To accomplish this, the inlet flowrate to the first tank, <span class="math inline">\(F_{0}\)</span>, will be manipulated based on a signal from a proportional feedback controller. Recall from Chapter 5 that a linear model for the liquid level <span class="math inline">\(h_{i}\)</span> of each tank will take the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-46"></a> <span class="math display">\[ \begin{aligned}A_{1}\frac{dh_{1}}{dt}&amp;=F_{0}-c_{1}h_{1}\\A_{2}\frac{dh_{2}}{dt}&amp;=c_{1}h_{1}-c_{2}h_{2}\\A_{3}\frac{dh_{3}}{dt}&amp;=c_{2}h_{2}-c_{3}h_{3}\end{aligned} \tag{11.46} \]</span></p>
+<p>where <span class="math inline">\(A_j\)</span>, <span class="math inline">\(c_j\)</span> represent the cross-section area and the outlet valve discharge constant for each tank. In terms of deviation variables <span class="math inline">\(y_i = h_i - h_{is'}\)</span>, <span class="math inline">\(u = F_0 - F_{0s}\)</span>. This becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-47"></a> <span class="math display">\[ \begin{aligned}\tau_{1}\frac{dy_{1}}{dt}&amp;=-y_{1}+K_{1}u\\\tau_{2}\frac{dy_{2}}{dt}&amp;=K_{2}y_{1}-y_{2}\\\tau_{3}\frac{dy_{3}}{dt}&amp;=K_{3}y_{2}-y_{3}\end{aligned} \tag{11.47} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-48"></a> <span class="math display">\[ \tau_{j}=\frac{A_{j}}{c_{j}},K_{1}=\frac{1}{c_{1}},K_{2}=\frac{c_{1}}{c_{2}},K_{3}=\frac{c_{2}}{c_{3}} \tag{11.48} \]</span></p>
+<p>Taking the Laplace transform of Eq. (11.47) and relating <span class="math inline">\(y_{3}\)</span> to u, one obtains the transform-domain transfer function:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-49"></a> <span class="math display">\[ y_{3}(s)=\frac{K}{(\tau_{1}s+1)(\tau_{2}s+1)(\tau_{3}s+1)}u(s) \tag{11.49} \]</span></p>
+<p>where <span class="math inline">\(K = K_{1} K_{2} K_{3}\)</span>. From Figure 11.13 we see that <span class="math inline">\(y_{3}\)</span> is measured and u is adjusted by the controller. Let us assume for the purpose of our example that each of the tanks is different, and:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-71"></a> <span class="math display">\[ \tau_{1}=2,\tau_{2}=4,\tau_{3}=6,K=6 \]</span></p>
+<!-- OCR source: page-0380.md -->
+<p>so that:</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-11-13"></a> <a href="../images/page-0380-bbox_316_61_746_248.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="../images/page-0380-bbox_316_61_746_248.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.13.</strong> Three noninteracting tanks in series with proportional feedback control.</p>
+</div>
+<p><a class="textbook-anchor equation-anchor" id="eq-11-50"></a> <span class="math display">\[ g(s)=\frac{6}{(2s+1)(4s+1)(6s+1)} \tag{11.50} \]</span></p>
+<p>For the proportional controller with gain <span class="math inline">\(K_c\)</span>, i.e., <span class="math inline">\(u(s) = K_c(y_d(s) - y_3(s))\)</span> we can see in Figure 11.14 the effect of increasing the controller <span class="math inline">\(K_c\)</span> on the dynamic</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-11-14"></a> <a href="../images/page-0380-bbox_290_415_776_641.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="../images/page-0380-bbox_290_415_776_641.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li>response for a unit step change in set point for <span class="math inline">\(y_{3}\)</span>.</li>
+</ol>
+<p><a href="../images/page-0380-bbox_293_649_781_879.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="../images/page-0380-bbox_293_649_781_879.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 11.14.</strong> Response of the three-tank system under proportional feedback control to a unit step change in set point; (a) <span class="math inline">\(K_c = 1.0\)</span>; (b) <span class="math inline">\(K_c = 1.67\)</span>.</p>
+</div>
+<p>Note that for <span class="math inline">\(K_{c}=1.0\)</span>, the response is stable, while for <span class="math inline">\(K_{c}=1.67\)</span> the response is purely oscillatory because the system is at the transition between stability and instability. For <span class="math inline">\(K_{c}&gt;1.67\)</span> the process becomes unstable. This example clearly shows that it is possible for this process to become unstable as a result of overly aggressive control action (i.e., by having the controller gain too large).</p>
+<p>We note, finally, that just as it is possible for an inherently stable system to be made unstable by feedback control, it is also possible to stabilize an inherently unstable system by feedback control. We will discuss these issues further in Chapter 17.</p>
+</section>
+<section id="sec-11-6" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-6">11.6 SUMMARY</h2>
+<p>We have focused attention in this chapter on the issue of system stability, and we have provided methods for determining the stability character of both linear and nonlinear systems.</p>
+<p>For a linear system to be stable, we have found that the poles of the transfer function must all lie in the left half of the complex plane. This means that an open-loop-unstable system is one whose transfer function possesses at least one RHP pole.</p>
+<p>Equivalent time-domain criteria for linear system stability were presented with the result that the eigenvalues of the system coefficient matrix must lie in the left half of the complex plane. Shortcut methods for determining the location of the poles or eigenvalues of the system from the polynomial characteristic equation are presented in Chapter 14.</p>
+<p>It comes as a pleasant surprise to find that we can establish the stability of the steady states of a nonlinear system by investigating the behavior of the linearized model in the vicinity of the steady state. A few examples were used to illustrate the procedure for carrying out nonlinear stability analysis.</p>
+<p>We have also investigated the dynamic behavior of inherently unstable systems, pointing out that they exhibit two kinds of unstable responses: exponential (nonoscillatory) instability, when the RHP poles are real, and oscillatory instability, when the RHP poles occur as complex conjugates. The possibility of destabilization of a process by feedback control was briefly illustrated, awaiting full treatment in Chapters 14 and 15.</p>
+</section>
+<section id="sec-references-and-suggested-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</h2>
+<ol type="1">
+<li><p>Hahn, W., Theory and Application of Liapunov’s Direct Method, Prentice-Hall, New York (1963)</p></li>
+<li><p>Hahn, W., Stability of Motion, Springer-Verlag, New York (1967)</p></li>
+<li><p>Iooss, G. and D. D. Joseph, Elementary Stability and Bifurcation Theory, Springer-Verlag, New York (1981)</p></li>
+<li><p>Guckenheimer, J. and P. Holmes, Nonlinear Oscillations, Dynamical Systems, and Bifurcation of Vector Fields, Springer-Verlag, New York (1983)</p></li>
+<li><p>Coughanowr, D. R. and L. B. Koppel, Process Systems Analysis and Control, McGraw-Hill, New York (1965) (2nd ed., D. R. Coughanowr, McGraw-Hill, New York (1991))</p></li>
+</ol>
+<!-- OCR source: page-0382.md -->
+</section>
+<section id="sec-review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-review-questions">REVIEW QUESTIONS</h2>
+<ol type="1">
+<li><p>When a process is “disturbed” from an initial steady state, what are the various ways in which it can respond?</p></li>
+<li><p>Why is it necessary to distinguish between the stability of a system steady state and the stability of the system itself?</p></li>
+<li><p>What is the difference between the stability definitions 1, 2, and 4 given in the main text?</p></li>
+<li><p>When is a system considered globally stable?</p></li>
+<li><p>Define “Bounded-Input-Bounded-Output” stability. Is this definition applicable to all systems?</p></li>
+<li><p>What are some of the practical issues concerning system stability that arise in process dynamics and control?</p></li>
+<li><p>Is the stability of a linear system steady-state dependent? That is, can a linear system be stable at one steady state and be unstable at another?</p></li>
+<li><p>What about the stability of a nonlinear system: is it steady-state dependent?</p></li>
+<li><p>When is a linear system stable? When is it unstable?</p></li>
+<li><p>How does one investigate the stability of a nonlinear system steady state?</p></li>
+<li><p>What characterizes the transfer function of an open-loop unstable system?</p></li>
+<li><p>What influence, if any, do the zeros of a linear system’s transfer function exert on its stability?</p></li>
+<li><p>When a linear system exhibits oscillatory instability, what can be said about the nature of the system transfer function poles?</p></li>
+<li><p>Which system is more likely to exhibit sustained oscillatory behavior by itself (without a controller): a linear or a nonlinear system?</p></li>
+<li><p>Is it possible for an otherwise open-loop stable system to be made unstable by the introduction of feedback control?</p></li>
+</ol>
+</section>
+<section id="sec-problems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-problems">PROBLEMS</h2>
+</section>
+<section id="sec-11-1-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-1-2">11.1 Given the following system transfer functions:</h2>
+<ol type="a">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-1"></a> <span class="math display">\[ g(s)\;=\;\frac{K}{(\tau s+1)(s^{2}+\omega^{2})} \tag{P11.1} \]</span></p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-2"></a> <span class="math display">\[ g(s)\;=\;\frac{K}{(s^{2}\;+\;4s\;+\;3)} \tag{P11.2} \]</span></p>
+<ol start="3" type="a">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-3"></a> <span class="math display">\[ g(s)\;=\;\frac{K}{(s^{2}\;+\;2s\;-\;3)} \tag{P11.3} \]</span></p>
+<!-- OCR source: page-0383.md -->
+<ol start="4" type="a">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-4"></a> <span class="math display">\[ g(s)\;=\;\frac{K(s+1)}{s(s^{2}+4s+3)} \tag{P11.4} \]</span></p>
+<p>investigate each one for bounded-input-bounded-output stability and asymptotic stability.</p>
+<p>11.2 Linearize the model in Eq. (11.28) around each of the steady states indicated by Eqs. (11.29) and (11.30), and analyze the stability of these steady states directly from the linearized differential equation without using matrix methods.</p>
+<p>11.3 The mathematical model of the most important aspect of a pilot scale bioreactor has been reduced to the following bilinear equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-5"></a> <span class="math display">\[ \frac{dY(t)}{dt}=-2.5Y(t)+0.5Y(t)U(t)+1.5U(t) \tag{P11.5} \]</span></p>
+<p>where <span class="math inline">\(U(t)\)</span> and <span class="math inline">\(Y(t)\)</span> are, respectively, transformed versions of the dimensionless dilution rate, and the dimensionless reactor biomass.</p>
+<ol type="a">
+<li><p>Obtain an expression for the relationship between <span class="math inline">\(Y^{*}\)</span> and <span class="math inline">\(U^{*}\)</span>, the respective steady-state values of Y and U. Plot <span class="math inline">\(Y^{*}\)</span> versus <span class="math inline">\(U^{*}\)</span>.</p></li>
+<li><p>A laboratory experiment calls for running the bioreactor at the transformed dilution rate of <span class="math inline">\(U^{*}=3.0\)</span>. Investigate the stability of the bioreactor at this operating condition.</p></li>
+<li><p>It has been reported that the reactor has never been successfully operated at the transformed dilution rate of <span class="math inline">\(U^{*}=6.0\)</span>. Establish that the reason for this is that the conditions correspond to an infeasible steady state, and that even if the steady state were feasible, the reactor will be unstable at such an operating point.</p></li>
+</ol>
+</section>
+<section id="sec-11-4-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-4-2">11.4 In Problem 10.9, the model for a free-radical polymerization reactor was given as:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-p10-16"></a> <span class="math display">\[ \frac{d\xi_{1}}{d t}\;=\;10(6-\xi_{1})-2.45684\xi_{1}\sqrt{\xi_{2}} \tag{P10.16} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p10-17"></a> <span class="math display">\[ \frac{d\xi_{2}}{d t}\;=\;80\mu-10.10225\xi_{2} \tag{P10.17} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p10-18"></a> <span class="math display">\[ \frac{d\xi_{3}}{d t}\;=\;0.0024121\xi_{1}\sqrt{\xi_{2}}\;+\;0.112184\;\xi_{2}-10\xi_{3} \tag{P10.18} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p10-19"></a> <span class="math display">\[ \frac{d\xi_{4}}{d t}\;=\;245.979\xi_{1}\sqrt{\xi_{2}}\;-\;10\xi_{4} \tag{P10.19} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p10-20"></a> <span class="math display">\[ \eta\;=\;\frac{\xi_{4}}{\xi_{3}} \tag{P10.20} \]</span></p>
+<p>where <span class="math inline">\(\xi_{1}, \xi_{2}, \xi_{3}\)</span>, and <span class="math inline">\(\xi_{4}\)</span> respectively represent the dimensionless monomer concentration, initiator concentration, bulk zeroth moment, and bulk first moment; <span class="math inline">\(\eta\)</span> is the number average molecular weight; and <span class="math inline">\(\mu\)</span> is the volumetric flowrate of the initiator. Investigate the stability of the following steady-state conditions:</p>
+<p><span class="math inline">\(\xi_{1}^{*}=5.50677,\ \xi_{2}^{*}=0.132906,\ \xi_{3}^{*}=0.001975,\ \xi_{4}^{*}=49.3818,\)</span></p>
+<p>and <span class="math inline">\(\mu^{*}=0.01678.\)</span></p>
+<!-- OCR source: page-0384.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-83"></a> <span class="math display">\[ \frac{d T}{d t}=-\frac{1}{\theta}T+\beta k_{0}e^{-(E/R T)}c_{A}+\frac{1}{\theta}T_{f}-\frac{h A}{\rho C_{p}V}(T-\bar{T}_{c}) \]</span></p>
+<p>derive the conditions to be satisfied if the reactor is to be stable under these conditions. You may assume that <span class="math inline">\(\bar{T}_{c}\)</span>, the average coil temperature, will be used to control the reactor temperature T.</p>
+<p>11.6 Investigate the steady states of the hemispherical gasoline storage tank of Problem 10.4 for stability. The mathematical model was given as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p10-9"></a> <span class="math display">\[ \frac{dh}{dt}=\frac{1}{\pi}\frac{1}{(2Rh-h^{2})}\left(F_{i}-ch^{1/2}\right) \tag{P10.9} \]</span></p>
+<p>where R is the radius of the hemispherical tank, and <span class="math inline">\(F_{i}\)</span> is the flowrate of gasoline into the storage tank. Is the system stable at all steady states? Provide a physical justification of your answer.</p>
+</section>
+<section id="sec-11-7" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-7">11.7 The mathematical model for an exothermic chemical reactor has been reduced by some elementary transformations to:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-6"></a> <span class="math display">\[ \frac{dY(t)}{dt}=-Y(t)+2.6U(t)-2.0U(t)^{2}+F(t) \tag{P11.6} \]</span></p>
+<p>where <span class="math inline">\(Y(t)\)</span> is a transformed reactor conversion, <span class="math inline">\(U(t)\)</span> is the transformed, dimensionless reactor temperature, and <span class="math inline">\(F(t)\)</span> is a transformed, dimensionless reactant inlet concentration (which will be assumed constant, for simplicity).</p>
+<ol type="a">
+<li><p>Linearize this model around the steady state <span class="math inline">\(Y^{*}\)</span>, <span class="math inline">\(U^{*}\)</span>, define deviation variables <span class="math inline">\(y = Y - Y^{*}\)</span> and <span class="math inline">\(u = U - U^{*}\)</span>, obtain a transfer function relating <span class="math inline">\(y(s)\)</span> to <span class="math inline">\(u(s)\)</span>, and note the gain and time constant. What happens to the steady-state gain when <span class="math inline">\(U^{*} = 0.65\)</span>?</p></li>
+<li><p>Obtain a plot of the steady-state relationship between <span class="math inline">\(Y^{*}\)</span> and <span class="math inline">\(U^{*}\)</span>; use this plot to explain what happens to the steady-state gain at the operating point corresponding to <span class="math inline">\(U^{*} = 0.65\)</span>.</p></li>
+<li><p>Investigate the stability of this reactor at every steady-state operating point excluding the point <span class="math inline">\(U^{*} = 0.65\)</span>.</p></li>
+</ol>
+<p>11.8 Consider the situation in which the transfer function of a dynamic system, <span class="math inline">\(g^{+}(s)\)</span>, is generated according to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-7"></a> <span class="math display">\[ g^{+}(s)\;=\;\frac{g(s)\;K}{1\;+\;g(s)K} \tag{P11.7} \]</span></p>
+<ol type="a">
+<li>For <span class="math inline">\(g(s)\)</span> given as:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-8"></a> <span class="math display">\[ g(s)\;=\;\frac{6}{(2s\;+\;1)} \tag{P11.8} \]</span></p>
+<p>show that there is no value of K &gt; 0 for which the system represented by <span class="math inline">\(g^{+}(s)\)</span> will be unstable.</p>
+<ol start="2" type="a">
+<li>Show also that for <span class="math inline">\(g(s)\)</span> given as:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-9"></a> <span class="math display">\[ g(s)\;=\;\frac{6}{(2s\;+\;1)(4s\;+\;1)} \tag{P11.9} \]</span></p>
+<p>once again, there is no value of K &gt; 0 for which the system represented by <span class="math inline">\(g^{+}(s)\)</span> will be unstable.</p>
+<!-- OCR source: page-0385.md -->
+<ol start="3" type="a">
+<li>When <span class="math inline">\(g(s)\)</span> is given as:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-10"></a> <span class="math display">\[ g(s)=\frac{6}{(2s+1)(4s+1)(6s+1)} \tag{P11.10} \]</span></p>
+<p>determine the stability of <span class="math inline">\(g^{+}(s)\)</span> for K = 1 and K = 2. You may find it useful to know the following result:</p>
+<p>The cubic equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-90"></a> <span class="math display">\[ a_{0}s^{3}+a_{1}s^{2}+a_{2}s+a_{3}=0 \]</span></p>
+<p>will have no roots in the right half of the complex plane if and only if:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-12-stability-91"></a> <span class="math display">\[ \begin{aligned}a_{0},a_{1},a_{2},a_{3}&amp;&gt;0;\text{and}\\a_{1}a_{2}&amp;&gt;a_{0}a_{3}\end{aligned} \]</span></p>
+</section>
+<section id="sec-11-9" class="level2">
+<h2 class="anchored" data-anchor-id="sec-11-9">11.9 (a) When an open-loop-unstable system with the transfer function:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-11"></a> <span class="math display">\[ g(s)\;=\;\frac{4.5}{(3s-1)} \tag{P11.11} \]</span></p>
+<p>is under proportional-only feedback control, it is easy to show (see Chapters 14, 15, and 17) that the transfer function for the resulting “closed-loop” system is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-12"></a> <span class="math display">\[ g_{C L}(s)\;=\;\frac{g K_{c}}{1+g K_{c}} \tag{P11.12} \]</span></p>
+<p>where <span class="math inline">\(K_{c}\)</span> is the proportional controller gain. Evaluate <span class="math inline">\(g_{CL}(s)\)</span> in this case and determine the conditions that <span class="math inline">\(K_{c}\)</span> must satisfy so that the closed-loop system is now stable; show that this condition is entirely independent of the location of the open-loop-unstable system’s right-half plane pole.</p>
+<ol start="2" type="a">
+<li>Consider now the case that the open-loop-unstable system is given by:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p11-13"></a> <span class="math display">\[ g(s)\;=\;\frac{4.5}{(3s-1)(\tau_{2}s+1)} \tag{P11.13} \]</span></p>
+<p>which differs from the transfer function given in Eq. (P11.11) only by the presence of the additional pole: show that under proportional-only control, the conditions for closed-loop stability in this case now depend on the location of the additional left-half plane pole relative to the location of the unstable pole in the right half of the complex plane.</p>
+<!-- OCR source: page-0386.md -->
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/11-nonlinear-systems.html" class="pagination-link" aria-label="Nonlinear Systems">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Nonlinear Systems</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/13-part-iii.html" class="pagination-link" aria-label="Part III">
+        <span class="nav-page-text"><span class="chapter-title">Part III</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","openEffect":"zoom","closeEffect":"zoom","selector":".lightbox","loop":false});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
