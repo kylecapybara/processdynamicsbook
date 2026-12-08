@@ -1,4 +1,4 @@
-# Control System Symbols Used In Process And Instrumentation Diagrams {#chapter-34-control-system-symbols-used-in-process-and-instrumentation-diagrams}
+# Control System Symbols Used In Process And Instrumentation Diagrams {.unnumbered #chapter-34-control-system-symbols-used-in-process-and-instrumentation-diagrams}
 
 <!-- OCR source: page-1175.md -->
 
@@ -9,50 +9,61 @@ In reading Process and Instrumentation (P&I) Diagrams, the process sensors, cont
 
 [1] Instrumentation Symbols and Identification, ISA-S5-1 (ANSI/ISA - 1975, R1981) Instrumentation Soc. of America, in Standards and Practices for Instrumentation, 7th Edition (1983).
 
-1149
-
 <!-- OCR source: page-1176.md -->
-
-1150
 
 APPENDIX A
 
 Table A.1. Some Line Symbols
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Line</td><td>Meaning</td></tr><tr><td>----</td><td>Connection to process or mechanical link or instrument supply</td></tr><tr><td>----</td><td>Electrical signal</td></tr><tr><td>// // //</td><td>Pneumatic signal or undefined signal</td></tr></table>
+</div>
+</section>
+
 
 Table A.2. Some Identification Letters
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Symbol</td><td>First Letter</td><td>Succeeding Letter</td></tr><tr><td>A</td><td>Analysis</td><td>Alarm</td></tr><tr><td>C</td><td>Conductivity</td><td>Control</td></tr><tr><td>D</td><td>Density</td><td></td></tr><tr><td>E</td><td>Voltage</td><td></td></tr><tr><td>F</td><td>Flowrate</td><td></td></tr><tr><td>I</td><td>Current</td><td>Indicate</td></tr><tr><td>L</td><td>Level</td><td></td></tr><tr><td>M</td><td>Moisture (humidity)</td><td></td></tr><tr><td>P</td><td>Pressure or Vacuum</td><td></td></tr><tr><td>T</td><td>Temperature</td><td>Transmit</td></tr><tr><td>V</td><td>Viscosity</td><td>Valve</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1177.md -->
 
-CONTROL SYSTEM SYMBOLS USED IN P & I DIAGRAMS
-
-1151
-
 Table A.3. Some Actuator Symbols
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Symbol</td><td>Actuator</td></tr><tr><td></td><td>Manual Control Valve</td></tr><tr><td></td><td>Automatic Control Valve</td></tr><tr><td></td><td>Motor</td></tr><tr><td></td><td>Solenoid</td></tr><tr><td></td><td>Pressure control valve, self-contained</td></tr><tr><td></td><td>Pressure control valve, external pressure measurement</td></tr><tr><td></td><td>Pressure relief or safety valve, angular pattern</td></tr><tr><td></td><td>Pressure relief or safety valve, straight through</td></tr><tr><td></td><td>Level control valve with mechanical linkage</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1178.md -->
-
-1152
 
 APPENDIX A
 
 Table A.4. Some Sensor Symbols
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Symbol</td><td>Sensor</td></tr><tr><td>FT--</td><td>Flow sensor/transmitter using orifice meter</td></tr><tr><td>FT--</td><td>Flow sensor/transmitter using turbine meter</td></tr><tr><td>FT</td><td>Flow sensor/transmitter, undefined type</td></tr><tr><td>TANK-LT--</td><td>Level sensor/transmitter, undefined type</td></tr><tr><td>PT--</td><td>Pressure sensor/transmitter, undefined type</td></tr><tr><td>TT--</td><td>Temperature sensor/transmitter, undefined type</td></tr><tr><td>VT--</td><td>Viscosity sensor/transmitter, undefined type</td></tr><tr><td>PI</td><td>Pressure indicator, undefined type</td></tr><tr><td>TI</td><td>Temperature indicator, undefined type</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1179.md -->
 
-CONTROL SYSTEM SYMBOLS USED IN P & I DIAGRAMS
-
-1153
-
 Table A.5. Some Example Control Loops
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Symbol</td><td>Meaning</td></tr><tr><td></td><td>Level measurement/transmitter, signal sent electronically to controller and actuator signal sent to valve</td></tr><tr><td></td><td>Cascade controller: Temperature measurement/transmitter signal sent electronically as set-point to coolant flow controller, flow measurement/transmitter sent electronically to flow controller, actuator signal sent to valve</td></tr><tr><td></td><td>Pressure measurement/transmitter with pressure indicator, signal sent electronically to pressure controller, actuator signal sent to inlet gas control valve</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1180.md -->

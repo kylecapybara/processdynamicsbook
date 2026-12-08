@@ -91,15 +91,17 @@ A 16-bit machine, therefore, can use 1 bit for sign (+ or -) and 15 bits to repr
 
 <!-- OCR source: page-0066.md -->
 
-2. Memory — The memory devices associated with computers today are very fast and very cheap when compared to those even 10 years ago; thus even the most inexpensive PC comes equipped with 4 million bytes (megabytes) or more of 50 ns cycle time memory at a cost of $50 per megabyte. A decade ago, 10 times less memory with 10 times less speed would have had a factor 10 higher price. Memory is of two basic types; the first, dynamic random access memory (DRAM), is used for working storage during computations and loses stored information in a power failure; thus battery power backup is often available. The second type is a special purpose memory, read-only memory (ROM), used to store permanently basic instructions for starting up the machine, input/output commands, etc., or for crucial, frequently used data files. ROM devices require special programming hardware in order to make any changes in the stored information and often are WORM (write once, read many) devices.
+2. Memory — The memory devices associated with computers today are very fast and very cheap when compared to those even 10 years ago; thus even the most inexpensive PC comes equipped with 4 million bytes (megabytes) or more of 50 ns cycle time memory at a cost of \$50 per megabyte. A decade ago, 10 times less memory with 10 times less speed would have had a factor 10 higher price. Memory is of two basic types; the first, dynamic random access memory (DRAM), is used for working storage during computations and loses stored information in a power failure; thus battery power backup is often available. The second type is a special purpose memory, read-only memory (ROM), used to store permanently basic instructions for starting up the machine, input/output commands, etc., or for crucial, frequently used data files. ROM devices require special programming hardware in order to make any changes in the stored information and often are WORM (write once, read many) devices.
 
 3. Mass storage devices — There are a number of different types of mass storage devices available for computers (see Table 2.2). These are used for inexpensive high-capacity storage with access times and transfer rates much slower than memory. Magnetic tape is the cheapest bulk storage device, but has the disadvantage that it has slow access time (due to the time required to move back and forth on the tape drive to find the desired files). For sequentially stored files, magnetic tape has reasonably fast transfer rates and is thus suitable for backup storage of large programs, data banks, etc. A much faster mass storage device is the rotating disk, which comes in several types: floppy disks, magnetic hard disks, optical disks, and compact read-
 
 <!-- OCR source: page-0067.md -->
-
-Table 2.1 Binary, Octal, Hexadecimal, and Decimal Conversion
-
+<section class="ocr-table">
+<p class="ocr-table-title">Table 2.1 Binary, Octal, Hexadecimal, and Decimal Conversion</p>
+<div class="table-scroll">
 <table border=1><tr><td>Binary</td><td>Octal</td><td>Hexadecimal</td><td>Decimal</td></tr><tr><td>000 000</td><td>0</td><td>0</td><td>0</td></tr><tr><td>000 001</td><td>1</td><td>1</td><td>1</td></tr><tr><td>000 010</td><td>2</td><td>2</td><td>2</td></tr><tr><td>000 011</td><td>3</td><td>3</td><td>3</td></tr><tr><td>000 000</td><td>4</td><td>4</td><td>4</td></tr><tr><td>000 101</td><td>5</td><td>5</td><td>5</td></tr><tr><td>000 110</td><td>6</td><td>6</td><td>6</td></tr><tr><td>000 111</td><td>7</td><td>7</td><td>7</td></tr><tr><td>001 000</td><td>10</td><td>8</td><td>8</td></tr><tr><td>001 001</td><td>11</td><td>9</td><td>9</td></tr><tr><td>001 010</td><td>12</td><td>A</td><td>10</td></tr><tr><td>001 011</td><td>13</td><td>B</td><td>11</td></tr><tr><td>001 100</td><td>14</td><td>C</td><td>12</td></tr><tr><td>001 101</td><td>15</td><td>D</td><td>13</td></tr><tr><td>001 110</td><td>16</td><td>E</td><td>14</td></tr><tr><td>001 111</td><td>17</td><td>F</td><td>15</td></tr><tr><td>010 000</td><td>20</td><td>10</td><td>16</td></tr><tr><td>011 000</td><td>30</td><td>18</td><td>24</td></tr><tr><td>100 000</td><td>40</td><td>20</td><td>32</td></tr><tr><td>101 000</td><td>50</td><td>28</td><td>40</td></tr><tr><td>110 000</td><td>60</td><td>30</td><td>48</td></tr><tr><td>111 000</td><td>70</td><td>38</td><td>56</td></tr></table>
+</div>
+</section>
 
 Octal - binary conversion: For 3 bits octal =  $b_{0} + 2b_{1} + 4b_{2}$ , where  $b_{0}, b_{1}, b_{2}$  are binary digits.
 
@@ -118,7 +120,11 @@ Table 2.2
 
 Capabilities of Storage Devices
 
-<table border=1><tr><td>Device</td><td>Typical capacity/megabytes</td><td>Typical access times</td><td>Typical transfer rates (megabytes/s)</td><td>Approx. cost $/megabyte</td></tr><tr><td>Memory:</td><td></td><td></td><td>(cycle time)</td><td></td></tr><tr><td>DRAM</td><td>4-96</td><td>80 ns</td><td>50 ns</td><td>50</td></tr><tr><td>Mass storage:</td><td></td><td></td><td></td><td></td></tr><tr><td>Magnetic hard disk</td><td>100-3000</td><td>1-20 ms</td><td>1-5</td><td>1</td></tr><tr><td>Optical disk</td><td>200</td><td>30 ms</td><td>0.6</td><td>10</td></tr><tr><td>Floppy disk</td><td>1-5</td><td>100 ms</td><td>0.05</td><td>100</td></tr><tr><td>Magnetic tape (DAT)</td><td>2000</td><td></td><td>0.1-1</td><td>1</td></tr><tr><td>CD-ROM</td><td>1000</td><td>500 ms</td><td>0.1-1</td><td>1</td></tr></table>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
+<table border=1><tr><td>Device</td><td>Typical capacity/megabytes</td><td>Typical access times</td><td>Typical transfer rates (megabytes/s)</td><td>Approx. cost &#36;/megabyte</td></tr><tr><td>Memory:</td><td></td><td></td><td>(cycle time)</td><td></td></tr><tr><td>DRAM</td><td>4-96</td><td>80 ns</td><td>50 ns</td><td>50</td></tr><tr><td>Mass storage:</td><td></td><td></td><td></td><td></td></tr><tr><td>Magnetic hard disk</td><td>100-3000</td><td>1-20 ms</td><td>1-5</td><td>1</td></tr><tr><td>Optical disk</td><td>200</td><td>30 ms</td><td>0.6</td><td>10</td></tr><tr><td>Floppy disk</td><td>1-5</td><td>100 ms</td><td>0.05</td><td>100</td></tr><tr><td>Magnetic tape (DAT)</td><td>2000</td><td></td><td>0.1-1</td><td>1</td></tr><tr><td>CD-ROM</td><td>1000</td><td>500 ms</td><td>0.1-1</td><td>1</td></tr></table>
+</div>
+</section>
 
 4. Real-time clock — The scheduler and timekeeper of the computer system is the real-time clock. This allows the computer to schedule tasks to be performed on a regular basis, such as taking data or changing control variables at specified time intervals, and timesharing the CPU's attention between various terminals and other peripherals. When the computer is installed, the correct date and time are entered, and the real-time clock keeps track of chronological time after this initialization. A different means of sharing the CPU's attention is through interrupts. Each task running on the computer has a certain priority level; when it needs the attention of the CPU (for example, to record a data point), the task generates an interrupt, and if this task has a higher priority than the task currently being serviced by the CPU, the new task is immediately serviced. Thus one may establish a hierarchy of priorities and interrupts in the computer and have the most urgent tasks (such as data taking) serviced immediately while those less pressing (such as printing or responding to a request for a new video display) must wait. Typical waiting times are a fraction of a second, so that the user is usually unaware of waiting in a queue.
 
@@ -127,10 +133,12 @@ Capabilities of Storage Devices
 Parallel-transmission interfaces are typically used for high-speed communication between computers or to high-speed digital logic devices.
 
 <!-- OCR source: page-0069.md -->
-
-Table 2.3 Some Communication Peripherals
-
-<table border=1><tr><td>Peripheral</td><td>Communication rates characters/s</td><td>Typical capital cost, $</td></tr><tr><td>Printers</td><td>10 – 100</td><td>100 – 10,000</td></tr><tr><td>Video displays and terminals</td><td>240 – 1440</td><td>200 – 5000</td></tr><tr><td>Modem</td><td>240 – 1440</td><td>100 – 500</td></tr><tr><td>Telefax</td><td>240 – 1440</td><td>200 – 1000</td></tr></table>
+<section class="ocr-table">
+<p class="ocr-table-title">Table 2.3 Some Communication Peripherals</p>
+<div class="table-scroll">
+<table border=1><tr><td>Peripheral</td><td>Communication rates characters/s</td><td>Typical capital cost, &#36;</td></tr><tr><td>Printers</td><td>10 – 100</td><td>100 – 10,000</td></tr><tr><td>Video displays and terminals</td><td>240 – 1440</td><td>200 – 5000</td></tr><tr><td>Modem</td><td>240 – 1440</td><td>100 – 500</td></tr><tr><td>Telefax</td><td>240 – 1440</td><td>200 – 1000</td></tr></table>
+</div>
+</section>
 
 Serial-transmission interfaces are used for communication with slower digital devices, such as terminals or graphical display units. Serial-transmission rates are indicated as baud rates, where baud rate = 10 × (# characters/s). Typical rates range from 240 to 1440 characters/s, depending on the device being interfaced (see Table 2.3). Both types of digital interface devices can be put under program control and the information analyzed as individual bits, bytes, or words, depending on the application. Table 2.4 lists some typical applications of digital I/O interfaces.
 
@@ -151,7 +159,11 @@ so that more precision is obtained if the measured voltages are close to the ful
 Table 2.4
 Some Typical Applications of Data I/O Interfaces
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Type of interface</td><td>Typical connections and data</td></tr><tr><td>Digital inputs</td><td>From other computersDigital instrumentationCommunication terminalsTelefaxModemSwitch settingsRelay positionsMultiplexer statusAlarmsCountersLogic devices</td></tr><tr><td>Digital outputs</td><td>To other computersCommands to relays and solenoidsCommands to switchesAlarm messagesStepping motorsSequencing of multiplexersLogic devicesCommands to digital instrumentationCommunication terminalsTelefaxModemHard copy and graphical output devicesVarious control signals</td></tr><tr><td>Analog inputs</td><td>Analog instrumentation:TemperaturesPressuresFlowsComposition</td></tr><tr><td>Analog outputs</td><td>Graphical plottersOscilloscopesControl signals:Heater controlsSet-point changesValve drivers</td></tr></table>
+</div>
+</section>
 
 The throughput speed of A/D converters is routinely 50,000 – 100,000 conversions/s, and high-performance models can achieve even higher rates.
 
@@ -221,22 +233,28 @@ In order to use a real-time computer to implement a process control algorithm, o
 It is useful to consider some of the transducers and actuators most frequently encountered in the process industries. A representative sample of data acquisition sensors for some of the more common process variables is listed in Table 2.5. Depending on the sensor chosen, the primary output can be either digital, pneumatic (air pressure), current, or voltage. Because the digital
 
 <!-- OCR source: page-0073.md -->
-
-Table 2.5 Some Common Data Acquisition Sensors
-
+<section class="ocr-table">
+<p class="ocr-table-title">Table 2.5 Some Common Data Acquisition Sensors</p>
+<div class="table-scroll">
 <table border=1><tr><td>Process variable</td><td>Device</td><td>Output</td><td>Comments</td></tr><tr><td rowspan="2">1. Temperature</td><td>ThermocoupleResistance sensor(e.g., thermistors)</td><td>mVResistivity</td><td>Cheap, ruggedHigh sensitivity</td></tr><tr><td>Oscillatingquartz crystalRadiationpyrometer</td><td>OscillatingfrequencymV</td><td>High sensitivityFor high-temperatureapplications</td></tr><tr><td rowspan="3">2. Pressure</td><td>DiaphragmbellowsBourdon tube</td><td>CapacitanceInductance</td><td>Low pressureBoth low and high pressure</td></tr><tr><td>Strain gaugePiezoelectricIonization gauge</td><td>ResistanceReluctanceEmf</td><td>From low to very high pressures</td></tr><tr><td rowspan="5">3. Flow</td><td>Pitot tube</td><td>Differential pressure</td><td>Ultra-low pressure</td></tr><tr><td>Orifice</td><td>Differential pressure</td><td></td></tr><tr><td>TurbineElectromagnetic field</td><td>Rotational speedGenerated emf</td><td>For difficult flow measurements</td></tr><tr><td>Neutron bombardment</td><td>Nuclear radiation</td><td>For difficult flow measurements</td></tr><tr><td>UltrasoundHot-wire anemometry</td><td>Doppler shiftResistivity</td><td>High precision</td></tr><tr><td>Angular momentum</td><td>Force</td><td>Rugged</td></tr><tr><td>4. Density</td><td>Vibrating tubeX-rayBubblesDifferential head pressure</td><td>Frequency shiftNuclear radiationDifferential press.Differential press.</td><td></td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0074.md -->
-
-Table 2.5 (continued)
-
+<section class="ocr-table">
+<p class="ocr-table-title">Table 2.5 (continued)</p>
+<div class="table-scroll">
 <table border=1><tr><td>Process variable</td><td>Device</td><td>Output</td><td>Comments</td></tr><tr><td rowspan="6">5. Liquid level</td><td>Float</td><td>Mechanical deflection</td><td></td></tr><tr><td>Sonic resonance</td><td>Resonant frequency</td><td></td></tr><tr><td>Conductivity</td><td>Resistance</td><td></td></tr><tr><td>Dielectric variability</td><td>Capacitance</td><td></td></tr><tr><td>Thermoelectric probe</td><td>Resistivity</td><td></td></tr><tr><td>Nuclear radiation</td><td>Radiation intensity</td><td></td></tr><tr><td>Photoelectric cell</td><td>Voltage</td><td></td></tr><tr><td>Head pressure</td><td>Differential press.</td><td></td></tr><tr><td rowspan="2">6. Viscosity</td><td>Capillary</td><td>Differential pressure</td><td></td></tr><tr><td>Vibrating ball Rheometry</td><td>Frequency shift Frequency response</td><td>For polymer properties</td></tr><tr><td rowspan="6">7. Composition</td><td>Potentiometry</td><td>mV</td><td></td></tr><tr><td>Moisture content: Hygrometry Psychrometry</td><td>Resistivity Wet- and dry-bulb temperatures</td><td></td></tr><tr><td>Chromatography</td><td>mV</td><td>Long analysis times</td></tr><tr><td>Refractive index Ultrasound Spectroscopy: UV, visible, IR, Mössbauer, Raman, atomic-emission, X-ray, electron, ion, nuclear magnetic resonance</td><td>mV Sound velocity, freq. Intensity spectra</td><td></td></tr><tr><td>Polarography Conductimetry Mass spectrometry</td><td>mV Resistance mV</td><td></td></tr><tr><td>Differential thermal analysis</td><td>Heat transferred</td><td></td></tr><tr><td>Thermogravimetric analysis</td><td>Mass changes</td><td></td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0075.md -->
-
-Table 2.6 Some Typical Control System Actuators
-
+<section class="ocr-table">
+<p class="ocr-table-title">Table 2.6 Some Typical Control System Actuators</p>
+<div class="table-scroll">
 <table border=1><tr><td>Control action</td><td>Device</td><td>Input</td></tr><tr><td>Electrical heating</td><td>Electric resistance or microwave heater</td><td>Voltage or current</td></tr><tr><td>Flow adjustment</td><td>Pneumatic valveMotor-driven valve</td><td>Air pressureVoltage, current, or digital pulse</td></tr><tr><td>Alarms</td><td>Variable-speed pumpFluidic control valve</td><td>Voltage or currentPressure</td></tr><tr><td>On-off signals</td><td>Lights, bellsRelays, switches</td><td>Digital pulseDigital pulse</td></tr></table>
+</div>
+</section>
 
 computer can receive only voltage or digital signals, the pneumatic and current signals must be converted to one of these acceptable inputs. In practice this involves special transducers for pressure/voltage conversion (P/E transducer) and current/voltage conversion (I/E transducer, which is usually just a high-precision resistor).
 
@@ -272,15 +290,9 @@ Noise suppression, either before or after signal transmission to the computer, i
 <a class="textbook-anchor figure-anchor" id="fig-2-5"></a>
 ![](../images/page-0077-bbox_201_61_621_177.jpg){.lightbox}
 
-(a) Low-pass filter
-
 ![](../images/page-0077-bbox_201_186_621_306.jpg){.lightbox}
 
-(b) High-pass filter
-
 ![](../images/page-0077-bbox_201_316_621_434.jpg){.lightbox}
-
-(c) Notch filter
 
 ::: {.textbook-figure-caption}
 **Figure 2.5.** Frequency response characteristics of some common filters.
@@ -307,24 +319,18 @@ Of course, the selection of transmission mode should be made based on the partic
 
 ### 2.4.3 Modes of Computer Control {#sec-2-4-3}
 
-Computer control is usually carried out in one of two modes: supervisory control or direct digital control (DDC). Supervisory control, illustrated in Figure 2.7(a), involves resetting the set-point of the local controller according to some computer algorithm. Thus the computer control scheme need only supervise and coordinate the actions of the local controllers. Direct digital control, by contrast, requires that all the controller action be carried out by the digital computer. Measurements are sent to the computer and compared with the set-point; then the computed control action is transmitted to the actuator. This is illustrated in Figure 2.7(b). For DDC the computer samples the flow measurement at discrete instants of time and sends as control signals step changes in the control valve stem position. The time interval  $\Delta t$ between samples and controller changes must be chosen with care. If  $\Delta t$ is taken too
+Computer control is usually carried out in one of two modes: supervisory control or direct digital control (DDC). Supervisory control, illustrated in Figure 2.7(a), involves resetting the set-point of the local controller according to some computer algorithm. Thus the computer control scheme need only supervise and coordinate the actions of the local controllers. Direct digital control, by contrast, requires that all the controller action be carried out by the digital computer. Measurements are sent to the computer and compared with the set-point; then the computed control action is transmitted to the actuator. This is illustrated in Figure 2.7(b). For DDC the computer samples the flow measurement at discrete instants of time and sends as control signals step changes in the control valve stem position. The time interval  $\Delta t$ between samples and controller changes must be chosen with care. If  $\Delta t$ is taken too large, the controller performance will deteriorate, while having  $\Delta t$ too small will put an unnecessarily high computational load on the computer.
 
 <a class="textbook-anchor figure-anchor" id="fig-2-7"></a>
 ![](../images/page-0078-bbox_207_544_801_744.jpg){.lightbox}
 
-(a) Supervisory control
-
 ![](../images/page-0078-bbox_211_771_891_911.jpg){.lightbox}
-
-(b) Direct digital control
 
 ::: {.textbook-figure-caption}
 **Figure 2.7.** Supervisory and direct digital control of a fluid flowrate.
 :::
 
-<!-- OCR source: page-0079.md -->
-
-large, the controller performance will deteriorate, while having  $\Delta t$ too small will put an unnecessarily high computational load on the computer. Both supervisory control and DDC are in wide use in industrial applications, and both may be readily used to implement modern control strategies. In most processes, the local controller dynamics (whether analog or digital) are short compared with the time constants of the process under control; thus most sophisticated control strategies are implemented in a cascade fashion — involving programmed set-point changes in the local controllers. Hence, it matters little whether these local controllers are analog or digital. As an example, suppose the flowrate control loop in Figure 2.7 is a steam flow into a heat exchanger. Suppose further that an optimization algorithm calculates the optimal steam flowrate program  $F(t)$.
+Both supervisory control and DDC are in wide use in industrial applications, and both may be readily used to implement modern control strategies. In most processes, the local controller dynamics (whether analog or digital) are short compared with the time constants of the process under control; thus most sophisticated control strategies are implemented in a cascade fashion — involving programmed set-point changes in the local controllers. Hence, it matters little whether these local controllers are analog or digital. As an example, suppose the flowrate control loop in Figure 2.7 is a steam flow into a heat exchanger. Suppose further that an optimization algorithm calculates the optimal steam flowrate program  $F(t)$.
 
 Clearly this program could be implemented by either supervisory control or DDC when the steam valve dynamics are fast compared with the heat exchanger time constants. In either case the flow loop set-point would be programmed to follow the function  $F(t)$.
 

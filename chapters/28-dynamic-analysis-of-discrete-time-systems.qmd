@@ -348,7 +348,9 @@ $$ \mathbf{y}(z)\;=\;\left[z\mathbf{I}-\Phi\right]^{-1}\mathbf{B}\mathbf{u}(z) \
 
 an expression which mimics the continuous-time, s-transfer function matrix form very well.
 
-### Example 25.1 DISCRETE-TIME MODEL FOR A  $2 \times 2$ SYSTEM {#sec-example-25-1-discrete-time-model-for-a-2-times-2-system}
+<a class="textbook-anchor example-anchor" id="sec-example-25-1-discrete-time-model-for-a-2-times-2-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 25.1 DISCRETE-TIME MODEL FOR A  $2 \times 2$ SYSTEM"}
 
 Given a two-input, two-output system modeled by the two equations:
 
@@ -403,6 +405,8 @@ The response to the arbitrary vector sequence of inputs,  $\mathbf{u}(k)$, is ea
 $$ \mathbf{y}(k)\;=\;\left[\sum_{i=1}^{k}\Phi^{i-1}\;\mathbf{B}\mathbf{u}(k-i)\right] \tag{25.39} $$
 
 which is recognizable as the matrix version of Eq. (25.13).
+
+:::
 
 ### 25.1.4 Effect of Time Delays {#sec-25-1-4}
 
@@ -674,7 +678,9 @@ However, we had noted earlier that  $A'(z)$ in the forward shift form and  $A(z^
 
 Let us illustrate these ideas with the following examples.
 
-### Example 25.3 CHARACTERISTICS OF SEVERAL PULSE TRANSFER FUNCTIONS {#sec-example-25-3-characteristics-of-several-pulse-transfer-functions}
+<a class="textbook-anchor example-anchor" id="sec-example-25-3-characteristics-of-several-pulse-transfer-functions"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 25.3 CHARACTERISTICS OF SEVERAL PULSE TRANSFER FUNCTIONS"}
 
 Obtain the main characteristics (i.e., order, delay, steady-state gain, poles and zeros) of the following pulse transfer functions:
 
@@ -697,6 +703,8 @@ $$ g(z)\;=\;\frac{b z^{-1-M}}{1-a z^{-1}} \tag{25.72} $$
 
 <a class="textbook-anchor equation-anchor" id="eq-25-73"></a>
 $$ g(z)\;=\;\frac{b_{1}z^{-1}+b_{2}z^{-2}}{1+a_{1}z^{-1}+a_{2}z^{-2}} \tag{25.73} $$
+
+:::
 
 ## Solution: {#sec-solution}
 
@@ -808,19 +816,13 @@ z-plane
 <a class="textbook-anchor figure-anchor" id="fig-25-2"></a>
 ![](../images/page-0928-bbox_333_91_519_210.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0928-bbox_626_91_814_210.jpg){.lightbox}
 
 ![](../images/page-0928-bbox_331_231_519_350.jpg){.lightbox}
 
-(b)
-
 ![](../images/page-0928-bbox_625_231_814_351.jpg){.lightbox}
 
 ![](../images/page-0928-bbox_321_372_527_487.jpg){.lightbox}
-
-(c)
 
 ![](../images/page-0928-bbox_624_374_800_490.jpg){.lightbox}
 
@@ -1091,7 +1093,9 @@ We may now make the following statements about the relationship between the pole
 
 We recall from Chapter 7 that a continuous process whose transfer function has a zero in the right half of the s-plane will exhibit inverse response. By the same token, a discrete process whose pulse transfer function has a zero outside the unit circle will also exhibit inverse response. However, as we will now show with an example, sampling a continuous, inverse-response process may not always give rise to a discrete-time process that exhibits inverse response, further demonstrating the effect of sampling time on the zeros of sampled processes.
 
-### Example 25.4 THE EFFECT OF SAMPLING TIME ON THE ZERO OF A SAMPLED INVERSE-RESPONSE PROCESS WITH A ZOH ELEMENT {#sec-example-25-4-the-effect-of-sampling-time-on-the-zero-of-a-sampled-inverse-response-process-with-a-zoh-element}
+<a class="textbook-anchor example-anchor" id="sec-example-25-4-the-effect-of-sampling-time-on-the-zero-of-a-sampled-inverse-response-process-with-a-zoh-element"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 25.4 THE EFFECT OF SAMPLING TIME ON THE ZERO OF A SAMPLED INVERSE-RESPONSE PROCESS WITH A ZOH ELEMENT"}
 
 For the inverse-response process studied in Chapter 7, with Laplace transfer function given in Eq. (7.16) as:
 
@@ -1180,6 +1184,8 @@ $$ D=\frac{\alpha}{\Delta t} \tag{25.121} $$
 Note then that as  $\Delta t$ increases, the time delay associated with the discrete-time process decreases; when  $\Delta t \geq \alpha$, the situation reduces to the relatively benign case of the (unavoidable) unit delay normally associated with the sampling process. Even though this unit delay is now larger than the original delay in the continuous process, the digital control system design does not explicitly have to deal with delays. If we let  $\Delta t_{min} = \alpha$ in Figure 25.4, so that the process step response shows a delay in the period  $0 < t < \Delta t_{min}$, then the samples denoted by  $\bullet$'s, with  $\Delta t = \Delta t_{min} = \alpha$, in the figure illustrates the case with time delays as well.
 
 Thus, it is possible to eliminate troublesome nonminimum phase behavior in discrete-time by increasing the sampling time used for generating the sampled processes. However, we will show below that long sample times tend to have a destabilizing effect on closed-loop digital control systems; thus one must exercise care in increasing sample times merely to overcome difficult dynamics.
+
+:::
 
 ### 25.2.4 Effect of Poles and Zeros on Dynamic Response {#sec-25-2-4}
 
@@ -1721,7 +1727,9 @@ In practice, Eqs. (25.163) and (25.164) which include the ZOH are the relevant o
 
 The next example illustrates in detail the block diagram with and without a zero-order hold.
 
-### Example 25.5 THE EFFECT OF THE ZOH ELEMENT ON SAMPLED-DATA SYSTEMS {#sec-example-25-5-the-effect-of-the-zoh-element-on-sampled-data-systems}
+<a class="textbook-anchor example-anchor" id="sec-example-25-5-the-effect-of-the-zoh-element-on-sampled-data-systems"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 25.5 THE EFFECT OF THE ZOH ELEMENT ON SAMPLED-DATA SYSTEMS"}
 
 Obtain the continuous-time response,  $y(t)$, of the process indicated in Figure 25.10, given that the input,  $u(t)$, is a unit step function, and that  $g_1(s)$ and  $g_2(s)$ are first-order processes given by Eq. (25.154). Determine the continuous-time response  $y(t)$ for two cases
 
@@ -1748,24 +1756,16 @@ $$ y(s)=H(s)g_{1}(s)g_{2}(s)u^{*}(s)=\frac{1}{s}\left(\frac{K_{1}}{\tau_{1}s+1}\
 
 <!-- OCR source: page-0951.md -->
 
-(a)
+(a) or in the time domain:
 
 <a class="textbook-anchor figure-anchor" id="fig-25-11"></a>
 ![](../images/page-0951-bbox_300_64_636_199.jpg){.lightbox}
 
-Time
-
-(b)
-
 ![](../images/page-0951-bbox_301_229_633_396.jpg){.lightbox}
-
-Time
 
 ::: {.textbook-figure-caption}
 **Figure 25.11.** Continuous-time response of two first-order processes in series to a sampled unit step function: (a) with the ZOH element; (b) without the ZOH element.
 :::
-
-or in the time domain:
 
 <a class="textbook-anchor equation-anchor" id="eq-25-168"></a>
 $$ y(t)=K_{1}K_{2}\left\{1-\frac{e^{-t/\tau_{1}}}{\left[1-(\tau_{2}/\tau_{1})\right]}-\frac{e^{-t/\tau_{2}}}{\left[1-(\tau_{1}/\tau_{2})\right]}\right\} \tag{25.168} $$
@@ -1795,6 +1795,8 @@ and if we recognize that the endless sequence of exponentials in s merely introd
 $$ y(t)=\left\{\begin{array}{ll}\frac{K_{1}K_{2}}{\tau_{1}-\tau_{2}}\left(e^{-t/\tau_{1}}-e^{-t/\tau_{2}}\right)&0<t<\Delta t\\\frac{K_{1}K_{2}}{\tau_{1}-\tau_{2}}\left[\left(e^{-t/\tau_{1}}-e^{-t/\tau_{2}}\right)\right.\\+\left.\left(e^{-(t-\Delta t)/\tau_{1}}-e^{-(t-\Delta t)/\tau_{2}}\right)\right]\Delta t<t<2\Delta t\\\bullet\\\bullet\\\bullet\\\bullet\end{array}\right. \tag{25.172} $$
 
 with time behavior shown in Figure 25.11(b).
+
+:::
 
 ### 25.3.3 Closed-Loop Block Diagrams {#sec-25-3-3}
 
@@ -2003,7 +2005,9 @@ $$ 1+g_{l}(z)g_{c}(z)\;=\;0 \tag{25.191} $$
 
 We shall illustrate closed-loop analysis with the following example.
 
-### Example 25.6 CLOSED-LOOP BEHAVIOR OF A FIRST-ORDER SYSTEM UNDER PROPORTIONAL DIGITAL CONTROL {#sec-example-25-6-closed-loop-behavior-of-a-first-order-system-under-proportional-digital-control}
+<a class="textbook-anchor example-anchor" id="sec-example-25-6-closed-loop-behavior-of-a-first-order-system-under-proportional-digital-control"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 25.6 CLOSED-LOOP BEHAVIOR OF A FIRST-ORDER SYSTEM UNDER PROPORTIONAL DIGITAL CONTROL"}
 
 Given the digital control system whose block diagram is shown in Figure 25.12, find the response to a unit step change in the set-point when the transfer functions are given as follows:
 
@@ -2092,6 +2096,8 @@ Some comments about this step response are now in order:
 3. The fact that Eq. (25.195) is not analogous to its continuous-time counterpart expression is a critical point that provides us a glimpse into the major difference between continuous and sampled-data feedback control systems. As we will soon see, this is a difference with serious implications for the stability of sampled-data control systems.
 
 <!-- OCR source: page-0959.md -->
+
+:::
 
 ## 25.4 STABILITY {#sec-25-4}
 
@@ -2186,7 +2192,9 @@ Can a continuous system which is closed-loop stable under continuous control bec
 
 We shall answer this crucial question by considering a very simple, and familiar, example.
 
-### Example 25.7 CLOSED-LOOP STABILITY OF A FIRST-ORDER SYSTEM UNDER PROPORTIONAL DIGITAL CONTROL {#sec-example-25-7-closed-loop-stability-of-a-first-order-system-under-proportional-digital-control}
+<a class="textbook-anchor example-anchor" id="sec-example-25-7-closed-loop-stability-of-a-first-order-system-under-proportional-digital-control"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 25.7 CLOSED-LOOP STABILITY OF A FIRST-ORDER SYSTEM UNDER PROPORTIONAL DIGITAL CONTROL"}
 
 Investigate the stability properties of a digital control system involving a first-order process with a ZOH under digital proportional control.
 
@@ -2268,6 +2276,8 @@ $$ \Delta t_{critical}=-\tau\ln\left(\frac{KK_{c}-1}{KK_{c}+1}\right) \tag{25.20
 Thus for  $\Delta t > \Delta t_{critical}$ the system will be unstable.
 
 Let us try to understand this result in physical terms. Recall from Chapters 23 and 24 that one of the effects of adding a zero-order hold to a continuous system was effectively to add a unit time delay, which appears in the transfer function as an extra  $z^{-1}$ factor. Since the size of this effective time delay is proportional to the sampling time,  $\Delta t$, and since we recall from Part II that adding a time delay will cause a continuous first-order system to go unstable under proportional feedback control (for sufficiently large  $K_c$), then the results of the last two examples are quite understandable. These results generalize to any order system and serve to warn us that increasing the sampling time means that, for stability, we must “detune” the controllers for discrete-time systems just as we were required to “detune” continuous system controllers in order to preserve stability as time delays were increased.
+
+:::
 
 ### 25.4.2 Stability Tests {#sec-25-4-2}
 
@@ -2356,17 +2366,41 @@ The elements of the rows in the Jury table are generated from the coefficients o
 
 THE JURY TABLE
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Row 1</td><td>$a_n$</td><td>$a_{n-1}$</td><td>$a_{n-2}$</td><td>$a_{n-3}$</td><td>...</td><td>$a_2$</td><td>$a_1$</td><td>$a_0$</td></tr><tr><td>Row 2</td><td>$a_0$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>...</td><td>$a_{n-2}$</td><td>$a_{n-1}$</td><td>$a_n$</td></tr></table>
+</div>
+</section>
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Row 3</td><td>$b_{n-1}$</td><td>$b_{n-2}$</td><td>$b_{n-3}$</td><td>$b_{n-4}$</td><td>...</td><td>$b_1$</td><td>$b_0$</td></tr><tr><td>Row 4</td><td>$b_0$</td><td>$b_1$</td><td>$b_2$</td><td>$b_3$</td><td>...</td><td>$b_{n-2}$</td><td>$b_{n-1}$</td></tr></table>
+</div>
+</section>
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Row 5</td><td>$c_{n-2}$</td><td>$c_{n-3}$</td><td>$c_{n-4}$</td><td>$c_{n-5}$</td><td>...</td><td>$c_0$</td></tr><tr><td>Row 6</td><td>$c_0$</td><td>$c_1$</td><td>$c_2$</td><td>$c_3$</td><td>...</td><td>$c_{n-2}$</td></tr></table>
+</div>
+</section>
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>●</td><td>●</td></tr><tr><td>●</td><td>●</td></tr><tr><td>●</td><td>●</td></tr></table>
+</div>
+</section>
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Row 2n-5</td><td>$p_3$</td><td>$p_2$</td><td>$p_1$</td><td>$p_0$</td></tr><tr><td>Row 2n-4</td><td>$p_0$</td><td>$p_1$</td><td>$p_2$</td><td>$p_3$</td></tr></table>
+</div>
+</section>
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Row 2n-3</td><td>$q_2$</td><td>$q_1$</td><td>$q_0$</td></tr><tr><td>Row 2n-2</td><td>$q_0$</td><td>$q_1$</td><td>$q_2$</td></tr></table>
+</div>
+</section>
 
 <a class="textbook-anchor equation-anchor" id="eq-28-dynamic-analysis-of-discrete-time-systems-266"></a>
 $$ b _ {k} = \left| \begin{array}{c c} a _ {n} & a _ {n - 1 - k} \\ a _ {0} & a _ {k + 1} \end{array} \right|; k = 0, 1, 2, \dots , n - 1 $$
@@ -2402,7 +2436,9 @@ We may now observe that having the additional row  $2n - 2$ allows us to conside
 
 Let us illustrate the Jury test procedure with the following example.
 
-### Example 25.9 STABILITY OF A CLOSED-LOOP DIGITAL CONTROL SYSTEM USING THE JURY TEST {#sec-example-25-9-stability-of-a-closed-loop-digital-control-system-using-the-jury-test}
+<a class="textbook-anchor example-anchor" id="sec-example-25-9-stability-of-a-closed-loop-digital-control-system-using-the-jury-test"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 25.9 STABILITY OF A CLOSED-LOOP DIGITAL CONTROL SYSTEM USING THE JURY TEST"}
 
 The characteristic equation for a certain closed-loop digital control system is given as:
 
@@ -2439,11 +2475,23 @@ The table will consist of three pairs of rows; the elements of the first pair of
 
 After going through the required determinant evaluations, the following Jury table is obtained:
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Row 1</td><td>0.032</td><td>-0.256</td><td>-0.69</td><td>0.4</td><td>1.0</td></tr><tr><td>Row 2</td><td>1.0</td><td>0.4</td><td>-0.69</td><td>-0.256</td><td>0.032</td></tr></table>
+</div>
+</section>
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Row 3</td><td>-0.9990</td><td>-0.4082</td><td>0.6679</td><td>0.2688</td></tr><tr><td>Row 4</td><td>0.2688</td><td>0.6679</td><td>-0.4082</td><td>-0.9990</td></tr></table>
+</div>
+</section>
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Row 5</td><td>0.9255</td><td>0.2283</td><td>-0.5575</td></tr><tr><td>Row 6</td><td>-0.5575</td><td>0.2283</td><td>0.9255</td></tr></table>
+</div>
+</section>
 
 Examining the pairs of calculated elements in the first column of this table, we find that:
 
@@ -2465,6 +2513,8 @@ $$ P (z) = (z - 0. 8) (z + 0. 5) (z - 0. 1) (z + 0. 8) \tag {25.216} $$
 from where we see that indeed no root lies outside the unit circle.
 
 As with the Routh test, it is possible to conduct the Jury test with unspecified values for controller parameters. The results of such tests will be the range of values of the controller parameters over which the closed-loop system will be stable (see Problem 25.10).
+
+:::
 
 ## Other Methods {#sec-other-methods}
 

@@ -23,15 +23,9 @@ These possible patterns of behavior are illustrated in Figure 11.1.
 <a class="textbook-anchor figure-anchor" id="fig-11-1"></a>
 ![](../images/page-0360-bbox_231_56_811_161.jpg){.lightbox}
 
-Steady State
-
 ![](../images/page-0360-bbox_231_164_811_266.jpg){.lightbox}
 
-Steady State
-
 ![](../images/page-0360-bbox_233_271_811_376.jpg){.lightbox}
-
-Steady State
 
 ::: {.textbook-figure-caption}
 **Figure 11.1.** The three possible responses of a dynamic system to a disturbance: (a) returns to a steady state; (b) output grows indefinitely; (c) output oscillates indefinitely with a constant amplitude.
@@ -190,7 +184,9 @@ A linear system is asymptotically stable if and only if all its poles have negat
 
 This is a very powerful result because it clearly states that the stability of a linear system is dependent only on its poles; zeros do not affect system stability. Thus the issue of determining the stability character of a linear system is no more than that of determining the nature of its poles; it is not at all necessary to determine the details of the dynamic process response. Figure 11.5 shows the complex plane with some poles and zeros plotted. Note that from the stability test above, if any pole is in the right-half plane, the system is unstable. Let us illustrate this with an example.
 
-### Example 11.1 STABILITY OF TWO LINEAR SYSTEMS: THE EFFECT OF POLES AND ZEROS {#sec-example-11-1-stability-of-two-linear-systems-the-effect-of-poles-and-zeros}
+<a class="textbook-anchor example-anchor" id="sec-example-11-1-stability-of-two-linear-systems-the-effect-of-poles-and-zeros"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 11.1 STABILITY OF TWO LINEAR SYSTEMS: THE EFFECT OF POLES AND ZEROS"}
 
 Investigate the stability properties of the systems whose transfer functions are given as:
 
@@ -370,6 +366,8 @@ $$ \lambda^{2}+\lambda-6=0 $$
 (from 11.16)
 
 Thus  $s_{1}=m_{1}=\lambda_{1}=-3$,  $s_{2}=m_{2}=\lambda_{2}=+2$, and the system is unstable however it is analyzed.
+
+:::
 
 ## 11.3 STABILITY OF NONLINEAR SYSTEMS {#sec-11-3}
 
@@ -748,12 +746,10 @@ so that:
 <a class="textbook-anchor equation-anchor" id="eq-11-50"></a>
 $$ g(s)=\frac{6}{(2s+1)(4s+1)(6s+1)} \tag{11.50} $$
 
-For the proportional controller with gain  $K_c$, i.e.,  $u(s) = K_c(y_d(s) - y_3(s))$ we can see in Figure 11.14 the effect of increasing the controller  $K_c$ on the dynamic
+For the proportional controller with gain  $K_c$, i.e.,  $u(s) = K_c(y_d(s) - y_3(s))$ we can see in Figure 11.14 the effect of increasing the controller  $K_c$ on the dynamic response for a unit step change in set point for  $y_{3}$.
 
 <a class="textbook-anchor figure-anchor" id="fig-11-14"></a>
 ![](../images/page-0380-bbox_290_415_776_641.jpg){.lightbox}
-
-b) response for a unit step change in set point for  $y_{3}$.
 
 ![](../images/page-0380-bbox_293_649_781_879.jpg){.lightbox}
 

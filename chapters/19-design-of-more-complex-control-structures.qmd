@@ -83,12 +83,6 @@ There are two essential requirements in order to implement cascade control succe
 **Figure 16.5.** Typical block diagram of a cascade control system.
 :::
 
-Outer
-
-(or primary)
-
-loop
-
 <!-- OCR source: page-0595.md -->
 
 For our distillation column example this means that a steam flow measurement device must be installed. The other conditions are satisfied by the physics of the problem.
@@ -229,9 +223,13 @@ Thus observe that feedforward control is possible when:
 
 Before commenting on the merits and demerits of such a scheme, let us first consider the following examples.
 
-### Example 16.1 DESIGN OF A FEEDFORWARD CONTROLLER FOR THE STIRRED MIXING TANK {#sec-example-16-1-design-of-a-feedforward-controller-for-the-stirred-mixing-tank}
+<a class="textbook-anchor example-anchor" id="sec-example-16-1-design-of-a-feedforward-controller-for-the-stirred-mixing-tank"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 16.1 DESIGN OF A FEEDFORWARD CONTROLLER FOR THE STIRRED MIXING TANK"}
 
 Design a feedforward controller for the stirred heating tank of Figure 16.7.
+
+:::
 
 ## Solution: {#sec-solution}
 
@@ -252,7 +250,9 @@ $$ u(s)\;=\;\frac{\theta s\;+\;1}{\beta\theta}y_{d}(s)-\frac{1}{\beta\theta}d(s)
 
 The performance of the above-derived feedforward controller is investigated with the next example.
 
-### Example 16.2 SET-POINT TRACKING PROPERTIES OF THE FEEDFORWARD CONTROLLER DESIGNED FOR THE STIRRED HEATING TANK {#sec-example-16-2-set-point-tracking-properties-of-the-feedforward-controller-designed-for-the-stirred-heating-tank}
+<a class="textbook-anchor example-anchor" id="sec-example-16-2-set-point-tracking-properties-of-the-feedforward-controller-designed-for-the-stirred-heating-tank"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 16.2 SET-POINT TRACKING PROPERTIES OF THE FEEDFORWARD CONTROLLER DESIGNED FOR THE STIRRED HEATING TANK"}
 
 Investigate the controller performance and the overall behavior of the stirred mixing tank system in response to a step change of magnitude A in the set-point  $y_{d}$, while under pure feedforward control as designed in Example 16.1.
 
@@ -294,7 +294,11 @@ Of course, more realistically, the process model will typically not match the pr
 
 The disturbance rejection properties of this controller are investigated in the next example.
 
-### Example 16.3 DISTURBANCE REJECTION PROPERTIES OF THE FEEDFORWARD CONTROLLER DESIGNED FOR THE STIRRED MIXING TANK {#sec-example-16-3-disturbance-rejection-properties-of-the-feedforward-controller-designed-for-the-stirred-mixing-tank}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-16-3-disturbance-rejection-properties-of-the-feedforward-controller-designed-for-the-stirred-mixing-tank"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 16.3 DISTURBANCE REJECTION PROPERTIES OF THE FEEDFORWARD CONTROLLER DESIGNED FOR THE STIRRED MIXING TANK"}
 
 According to Eq. (16.11) the feedforward controller equation for disturbance rejection is simply:
 
@@ -316,6 +320,8 @@ $$ u(t)\;=\;-\frac{F\rho C_{p}}{\lambda}\;d(t) \tag{16.18} $$
 Let us now consider the situation in which  $d(t)$ increases from its initial value of 0 to a new value  $\delta$ (i.e.,  $T_i$ increases from  $T_{is}$ to  $T_{is} + \delta$); the controller in Eq. (16.18) recommends that the steam flowrate be reduced by the factor  $(F\rho C_p / \lambda)\delta$. Now, since the quantity of heat carried by steam at flowrate Q is  $\lambda Q$ (recall that  $\lambda$ represents the latent heat of vaporization), then the indicated control action calls for the energy input to the process to be reduced by the factor  $F\rho C_p\delta$.
 
 Observe now that since F is the volumetric flowrate of the inlet stream,  $F\rho C_{p}\delta$ is precisely that amount of additional energy brought into the system as a result of the increase in  $T_{i}$. The result, therefore, is an exact counterbalancing of the disturbance effect by the prescribed control action. This leaves the tank temperature entirely unaffected by whatever fluctuations the inlet stream temperature  $T_{i}$ may experience, a situation of perfect disturbance rejection.
+
+:::
 
 ## Practical Considerations {#sec-practical-considerations}
 
@@ -482,11 +488,7 @@ To maintain uniform salt concentration within the mixing tank, it is necessary t
 <a class="textbook-anchor figure-anchor" id="fig-16-12"></a>
 ![](../images/page-0606-bbox_159_55_516_365.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0606-bbox_579_117_911_365.jpg){.lightbox}
-
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 16.12.** The salt solution mixing tank under ratio control.
@@ -564,8 +566,6 @@ In contrast to the last section, here we wish to design control systems for whic
 <a class="textbook-anchor figure-anchor" id="fig-16-16"></a>
 ![](../images/page-0609-bbox_259_56_609_216.jpg){.lightbox}
 
-(b)
-
 ![](../images/page-0609-bbox_166_239_697_407.jpg){.lightbox}
 
 ::: {.textbook-figure-caption}
@@ -586,7 +586,11 @@ Sometimes multiple inputs are employed in order to speed up the dynamic response
 
 CONTROLLER SCHEDULE
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Deviation from Set-point (°C)</td><td>Controllers Active</td></tr><tr><td>$\Delta T &lt; -10^{\circ}C$</td><td>TC3 (Aux. heater) and TC1 (steam coil)</td></tr><tr><td>$-10^{\circ}C &lt; \Delta T &lt; +10^{\circ}C$</td><td>TC1 (steam coil alone)</td></tr><tr><td>$\Delta T &gt; 10^{\circ}C$</td><td>TC2 (Aux. cooler) and TC1 (steam coil)</td></tr></table>
+</div>
+</section>
 
 The controllers TC2 and TC3 could be on-off controllers or proportional controllers with suitable gain. The controller for the steam coil would have to have integral action and be tuned to reject disturbances.
 

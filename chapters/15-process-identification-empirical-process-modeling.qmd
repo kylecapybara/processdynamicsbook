@@ -71,7 +71,11 @@ To put each modeling approach in proper perspective, the following table compare
 
 <!-- OCR source: page-0438.md -->
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>THEORETICAL MODELING</td><td>PROCESS IDENTIFICATION</td></tr><tr><td>1. Usually involves fewer measurements; requires experimentation only for the estimation of unknown model parameters.2. Provides information about the internal state of the process.3. Promotes fundamental understanding of the internal workings of the process.4. Requires fairly accurate and complete process knowledge.5. Not particularly useful for poorly understood and/or complex processes.6. Naturally produces both linear and nonlinear process models.</td><td>Requires extensive measurements, because it relies entirely on experimentation for the model development.Provides information only about that portion of the process which can be influenced by control action (i.e., the controllable part), and that portion can be measured (i.e., the observable part).Treats the process like a &quot;black box.&quot;Requires no such detailed knowledge; only that output data be obtainable in response to input changes.Quite often proves to be the only alternative for modeling the behavior of poorly understood and/or complex processes.Requires special methods to produce nonlinear models.</td></tr></table>
+</div>
+</section>
 
 ## 13.2 PRINCIPLES OF EMPIRICAL MODELING {#sec-13-2}
 
@@ -188,22 +192,6 @@ Figure 13.2. Process identification: empirical process modeling.
 
 <a class="textbook-anchor figure-anchor" id="fig-13-3"></a>
 ![](../images/page-0442-bbox_201_101_931_911.jpg){.lightbox}
-
-MODEL
-
-FORMULATION
-
-Model
-
-Equation
-
-Errors
-
-PARAMETER
-
-ESTIMATION
-
-Selection
 
 of
 
@@ -379,10 +367,12 @@ Let us illustrate the procedure of process identification by step testing with t
 Example 13.1 IDENTIFICATION OF AN INDUSTRIAL DISTILLATION COLUMN.
 
 The temperature on Tray #16 of a certain industrial distillation column is regulated by the flowrate of the underflow reflux to the tray just below it. The typical steady-state operating values for these variables are 380°F and 25,000 lb/hr respectively. The result of a step test carried out on this column is presented below in Table 13.1.
-
-TABLE 13.1
-
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE 13.1</p>
+<div class="table-scroll">
 <table border=1><tr><td>Time (hr)</td><td>Reflux Flowrate (R lb/hr)</td><td>Tray #16 Temp. (T °F)</td></tr><tr><td>t &lt; 0</td><td>25,000</td><td>380.0</td></tr><tr><td>0.0</td><td>27,500</td><td>380.0</td></tr><tr><td>0.5</td><td>27,500</td><td>380.9</td></tr><tr><td>1.0</td><td>27,500</td><td>383.1</td></tr><tr><td>1.5</td><td>...</td><td>386.1</td></tr><tr><td>2.0</td><td>...</td><td>387.8</td></tr><tr><td>2.5</td><td>...</td><td>389.1</td></tr><tr><td>3.0</td><td>...</td><td>391.2</td></tr><tr><td>3.5</td><td>...</td><td>391.7</td></tr><tr><td>4.0</td><td>...</td><td>392.4</td></tr><tr><td>4.5</td><td>...</td><td>393.0</td></tr><tr><td>5.0</td><td>...</td><td>393.4</td></tr><tr><td>5.5</td><td>...</td><td>393.6</td></tr><tr><td>6.0</td><td>...</td><td>394.0</td></tr><tr><td>6.5</td><td>...</td><td>394.3</td></tr><tr><td>7.0</td><td>...</td><td>394.4</td></tr><tr><td>7.5</td><td>...</td><td>394.5</td></tr><tr><td>8.0</td><td>...</td><td>394.7</td></tr><tr><td>9.0</td><td>...</td><td>394.8</td></tr><tr><td>10.0</td><td>...</td><td>394.9</td></tr><tr><td>11.0</td><td>...</td><td>395.0</td></tr><tr><td>12.0</td><td>...</td><td>394.9</td></tr><tr><td>13.0</td><td>...</td><td>395.1</td></tr><tr><td>14.0</td><td>27,500</td><td>395.0</td></tr></table>
+</div>
+</section>
 
 A candidate model being entertained for this process is:
 
@@ -408,10 +398,12 @@ Observe therefore that since the step input is of magnitude 2,500 (lb/hr), (27,5
 $$ \hat {K} = \frac {1 5}{2 5 0 0} = 6 \times 1 0 ^ {- 3} ^ {\circ} \mathrm{F} / (\mathrm{lb} / \mathrm{hr}) \tag {13.15} $$
 
 We next obtain the variable  $(y_{\infty}-y)/y_{\infty}$ . Table 13.2 shows the data set up in the form required for estimating the model parameters.
-
-TABLE 13.2
-
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE 13.2</p>
+<div class="table-scroll">
 <table border=1><tr><td>Time (hr)</td><td>u</td><td>y</td><td>$\frac{y_{\infty}-y}{y_{\infty}}$</td></tr><tr><td>t&lt;0</td><td>0</td><td>0.0</td><td>1.000</td></tr><tr><td>0.0</td><td>2,500</td><td>0.0</td><td>1.000</td></tr><tr><td>0.5</td><td>2,500</td><td>0.9</td><td>0.940</td></tr><tr><td>1.0</td><td>2,500</td><td>3.1</td><td>0.793</td></tr><tr><td>1.5</td><td>...</td><td>6.1</td><td>0.593</td></tr><tr><td>2.0</td><td>...</td><td>7.8</td><td>0.480</td></tr><tr><td>2.5</td><td>...</td><td>9.1</td><td>0.393</td></tr><tr><td>3.0</td><td>...</td><td>11.2</td><td>0.253</td></tr><tr><td>3.5</td><td>...</td><td>11.7</td><td>0.22</td></tr><tr><td>4.0</td><td>...</td><td>12.4</td><td>0.173</td></tr><tr><td>4.5</td><td>...</td><td>13.0</td><td>0.133</td></tr><tr><td>5.0</td><td>...</td><td>13.4</td><td>0.107</td></tr><tr><td>5.5</td><td>...</td><td>13.6</td><td>0.093</td></tr><tr><td>6.0</td><td>...</td><td>14.0</td><td>0.067</td></tr><tr><td>6.5</td><td>...</td><td>14.3</td><td>0.047</td></tr><tr><td>7.0</td><td>...</td><td>14.4</td><td>0.040</td></tr><tr><td>7.5</td><td>...</td><td>14.5</td><td>0.033</td></tr><tr><td>8.0</td><td>...</td><td>14.7</td><td>0.020</td></tr><tr><td>9.0</td><td>...</td><td>14.8</td><td>0.013</td></tr><tr><td>10.0</td><td>...</td><td>14.9</td><td>0.007</td></tr><tr><td>11.0</td><td>...</td><td>15.0</td><td>0.00</td></tr><tr><td>12.0</td><td>...</td><td>14.9</td><td>0.007</td></tr><tr><td>13.0</td><td>...</td><td>15.1</td><td>-0.007</td></tr><tr><td>14.0</td><td>2,500</td><td>15.0</td><td>0.00</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0448.md -->
 
@@ -822,7 +814,9 @@ The indicated summations will be sufficiently close to the integrals provided  $
 
 Let us illustrate the ideas we have presented in this section with an example.
 
-### Example 13.2 IDENTIFICATION OF A FIRST-ORDER SYSTEM FROM THE MOMENTS OF ITS IMPULSE RESPONSE {#sec-example-13-2-identification-of-a-first-order-system-from-the-moments-of-its-impulse-response}
+<a class="textbook-anchor example-anchor" id="sec-example-13-2-identification-of-a-first-order-system-from-the-moments-of-its-impulse-response"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 13.2 IDENTIFICATION OF A FIRST-ORDER SYSTEM FROM THE MOMENTS OF ITS IMPULSE RESPONSE"}
 
 The impulse response of a system strongly suspected to be first order is given in the table below. From the supplied data, find the steady-state gain and the time constant for this system. How good is the postulate that the system is first order?
 
@@ -839,7 +833,11 @@ $$ m_{2}=9.72 $$
 
 The first two normalized moments are now obtained as:
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Time  $t_k$ (min)</td><td>Impulse Response  $g(t_k)$</td></tr><tr><td>0.5</td><td>3.03</td></tr><tr><td>1.0</td><td>1.84</td></tr><tr><td>1.5</td><td>1.12</td></tr><tr><td>2.0</td><td>0.68</td></tr><tr><td>2.5</td><td>0.41</td></tr><tr><td>3.0</td><td>0.25</td></tr><tr><td>3.5</td><td>0.15</td></tr><tr><td>4.0</td><td>0.09</td></tr><tr><td>4.5</td><td>0.06</td></tr><tr><td>5.0</td><td>0.03</td></tr><tr><td>5.5</td><td>0.02</td></tr><tr><td>6.0</td><td>0.01</td></tr><tr><td>6.5</td><td>0.008</td></tr><tr><td>7.0</td><td>0.005</td></tr></table>
+</div>
+</section>
 
 <a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-81"></a>
 $$ \begin{array}{r} \mu_{1}=\frac{4.96}{4.86} \\ =1.03 \end{array} $$
@@ -878,6 +876,8 @@ which is recognizable as the impulse response of a first-order system with gain 
 1. The estimates (particularly of the time constant) are fairly accurate,
 
 2. The steady-state gain estimate, as expected, is less accurate. This is due to errors introduced by the absence of  $g(t_{0})$ from the data (making it necessary to use an approximate extrapolant), the finite sized time interval between experimental observations, and the finite number of data points.
+
+:::
 
 ### 13.4.5 Impulse-Response Data from Other Responses {#sec-13-4-5}
 
@@ -929,7 +929,9 @@ This is the transformation required for deriving impulse-response “data”  $g
 
 <!-- OCR source: page-0461.md -->
 
-## Example 13.3 DERIVING IMPULSE-RESPONSE DATA FROM ARBITRARY INPUT/OUTPUT DATA. {#sec-example-13-3-deriving-impulse-response-data-from-arbitrary-input-output-data}
+<a class="textbook-anchor example-anchor" id="sec-example-13-3-deriving-impulse-response-data-from-arbitrary-input-output-data"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 13.3 DERIVING IMPULSE-RESPONSE DATA FROM ARBITRARY INPUT/OUTPUT DATA."}
 
 The response of a particular system to the indicated input sequence is given in the table below. From the supplied data, derive the corresponding impulse-response data.
 
@@ -948,7 +950,11 @@ We may thus proceed recursively to obtain, in general:
 <a class="textbook-anchor equation-anchor" id="eq-15-process-identification-empirical-process-modeling-95"></a>
 $$ g (M) = \frac {1}{u (0)} \left[ y (M) - g (1) u (M - 1) - g (2) u (M - 2) - \dots - g (M - 1) u (1) \right] $$
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Time $t_k$(min)</td><td>Input $u(t_k)$</td><td>Response $y(t_k)$</td></tr><tr><td>0.0</td><td>2.0</td><td>0</td></tr><tr><td>0.5</td><td>2.0</td><td>9,80</td></tr><tr><td>1.0</td><td>1.0</td><td>15.86</td></tr><tr><td>1.5</td><td>0.0</td><td>14.64</td></tr><tr><td>2.0</td><td>0.0</td><td>8.95</td></tr><tr><td>2.5</td><td>0.0</td><td>5.44</td></tr><tr><td>3.0</td><td>0.0</td><td>3.30</td></tr><tr><td>3.5</td><td>0.0</td><td>2.00</td></tr><tr><td>4.0</td><td>0.0</td><td>1.21</td></tr><tr><td>4.5</td><td>0.0</td><td>0.73</td></tr><tr><td>5.0</td><td>0.0</td><td>0.45</td></tr><tr><td>5.5</td><td>0.0</td><td>0.27</td></tr><tr><td>6.0</td><td>0.0</td><td>0.16</td></tr><tr><td>6.5</td><td>0.0</td><td>0.09</td></tr><tr><td>7.0</td><td>0.0</td><td>0.0056</td></tr><tr><td>7.5</td><td>0.0</td><td>0.0036</td></tr></table>
+</div>
+</section>
 
 If we now apply this to the given data, we easily obtain $g(0) = 4.9$; $g(1) = 3.03$; $g(2) = 1.84$; $g(3) = 1.12$; $g(4) = 0.68$; $g(5) = 0.41$; $g(6) = 0.25$; $g(7) = 0.15$; $g(8) = 0.09$; $g(9) = 0.06$; $g(10) = 0.03$; $g(11) = 0.02$; $g(12) = 0.01$; $g(13) = 0.008$; and $g(14) = 0.005$ as the required corresponding impulse-response data.
 
@@ -957,6 +963,8 @@ Finally, we note that by following a procedure to be discussed fully in the next
 <!-- OCR source: page-0462.md -->
 
 Converting this frequency-response data to the desired impulse-response data is then achieved by inverse Fourier transformation (cf. Eq. (13.76), Ref. [2], Chapter 8 of Ref. [5]; also see Eq. (4.81) and Figure 4.4). As we will soon see, however, it is more common to utilize frequency-response data for process identification in a different (but related) manner.
+
+:::
 
 ## 13.5 FREQUENCY-RESPONSE IDENTIFICATION {#sec-13-5}
 
@@ -1498,10 +1506,12 @@ Assuming that such is the case with the process in Problem 13.2, and that Figure
 :::
 
 Compare these estimates with those obtained in Problem 13.2.
-
-TABLE P13.1 SO, Scrubber Step Test Data
-
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE P13.1 SO, Scrubber Step Test Data</p>
+<div class="table-scroll">
 <table border=1><tr><td>Time (s)</td><td>Water Flowrate (gpm)</td><td>Outlet SO2 Conc (ppm)</td></tr><tr><td>t &lt; 0</td><td>500</td><td>25.00</td></tr><tr><td>0.0</td><td>400</td><td>25.00</td></tr><tr><td>10.0</td><td>400</td><td>25.00</td></tr><tr><td>20.0</td><td>400</td><td>25.01</td></tr><tr><td>30.0</td><td>...</td><td>25.00</td></tr><tr><td>40.0</td><td>...</td><td>25.06</td></tr><tr><td>50.0</td><td>...</td><td>25.15</td></tr><tr><td>60.0</td><td>...</td><td>25.30</td></tr><tr><td>70.0</td><td>...</td><td>25.39</td></tr><tr><td>80.0</td><td>...</td><td>25.45</td></tr><tr><td>90.0</td><td>...</td><td>25.53</td></tr><tr><td>100.0</td><td>...</td><td>25.60</td></tr><tr><td>110.0</td><td>...</td><td>25.63</td></tr><tr><td>120.0</td><td>...</td><td>25.67</td></tr><tr><td>130.0</td><td>...</td><td>25.74</td></tr><tr><td>140.0</td><td>...</td><td>25.78</td></tr><tr><td>150.0</td><td>...</td><td>25.82</td></tr><tr><td>160.0</td><td>...</td><td>25.85</td></tr><tr><td>170.0</td><td>...</td><td>25.88</td></tr><tr><td>180.0</td><td>...</td><td>25.89</td></tr><tr><td>190.0</td><td>...</td><td>25.90</td></tr><tr><td>200.0</td><td>...</td><td>25.89</td></tr><tr><td>220.0</td><td>...</td><td>25.90</td></tr><tr><td>240.0</td><td>400</td><td>25.90</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0480.md -->
 
@@ -1514,22 +1524,32 @@ TABLE P13.1 SO, Scrubber Step Test Data
 13.6 Given the step-response data for the distillation column used in Example 13.1, generate the corresponding (unit) impulse-response data. Reestimate the model parameters using the derived impulse-response data. Compare your estimates with those obtained in the example.
 
 13.7 Table P13.2 contains impulse-response data gathered from a process whose dynamic behavior is to be approximated by a first-order-plus-time-delay transfer function model. First determine the appropriate values for the model parameters; then plot the theoretical unit impulse response of your identified model along with the given data. Evaluate the model fit.
-
-TABLE P13.2 Impulse Response Data
-
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE P13.2 Impulse Response Data</p>
+<div class="table-scroll">
 <table border=1><tr><td>Time $t_k$ (min)</td><td>Impulse Response $g(t_k)$</td></tr><tr><td>0.0</td><td>0.0</td></tr><tr><td>0.5</td><td>0.0</td></tr><tr><td>1.0</td><td>0.0</td></tr><tr><td>1.5</td><td>0.0</td></tr><tr><td>2.0</td><td>10.10</td></tr><tr><td>2.5</td><td>6.36</td></tr><tr><td>3.0</td><td>3.86</td></tr><tr><td>3.5</td><td>2.36</td></tr><tr><td>4.0</td><td>1.43</td></tr><tr><td>4.5</td><td>0.86</td></tr><tr><td>5.0</td><td>0.53</td></tr><tr><td>5.5</td><td>0.31</td></tr><tr><td>6.0</td><td>0.19</td></tr><tr><td>6.5</td><td>0.13</td></tr><tr><td>7.0</td><td>0.06</td></tr><tr><td>7.5</td><td>0.042</td></tr><tr><td>8.0</td><td>0.021</td></tr><tr><td>8.5</td><td>0.017</td></tr><tr><td>9.0</td><td>0.011</td></tr><tr><td>9.5</td><td>0.006</td></tr><tr><td>10.0</td><td>0.003</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0481.md -->
 
 TABLE P13.3
 Reactor Impulse-Response Data
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Time $t_k$(min)</td><td>Impulse Response $g(t_k)$(Normalized °C)</td><td></td><td>Time $t_k$(min)</td><td>Impulse Response $g(t_k)$(Normalized °C)</td></tr><tr><td>0.0</td><td>0.00</td><td></td><td>8.0</td><td>0.10</td></tr><tr><td>0.5</td><td>0.13</td><td></td><td>8.5</td><td>0.09</td></tr><tr><td>1.0</td><td>0.22</td><td></td><td>9.0</td><td>0.08</td></tr><tr><td>1.5</td><td>0.27</td><td></td><td>9.5</td><td>0.07</td></tr><tr><td>2.0</td><td>0.28</td><td></td><td>10.0</td><td>0.05</td></tr><tr><td>2.5</td><td>0.30</td><td></td><td>11.0</td><td>0.04</td></tr><tr><td>3.0</td><td>0.29</td><td></td><td>12.0</td><td>0.03</td></tr><tr><td>3.5</td><td>0.28</td><td></td><td>13.0</td><td>0.02</td></tr><tr><td>4.0</td><td>0.26</td><td></td><td>14.0</td><td>0.017</td></tr><tr><td>4.5</td><td>0.23</td><td></td><td>15.0</td><td>0.012</td></tr><tr><td>5.0</td><td>0.22</td><td></td><td>16.0</td><td>0.009</td></tr><tr><td>5.5</td><td>0.19</td><td></td><td>17.0</td><td>0.006</td></tr><tr><td>6.0</td><td>0.17</td><td></td><td>18.0</td><td>0.005</td></tr><tr><td>6.5</td><td>0.15</td><td></td><td>19.0</td><td>0.003</td></tr><tr><td>7.0</td><td>0.13</td><td></td><td>20.0</td><td>0.002</td></tr><tr><td>7.5</td><td>0.12</td><td></td><td></td><td></td></tr></table>
+</div>
+</section>
 
 TABLE P13.4
 Frequency-Response Data
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Frequency, ω (radians/sec)</td><td>Phase Angle, φ (Degrees)</td><td>Amplitude Ratio (Dimensionless)</td></tr><tr><td>$10^{-4}$</td><td>-0.15</td><td>0.71</td></tr><tr><td>$10^{-3}$</td><td>-0.30</td><td>0.70</td></tr><tr><td>$10^{-2}$</td><td>-2.75</td><td>0.71</td></tr><tr><td>$2 \times 10^{-2}$</td><td>-5.70</td><td>0.69</td></tr><tr><td>$4 \times 10^{-2}$</td><td>-11.05</td><td>0.68</td></tr><tr><td>$6 \times 10^{-2}$</td><td>-16.50</td><td>0.67</td></tr><tr><td>$10^{-1}$</td><td>-26.50</td><td>0.63</td></tr><tr><td>0.2</td><td>-44.50</td><td>0.50</td></tr><tr><td>0.4</td><td>-63.45</td><td>0.35</td></tr><tr><td>0.6</td><td>-70.50</td><td>0.20</td></tr><tr><td>1.0</td><td>-78.50</td><td>0.15</td></tr><tr><td>2.0</td><td>-84.25</td><td>0.07</td></tr><tr><td>4.0</td><td>-84.00</td><td>0.025</td></tr><tr><td>6.0</td><td>-88.00</td><td>0.02</td></tr><tr><td>10.0</td><td>-88.90</td><td>0.015</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0482.md -->
 
@@ -1561,4 +1581,8 @@ TABLE P13.5
 
 Polymer Reactor Identification Data
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Time (Hr:Min)</td><td>$F_T$(lb/hr)</td><td>$X_T$(ppm)</td><td>Time (Hr:Min)</td><td>$F_T$(lb/hr)</td><td>$X_T$(ppm)</td></tr><tr><td>16:01</td><td>0.04132</td><td>97.27</td><td>19:01</td><td>0.3894</td><td>107.0</td></tr><tr><td>16:06</td><td>0.04132</td><td>97.75</td><td>19:06</td><td>0.3491</td><td>107.6</td></tr><tr><td>16:11</td><td>0.04132</td><td>97.50</td><td>19:11</td><td>0.3898</td><td>107.6</td></tr><tr><td>16:16</td><td>1.3400</td><td>97.11</td><td>19:16</td><td>0.4132</td><td>107.7</td></tr><tr><td>16:21</td><td>2.8800</td><td>96.72</td><td>19:21</td><td>0.3792</td><td>106.7</td></tr><tr><td>16:26</td><td>4.6400</td><td>96.17</td><td>19:26</td><td>0.3948</td><td>107.9</td></tr><tr><td>16:31</td><td>1.3700</td><td>97.81</td><td>19:31</td><td>0.3560</td><td>105.1</td></tr><tr><td>16:36</td><td>2.8610</td><td>107.9</td><td>19:36</td><td>0.4049</td><td>106.6</td></tr><tr><td>16:41</td><td>1.1070</td><td>121.7</td><td>19:41</td><td>0.4149</td><td>107.2</td></tr><tr><td>16:46</td><td>0.4340</td><td>126.0</td><td>19:46</td><td>0.3980</td><td>107.5</td></tr><tr><td>16:51</td><td>0.4185</td><td>131.3</td><td>19:51</td><td>0.4093</td><td>107.3</td></tr><tr><td>16:56</td><td>0.3559</td><td>131.7</td><td>19:56</td><td>0.4258</td><td>108.1</td></tr><tr><td>17:01</td><td>0.3580</td><td>130.4</td><td>20:01</td><td>0.4546</td><td>107.9</td></tr><tr><td>17:06</td><td>0.3558</td><td>131.4</td><td>20:06</td><td>0.3743</td><td>108.1</td></tr><tr><td>17:11</td><td>0.2949</td><td>129.9</td><td>20:11</td><td>0.4474</td><td>109.2</td></tr><tr><td>17:16</td><td>0.2334</td><td>127.3</td><td>20:16</td><td>0.3923</td><td>110.9</td></tr><tr><td>17:21</td><td>0.2165</td><td>124.2</td><td>20:21</td><td>0.3841</td><td>109.5</td></tr><tr><td>17:26</td><td>0.2497</td><td>122.9</td><td>20:26</td><td>0.4348</td><td>109.1</td></tr><tr><td>17:31</td><td>0.2042</td><td>118.6</td><td>20:31</td><td>0.4531</td><td>108.8</td></tr><tr><td>17:36</td><td>0.3357</td><td>107.9</td><td>20:36</td><td>0.4094</td><td>108.4</td></tr><tr><td>17:41</td><td>0.3730</td><td>116.3</td><td>20:41</td><td>0.3986</td><td>108.3</td></tr><tr><td>17:46</td><td>0.3479</td><td>114.4</td><td>20:46</td><td>0.3646</td><td>107.5</td></tr><tr><td>17:51</td><td>0.2324</td><td>112.2</td><td>20:51</td><td>0.4817</td><td>108.5</td></tr><tr><td>17:56</td><td>0.2399</td><td>111.1</td><td>20:56</td><td>0.4133</td><td>109.2</td></tr><tr><td>18:01</td><td>0.2521</td><td>111.4</td><td>21:01</td><td>0.4376</td><td>108.0</td></tr><tr><td>18:06</td><td>0.2713</td><td>109.9</td><td>21:06</td><td>0.3666</td><td>109.4</td></tr><tr><td>18:11</td><td>0.2487</td><td>109.4</td><td>21:11</td><td>0.4404</td><td>109.5</td></tr><tr><td>18:16</td><td>0.1885</td><td>108.3</td><td>21:16</td><td>0.4832</td><td>111.0</td></tr><tr><td>18:21</td><td>0.3206</td><td>108.5</td><td>21:21</td><td>0.3966</td><td>109.2</td></tr><tr><td>18:26</td><td>0.3021</td><td>108.8</td><td>21:26</td><td>0.4616</td><td>108.7</td></tr><tr><td>18:31</td><td>0.2901</td><td>108.3</td><td>21:31</td><td>0.4091</td><td>108.9</td></tr><tr><td>18:36</td><td>0.2865</td><td>108.4</td><td>21:36</td><td>0.4327</td><td>108.9</td></tr><tr><td>18:41</td><td>0.3412</td><td>108.0</td><td>21:41</td><td>0.4935</td><td>109.4</td></tr><tr><td>18:46</td><td>0.3367</td><td>106.3</td><td>21:46</td><td>0.4088</td><td>107.9</td></tr><tr><td>18:51</td><td>0.3861</td><td>106.5</td><td>21:51</td><td>0.4321</td><td>108.8</td></tr><tr><td>18:56</td><td>0.3736</td><td>107.5</td><td>21:56</td><td>0.4618</td><td>109.3</td></tr></table>
+</div>
+</section>

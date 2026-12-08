@@ -345,7 +345,9 @@ On the other hand with the general decoupling approach, the final diagonal form 
 
 Let us now consider some examples to illustrate the principles of both simplified and generalized decoupler design.
 
-### Example 22.1 SIMPLIFIED DECOUPLER DESIGN FOR THE WOOD AND BERRY DISTILLATION COLUMN {#sec-example-22-1-simplified-decoupler-design-for-the-wood-and-berry-distillation-column}
+<a class="textbook-anchor example-anchor" id="sec-example-22-1-simplified-decoupler-design-for-the-wood-and-berry-distillation-column"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 22.1 SIMPLIFIED DECOUPLER DESIGN FOR THE WOOD AND BERRY DISTILLATION COLUMN"}
 
 Using the simplified decoupling approach, design a decoupler for the Wood and Berry distillation column whose transfer function model was given in Example 20.6, Eq. (20.26).
 
@@ -387,7 +389,11 @@ $$ u_{2}=\nu_{2}+\left[0.34\frac{\left(14.4s+1\right)e^{-4s}}{\left(10.9s+1\righ
 
 The next example illustrates the procedure for carrying out generalized decoupling in practice; it also illustrates, rather graphically, the rationale behind referring to the first approach as “simplified” decoupling.
 
-### Example 22.2 A GENERALIZED DECOUPLER FOR THE WOOD AND BERRY DISTILLATION COLUMN {#sec-example-22-2-a-generalized-decoupler-for-the-wood-and-berry-distillation-column}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-22-2-a-generalized-decoupler-for-the-wood-and-berry-distillation-column"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 22.2 A GENERALIZED DECOUPLER FOR THE WOOD AND BERRY DISTILLATION COLUMN"}
 
 Using the generalized decoupling approach, design a decoupler for the Wood and Berry distillation column, the same system of Example 22.1.
 
@@ -464,6 +470,8 @@ which is much more complicated than the  $G_{R}$ matrix specified in the General
 
 2. The price we must pay for the improved closed-loop performance in the Generalized decoupling case is a more complicated decoupler. This is easily seen if we compare the Simplified decoupler given by Eqs. (22.33) and (22.34) with the Generalized decoupler in Eqs. (22.42) – (22.45).
 
+:::
+
 ### 22.2.3 Some Limitations to the Application of Decoupling {#sec-22-2-3}
 
 There are some limitations to the application of decoupling, and these must be kept in mind in order to maintain a proper perspective when designing decouplers.
@@ -505,7 +513,9 @@ In the case of generalized decoupling, one may use the modified process  $G_m$ a
 
 One may quickly verify that the Wood and Berry Column of Examples 22.1 and 22.2 satisfies these dynamic decoupling conditions. However, let us provide an example for which these conditions are not satisfied.
 
-### Example 22.3 DECOUPLING CONTROL OF A DISTILLATION COLUMN WITH DIFFICULT TIME-DELAY STRUCTURE {#sec-example-22-3-decoupling-control-of-a-distillation-column-with-difficult-time-delay-structure}
+<a class="textbook-anchor example-anchor" id="sec-example-22-3-decoupling-control-of-a-distillation-column-with-difficult-time-delay-structure"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 22.3 DECOUPLING CONTROL OF A DISTILLATION COLUMN WITH DIFFICULT TIME-DELAY STRUCTURE"}
 
 Let us consider a slight modification of the Wood and Berry process where a process change has added a time delay of 3 minutes to the input  $u_{1}$, so that the process model takes the form:
 
@@ -560,6 +570,8 @@ $$ g_{I_{22}}=\frac{-248.32(21.0s+1)(10.9s+1)e^{-s}}{124.74(16.7s+1)(14.4s+1)e^{
 The problems at the end of the chapter provide additional examples of dynamic decoupling.
 
 Because of complexities in implementation or the lack of a high-quality dynamic model, it is often necessary to make use of simplifications of the ideal decoupler. For example, steady-state decoupling requires only the matrix of steady-state gains as a model. Alternatively partial decoupling reduces the dimensionality of the problem by requiring decoupling in only a few of the control loops. Often one of these choices is employed as the best balance between complexity and closed-loop controller performance. Let us now discuss some of these simpler types of decoupling.
+
+:::
 
 ### 22.2.4 Simpler Types of Decoupling {#sec-22-2-4}
 
@@ -762,7 +774,9 @@ Let us now discuss these questions of feasibility of the design of steady-state 
 
 In process control practice there are always constraints on some of the process input variables because valves cannot go beyond full open or full shut, heaters cannot go beyond full power or zero power, etc. Thus, the important question in evaluating this factor is whether or not one or more of the inputs reaches a constraint during normal operation. If the controller gains are such that none of the constraints come into play, then decoupling control is not affected by these constraints. However, if even one of the inputs reaches a constraint then the control system can no longer send the combination of control actions required to achieve decoupling, and extremely poor (or even unstable) responses could result. Thus more sophisticated controller strategies, which explicitly recognize and take constraints into consideration, are required when input constraints come into play. Let us illustrate with an example.
 
-### Example 22.6 PERFORMANCE OF STEADY-STATE DECOUPLER WITH INPUT CONSTRAINTS {#sec-example-22-6-performance-of-steady-state-decoupler-with-input-constraints}
+<a class="textbook-anchor example-anchor" id="sec-example-22-6-performance-of-steady-state-decoupler-with-input-constraints"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 22.6 PERFORMANCE OF STEADY-STATE DECOUPLER WITH INPUT CONSTRAINTS"}
 
 Let us consider the implementation of the simplified steady-state decoupler for the Wood and Berry Distillation Column of Example 22.2.
 
@@ -797,6 +811,8 @@ Now suppose that an energy revamp of the column has reduced the size of the refl
 :::
 
 Thus steady-state decoupling cannot be applied in this case; however, more sophisticated, constraint following controllers could be implemented (cf. Chapter 27 for more discussion of these).
+
+:::
 
 ### 22.3.2 Decoupling Control of Ill-Conditioned Processes {#sec-22-3-2}
 
@@ -1013,7 +1029,9 @@ The objective of decoupling is to make it possible for the control system to reg
 
 The degeneracy in this system has been brought about by the linear dependence of the output variables; the next example illustrates degeneracy brought about by near-linear dependence in the input variables.
 
-### Example 22.8 DEGENERACY AND DECOUPLING CONTROL OF THE STIRRED MIXING TANK SYSTEM {#sec-example-22-8-degeneracy-and-decoupling-control-of-the-stirred-mixing-tank-system}
+<a class="textbook-anchor example-anchor" id="sec-example-22-8-degeneracy-and-decoupling-control-of-the-stirred-mixing-tank-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 22.8 DEGENERACY AND DECOUPLING CONTROL OF THE STIRRED MIXING TANK SYSTEM"}
 
 Let us consider the stirred mixing tank expanded with an additional heater as in Example 21.10. If we fix the heater at a constant power and only consider the hot and cold stream flowrates as inputs, the linearized model is given by Eq. (22.95).
 
@@ -1077,6 +1095,8 @@ and it is now clear that the system will be easier to decouple under Condition 1
 There is a physical reason for the increased degeneracy under Condition 2: observe that the difference between the hot and cold stream temperatures is only half of a degree. The implication is therefore clear: we no longer have two input variables, we essentially have only one (since the hot stream is almost identical to the cold stream), and as a result we have lost one degree of freedom in controlling the process.
 
 Even though it is not crystal clear from the discussion given above, note that the degeneracy will affect only our control of the temperature; in no way does it affect our control of the level.
+
+:::
 
 ## Less Obvious Ill-Conditioning {#sec-less-obvious-ill-conditioning}
 

@@ -10,7 +10,18 @@
     "source_note": "The scan remains the canonical source. The page OCR and figure handling are generated artifacts, and the deterministic post-processing records structural warnings for later review.",
     "source_pdf": "/Users/kylewodehouse/Documents/CHEG401/alternate scan.pdf",
     "source_page_count": 1304,
-    "chapter_grouping": "deterministic page-opening chapter headings after marker normalization"
+    "chapter_grouping": "deterministic page-opening chapter headings after marker normalization",
+    "unnumbered_chapters": [
+      "Introduction",
+      "Part III",
+      "Part IV",
+      "Control System Symbols Used In Process And Instrumentation Diagrams",
+      "Complex Variables, Differential Equations, And Difference Equations",
+      "Review Of Matrix Algebra",
+      "Computer-Aided Control System Design",
+      "Author Index",
+      "Subject Index"
+    ]
   },
   "chapters": [
     {

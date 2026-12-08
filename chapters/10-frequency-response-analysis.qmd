@@ -310,7 +310,9 @@ $$ \phi\;=\;\angle N(j\omega)-\angle D(j\omega). \tag{9.22b} $$
 
 Let us illustrate this procedure with the following examples.
 
-### Example 9.1 FREQUENCY RESPONSE OF A FIRST-ORDER SYSTEM {#sec-example-9-1-frequency-response-of-a-first-order-system}
+<a class="textbook-anchor example-anchor" id="sec-example-9-1-frequency-response-of-a-first-order-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 9.1 FREQUENCY RESPONSE OF A FIRST-ORDER SYSTEM"}
 
 Use the procedure given above to obtain the frequency-response of a first-order system and compare this result with that obtained earlier in Eq. (5.29).
 
@@ -398,7 +400,11 @@ $$ \phi=\angle N(j\omega)-\angle D(j\omega)=-\tan^{-1}(\omega\tau) $$
 
 as in Eqs. (9.25a,b).
 
-### Example 9.2 FREQUENCY RESPONSE OF A SECOND-ORDER SYSTEM {#sec-example-9-2-frequency-response-of-a-second-order-system}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-9-2-frequency-response-of-a-second-order-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 9.2 FREQUENCY RESPONSE OF A SECOND-ORDER SYSTEM"}
 
 Use the same procedure of Example 9.1 to obtain the frequency response of a general second-order system and compare this result with that obtained earlier in Eqs. (6.68) and (6.69).
 
@@ -495,6 +501,8 @@ There is also another plot which is often used to show the frequency response of
 We shall use both Bode and Nyquist plots in later chapters for the design of process control systems.
 
 Before going on to discuss the frequency response of various process systems, we find it profitable, at this point, to present one more very pertinent result.
+
+:::
 
 ### 9.2.3 Frequency Response of Several Systems in Series {#sec-9-2-3}
 
@@ -720,8 +728,6 @@ It is important to note that both the MR and  $\phi$ behavior correspond to the 
 
 <a class="textbook-anchor figure-anchor" id="fig-9-7"></a>
 ![](../images/page-0317-bbox_221_672_689_891.jpg){.lightbox}
-
-ω
 
 ::: {.textbook-figure-caption}
 **Figure 9.7.** Bode diagram for a pure capacity system.
@@ -1200,11 +1206,7 @@ b)
 
 ![](../images/page-0331-bbox_243_721_469_831.jpg){.lightbox}
 
-ω
-
 ![](../images/page-0331-bbox_474_721_679_821.jpg){.lightbox}
-
-ω
 
 Figure 9.19.
 
@@ -1343,8 +1345,6 @@ Postulate a possible transfer function form that you believe is consistent with 
 
 <a class="textbook-anchor figure-anchor" id="fig-p9-1"></a>
 ![](../images/page-0335-bbox_221_363_687_496.jpg){.lightbox}
-
-Frequency (Radians/Time)
 
 ![](../images/page-0335-bbox_229_545_689_679.jpg){.lightbox}
 

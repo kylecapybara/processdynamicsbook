@@ -1,13 +1,8 @@
 ---
-title: "Process dynamics, modeling, and control"
+pagetitle: "Process dynamics, modeling, and control"
 ---
 
-<div class="book-hero">
-<p class="book-kicker">First edition, 1994 | Oxford University Press</p>
-<h2>Process dynamics, modeling, and control</h2>
-<p class="book-lead">A searchable Quarto edition generated from the alternate scan.</p>
-<p class="book-byline">Babatunde A. Ogunnaike and W. Harmon Ray</p>
-</div>
+# Process dynamics, modeling, and control {.unnumbered #chapter-index}
 
 ## About this book {#sec-about-this-book}
 

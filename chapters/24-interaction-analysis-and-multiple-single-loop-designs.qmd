@@ -356,7 +356,9 @@ exactly as we earlier obtained in Eqs. (21.18) and (21.19). By considering each 
 
 The following are examples of how to calculate the RGA for some specific systems.
 
-#### Example 21.2 RGA FOR THE WOOD AND BERRY DISTILLATION COLUMN OF EXAMPLE 20.6 USING MATRIX METHODS {#sec-example-21-2-rga-for-the-wood-and-berry-distillation-column-of-example-20-6-using-matrix-methods}
+<a class="textbook-anchor example-anchor" id="sec-example-21-2-rga-for-the-wood-and-berry-distillation-column-of-example-20-6-using-matrix-methods"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.2 RGA FOR THE WOOD AND BERRY DISTILLATION COLUMN OF EXAMPLE 20.6 USING MATRIX METHODS"}
 
 Find the RGA for the Wood and Berry binary distillation column whose transfer function matrix is as given in Eq. (20.26).
 
@@ -386,7 +388,11 @@ The following example is computationally more burdensome because it involves a  
 
 <!-- OCR source: page-0760.md -->
 
-### Example 21.3 RGA FOR A BINARY DISTILLATION COLUMN WITH A SIDESTREAM DRAW-OFF USING MATRIX METHODS {#sec-example-21-3-rga-for-a-binary-distillation-column-with-a-sidestream-draw-off-using-matrix-methods}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-21-3-rga-for-a-binary-distillation-column-with-a-sidestream-draw-off-using-matrix-methods"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.3 RGA FOR A BINARY DISTILLATION COLUMN WITH A SIDESTREAM DRAW-OFF USING MATRIX METHODS"}
 
 In Ref. [2], the transfer function model for a pilot scale, binary distillation column used to separate ethanol and water was given as in Eq. (21.38) below, where the process variables are (in terms of deviations from their respective steady-state values):
 
@@ -432,6 +438,8 @@ From here, a term-by-term multiplication of the elements in Eqs. (21.39) and (21
 $$ \Lambda=\left[\begin{array}{ccc}1.95&-0.65&-0.3\\-0.66&1.88&-0.22\\-0.29&-0.23&1.52\end{array}\right] \tag{21.42} $$
 
 Observe carefully that the elements sum to unity across any row, and down any column.
+
+:::
 
 ## 21.4 LOOP PAIRING USING THE RGA {#sec-21-4}
 
@@ -702,7 +710,9 @@ It should not come as a surprise that RGA's for nonlinear systems are distinguis
 
 We shall now present examples to illustrate these two procedures for obtaining RGA's for nonlinear systems, and how such RGA's are used for loop pairing.
 
-#### Example 21.5 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 1. THE BLENDING PROCESS {#sec-example-21-5-rga-and-loop-pairing-for-nonlinear-systems-1-the-blending-process}
+<a class="textbook-anchor example-anchor" id="sec-example-21-5-rga-and-loop-pairing-for-nonlinear-systems-1-the-blending-process"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.5 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 1. THE BLENDING PROCESS"}
 
 The process shown in Figure 21.2 below is used to blend two process streams containing pure material A and pure material B, with respective (molal) flowrates,  $F_{A}$ and  $F_{B}$. The objective is to control both the total product flowrate F, and the product composition, represented as x, and calculated in terms of mole fraction of material A in the blend.
 
@@ -811,7 +821,11 @@ The technique of utilizing an approximate linear model (obtained by linearizatio
 
 The following example illustrates this technique.
 
-### Example 21.6 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 2. THE STIRRED MIXING TANK {#sec-example-21-6-rga-and-loop-pairing-for-nonlinear-systems-2-the-stirred-mixing-tank}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-21-6-rga-and-loop-pairing-for-nonlinear-systems-2-the-stirred-mixing-tank"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.6 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 2. THE STIRRED MIXING TANK"}
 
 The stirred mixing tank introduced in Chapter 20 (see Figure 20.1), is a multivariable system in which the cold and hot stream flowrates are to be used in controlling the liquid level and tank temperature.
 
@@ -915,6 +929,8 @@ and it suggests that we can achieve perfect control of the level without interac
 
 These simple examples have therefore demonstrated that the RGA can indeed be used for nonlinear as well as for linear systems. That the RGA sometimes recommends different pairings at different operating conditions confirms to us that even though the analysis has been based on approximate linearized models, this cardinal property of nonlinear systems is not lost.
 
+:::
+
 ## 21.6 LOOP PAIRING FOR SYSTEMS WITH PURE INTEGRATOR MODES {#sec-21-6}
 
 Since interaction analysis via the RGA involves using steady-state information, a particularly interesting situation arises when dealing with processes that contain pure integrator elements, since pure integrator elements show no steady state.
@@ -923,7 +939,9 @@ Since interaction analysis via the RGA involves using steady-state information, 
 
 Even though McAvoy [7] has several suggestions as to what might be done in such cases, we use the following example to suggest an alternative way of dealing with systems of this nature.
 
-### Example 21.7 RGA FOR AN INDUSTRIAL DE-ETHANIZER {#sec-example-21-7-rga-for-an-industrial-de-ethanizer}
+<a class="textbook-anchor example-anchor" id="sec-example-21-7-rga-for-an-industrial-de-ethanizer"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.7 RGA FOR AN INDUSTRIAL DE-ETHANIZER"}
 
 The transfer function for a  $2 \times 2$ subsystem extracted from the  $3 \times 3$ model obtained by Tyreus [8] for an industrial de-ethanizer is given below. Obtain the RGA for this system and use it to recommend loop pairing:
 
@@ -965,6 +983,8 @@ The approach of representing the integrator element by I, calculating the RGA wi
 
 <!-- OCR source: page-0776.md -->
 
+:::
+
 ## 21.7 LOOP PAIRING FOR NONSQUARE SYSTEMS {#sec-21-7}
 
 Our discussion so far has centered around how to obtain RGA's, and how to use them for input/output pairing when the process has an equal number of input and output variables. Such systems are referred to as square systems because their transfer function matrices are square.
@@ -985,7 +1005,9 @@ By economic considerations, or other such means, decide which m of the n output 
 
 Let us illustrate this with an example.
 
-### Example 21.8 RGA AND LOOP PAIRING FOR AN UNDERDEFINED NONSQUARE SYSTEM: A BINARY DISTILLATION COLUMN {#sec-example-21-8-rga-and-loop-pairing-for-an-underdefined-nonsquare-system-a-binary-distillation-column}
+<a class="textbook-anchor example-anchor" id="sec-example-21-8-rga-and-loop-pairing-for-an-underdefined-nonsquare-system-a-binary-distillation-column"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.8 RGA AND LOOP PAIRING FOR AN UNDERDEFINED NONSQUARE SYSTEM: A BINARY DISTILLATION COLUMN"}
 
 Consider the situation in which the binary distillation column used in Example 21.3 has its sidestream draw-off rate set at a fixed amount that cannot be changed, and yet all three of its output variables, the overhead mole fraction of ethanol, the sidestream mole fraction of ethanol, and the Tray #19 temperature are still being monitored, and are to be controlled. Since we have lost one control variable, the process model now becomes:
 
@@ -1032,6 +1054,8 @@ Note that according to this control scheme, as indicated in Eq. (21.77), the sid
 
 This example has shown that for underdefined systems, the strategy is to choose a square subsystem by dropping off the excess number of output variables on the basis of economic importance; the subsequent analysis is the same as for square systems.
 
+:::
+
 ### 21.7.3 Overdefined Systems {#sec-21-7-3}
 
 The real challenge in deciding on loop pairings for nonsquare systems is presented by overdefined systems. In this case, we have an excess of input variables, and therefore we can actually achieve arbitrary control of the fewer output variables in more than one way.
@@ -1050,7 +1074,9 @@ The strategy is therefore:
 
 This is best illustrated with an example.
 
-### Example 21.9 RGA AND LOOP PAIRING FOR AN OVERDEFINED NONSQUARE SYSTEM {#sec-example-21-9-rga-and-loop-pairing-for-an-overdefined-nonsquare-system}
+<a class="textbook-anchor example-anchor" id="sec-example-21-9-rga-and-loop-pairing-for-an-overdefined-nonsquare-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.9 RGA AND LOOP PAIRING FOR AN OVERDEFINED NONSQUARE SYSTEM"}
 
 A certain multivariable system has two outputs  $y_{1}$ and  $y_{2}$ that can be controlled by any of three available inputs  $m_{1}, m_{2}$, and  $m_{3}$. Through pulse testing, the following transfer function model was obtained:
 
@@ -1107,6 +1133,8 @@ Having thus decided on Subsystem 1, the implication is that the input variables 
 
 One must realize, of course, that there may be constraints on some of the manipulated variables or time delays in some of the dynamics or other issues that could be important in choosing the best subsystem or pairing. Thus as will be discussed in more detail below, one must consider these as well as the RGA in the final choice of control system design.
 
+:::
+
 ## 21.8 FINAL COMMENTS ON LOOP PAIRING AND THE RGA {#sec-21-8}
 
 ### 21.8.1 Loop Pairing in the Absence of Process Models {#sec-21-8-1}
@@ -1155,7 +1183,9 @@ The RGA and the Niederlinski index provide guidance on the choice of loop pairin
 
 Let us illustrate these ideas with some examples.
 
-### Example 21.10 LOOP PAIRING FOR THE STIRRED MIXING TANK WITH ADDITIONAL HEATER {#sec-example-21-10-loop-pairing-for-the-stirred-mixing-tank-with-additional-heater}
+<a class="textbook-anchor example-anchor" id="sec-example-21-10-loop-pairing-for-the-stirred-mixing-tank-with-additional-heater"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.10 LOOP PAIRING FOR THE STIRRED MIXING TANK WITH ADDITIONAL HEATER"}
 
 Suppose that the stirred mixing tank of Example 20.3 (Figure 20.1) has added an in-tank heater for temperature control with heater power Q, so that the model becomes:
 
@@ -1197,7 +1227,11 @@ so that either Subsystem 2 or 3 using the in-tank heater would be preferred base
 
 Suppose that in order to overcome the heater power limitation, a much larger heater was installed in the tank, but because of its massiveness it has a very large time delay between the control signal and the actual power delivery. The poor RGA choice of Subsystem 1 could still be the best choice because of the sluggish closed-loop response with the heater.
 
-### Example 21.11 LOOP PAIRING WITH TIMESCALE DECOUPLING {#sec-example-21-11-loop-pairing-with-timescale-decoupling}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-21-11-loop-pairing-with-timescale-decoupling"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.11 LOOP PAIRING WITH TIMESCALE DECOUPLING"}
 
 Consider the in-line blending problem of Example 21.5. Recall that when we wish a blend which contains 20% species A, the RGA is:
 
@@ -1206,7 +1240,11 @@ $$ \Lambda=\left[\begin{array}{cc}{{{0.2}}}&{{{0.8}}} \\{{{0.8}}}&{{{0.2}}}\end{
 
 Based on RGA analysis alone, pairing the total flowrate,  $y_{1}$, to the flowrate of  $A$,  $m_{1}$, and the blend composition,  $y_{2}$, to the flowrate of  $B$,  $m_{2}$, would not be a recommended pairing. However, if the flow measurement and valve dynamics were very rapid, then the closed-loop response of the  $y_{1}-m_{1}$ loop would be extremely fast (on the order of seconds). By contrast, if the composition analyser had a significant time constant (on the order of minutes), then the  $y_{2}-m_{2}$ loop would be 10 - 100 times slower than the  $y_{1}-m_{1}$ loop. In this case, timescale decoupling would mean the control loops could be considered virtually independent of each other, and no serious interactions would occur.
 
-### Example 21.12 ANOTHER FORM OF TIMESCALE DECOUPLING {#sec-example-21-12-another-form-of-timescale-decoupling}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-21-12-another-form-of-timescale-decoupling"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 21.12 ANOTHER FORM OF TIMESCALE DECOUPLING"}
 
 Consider the  $2 \times 2$ system with the transfer function:
 
@@ -1242,6 +1280,8 @@ The lesson here is that the RGA provides only a guide to steady-state interactio
 :::
 
 <!-- OCR source: page-0785.md -->
+
+:::
 
 ## 21.9 CONTROLLER DESIGN PROCEDURE {#sec-21-9}
 
@@ -1337,8 +1377,6 @@ $$ y_{2}(s)\;=\;\frac{-19.4\;e^{-3s}}{14.4s\;+\;1}u_{2}(s) $$
 <a class="textbook-anchor figure-anchor" id="fig-21-7"></a>
 ![](../images/page-0788-bbox_287_50_841_316.jpg){.lightbox}
 
-(b)
-
 ![](../images/page-0788-bbox_287_344_841_610.jpg){.lightbox}
 
 ::: {.textbook-figure-caption}
@@ -1374,8 +1412,6 @@ If we close both loops and make the same set-point change in  $y_{1}$ (no set-po
 <a class="textbook-anchor figure-anchor" id="fig-21-8"></a>
 ![](../images/page-0789-bbox_162_56_750_331.jpg){.lightbox}
 
-(b)
-
 ![](../images/page-0789-bbox_175_356_756_627.jpg){.lightbox}
 
 ::: {.textbook-figure-caption}
@@ -1383,10 +1419,6 @@ If we close both loops and make the same set-point change in  $y_{1}$ (no set-po
 :::
 
 Figure 21.7. Thus we must detune both loops. Using the detuning rule in Eq. (21.89), for  $\lambda = 2$ we see that the original controller gains must be multiplied by a factor of 0.59 so that the new tuning is:
-
-Loop 1
-
-Loop 2
 
 <a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-128"></a>
 $$ K_{c_{1}}=0.47 $$

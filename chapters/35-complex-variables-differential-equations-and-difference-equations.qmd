@@ -1,4 +1,4 @@
-# Complex Variables, Differential Equations, And Difference Equations {#chapter-35-complex-variables-differential-equations-and-difference-equations}
+# Complex Variables, Differential Equations, And Difference Equations {.unnumbered #chapter-35-complex-variables-differential-equations-and-difference-equations}
 
 <!-- OCR source: page-1181.md -->
 
@@ -25,13 +25,7 @@ $$ \mathrm{Re}z=x;\mathrm{Im}z=y $$
 
 (B.2)
 
-1155
-
 <!-- OCR source: page-1182.md -->
-
-1156
-
-APPENDIX B
 
 ![](../images/page-1182-bbox_351_48_731_224.jpg){.lightbox}
 
@@ -71,8 +65,6 @@ $$ |z|^{2}\;=\;(\mathrm{Re}\;z)^{2}+(\mathrm{Im}\;z)^{2} $$
 (B.4)
 
 <!-- OCR source: page-1183.md -->
-
-1157
 
 ## Complex Conjugate {#sec-complex-conjugate}
 
@@ -140,10 +132,6 @@ $$ |z|=r\sqrt{\cos^{2}\theta+\sin^{2}\theta}=r $$
 
 <!-- OCR source: page-1184.md -->
 
-1158
-
-APPENDIX B
-
 The angle  $\theta$ is called the argument of z, and we may write:  $\theta = \arg z$. If the complex number z is interpreted as a directed line segment in the complex plane connecting the point  $(x, y)$ and the origin, then, as stated earlier, r is the length (or magnitude) of this line and  $\theta$ the angle (in radians) that this line makes with the positive real axis. Observe, however, that  $\theta$ is not unique because for any positive integer k, the angles given by  $(\theta + 2k\pi)$ equally qualify as arguments of the same complex number. Thus we define the principal value of  $\arg z$ (sometimes denoted by  $\arg z$) as that unique value of  $\theta$ for which:
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-14"></a>
@@ -192,8 +180,6 @@ $$ \theta=\tan^{-1}\left(\frac{y}{x}\right) $$
 In using Eq. (B.15b) care must be taken to ensure that the quadrant in which the point  $(x, y)$ falls is taken into consideration. The potential pitfall lies in the fact that the individual signs associated with x and with y — the most critical information needed to determine  $\theta$ accurately — are lost in the process of evaluating the ratio y/x. The information about the quadrant in which z is located is not “automatically” contained in Eq. (B.15b); it must be “manually” supplied. Observe therefore that as it stands, Eq. (B.15b) will always give  $\theta$ values in the range  $[-\pi/2, \pi/2]$; this will be valid as long as x is positive. When x is negative, the appropriate value of  $\theta$ is obtained by adding  $\pi$.
 
 <!-- OCR source: page-1185.md -->
-
-1159
 
 ### 2. From Polar to Cartesian {#sec-2-from-polar-to-cartesian}
 
@@ -262,10 +248,6 @@ $$ z_{1}.z_{2}=\left(x_{1}+j y_{1}\right)\left(x_{2}+j y_{2}\right) $$
 
 <!-- OCR source: page-1186.md -->
 
-1160
-
-APPENDIX B
-
 which, upon expanding and rearranging becomes:
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-28"></a>
@@ -328,8 +310,6 @@ $$ \arg\left(z\right)=\arg\left(z_{1}\right)-\arg\left(z_{2}\right) $$
 (B.27)
 
 <!-- OCR source: page-1187.md -->
-
-1161
 
 #### B.1.4 Powers and Roots of Complex Numbers {#sec-b-1-4-powers-and-roots-of-complex-numbers}
 
@@ -404,15 +384,9 @@ We may now apply de Moivre's theorem to the RHS and obtain finally:
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-47"></a>
 $$ z=\cos\left(\frac{2\pi k}{n}\right)+j\sin\left(\frac{2\pi k}{n}\right)(k=0,1,2,\ldots,n-1) $$
 
-(B.35)
+(B.35) as the expression for the n roots of the Eq. (B.32).
 
 <!-- OCR source: page-1188.md -->
-
-1162
-
-APPENDIX B
-
-as the expression for the n roots of the Eq. (B.32).
 
 The references provided at the end of the Appendix (particularly Ref. [6]) are recommended to the reader interested in further information on complex variables.
 
@@ -462,8 +436,6 @@ $$ y(t)=\exp\left[-\int\alpha(t)dt\right]\left\{y(0)+\int\exp\left[\int\alpha(t)
 (B.40)
 
 <!-- OCR source: page-1189.md -->
-
-1163
 
 In the special case when the coefficient  $\alpha$ is a constant, the first-order differential Eq. (B. 39) becomes:
 
@@ -528,10 +500,6 @@ $$ a_{0}m^{n}+a_{1}m^{n-1}+\ldots+a_{n-1}m+a_{n}=0 $$
 
 <!-- OCR source: page-1190.md -->
 
-1164
-
-APPENDIX B
-
 The specific form of the solution is most easily found from the method of Laplace transforms (see Appendix C); it is also possible to solve these equations by matrix methods as shown below.
 
 ## Matrix Methods {#sec-matrix-methods}
@@ -565,8 +533,6 @@ $$ \frac{d\mathbf{z}(t)}{dt}=\mathbf{A}\mathbf{z}(t)+\mathbf{f}(t) $$
 where the $n$-dimensional vectors $\mathbf{z}(t)$, $\mathbf{f}(t)$, and the $n \times n$ matrix $\mathbf{A}$ are given by:
 
 <!-- OCR source: page-1191.md -->
-
-1165
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-66"></a>
 $$ \mathbf{z}(t)=\begin{bmatrix}z_{1}(t)\\ z_{2}(t)\\ \cdots\\ z_{n}(t)\end{bmatrix};\quad\mathbf{f}(t)=\begin{bmatrix}0\\ 0\\ \cdots\\ \frac{q(t)}{a_{0}}\end{bmatrix}; $$
@@ -606,10 +572,6 @@ where the matrix exponentials may be computed using Eq. (D.87) of Appendix D.
 In the special case where the coefficient matrices A, B,  $\Gamma$, C in Eq. (B.53) are functions of t, the solution takes the form shown in Eqs. (D.91) and (D.92) in Appendix D.
 
 <!-- OCR source: page-1192.md -->
-
-1166
-
-APPENDIX B
 
 #### B.2.3 Delay-Differential Equations {#sec-b-2-3-delay-differential-equations}
 
@@ -652,8 +614,6 @@ $$ y(1)\;=\;-y(0)\;\alpha_{,}+q(1) $$
 and subsequent substitution into Eq. (B.57) for consecutive values of k gives:
 
 <!-- OCR source: page-1193.md -->
-
-1167
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-75"></a>
 $$ y(2)\;=\;y(0)\left(-\alpha\right)^{2}-\alpha q(1)+q(2) $$
@@ -713,10 +673,6 @@ Just as we use Laplace transforms with ordinary differential equations, it is po
 
 <!-- OCR source: page-1194.md -->
 
-1168
-
-APPENDIX B
-
 
 By introducing $n$ new variables $z_{1}(k), z_{2}(k), \ldots, z_{n}(k)$ defined as follows:
 
@@ -750,8 +706,6 @@ where we see that the $n$-dimensional vectors $\mathbf{z}(k)$, $\mathbf{f}(k)$, 
 $$ \mathbf{z}(k)=\begin{bmatrix}z_{1}(k)\\ z_{2}(k)\\ \cdots\\ z_{n}(k)\end{bmatrix};\qquad\mathbf{f}(k)=\begin{bmatrix}0\\ 0\\ \cdots\\ \frac{q(k)}{a_{0}}\end{bmatrix}; $$
 
 <!-- OCR source: page-1195.md -->
-
-1169
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-88"></a>
 $$ \Phi=\left[\begin{array}{c c c c c}{{{0}}}&{{{1}}}&{{{0}}}&{{{\cdots}}}&{{{0}}} \\{{{0}}}&{{{0}}}&{{{1}}}&{{{\cdots}}}&{{{0}}} \\{{{\cdots}}}&{{{\cdots}}}&{{{\cdots}}}&{{{\cdots}}}&{{{\cdots}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\cdots}}}&{{{1}}} \\{{{\frac{-a_{n}}{a_{0}}}}}&{{{\frac{-a_{n-1}}{a_{0}}}}}&{{{\frac{-a_{n-2}}{a_{0}}}}}&{{{\cdots}}}&{{{\frac{-a_{1}}{a_{0}}}}}\end{array}\right] $$
@@ -799,10 +753,6 @@ where  $f(\cdot)$ is some nonlinear function of the indicated arguments.
 
 <!-- OCR source: page-1196.md -->
 
-1170
-
-APPENDIX B
-
 For linear equations, there are well-defined, systematic procedures for finding solutions in all cases, some of which were reviewed in Section B.2. Unfortunately there are no corresponding general procedures for generating solutions to all nonlinear equations. In fact, the determination of analytical solutions for nonlinear equations of any order is not always possible in general; only in a few very special cases are there some specialized methods for obtaining analytical solutions. In the vast majority of cases, one must resort to numerical techniques for constructing the approximate solutions. Thus, this section will be devoted to describing the basic approaches to numerical solution of nonlinear differential equations.
 
 ## Numerical Methods {#sec-numerical-methods}
@@ -826,13 +776,9 @@ $$ y=\eta(t) $$
 
 Before reviewing specific numerical techniques, we note the following important issues and questions raised by numerical methods:
 
-1. The numerical solution  $y(0)$,  $y(1)$,  $y(2)$, ...,  $y(k)$, ... constitutes only an approximation to the exact but unknown solution because of unavoidable errors introduced in the course of its computation. These errors arise from two separate sources: (a) from the numerical methods formula itself (which must be obtained by introducing some approximations), and (b) from the fact that in any computation, only a finite number of significant
+1. The numerical solution  $y(0)$,  $y(1)$,  $y(2)$, ...,  $y(k)$, ... constitutes only an approximation to the exact but unknown solution because of unavoidable errors introduced in the course of its computation. These errors arise from two separate sources: (a) from the numerical methods formula itself (which must be obtained by introducing some approximations), and (b) from the fact that in any computation, only a finite number of significant digits can be retained. The former is referred to as discretization (or formula) error; the latter as round-off error.
 
 <!-- OCR source: page-1197.md -->
-
-1171
-
-digits can be retained. The former is referred to as discretization (or formula) error; the latter as round-off error.
 
 2. Is it always possible to estimate the magnitude of these errors? This question is important from the point of view of evaluating the integrity of the solutions generated by various numerical methods.
 
@@ -883,10 +829,6 @@ $$ y(k+1)\;=\;y(k)\;+\;\Delta t f(t_{k},y(k)) $$
 
 <!-- OCR source: page-1198.md -->
 
-1172
-
-APPENDIX B
-
 Observe now that starting with the initial value  $y(0)$, Eq. (B.77) can be used recursively to generate the sequence  $y(1)$,  $y(2)$,  $y(3)$, ... as the required approximate solution to Eq. (B.73).
 
 The formula in Eq. (B.75) is known as Euler's method; it represents one of the simplest schemes available for solving initial-value problems. It has the advantage that it is very straightforward to use, and very easy to program on the computer; its main disadvantage is that it is not very accurate. It can be shown that the local formula error for Euler's method is proportional to  $(\Delta t)^{2}$ and to the second derivative of  $\eta(t)$, the true, but unknown solution.
@@ -924,8 +866,6 @@ $$ f(t,\eta(t))\approx\frac{f(t_{k},\eta(t_{k}))+f(t_{k+1},\eta(t_{k+1}))}{2} $$
 and upon replacing  $\eta(t_k)$ and  $\eta(t_{k+1})$ with their respective approximate values  $y(k)$ and  $y(k+1)$ we obtain the improved formula:
 
 <!-- OCR source: page-1199.md -->
-
-1173
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-104"></a>
 $$ y(k+1)\;=\;y(k)\;+\;\Delta t\left\{\frac{f(t_{k},y(k))\;+\;f(t_{k+1},y(k+1))}{2}\right\} $$
@@ -980,10 +920,6 @@ It should be mentioned that there are many other categories of numerical methods
 
 <!-- OCR source: page-1200.md -->
 
-1174
-
-APPENDIX B
-
 ## Higher Order Equations {#sec-higher-order-equations}
 
 It can be easily shown that any higher order differential equation can be reduced to a system of several first-order equations of the type in Eq. (B.73). Numerical techniques applicable to first-order equations extend quite straightforwardly to systems of first-order equations. Thus problems involving higher order equations, or those involving systems of first-order equations, do not raise any additional issues of consequence. See, for example, Refs. [14, 16].
@@ -1025,8 +961,6 @@ Two important references providing detailed and thorough treatments of the topic
 13. Milne-Thompson, L. M., The Calculus of Finite Differences, Macmillan, London (1933)
 
 <!-- OCR source: page-1201.md -->
-
-1175
 
 There are numerous useful references on the general subject of Numerical Methods; the following is somewhat of a representative sample in terms of breadth and depth of coverage.
 
@@ -1073,13 +1007,7 @@ This is an expression for the general integral transform;  $K(s,t)$, the functio
 
 By specifying various kernels and limits of integration, several useful integral transforms can be obtained from Eq. (C.1). For example, when $a = 0$, $b = \infty$, and $K(s, t) = e^{-st}$, we have the Laplace transform defined in Eq. (3.1). Some other examples are:
 
-1177
-
 <!-- OCR source: page-1204.md -->
-
-1178
-
-APPENDIX C
 
 1. FOURIER TRANSFORM:  $a = -\infty, b = \infty, K(\omega, t) = e^{-j\omega t}$
 
@@ -1125,7 +1053,6 @@ where the coefficients are given by:
 
 LAPLACE AND z-TRANSFORMS
 
-1179
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-116"></a>
 $$ a_{n}=\frac{1}{L}\int_{-L}^{L}f(t)\cos\left(\frac{n\pi t}{L}\right)dt $$
@@ -1167,10 +1094,6 @@ We may now observe that, in the spirit of the general integral transform pair gi
 Not all functions are Fourier transformable. In particular, some important functions employed in process dynamics and control — for example, the step function, and the ramp function — are not Fourier transformable because they are functions that do not decay to zero fast enough as  $t \to \infty$. Also, the domain of the functions encountered in process dynamics and control is usually the semi-infinite region  $0 \leq t < \infty$ and not the infinite region of the Fourier transform. Thus the Fourier transform may not be the most natural for process dynamics and control problems in general. The Laplace transform is the result of modifying the Fourier transform to better suit such problems.
 
 <!-- OCR source: page-1206.md -->
-
-1180
-
-APPENDIX C
 
 #### C.3.1 Definition and Inverse Formula {#sec-c-3-1-definition-and-inverse-formula}
 
@@ -1228,7 +1151,6 @@ Eq. (C.11) immediately becomes:
 
 LAPLACE AND z-TRANSFORMS
 
-1181
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-127"></a>
 $$ f(t)=\lim_{\omega\to\infty}\frac{1}{2\pi j}\int_{\alpha-j\omega}^{\alpha+j\omega}\hat{f}(s)e^{st}ds $$
@@ -1282,15 +1204,9 @@ $$ L\left\{f^{(n)}(t)\right\}=s^{n}\hat{f}(s) $$
 
 (C.18)
 
-and an nth derivative is turned to an nth power of s. This result is very useful in obtaining transfer functions from differential equation models; it provides the
+and an nth derivative is turned to an nth power of s. This result is very useful in obtaining transfer functions from differential equation models; it provides the motivation for working with deviation variables, since, by definition, these have zero initial conditions.
 
 <!-- OCR source: page-1208.md -->
-
-1182
-
-APPENDIX C
-
-motivation for working with deviation variables, since, by definition, these have zero initial conditions.
 
 ### 3. Transform of Integrals {#sec-3-transform-of-integrals}
 
@@ -1360,7 +1276,6 @@ Conversely:
 
 LAPLACE AND z-TRANSFORMS
 
-1183
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-141"></a>
 $$ f(t)\;=\;\frac{-1}{t}L^{-1}\left\{\frac{d}{d s}\hat{f}(s)\right\} $$
@@ -1420,10 +1335,6 @@ $$ \Phi(s)\;=\;\int_{0}^{T}f(t)e^{-st}\,dt $$
 then
 
 <!-- OCR source: page-1210.md -->
-
-1184
-
-APPENDIX C
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-150"></a>
 $$ L\{f(t)\}\;=\;\frac{\Phi(s)}{1-e^{-Ts}} $$
@@ -1486,7 +1397,6 @@ $$ \xi(t)\;=\;\int_{0}^{t}f(t-\lambda)g(\lambda)\;d\lambda $$
 
 LAPLACE AND z-TRANSFORMS
 
-1185
 
 It has the following properties:
 
@@ -1544,10 +1454,6 @@ $$ y(s)=\frac{A_{1}}{s-r_{1}}+\frac{A_{2}}{s-r_{2}}+\cdots+\frac{A_{n}}{s-r_{n}}
 By the linearity property of Laplace transforms, and by the fact that:
 
 <!-- OCR source: page-1212.md -->
-
-1186
-
-APPENDIX C
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-164"></a>
 $$ L^{-1}\{1/(s-a)\}\;=\;e^{a t} $$
@@ -1607,7 +1513,6 @@ $$ A_{1}=\lim_{s\to r_{1}}\left[(s-r_{1})\frac{P(s)}{Q(s)}\right] $$
 
 LAPLACE AND z-TRANSFORMS
 
-1187
 
 In general:
 
@@ -1675,10 +1580,6 @@ $$ \Phi_{2}(s)=(s^{2}+5s+1)/s(s+3) $$
 $$ \Phi_{3}(s)=(s^{2}+5s+1)/s(s+2) $$
 
 <!-- OCR source: page-1214.md -->
-
-1188
-
-APPENDIX C
 
 Thus:
 
@@ -1748,7 +1649,6 @@ $$ \begin{align*}(s-r_{m})^{k}R(s)&=(s-r_{m})^{k}R^{0}(s)+B_{k}^{^{\prime}}+(s-r
 
 LAPLACE AND z-TRANSFORMS
 
-1189
 
 And now, by differentiating with respect to s and setting  $s = r_{m}$, we obtain:
 
@@ -1811,10 +1711,6 @@ Thus, we obtain, in the usual manner (multiplying by s and setting s = 0):
 $$ A_{1}=\frac{1}{9} $$
 
 <!-- OCR source: page-1216.md -->
-
-1190
-
-APPENDIX C
 
 Next, we obtain:
 
@@ -1886,7 +1782,6 @@ $$ R(s)\;=\;\frac{4}{s(s^{2}+2s+2)} $$
 
 LAPLACE AND z-TRANSFORMS
 
-1191
 
 Solution:
 
@@ -1947,10 +1842,6 @@ $$ \alpha=\operatorname{Re}(C_{1})=\operatorname{Re}\left[\frac{\varPhi^{+}(r)}{
 (C.63a)
 
 <!-- OCR source: page-1218.md -->
-
-1192
-
-APPENDIX C
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-221"></a>
 $$ \beta=\mathrm{Im}(C_{1})=\mathrm{Im}\left[\frac{\Phi^{+}(r)}{(r-r^{*})}\right] $$
@@ -2015,7 +1906,6 @@ obtaining in the usual manner that  $A_{1}=3$, and  $A_{2}=-8$. The complete par
 
 LAPLACE AND z-TRANSFORMS
 
-1193
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-230"></a>
 $$ R (s) = 1 + \frac {3}{(s + 4)} - \frac {8}{(s + 5)} $$
@@ -2026,17 +1916,23 @@ Reference [1] should be consulted for more information about the Laplace transfo
 
 Table C.1. Table of Laplace Transforms of Some Common Functions
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td></td><td>$\hat{f}(s)$</td><td>$f(t)$</td></tr><tr><td>1.</td><td>$\frac{1}{s}$</td><td>1</td></tr><tr><td>2.</td><td>$\frac{1}{s^2}$</td><td>t</td></tr><tr><td>3.</td><td>$\frac{1}{s^n}$</td><td>$\frac{t^{n-1}}{(n-1)!}$</td></tr><tr><td>4.</td><td>$s^{-3/2}$</td><td>$2\sqrt{\frac{t}{\pi}}$</td></tr><tr><td>5.</td><td>$\frac{\Gamma(k)}{s^k} (k \geq 0)$</td><td>$t^{k-1}$</td></tr><tr><td>6.</td><td>$\frac{\Gamma(k)}{(s+a)^k} (k \geq 0)$</td><td>$t^{k-1}e^{-at}$</td></tr><tr><td>7a.</td><td>$\frac{1}{s+a}$</td><td>$e^{-at}$</td></tr><tr><td>7b.</td><td>$\frac{1}{\tau s+1}$</td><td>$\frac{1}{\tau}e^{-t/\tau}$</td></tr><tr><td>8.</td><td>$\frac{1}{s(\tau s+1)}$</td><td>$1-e^{-t/\tau}$</td></tr><tr><td>9a.</td><td>$\frac{1}{(s+a)^2}$</td><td>$te^{-at}$</td></tr><tr><td>9b.</td><td>$\frac{1}{(\tau s+1)^2}$</td><td>$\frac{t}{\tau^2}e^{-t/\tau}$</td></tr><tr><td>10.</td><td>$\frac{1}{s(\tau s+1)^2}$</td><td>$1-(1+t/\tau)e^{-t/\tau}$</td></tr><tr><td>11a.</td><td>$\frac{1}{(s+a)^n} (n=1,2,\ldots)$</td><td>$\frac{1}{(n-1)!}t^{n-1}e^{-at}$</td></tr><tr><td>11b.</td><td>$\frac{1}{(\tau s+1)^n} (n=1,2,\ldots)$</td><td>$\frac{1}{\tau^n(n-1)!}t^{n-1}e^{-t/\tau}$</td></tr><tr><td>12.</td><td>$\frac{1}{(s+a)(s+b)}$</td><td>$\frac{1}{(b-a)}(e^{-at}-e^{-bt})$</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1220.md -->
 
-1194
-
-APPENDIX C
-
 Table C.1. Continued
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td></td><td>$\hat{f}(s)$</td><td>$f(t)$</td></tr><tr><td>13.</td><td>$\frac{s}{(s+a)(s+b)}$</td><td>$\frac{1}{(b-a)}\left(be^{-bt}-ae^{-at}\right)$</td></tr><tr><td>14.</td><td>$\frac{1}{s(s+a)(s+b)}$</td><td>$\frac{1}{ab}\left[1+\frac{1}{(a-b)}\left(be^{-at}-ae^{-bt}\right)\right]$</td></tr><tr><td>15.</td><td>$\frac{b}{s^2+b^2}$</td><td>sin bt</td></tr><tr><td>16.</td><td>$\frac{b}{s^2-b^2}$</td><td>sinh bt</td></tr><tr><td>17.</td><td>$\frac{s}{s^2+b^2}$</td><td>cos bt</td></tr><tr><td>18.</td><td>$\frac{s}{s^2-b^2}$</td><td>cosh bt</td></tr><tr><td>19.</td><td>$\frac{b^2}{s(s^2+b^2)}$</td><td>(1-cos bt)</td></tr><tr><td>20.</td><td>$\frac{b}{(s+a)^2+b^2}$</td><td>$e^{-at}\sin bt$</td></tr><tr><td>21.</td><td>$\frac{s+a}{(s+a)^2+b^2}$</td><td>$e^{-at}\cos bt$</td></tr><tr><td>22.</td><td>$\hat{f}(s+a)$</td><td>$e^{-at}f(t)$</td></tr><tr><td>23.</td><td>$e^{-bs}\hat{f}(s)$</td><td>$f(t-b)$; with $f(t)=0$ for $t&lt;0$</td></tr></table>
+</div>
+</section>
+
 
 ## C.4 THE z-TRANSFORM {#sec-c-4-the-z-transform}
 
@@ -2050,7 +1946,6 @@ Consider the situation in which the continuous function  $f(t)$  in the Laplace 
 
 LAPLACE AND z-TRANSFORMS
 
-1195
 
 of spikes at the discrete sample points  $t_{0}, t_{1}, \ldots, t_{i}, \ldots$, and may therefore be represented mathematically as:
 
@@ -2108,15 +2003,9 @@ and refer to the resulting  $L[f^{*}(t)]$ as the “z-transform” of  $f^{*}(t)
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-238"></a>
 $$ \hat{f}(z)\;=\;\mathcal{Z}\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}f(t_{k})z^{-k} $$
 
-(C.71)
+(C.71) which is the “formal” definition of the z-transform of the sampled signal  $f^{*}(t)$.
 
 <!-- OCR source: page-1222.md -->
-
-1196
-
-APPENDIX C
-
-which is the “formal” definition of the z-transform of the sampled signal  $f^{*}(t)$.
 
 Because Eq. (C.69) is a valid Laplace transform, its inverse transform is given by Eq. (C.13); and upon introducing the transformation in Eq. (C.70), we obtain:
 
@@ -2166,7 +2055,6 @@ $$ \mathcal{Z}\{f(k+1)\}\;=\;\hat{z f}(z) $$
 
 LAPLACE AND z-TRANSFORMS
 
-1197
 
 Also:
 
@@ -2252,15 +2140,9 @@ Similarly, since from Eq. (C.85):
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-255"></a>
 $$ \nabla^{2}f(k)\;=\;\nabla(\nabla f(k))\;=\;f(k)-2f(k-1)\;+\;f(k-2) $$
 
-(C.86)
+(C.86) then
 
 <!-- OCR source: page-1224.md -->
-
-1198
-
-APPENDIX C
-
-then
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-256"></a>
 $$ \mathcal{Z}\{\nabla^{2}f(k)\}\;=\;(1-z^{-1})^{2}\hat{f}(z) $$
@@ -2331,7 +2213,6 @@ Typical application: since the z-transform of the unit step function  $f(k) = 1(
 
 LAPLACE AND z-TRANSFORMS
 
-1199
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-265"></a>
 $$ \begin{aligned}\mathcal{Z}\{k\}&=\mathcal{Z}\{k\;1(k)\}=-z\frac{d}{dz}\left(\frac{1}{1-z^{-1}}\right)\\&=\frac{z^{-1}}{(1-z^{-1})^{-2}}\end{aligned} $$
@@ -2384,10 +2265,6 @@ $$ y(k)+a_{1}y(k-1)+\ldots+a_{n}y(k-n)=b_{1}u(k-1)+\ldots+b_{m}u(k-m) $$
 By taking z-transforms of both sides (and dropping the ^ for convenience), we obtain:
 
 <!-- OCR source: page-1226.md -->
-
-1200
-
-APPENDIX C
 
 <a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-271"></a>
 $$ \left(1+a_{1}z^{-1}+\ldots+a_{n}z^{-n}\right)y(z)=\left(b_{1}z^{-1}+\ldots+b_{m}z^{-m}\right)u(z) $$
@@ -2445,7 +2322,6 @@ Since the roots of the denominator polynomial are real and distinct (they are lo
 
 LAPLACE AND z-TRANSFORMS
 
-1201
 
 and setting $z = 1$ we obtain immediately $A_{1} = 5$. Similarly, multiplying by $(1 - 0.7z^{-1})$ and setting $s = 0.7$ gives $A_{2} = -5$.
 
@@ -2506,19 +2382,19 @@ A table of z-transforms of some common functions is provided below in Table C.2;
 
 <!-- OCR source: page-1228.md -->
 
-1202
-
-APPENDIX C
-
 Table C.2 Table of z-Transforms of Some Common Functions (Sample Time =  $\Delta t$)
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td></td><td>$\hat{f}(s)$</td><td>$f(t)$</td><td>$f(k)$</td><td>$\hat{f}(z) = Z \{f(k)\}$</td></tr><tr><td>1.</td><td>$\frac{1}{s}$</td><td>$1(t)$</td><td>$1(k)$</td><td>$\frac{1}{1 - z^{-1}}$</td></tr><tr><td>2.</td><td>$\frac{1}{s^2}$</td><td>$t$</td><td>$k\Delta t$</td><td>$\frac{\Delta tz^{-1}}{(1 - z^{-1})^2}$</td></tr><tr><td>3.</td><td>$\frac{(n-1)!}{s^n}$</td><td>$t^{n-1}$</td><td>$(k\Delta t)^{n-1}$</td><td>$\lim_{a \to 0} (-1)^{n-1} \frac{\partial^{n-1}}{\partial a^{n-1}} \left( \frac{z}{z - e^{-a\Delta t}} \right)$</td></tr><tr><td>4a.</td><td>$\frac{1}{s + a}$</td><td>$e^{-at}$</td><td>$e^{-ak\Delta t}$</td><td>$\frac{1}{1 - e^{-a\Delta t}z^{-1}}$</td></tr><tr><td>4b.</td><td>-</td><td>-</td><td>$p^k$</td><td>$\frac{1}{1 - pz^{-1}}$</td></tr><tr><td>5.</td><td>$\frac{1}{(s + a)^2}$</td><td>$te^{-at}$</td><td>$k\Delta te^{-ak\Delta t}$</td><td>$\frac{\Delta te^{-a\Delta t}z^{-1}}{(1 - e^{-a\Delta t}z^{-1})^2}$</td></tr><tr><td>6.</td><td>$\frac{s}{(s + a)^2}$</td><td>$(1 - at)e^{-at}$</td><td>$(1 - ak\Delta t)e^{-ak\Delta t}$</td><td>$\frac{1 - (1 + a\Delta t)e^{-a\Delta t}z^{-1}}{(1 - e^{-a\Delta t}z^{-1})^2}$</td></tr><tr><td>7a.</td><td>$\frac{a}{s(s + a)}$</td><td>$1 - e^{-at}$</td><td>$1 - e^{-ak\Delta t}$</td><td>$\frac{(1 - e^{-a\Delta t})z^{-1}}{(1 - z^{-1})(1 - e^{-a\Delta t}z^{-1})}$</td></tr><tr><td>7b.</td><td>-</td><td>-</td><td>$1 - p^k$</td><td>$\frac{(1 - p)z^{-1}}{(1 - z^{-1})(1 - pz^{-1})}$</td></tr><tr><td>8a.</td><td>$\frac{b - a}{(s + a)(s + b)}$</td><td>$e^{-at} - e^{-bt}$</td><td>$e^{-ak\Delta t} - e^{-bk\Delta t}$</td><td>$\frac{(e^{-a\Delta t} - e^{-b\Delta t})z^{-1}}{(1 - e^{-a\Delta t}z^{-1})(1 - e^{-b\Delta t}z^{-1})}$</td></tr><tr><td>8b.</td><td>-</td><td>-</td><td>$(p_1)^k - (p_2)^k$</td><td>$\frac{(p_1 - p_2)z^{-1}}{(1 - p_1z^{-1})(1 - p_2z^{-1})}$</td></tr><tr><td>9.</td><td>$\frac{b}{(s^2 + b^2)}$</td><td>sin bt</td><td>sin bk\Delta t</td><td>$\frac{z^{-1}\sin b\Delta t}{(1 - 2z^{-1}\cos b\Delta t + z^{-2})}$</td></tr><tr><td>10.</td><td>$\frac{s}{(s^2 + b^2)}$</td><td>cos bt</td><td>cos bk\Delta t</td><td>$\frac{1 - z^{-1}\cos b\Delta t}{(1 - 2z^{-1}\cos b\Delta t + z^{-2})}$</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1229.md -->
 
 LAPLACE AND z-TRANSFORMS
 
-1203
 
 Table C.3. Some Common Continuous Transfer Functions and Equivalent Pulse Transfer
 
@@ -2526,43 +2402,53 @@ Functions with Zero-Order Hold Sampling.
 
 (Sample Time = $\Delta t$)
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1"><tr><td></td><td>$g(s)$</td><td>$g(z) = \frac{b_{1}z^{-1} + b_{2}z^{2}}{1 + a_{1}z^{-1} + a_{2}z^{2}}$</td><td>$g(k)$</td></tr><tr><td>1.</td><td>$\frac{1}{s}$</td><td>$b_{1} = \Delta t; b_{2} = 0$ $a_{1} = -1; a_{2} = 0$</td><td>$\Delta t k^{-1}$</td></tr><tr><td>2.</td><td>$\frac{1}{s^{2}}$</td><td>$b_{1} = \frac{\Delta t^{2}}{2}; b_{2} = \frac{\Delta t^{2}}{2}$ $a_{1} = -2; a_{2} = 1$</td><td>$\frac{k\Delta t^{2}}{2} + \frac{(k-1)\Delta t^{2}}{2}$</td></tr><tr><td>3.</td><td>$\frac{1}{s^{n}}$</td><td>$(1 - z^{-1}) \lim_{a \to 0} \frac{(-1)^{n}}{n!} \frac{\partial^{n}}{\partial a^{n}} \left(\frac{z}{z - e^{\Delta t}}\right)$</td><td>$\frac{(k\Delta t)^{n}}{n!} - \frac{[(k-1)\Delta t]^{n}}{n!}$</td></tr><tr><td>4.</td><td>$\frac{1}{\tau s + 1}$</td><td>$b_{1} = (1 - e^{-\Delta t/\tau}); b_{2} = 0$ $a_{1} = -e^{-\Delta t/\tau}; a_{2} = 0$</td><td>$b_{1}p^{k-1}$ $b_{1} = (1-p); p = e^{-\Delta t/\tau}$ or: $(p^{k-1} - p^{k})$</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1230.md -->
 
-1204
-
-APPENDIX C
-
 Table C.3. Continued
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1"><tr><td>.</td><td>$g(s)$</td><td>$g(z) = \frac{b_{1}z^{-1} + b_{2}z^{-2}}{1 + a_{1}z^{-1} + a_{2}z^{-2}}$</td><td>$g(k)$</td></tr><tr><td>5.</td><td>$\frac{1}{s(s+1)}$</td><td>$b_{1} = \tau \left(\frac{\Delta t}{\tau} - 1 + e^{-\Delta t/\tau}\right);$$b_{2} = \tau \left(1 - e^{-\Delta t/\tau} - \frac{\Delta t}{\tau}e^{-\Delta t/\tau}\right)$$a_{1} = -(1 + e^{-\Delta t/\tau})$$a_{2} = e^{-\Delta t/\tau}$</td><td>$\frac{b_{1}}{1-p}\left(1-p^{k}\right) + \frac{b_{2}}{1-p}\left(1-p^{k-1}\right)$$b_{1} = \tau \left(\frac{\Delta t}{\tau} - 1 + p\right)$$b_{2} = \tau \left(1-p-\frac{\Delta t}{\tau}\right)p$$p = e^{-\Delta t/\tau}$<br>\text{or}: $\Delta t - \tau (p^{k-1} - p^{k})$</td></tr><tr><td>6.</td><td>$\frac{ab}{(s+a)(s+b)}$$(a \neq b)$</td><td>$b_{1} = \frac{[b(1-e^{-a\Delta t})-a(1-e^{-b\Delta t})]}{(b-a)}$$b_{2} = \frac{[a e^{-a\Delta t}(1-e^{-b\Delta t})-b e^{-b\Delta t}(1-e^{-a\Delta t})]}{(b-a)}$$a_{1} = -(e^{-a\Delta t} + e^{-b\Delta t})$$a_{2} = (e^{-a\Delta t})(e^{-b\Delta t})$</td><td>$\frac{b_{1}}{p_{1}-p_{2}}\left(p_{1}^{k}-p_{2}^{k}\right) + \frac{b_{2}}{p_{1}-p_{2}}\left(p_{1}^{k-1}-p_{2}^{k-1}\right)$$b_{1} = \frac{[b(1-p_{1})-a(1-p_{2})]}{(b-a)}$$b_{2} = \frac{[a p_{1}(1-p_{2})-b p_{2}(1-p_{1})]}{(b-a)}$$p_{1} = e^{-a\Delta t}$$p_{2} = e^{-b\Delta t}$</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1231.md -->
 
 LAPLACE AND z-TRANSFORMS
 
-1205
 
 Table C.3. Continued
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1"><tr><td></td><td>$g(s)$</td><td>$g(z) = \frac{b_{1}z^{-1} + b_{2}z^{2}}{1 + a_{1}z^{-1} + a_{2}z^{2}}$</td><td>$g(k)$</td></tr><tr><td>7.</td><td>$\frac{a^{2}}{(s + a)^{2}}$</td><td>$b_{1} = 1 - (1 + a\Delta t)e^{-a\Delta t}$ $b_{2} = e^{-a\Delta t}(e^{-a\Delta t} + a\Delta t - 1)$ $a_{1} = -2e^{-a\Delta t}$ $a_{2} = (e^{-a\Delta t})^{2}$</td><td>$b_{1}kp^{k-1} + b_{2}(k-1)p^{k-2}$ $b_{1} = 1 - (1 + a\Delta t)p$ $b_{2} = p(p + a\Delta t - 1)$ $p = e^{-a\Delta t}$ or: $[(1 - a\Delta t)p^{k-1} - p^{k}]$</td></tr><tr><td>8.</td><td>$\frac{1}{\tau^{2}s^{2} + 2\zeta\tau s + 1}$</td><td>$\omega = \frac{\sqrt{1-\zeta^{2}}}{\tau}; \zeta &lt; 1$ $b_{1} = 1 - e^{-\zeta\Delta t/\tau}\left[\cos\left(\omega\Delta t\right) + \frac{\zeta}{\omega\tau}\sin\left(\omega\Delta t\right)\right]$ $b_{2} = (e^{-\zeta\Delta t/\tau})^{2} + e^{-\zeta\Delta t/\tau}\left[\frac{\zeta}{\omega\tau}\sin\left(\omega\Delta t\right) - \cos\left(\omega\Delta t\right)\right]$ $a_{1} = -2e^{-\zeta\Delta t/\tau}\cos\left(\omega\Delta t\right)$ $a_{2} = (e^{-\zeta\Delta t/\tau})^{2}$</td><td>$p^{k-1}[\cos\omega(k-1)\Delta t + \gamma\sin\omega(k-1)\Delta t]$$-p^{k}[\cos\omega k\Delta t + \gamma\sin\omega k\Delta t]$$\omega = \frac{\sqrt{1-\zeta^{2}}}{\tau}; \zeta &lt; 1$ $\gamma = \frac{\zeta}{\omega\tau}$ $p = e^{-\zeta\Delta t/\tau}$</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1232.md -->
 
-1206
-
-APPENDIX C
-
 Table C.3. Continued
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1"><tr><td></td><td>$g(s)$</td><td>$g(z) = \frac{b_{1}z^{-1} + b_{2}z^{-2}}{1 + a_{1}z^{-1} + a_{2}z^{-2}}$</td><td>$g(k)$</td></tr><tr><td>9.</td><td>$\frac{s}{(s + a)^{2}}$</td><td>$b_{1} = \Delta te^{-a\Delta t}$ $b_{2} = -\Delta te^{-a\Delta t}$ $a_{1} = -2e^{-a\Delta t}$ $a_{2} = (e^{-a\Delta t})^{2}$</td><td>$\Delta t [kp^{k} - (k-1)p^{k-1}]$ $p = e^{-a\Delta t}$</td></tr><tr><td>10.</td><td>$\frac{(s + c)}{(s + a)(s + b)}$</td><td>$b_{1} = \frac{[ab(e^{-a\Delta t} - e^{-b\Delta t}) + bc(1 - e^{-a\Delta t}) - ac(1 - e^{-b\Delta t})]}{ab(b - a)}$ $b_{2} = \frac{[c(b - a)e^{-a\Delta t}e^{-b\Delta t} + a(c - b)e^{-a\Delta t} + b(a - c)e^{-b\Delta t}]}{ab(b - a)}$ $a_{1} = -(e^{-a\Delta t} + e^{b\Delta t})$ $a_{2} = (e^{-a\Delta t})(e^{-b\Delta t})$</td><td>$\frac{b_{1}}{p_{1} - p_{2}} \frac{(p_{1}^{k} - p_{2}^{k}) + \frac{b_{2}}{p_{1} - p_{2}}(p_{1}^{k-1} - p_{2}^{k-1})}{[ab(p_{1} - p_{2}) + bc(1 - p_{1}) - ac(1 - p_{2})]}$ $b_{1} = \frac{ab(b - a)}{[c(b - a)p_{1}p_{2} + a(c - b)p_{1} + b(a - c)p_{2}]}$ $b_{2} = \frac{ab(b - a)}{p_{1} = e^{-a\Delta t}}$ $p_{2} = e^{-b\Delta t}$</td></tr></table>
+</div>
+</section>
+
 
 <!-- OCR source: page-1233.md -->
 
 LAPLACE AND z-TRANSFORMS
 
-1207
 
 
 A general reference that covers several aspects of Laplace transforms theory and applications is:

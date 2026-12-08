@@ -35,7 +35,9 @@ $$ \begin{aligned}Configuration1\quad&\quad Configuration2\\u_{1}-y_{1}\quad&\qu
 
 What this means in a physical sense is illustrated by the following example.
 
-### Example 20.1 CONTROL CONFIGURATIONS FOR THE STIRRED MIXING TANK {#sec-example-20-1-control-configurations-for-the-stirred-mixing-tank}
+<a class="textbook-anchor example-anchor" id="sec-example-20-1-control-configurations-for-the-stirred-mixing-tank"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 20.1 CONTROL CONFIGURATIONS FOR THE STIRRED MIXING TANK"}
 
 The stirred mixing tank shown in Figure 20.1 has two input variables, the cold stream flowrate, and the hot stream flowrate, to be used in controlling two output variables, the temperature of the liquid in the tank, and the liquid level (see Ref. [1]). Enumerate the different ways the control system can be configured.
 
@@ -56,6 +58,8 @@ It can be shown that for a  $3 \times 3$ system, there are six such configuratio
 We know, of course, that our controllers can be set up according to only one of these configurations. Furthermore, we would intuitively expect one of the configurations to yield “better overall control system performance” than the others: how, then, to choose among these possibilities?
 
 At the simplest level, therefore, the first problem in the analysis and design of multivariable control systems is that of deciding on what input variable to pair with what output variable; and the problem is by no means trivial.
+
+:::
 
 ## Notation {#sec-notation}
 
@@ -248,7 +252,9 @@ It is important to note that most computer-aided control systems design packages
 
 Let us consider some examples of multivariable process models.
 
-#### Example 20.2 MATHEMATICAL MODEL FOR THE TWO-TANK SYSTEM OF FIGURE 20.2 {#sec-example-20-2-mathematical-model-for-the-two-tank-system-of-figure-20-2}
+<a class="textbook-anchor example-anchor" id="sec-example-20-2-mathematical-model-for-the-two-tank-system-of-figure-20-2"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 20.2 MATHEMATICAL MODEL FOR THE TWO-TANK SYSTEM OF FIGURE 20.2"}
 
 Assuming uniform cross-sectional areas  $A_{1}$, and  $A_{2}$, respectively for Tanks 1 and 2, material balances over each of the tanks yield the following modeling equations:
 
@@ -295,7 +301,11 @@ Observe that, in this case, this is a  $2 \times 2$ system.
 
 As the next example demonstrates, the stirred mixing tank of Figure 20.1 is a nonlinear multivariable system; it is modeled by two differential equations consisting of nonlinear functions.
 
-#### Example 20.3 MATHEMATICAL MODEL FOR THE STIRRED MIXING TANK OF FIGURE 20.1 {#sec-example-20-3-mathematical-model-for-the-stirred-mixing-tank-of-figure-20-1}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-20-3-mathematical-model-for-the-stirred-mixing-tank-of-figure-20-1"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 20.3 MATHEMATICAL MODEL FOR THE STIRRED MIXING TANK OF FIGURE 20.1"}
 
 Assuming uniform cross-sectional area  $A_c$ for the tank, constant liquid physical properties  $\rho$ and  $C_p$, and  $F = K\sqrt{h}$, we obtain the following from material and energy balances over the tank:
 
@@ -309,7 +319,11 @@ $$ \rho C_{p}A_{c}\frac{d(hT)}{dt}=\rho C_{p}\Big(F_{H}T_{H}+F_{C}T_{C}+F_{d}T_{
 
 which are nonlinear because of the presence of the square root term, and the product functions of h and T.
 
-#### Example 20.4 APPROXIMATE LINEAR MODEL FOR THE STIRRED MIXING TANK OF FIGURE 20.1 {#sec-example-20-4-approximate-linear-model-for-the-stirred-mixing-tank-of-figure-20-1}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-20-4-approximate-linear-model-for-the-stirred-mixing-tank-of-figure-20-1"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 20.4 APPROXIMATE LINEAR MODEL FOR THE STIRRED MIXING TANK OF FIGURE 20.1"}
 
 The modeling equations obtained in Example 20.3 can be linearized around some steady-state operating point,  $h_{s}$,  $T_{s}$ along precisely the same lines indicated in Chapter 10. If in addition we define the following deviation variables:
 
@@ -343,7 +357,11 @@ The next example illustrates how to obtain transfer function matrices given the 
 
 <!-- OCR source: page-0719.md -->
 
-#### Example 20.5 APPROXIMATE TRANSFER FUNCTION MATRICES FOR THE STIRRED MIXING TANK OF FIGURE 20.1, USING THE STATE-SPACE MODEL OF EXAMPLE 20.4 {#sec-example-20-5-approximate-transfer-function-matrices-for-the-stirred-mixing-tank-of-figure-20-1-using-the-state-space-model-of-example-20-4}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-20-5-approximate-transfer-function-matrices-for-the-stirred-mixing-tank-of-figure-20-1-using-the-state-space-model-of-example-20-4"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 20.5 APPROXIMATE TRANSFER FUNCTION MATRICES FOR THE STIRRED MIXING TANK OF FIGURE 20.1, USING THE STATE-SPACE MODEL OF EXAMPLE 20.4"}
 
 From the approximate state-space model obtained for the stirred mixing tank system in Example 20.4, we can use the relationships in Eqs. (20.9) and (20.10) to deduce the corresponding transfer function matrices for this process.
 
@@ -374,7 +392,11 @@ State space models are usually obtained from theoretical modeling exercises, and
 
 <!-- OCR source: page-0720.md -->
 
-### Example 20.6 TRANSFER FUNCTION MODEL FOR A BINARY DISTILLATION COLUMN {#sec-example-20-6-transfer-function-model-for-a-binary-distillation-column}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-20-6-transfer-function-model-for-a-binary-distillation-column"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 20.6 TRANSFER FUNCTION MODEL FOR A BINARY DISTILLATION COLUMN"}
 
 The model for a distillation column used in separating methanol and water was reported in Ref. [2] as being of the form Eq. (20.4), with two output variables, two input variables, and one disturbance variable defined (in terms of deviation variables) as:
 
@@ -399,6 +421,8 @@ and
 $$ \mathbf{G}_{d}(s)=\left[\begin{array}{c}\frac{3.8e^{-8.1s}}{14.9s+1}\\ \frac{4.9e^{-3.4s}}{13.2s+1}\end{array}\right] \tag{20.27} $$
 
 Later on, we will use this process model to evaluate various control system designs.
+
+:::
 
 ## 20.3 OPEN-LOOP DYNAMIC ANALYSIS IN STATE SPACE {#sec-20-3}
 
@@ -807,7 +831,9 @@ Those values of s for which the rank of the transfer function matrix  $\mathbf{G
 
 The next example illustrates how to evaluate the zeros of a square, multivariable system, by simply looking for the zeros of the determinant of the transfer function matrix.
 
-### Example 20.10 THE ZEROS OF A MULTIVARIABLE SYSTEM {#sec-example-20-10-the-zeros-of-a-multivariable-system}
+<a class="textbook-anchor example-anchor" id="sec-example-20-10-the-zeros-of-a-multivariable-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 20.10 THE ZEROS OF A MULTIVARIABLE SYSTEM"}
 
 Find the zero(s) of the multivariable system whose transfer function is given in Eq. (20.53).
 
@@ -861,6 +887,8 @@ $$ \frac{|\mathbf{C}\mathbf{A}\mathbf{d}\mathbf{j}(s\mathbf{I}-\mathbf{A})\mathb
 However, when system zeros are computed from the state-space model, item 3 in the discussion above must be kept in mind.
 
 <!-- OCR source: page-0733.md -->
+
+:::
 
 ### 20.4.2 A Quantitative Measure of Singularity — Singular Values {#sec-20-4-2}
 
@@ -1006,7 +1034,9 @@ The following example illustrates the analytical aspects of obtaining multivaria
 
 <!-- OCR source: page-0737.md -->
 
-### Example 20.11 STEP RESPONSES OF THE BINARY DISTILLATION COLUMN {#sec-example-20-11-step-responses-of-the-binary-distillation-column}
+<a class="textbook-anchor example-anchor" id="sec-example-20-11-step-responses-of-the-binary-distillation-column"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 20.11 STEP RESPONSES OF THE BINARY DISTILLATION COLUMN"}
 
 Obtain the response of the binary distillation column of Example 20.6 to a unit step change in  $u_{1}$, the overhead reflux flowrate; also obtain the response to a unit step change in  $u_{2}$, the bottoms steam flowrate. Comment on the interactive influence of  $u_{1}$ on  $y_{2}$ in comparison to its “main” effect on  $y_{1}$. For the second unit step response, also comment of the interactive influence of  $u_{2}$ on  $y_{1}$ in comparison to its “main” effect on  $y_{2}$.
 
@@ -1066,6 +1096,8 @@ again similar to the step response of any other first-order-plus-time-delay syst
 
 Again there is a significant “interaction effect” of  $u_{2}$ on  $y_{1}$ with a steady-state change in  $y_{1}$ of -18.9.
 
+:::
+
 ## 20.5 CLOSED-LOOP DYNAMIC ANALYSIS {#sec-20-5}
 
 As with SISO systems, so it is with feedback control of multivariable systems: all the output variables are measured, and the information is sent to the appropriate controllers assigned the task of regulating the behavior of each output. These controllers in turn pass on their control decisions to the process through the appropriate input variables. Thus such arrangement gives rise to multiple feedback control loops, with each individual loop resembling the SISO control loop we investigated in Chapter 14.
@@ -1111,16 +1143,12 @@ We may now rearrange this to give:
 <a class="textbook-anchor equation-anchor" id="eq-23-introduction-to-multivariable-systems-118"></a>
 $$ \left(\mathbf{I}+\mathbf{G}\mathbf{G}_{c}\right)\mathbf{y}(s)\;=\;\mathbf{G}\mathbf{G}_{c}\mathbf{y}_{d}+\mathbf{G}_{d}\mathbf{d} $$
 
-(a)
+(a) and by premultiplying with the inverse of the matrix  $(I + GG_c)$, we finally obtain the closed-loop response of the outputs y to set-point changes  $y_d$ and disturbances d:
 
 <a class="textbook-anchor figure-anchor" id="fig-20-3"></a>
 ![](../images/page-0739-bbox_105_247_803_481.jpg){.lightbox}
 
-(b)
-
 ![](../images/page-0739-bbox_219_499_796_623.jpg){.lightbox}
-
-(c) and by premultiplying with the inverse of the matrix  $(I + GG_c)$, we finally obtain the closed-loop response of the outputs y to set-point changes  $y_d$ and disturbances d:
 
 ![](../images/page-0739-bbox_201_661_721_903.jpg){.lightbox}
 

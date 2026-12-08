@@ -75,24 +75,19 @@ It is customary to refer to  $\Delta t$, the length of the time interval between
 
 On the other side of the computer process control coin is the fact that the computer also gives out information in digital form, at discrete points in time. This has significant implications on control action implementation, as we now illustrate.
 
-Consider the situation in which the computer gives out control command signals as indicated in Figure 23.2(a); note that the command signal takes on the value  $u(t_k)$ at time instants  $t_0, t_1, t_2, \ldots$, and is zero in between these sample points. In implementing such a control action sequence on a process whose final control element is, for example, an air-to-open control valve, we will find that the valve opens up by an amount dictated by the value that  $u(t_k)$ takes at each
-
+Consider the situation in which the computer gives out control command signals as indicated in Figure 23.2(a); note that the command signal takes on the value  $u(t_k)$ at time instants  $t_0, t_1, t_2, \ldots$, and is zero in between these sample points. In implementing such a control action sequence on a process whose final control element is, for example, an air-to-open control valve, we will find that the valve opens up by an amount dictated by the value that  $u(t_k)$ takes at each sampling point, and shuts off completely in between samples.
 <!-- OCR source: page-0850.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-23-2"></a>
 ![](../images/page-0850-bbox_301_49_552_172.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0850-bbox_564_46_810_171.jpg){.lightbox}
-
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 23.2.** A discrete signal from the computer and the intended continuous version.
 :::
 
-sampling point, and shuts off completely in between samples. Quite apart from the unusual wear and tear that such control action will have on the valve, it is obvious that the intention is not to have the control valve open up only at sampling points; the intended control action is shown in the dashed line in Figure 23.2(b).
+Quite apart from the unusual wear and tear that such control action will have on the valve, it is obvious that the intention is not to have the control valve open up only at sampling points; the intended control action is shown in the dashed line in Figure 23.2(b).
 
 Since the computer is incapable of giving out continuous signals, what is required is a means of reconstructing some form of “continuous” signal from these impulses. The device for doing precisely this is known as a digital-to-analog (D/A) converter. The key elements in D/A converters are called holds; they are designed to simply “hold” the previous value of the signal (or its slope, or some other related function) until another sample is made available. We will discuss these further later.
 
@@ -100,20 +95,16 @@ The data acquisition and control action implementation aspects of the computer c
 
 ## Mathematical Descriptions {#sec-mathematical-descriptions}
 
-As a result of the effects of using the computer for data acquisition and control action implementation, computer control systems are often referred to by such terms as sampled-data systems, discrete-time systems, or digital control systems, to indicate explicitly this quantized characteristic bestowed upon it by the digital computer. Such systems must now be described, mathematically, in a manner that reflects their "new" character of giving out, and receiving,
+As a result of the effects of using the computer for data acquisition and control action implementation, computer control systems are often referred to by such terms as sampled-data systems, discrete-time systems, or digital control systems, to indicate explicitly this quantized characteristic bestowed upon it by the digital computer. Such systems must now be described, mathematically, in a manner that reflects their "new" character of giving out, and receiving, information only at discrete points in time.
 
 <a class="textbook-anchor figure-anchor" id="fig-23-3"></a>
 ![](../images/page-0850-bbox_191_699_926_901.jpg){.lightbox}
-
-A/D Converter
 
 ::: {.textbook-figure-caption}
 **Figure 23.3.** Typical block diagram for a computer control system.
 :::
 
-<!-- OCR source: page-0851.md -->
-
-information only at discrete points in time. Computer control systems are therefore more conveniently represented by discrete-time models of the type briefly introduced in various sections of Chapter 4.
+Computer control systems are therefore more conveniently represented by discrete-time models of the type briefly introduced in various sections of Chapter 4.
 
 The three major issues raised by the use of digital computers for control system implementation may therefore be summarized as follows:
 
@@ -190,22 +181,18 @@ If the fastest dynamics one wishes to capture by sampling is known, say, this is
 <a class="textbook-anchor equation-anchor" id="eq-23-6"></a>
 $$ \omega_{s}=\frac{2\pi}{\Delta t} \tag{23.6} $$
 
+<!-- OCR source: page-0854.md -->
+
+which satisfies the sampling rule:
+
 <a class="textbook-anchor figure-anchor" id="fig-23-4"></a>
 ![](../images/page-0853-bbox_221_517_635_667.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0853-bbox_219_712_649_862.jpg){.lightbox}
-
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 23.4.** Effect of aliasing resulting from sampling a sinusoidal function too slowly: $\times - \Delta t = 3T/4$; $o - \Delta t = T/2$; $\Delta - \Delta t = T/2$.
 :::
-
-<!-- OCR source: page-0854.md -->
-
-which satisfies the sampling rule:
 
 <a class="textbook-anchor equation-anchor" id="eq-23-7"></a>
 $$ \omega_{s}>2\omega_{\mathrm{m a x}} \tag{23.7} $$
@@ -379,10 +366,12 @@ Impulse-response models for some common cases are also shown in Table 23.1.
 The discrete-time analog to the Laplace transform model is known as the pulse transfer function model or the z-transform model. These models are discussed in detail in Chapter 24 so that here we only indicate their form for some common cases in Table 23.1.
 
 <!-- OCR source: page-0860.md -->
-
-Table 23.1 Some Common Forms of Discrete-Time Models $^{*}$
-
+<section class="ocr-table">
+<p class="ocr-table-title">Table 23.1 Some Common Forms of Discrete-Time Models $^{*}$</p>
+<div class="table-scroll">
 <table border=1><tr><td>Continuous Model</td><td>Difference Equation (t=kΔt)</td><td>Impulse Response g(k)</td><td>z-Transform g(z)</td></tr><tr><td>First Order:τdy(t)/dt+y(t)=Ku(t)g(s)=K/τs+1</td><td>y(k+1)=φy(k)+K(1-φ)u(k)φ=e-Δt/τ</td><td>Kφk-1(1-φ)</td><td>K(1-φ)z-1/1-φz-1</td></tr><tr><td>First Order with Time Delay:τdy/dt+y=Ku(t-δ)g(s)=Ke-δs/τs+1</td><td>y(k+1)=φy(k)+K(1-φ)u(k-m)φ=e-Δt/τδ=mΔt</td><td>Kφk-m-1(1-φ)</td><td>K(1-φ)z-1-m/1-φz-1</td></tr><tr><td>Second Order:τ2d2y(t)/dt2+2ζτdy(t)/dt+y=Ku(t)g(s)=K/τ2s2+2ζτs+1</td><td>y(k+1)=2αβyk)-α2y(k-1)+b1u(k)+b2u(k-1)whereb1=K[1-α(β+ζ/ωτγ)]b2=K[α2+α(ζ/ωτγ-β)]ωτ=√1-ζ2α=e-ζΔt/τβ=cos(ωΔt)γ=sin(ωΔt)</td><td>(cf. Appendix C)</td><td>(b1z-1+b2z-2)/1-2αβz-1+α2z-2whereb1=K[1-α×(β+ζ/ωτγ)]b2=K[α2+α×(ζ/ωτγ-β)]ωτ=√1-ζ2α=e-ζΔt/τβ=cos(ωΔt)γ=sin(ωΔt)</td></tr></table>
+</div>
+</section>
 
 *These models all incorporate a zero-order hold on the input u.
 
@@ -589,7 +578,9 @@ Let us now note the following important points:
 
 To be entirely rigorous — from the statistical point of view — whenever the model (and experimental data) contain variables that are serially correlated in time, parameter estimation should be carried out within the framework of Time Series Analysis (see Box and Jenkins [1]). However, in virtually all the cases of interest to us, the simpler — if not entirely rigorous — procedure outlined above gives acceptable results, as we now illustrate with the following example.
 
-### Example 23.1 EMPIRICAL DISCRETE-TIME MODEL DEVELOPMENT FOR AN EXPERIMENTAL STIRRED MIXING TANK SYSTEM {#sec-example-23-1-empirical-discrete-time-model-development-for-an-experimental-stirred-mixing-tank-system}
+<a class="textbook-anchor example-anchor" id="sec-example-23-1-empirical-discrete-time-model-development-for-an-experimental-stirred-mixing-tank-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 23.1 EMPIRICAL DISCRETE-TIME MODEL DEVELOPMENT FOR AN EXPERIMENTAL STIRRED MIXING TANK SYSTEM"}
 
 The following is a summary of an actual experiment performed on the stirred mixing tank introduced in Figure 20.1 of Chapter 20. The purpose of the experiment was to model the temperature variation of the tank's contents in response to inlet stream temperature changes. An empirical discrete-time model was considered adequate.
 
@@ -605,10 +596,12 @@ The tank temperature, as well as the input temperature, was measured every 2 sec
 :::
 
 <!-- OCR source: page-0867.md -->
-
-TABLE 23.2. Stirred Mixing Tank Data Summary
-
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE 23.2. Stirred Mixing Tank Data Summary</p>
+<div class="table-scroll">
 <table border=1><tr><td>k</td><td>Time (seconds)</td><td>y(k)</td><td>k</td><td>Time (seconds)</td><td>y(k)</td></tr><tr><td>0</td><td>0</td><td>0</td><td>76</td><td>152</td><td>3.98</td></tr><tr><td>3</td><td>6</td><td>0</td><td>79</td><td>158</td><td>3.98</td></tr><tr><td>6</td><td>12</td><td>0</td><td>82</td><td>164</td><td>4.15</td></tr><tr><td>10</td><td>20</td><td>0.35</td><td>85</td><td>170</td><td>4.16</td></tr><tr><td>13</td><td>26</td><td>1.22</td><td>88</td><td>176</td><td>3.98</td></tr><tr><td>16</td><td>32</td><td>1.75</td><td>91</td><td>182</td><td>4.08</td></tr><tr><td>19</td><td>38</td><td>2.10</td><td>94</td><td>188</td><td>4.21</td></tr><tr><td>20</td><td>40</td><td>2.20</td><td>97</td><td>194</td><td>4.02</td></tr><tr><td>23</td><td>46</td><td>2.28</td><td>100</td><td>200</td><td>4.30</td></tr><tr><td>26</td><td>52</td><td>2.55</td><td>103</td><td>206</td><td>4.21</td></tr><tr><td>29</td><td>58</td><td>2.48</td><td>106</td><td>212</td><td>4.19</td></tr><tr><td>32</td><td>64</td><td>2.71</td><td>109</td><td>218</td><td>4.11</td></tr><tr><td>35</td><td>70</td><td>2.98</td><td>112</td><td>224</td><td>4.07</td></tr><tr><td>38</td><td>76</td><td>3.26</td><td>115</td><td>230</td><td>4.02</td></tr><tr><td>41</td><td>82</td><td>3.07</td><td>118</td><td>236</td><td>4.27</td></tr><tr><td>44</td><td>88</td><td>3.30</td><td>121</td><td>242</td><td>4.31</td></tr><tr><td>47</td><td>94</td><td>3.30</td><td>124</td><td>248</td><td>4.17</td></tr><tr><td>50</td><td>100</td><td>3.50</td><td>127</td><td>254</td><td>4.27</td></tr><tr><td>53</td><td>106</td><td>3.70</td><td>130</td><td>260</td><td>4.11</td></tr><tr><td>56</td><td>112</td><td>3.65</td><td>133</td><td>266</td><td>4.40</td></tr><tr><td>59</td><td>118</td><td>3.58</td><td>136</td><td>272</td><td>4.21</td></tr><tr><td>62</td><td>124</td><td>3.74</td><td>139</td><td>278</td><td>4.45</td></tr><tr><td>65</td><td>130</td><td>3.90</td><td>142</td><td>284</td><td>4.35</td></tr><tr><td>68</td><td>136</td><td>3.74</td><td>145</td><td>290</td><td>4.25</td></tr><tr><td>71</td><td>142</td><td>3.95</td><td>148</td><td>296</td><td>4.17</td></tr><tr><td>74</td><td>148</td><td>4.08</td><td>151</td><td>302</td><td>4.25</td></tr></table>
+</div>
+</section>
 
 It is known a priori (and a plot of the data also confirmed this) that there is a time delay of 14 seconds (or 7 sample times) in the input; as a result the simple discrete model:
 
@@ -628,6 +621,8 @@ $$ y (k) = 0. 9 5 y (k - 1) + 0. 0 4 2 u (k - 8) \tag {23.39} $$
 is shown as the solid line in Figure 23.8. As indicated in the plot the model fits the data reasonably well.
 
 <!-- OCR source: page-0868.md -->
+
+:::
 
 ### 23.6.2 Impulse-Response Model Identification {#sec-23-6-2}
 
@@ -743,10 +738,12 @@ We are now in a position to proceed to the next stage in our study of Computer P
 <!-- OCR source: page-0871.md -->
 
 (b) One of the primary criticisms of the first-order filter is that it tends to “smear out” abrupt shifts in noisy data. To illustrate this effect, revisit the data in Table P23.1, and starting from entry 13, add 5.0 to each of the last 13 samples; filter the entire data set using the first-order filter using  $\beta = 0.3$, and  $\beta = 0.9$. Plot the raw data along with the two sets of filtered data and comment on the effect of using high values for the filter parameter  $\beta$.
-
-TABLE P23.1 Hourly Viscosity Data
-
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE P23.1 Hourly Viscosity Data</p>
+<div class="table-scroll">
 <table border=1><tr><td>Time (hr)</td><td>Relative Viscosity (coded units)</td></tr><tr><td>1.0</td><td>49.763</td></tr><tr><td>2.0</td><td>50.050</td></tr><tr><td>3.0</td><td>51.079</td></tr><tr><td>4.0</td><td>49.310</td></tr><tr><td>5.0</td><td>49.855</td></tr><tr><td>6.0</td><td>51.056</td></tr><tr><td>7.0</td><td>49.887</td></tr><tr><td>8.0</td><td>49.806</td></tr><tr><td>9.0</td><td>49.735</td></tr><tr><td>10.0</td><td>50.799</td></tr><tr><td>11.0</td><td>50.699</td></tr><tr><td>12.0</td><td>50.469</td></tr><tr><td>13.0</td><td>50.007</td></tr><tr><td>14.0</td><td>50.341</td></tr><tr><td>15.0</td><td>49.798</td></tr><tr><td>16.0</td><td>50.767</td></tr><tr><td>17.0</td><td>48.678</td></tr><tr><td>18.0</td><td>50.372</td></tr><tr><td>19.0</td><td>50.782</td></tr><tr><td>20.0</td><td>49.648</td></tr><tr><td>21.0</td><td>49.889</td></tr><tr><td>22.0</td><td>49.669</td></tr><tr><td>23.0</td><td>49.544</td></tr><tr><td>24.0</td><td>50.472</td></tr><tr><td>25.0</td><td>50.837</td></tr></table>
+</div>
+</section>
 
 23.2 The transfer function for the Wood and Berry distillation column used in separating methanol and water was introduced in Chapter 20 as:
 
@@ -775,7 +772,11 @@ TABLE P23.2
 
 Polymer Reactor Pilot Plant Pulse Test Identification Data
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Time (minutes)</td><td>Input u(k) (dimensionless)</td><td>Output y(k) (coded units)</td></tr><tr><td>t&lt;0</td><td>0.0</td><td>0.0</td></tr><tr><td>0.0</td><td>1.0</td><td>0.0</td></tr><tr><td>1.0</td><td>2.0</td><td>1.766</td></tr><tr><td>2.0</td><td>1.0</td><td>4.458</td></tr><tr><td>3.0</td><td>0.0</td><td>4.414</td></tr><tr><td>4.0</td><td>0.0</td><td>2.447</td></tr><tr><td>5.0</td><td>...</td><td>1.669</td></tr><tr><td>6.0</td><td>...</td><td>1.306</td></tr><tr><td>7.0</td><td>...</td><td>0.882</td></tr><tr><td>8.0</td><td>...</td><td>0.661</td></tr><tr><td>9.0</td><td>...</td><td>0.497</td></tr><tr><td>10.0</td><td>...</td><td>0.486</td></tr><tr><td>11.0</td><td>...</td><td>0.385</td></tr><tr><td>12.0</td><td>...</td><td>0.291</td></tr><tr><td>13.0</td><td>...</td><td>0.197</td></tr><tr><td>14.0</td><td>...</td><td>0.181</td></tr><tr><td>15.0</td><td>...</td><td>0.094</td></tr><tr><td>16.0</td><td>...</td><td>0.165</td></tr><tr><td>17.0</td><td>...</td><td>0.056</td></tr><tr><td>18.0</td><td>...</td><td>0.089</td></tr><tr><td>19.0</td><td>...</td><td>0.073</td></tr><tr><td>20.0</td><td>...</td><td>-0.002</td></tr><tr><td>21.0</td><td>...</td><td>0.014</td></tr><tr><td>22.0</td><td>...</td><td>-0.014</td></tr><tr><td>23.0</td><td>...</td><td>-0.021</td></tr><tr><td>24.0</td><td>...</td><td>0.059</td></tr><tr><td>25.0</td><td>0.0</td><td>0.013</td></tr></table>
+</div>
+</section>
 
 ## 23.4 For the same polymer reactor data of Problem 23.3, postulate a discrete second-order model of the form: {#sec-23-4-2}
 

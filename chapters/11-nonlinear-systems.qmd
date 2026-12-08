@@ -243,7 +243,9 @@ In addition, computer packages are available that offer a wide variety of these 
 
 For the purpose of illustrating the principles involved in numerically obtaining a process response, we now present the following example.
 
-### Example 10.2 NUMERICAL STEP RESPONSE OF THE LIQUID LEVEL IN A TANK {#sec-example-10-2-numerical-step-response-of-the-liquid-level-in-a-tank}
+<a class="textbook-anchor example-anchor" id="sec-example-10-2-numerical-step-response-of-the-liquid-level-in-a-tank"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 10.2 NUMERICAL STEP RESPONSE OF THE LIQUID LEVEL IN A TANK"}
 
 The dynamic behavior of the liquid level in a tank has a model given as:
 
@@ -309,6 +311,8 @@ When faced with the problem of analyzing the behavior of a nonlinear process, th
 Because the compromise involved in the latter strategy is often considered more advantageous, linearization is the most commonly utilized technique in the analysis of nonlinear systems.
 
 <!-- OCR source: page-0346.md -->
+
+:::
 
 ## 10.4 LINEARIZATION {#sec-10-4}
 
@@ -425,7 +429,9 @@ The principles involved in obtaining approximate linear models by linearization 
 
 The application of these principles to specific problems is usually much simpler than one would think at first, as we now demonstrate with the following examples.
 
-### Example 10.3 LINEARIZATION OF A NONLINEAR MODEL INVOLVING A NONLINEAR FUNCTION OF A SINGLE VARIABLE {#sec-example-10-3-linearization-of-a-nonlinear-model-involving-a-nonlinear-function-of-a-single-variable}
+<a class="textbook-anchor example-anchor" id="sec-example-10-3-linearization-of-a-nonlinear-model-involving-a-nonlinear-function-of-a-single-variable"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 10.3 LINEARIZATION OF A NONLINEAR MODEL INVOLVING A NONLINEAR FUNCTION OF A SINGLE VARIABLE"}
 
 Obtain an approximate linear model for the liquid level in a tank whose nonlinear model was given as:
 
@@ -465,7 +471,11 @@ $$ y(s)\;=\;\frac{K}{\tau s\;+\;1}u(s) \tag{10.28} $$
 
 a first-order transfer function with steady-state gain and a time constant given by Eq. (10.27). It is now very important to note that both K and  $\tau$ are functions of  $h_{s}$, so that the apparent steady-state gain and time constant exhibited by this system will be different at each operating steady-state condition.
 
-### Example 10.4 LINEARIZATION OF A NONLINEAR MODEL INVOLVING A NONLINEAR FUNCTION OF TWO VARIABLES {#sec-example-10-4-linearization-of-a-nonlinear-model-involving-a-nonlinear-function-of-two-variables}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-10-4-linearization-of-a-nonlinear-model-involving-a-nonlinear-function-of-two-variables"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 10.4 LINEARIZATION OF A NONLINEAR MODEL INVOLVING A NONLINEAR FUNCTION OF TWO VARIABLES"}
 
 The dynamic behavior of the liquid level h in the conical storage tank system shown in Figure 10.4 can be shown to be represented by Eq. 10.1, where now the cross section area of the tank is given by:
 
@@ -492,6 +502,8 @@ where  $\alpha$ and  $\beta$ are parameters defined by:
 $$ \alpha=\frac{1}{\pi}\bigg(\frac{H}{R}\bigg)^{2},\qquad\beta=c\alpha $$
 
 Here,  $F_{i}$ is, again, the inlet flowrate, the manipulated variable. Obtain an approximate linear model for this system.
+
+:::
 
 ## Solution: {#sec-solution}
 

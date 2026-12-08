@@ -14,3 +14,7 @@ chapters/* [0-9]*.qmd
 **/* [0-9].jpeg
 **/* [0-9].png
 **/* [0-9].webp
+
+/.quarto/
+
+**/*.quarto_ipynb

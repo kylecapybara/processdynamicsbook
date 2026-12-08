@@ -240,7 +240,9 @@ $$ g_{c}=\frac{2\zeta\tau}{K\tau_{r}}\bigg(1+\frac{1}{2\zeta\tau_{s}}+\frac{\tau
 
 immediately recognizable as a PID controller with the indicated parameters.
 
-### Example 19.2 DIRECT SYNTHESIS CONTROLLER FOR A SECOND-ORDER SYSTEM {#sec-example-19-2-direct-synthesis-controller-for-a-second-order-system}
+<a class="textbook-anchor example-anchor" id="sec-example-19-2-direct-synthesis-controller-for-a-second-order-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 19.2 DIRECT SYNTHESIS CONTROLLER FOR A SECOND-ORDER SYSTEM"}
 
 Design a controller for the following second-order system:
 
@@ -274,6 +276,8 @@ We therefore observe that for this form of the direct synthesis controller, chan
 It is easy to show (see Problem 19.2) that for a second-order system with a single zero, the direct synthesis controller resulting from Eq. (19.6) takes the form of a PID controller with a first-order filter. Examples of direct synthesis controller designs for second-order reference trajectories were presented in Chapter 15 where we saw that they also took the form of a PID controller in many cases.
 
 For processes having models which are third order or higher, it is easy to see that the controllers synthesized using Eq. (19.6) are bound to take increasingly more esoteric forms. We will not pursue this aspect further since it is not of pressing practical interest. What is of practical interest is the synthesis of such controllers for processes with more complex dynamics: time delays, inverse response, and open-loop instability.
+
+:::
 
 ### 19.2.4 Synthesis for Processes with Complex Dynamics {#sec-19-2-4}
 
@@ -394,7 +398,9 @@ $$ g_{c}=\frac{\tau+\frac{\alpha}{2}}{K(\tau_{r}+\alpha)}\left[1+\frac{1}{\left(
 
 which is in the form of a “standard” PID controller, in conjunction with a first-order filter having a filter time constant  $\tau^{*}$.
 
-### Example 19.3 DIRECT SYNTHESIS CONTROLLER FOR A TIME-DELAY SYSTEM {#sec-example-19-3-direct-synthesis-controller-for-a-time-delay-system}
+<a class="textbook-anchor example-anchor" id="sec-example-19-3-direct-synthesis-controller-for-a-time-delay-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 19.3 DIRECT SYNTHESIS CONTROLLER FOR A TIME-DELAY SYSTEM"}
 
 Obtain approximate PI and PID controllers for the following first-order-plus-time-delay system:
 
@@ -430,7 +436,11 @@ Thus in designing a PI controller for the time-delay system, the direct synthesi
 
 Observe that the controller gain value recommended for the PID controller is slightly higher than that for the PI controller. This is true in general for all types of controller design techniques: the presence of derivative action typically allows the use of higher controller gain values.
 
-### Example 19.4 AN EXACT DIRECT SYNTHESIS CONTROLLER FOR A TIME-DELAY SYSTEM {#sec-example-19-4-an-exact-direct-synthesis-controller-for-a-time-delay-system}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-19-4-an-exact-direct-synthesis-controller-for-a-time-delay-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 19.4 AN EXACT DIRECT SYNTHESIS CONTROLLER FOR A TIME-DELAY SYSTEM"}
 
 Obtain the exact direct synthesis controller for the first-order-plus-time-delay system of Example 19.3.
 
@@ -460,6 +470,8 @@ and
 
 <a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-48"></a>
 $$ y(s)\;=\;\frac{0.66e^{-2.6s}}{6.7s\;+\;1}u(s) $$
+
+:::
 
 ## Synthesis for Inverse-Response Systems {#sec-synthesis-for-inverse-response-systems}
 
@@ -492,7 +504,9 @@ $$ \tau^{*}=\frac{\eta\tau_{r}}{2\eta+\tau_{r}} \tag{19.34} $$
 
 Recall that in Section 17.3 of Chapter 17, we had indicated that of all the classical feedback controllers, the PID type is the only one that has been found useful in controlling inverse-response systems; this direct synthesis controller provides another justification for this fact.
 
-### Example 19.5 DIRECT SYNTHESIS CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM {#sec-example-19-5-direct-synthesis-controller-for-an-inverse-response-system}
+<a class="textbook-anchor example-anchor" id="sec-example-19-5-direct-synthesis-controller-for-an-inverse-response-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 19.5 DIRECT SYNTHESIS CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM"}
 
 Design a controller for the following inverse-response system:
 
@@ -513,6 +527,8 @@ If we now observe that the filter time constant 0.43 is small compared with all 
 <!-- OCR source: page-0685.md -->
 
 In Example 19.2, for the second-order system having identical time constants but no RHP zero, we obtained a PID controller with identical integral and derivative times but whose proportional gain value was seven times larger. We therefore see how the direct synthesis technique recognizes the presence of inverse-response behavior (and its potential problems) and prescribes a substantially lower value of the controller gain.
+
+:::
 
 ## Synthesis for Open-Loop Unstable Systems {#sec-synthesis-for-open-loop-unstable-systems}
 
@@ -637,19 +653,27 @@ Table 19.1
 
 Some Formulas for Direct Synthesis Tuning of Processes with Simple Dynamics
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td rowspan="2">Process Model</td><td colspan="2">Reference Trajectory Model</td></tr><tr><td>$\frac{1}{\tau_r s + 1}$</td><td>$\frac{1}{\tau_r^2 s^2 + 2\zeta \tau_r s + 1}$</td></tr><tr><td>$\frac{K}{\tau s + 1}$</td><td>PI Controller:$K_c = \frac{\tau}{K \tau_r}$$\tau_I = \tau$</td><td></td></tr><tr><td>$\frac{K}{\tau^2 s^2 + 2\zeta \tau s + 1}$\text{or}$\frac{K}{(\tau_1 s + 1)(\tau_2 s + 1)}$</td><td>PID Controller:$K_c = \frac{2\zeta \tau}{K \tau_r}; \left( \text{or} \frac{\tau_1 + \tau_2}{K \tau_r} \right)$$\tau_I = 2\zeta \tau; (\text{or} \tau_1 + \tau_2)$$\tau_D = \frac{\tau}{2\zeta}; \left( \text{or} \frac{\tau_1 \tau_2}{\tau_1 + \tau_2} \right)$</td><td>PI Controller with$\frac{\tau_r}{2\zeta_r} = \tau_2; \beta = 2 K \tau_r \zeta_r$$K_c = \tau_1 / \beta$$\tau_I = \tau_1$</td></tr><tr><td>$\frac{K}{(\tau_1 s + 1)(\tau_2 s + 1)(\tau_3 s + 1)}$</td><td></td><td>PID Controller with$\frac{\tau_r}{2\zeta_r} = \tau_3; \beta = 2 K \tau_r \zeta_r$$K_c = \frac{\tau_1 + \tau_2}{\beta}$$\tau_I = \tau_1 + \tau_2$$\tau_D = \left( \frac{\tau_1 \tau_2}{\tau_1 + \tau_2} \right)$</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0689.md -->
-
-Table 19.2 Some Formulas for Direct Synthesis Tuning of Processes with Complex Dynamics
-
+<section class="ocr-table">
+<p class="ocr-table-title">Table 19.2 Some Formulas for Direct Synthesis Tuning of Processes with Complex Dynamics</p>
+<div class="table-scroll">
 <table border=1><tr><td>Process Model:$\frac{Ke^{-\alpha s}}{\tau s + 1}$</td><td>Reference Trajectory:$\frac{e^{-\alpha_r s}}{\tau_r s + 1}$</td></tr><tr><td colspan="2">Three alternate designs for $\alpha = \alpha_r$:a. Smith Predictor with PI Controller:$K_c = \frac{\tau}{K\tau_r}$; $\tau_I = \tau$b. Commercial PID Controller:$K_c = \frac{\tau}{K(\tau_r + \alpha)}$; $\tau_I = \tau$; $\tau_D = \frac{\alpha}{2}$; $\tau^* = \frac{\alpha}{2}\left(\frac{\tau_r}{\alpha + \tau_r}\right)$c. Ideal PID Controller with first-order filter:$K_c = \frac{\tau + \frac{\alpha}{2}}{K(\tau_r + \alpha)}$; $\tau_I = \tau + \frac{\alpha}{2}$; $\tau_D = \frac{\frac{\alpha}{2}\tau}{\tau + \frac{\alpha}{2}}$; $\tau^* = \frac{\alpha}{2}\left(\frac{\tau_r}{\alpha + \tau_r}\right)$</td></tr><tr><td>Process Model:$\frac{K(1 - \eta s)}{(\tau_1s + 1)(\tau_2s + 1)}$</td><td>Reference Trajectory:$\frac{(1 - \eta_r s)}{(\tau_{r_1}s + 1)(\tau_{r_2}s + 1)}$</td></tr><tr><td colspan="2">Two alternate designs for $\eta_r = \eta$, $\tau_{r_2} = \eta$:a. Commercial PID Controller:$K_c = \frac{\tau_1}{K(2\eta + \tau_{r_1})}$; $\tau_I = \tau_1$; $\tau_D = \tau_2$; $\tau^* = \frac{\eta\tau_{r_1}}{2\eta + \tau_{r_1}}$b. Ideal PID Controller with first-order filter:$K_c = \frac{\tau_1 + \tau_2}{K(2\eta + \tau_{r_1})}$; $\tau_I = \tau_1 + \tau_2$; $\tau_D = \frac{\tau_1\tau_2}{\tau_1 + \tau_2}$; $\tau^* = \frac{\eta\tau_{r_1}}{2\eta + \tau_{r_1}}$</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0690.md -->
-
-Table 19.3 Some Formulas for Direct Synthesis Tuning of Unstable Processes
-
+<section class="ocr-table">
+<p class="ocr-table-title">Table 19.3 Some Formulas for Direct Synthesis Tuning of Unstable Processes</p>
+<div class="table-scroll">
 <table border=1><tr><td>Process Model:$\frac{K}{\tau s - 1}$</td><td>Reference Trajectory:$\frac{(1 + \eta_r s)}{(\tau_{r_1}s + 1)(\tau_{r_2}s + 1)}$</td></tr><tr><td colspan="2">PI Controller with $\eta_r = \tau_{r_1} + \tau_{r_2} + \frac{\tau_{r_1} \tau_{r_2}}{\tau}$:$K_c = \frac{\tau \eta_r}{K \tau_{r_1} \tau_{r_2}}$; $\tau_I = \eta_r$</td></tr><tr><td>Process Model:$\frac{K}{(\tau_1 s - 1)(\tau_2 s + 1)}$</td><td>Reference Trajectory:$\frac{(1 + \eta_r s)}{(\tau_{r_1}s + 1)(\tau_{r_2} + 1)}$</td></tr><tr><td colspan="2">PID Controller with $\eta_r = \tau_{r_1} + \tau_{r_2} + \frac{\tau_{r_1} \tau_{r_2}}{\tau_1}$:$K_c = \frac{(\tau_2 + \eta_r)}{K \tau_{r_1} \tau_{r_2}}$; $\tau_I = \tau_2 + \eta_r$; $\tau_D = \frac{\tau_2 \eta_r}{\tau_2 + \eta_r}$</td></tr></table>
+</div>
+</section>
 
 ### 19.2.5 Summary of Direct Synthesis Formulas {#sec-19-2-5}
 
@@ -745,8 +769,6 @@ These will be useful in the discussion to follow.
 
 <a class="textbook-anchor figure-anchor" id="fig-19-6"></a>
 ![](../images/page-0693-bbox_157_56_771_221.jpg){.lightbox}
-
-(a) Alternate IMC Structure
 
 ![](../images/page-0693-bbox_157_257_789_399.jpg){.lightbox}
 
@@ -847,7 +869,9 @@ with parameters  $\lambda$ and n chosen to ensure that  $c(s)$ is proper (i.e., 
 
 If necessary, the IMC controller,  $c(s)$, may be converted to the conventional form,  $g_{c}(s)$, for implementation. This is accomplished by using Eq. (19.58a).
 
-### Example 19.6 IMC DESIGN FOR A FIRST-ORDER PROCESS {#sec-example-19-6-imc-design-for-a-first-order-process}
+<a class="textbook-anchor example-anchor" id="sec-example-19-6-imc-design-for-a-first-order-process"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 19.6 IMC DESIGN FOR A FIRST-ORDER PROCESS"}
 
 Design a controller for the first-order process whose transfer function is given by:
 
@@ -900,7 +924,11 @@ which is identical to Eq. (19.4) with  $f(s) = q(s)$. Thus for minimum phase sys
 
 It can also be shown that the equivalence between the IMC controller and the direct synthesis controller is not limited to the nominal case; even in the presence of modeling errors, the direct synthesis controller and the IMC controller also give rise to identical closed-loop responses.
 
-### Example 19.7 IMC DESIGN FOR A FIRST-ORDER PROCESS WITH TIME DELAY {#sec-example-19-7-imc-design-for-a-first-order-process-with-time-delay}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-19-7-imc-design-for-a-first-order-process-with-time-delay"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 19.7 IMC DESIGN FOR A FIRST-ORDER PROCESS WITH TIME DELAY"}
 
 Design a controller for the first-order-plus-time-delay process whose transfer function is given by:
 
@@ -935,6 +963,8 @@ Note that this controller is precisely the same as the one obtained in Example 1
 Problem (19.9) illustrates how the IMC approach is used to obtain PID tuning rules for processes whose dynamics are represented by first-order-plus-time-delay transfer functions. These results were presented in Chapter 15, in Table 15.6.
 
 For additional details about the IMC scheme, particularly, regarding how model uncertainty information is used to design a filter that will ensure robustness, the interested reader is referred, for example, to Morari and Zafiriou [4].
+
+:::
 
 ## 19.4 GENERIC MODEL CONTROL {#sec-19-4}
 
@@ -991,12 +1021,10 @@ $$ \tau\frac{d y}{d t}=-y+K u(t) \tag{19.76} $$
 
 Setting  $K_{2}=0$ in Eq. (19.73) implies a reference trajectory described by:
 
-<a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-110"></a>
-$$ \begin{aligned}\left(\frac{d y_{r}}{d t}\right)&=K_{1}\left(y_{d}-y\right)\\\left(\frac{d y_{r}}{d t}\right)&=K_{1}\varepsilon(t)\end{aligned} $$
+<a class="textbook-anchor equation-anchor" id="eq-19-77"></a>
+$$ \begin{aligned}\left(\frac{d y_{r}}{d t}\right)&=K_{1}\left(y_{d}-y\right)\\\left(\frac{d y_{r}}{d t}\right)&=K_{1}\varepsilon(t)\end{aligned} \tag{19.77} $$
 
-or
-
-(19.77) where  $\varepsilon(t)$ is the usual feedback error term. We may now integrate Eq. (19.77) directly to obtain:
+or where  $\varepsilon(t)$ is the usual feedback error term. We may now integrate Eq. (19.77) directly to obtain:
 
 <!-- OCR source: page-0699.md -->
 

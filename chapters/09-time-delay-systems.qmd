@@ -187,19 +187,11 @@ with an infinite-order denominator polynomial. In accordance with our classifica
 <a class="textbook-anchor figure-anchor" id="fig-8-3"></a>
 ![](../images/page-0276-bbox_242_73_461_154.jpg){.lightbox}
 
-a) Step Response
-
 ![](../images/page-0276-bbox_476_70_693_149.jpg){.lightbox}
-
-b) Rectangular Pulse Response
 
 ![](../images/page-0276-bbox_242_175_463_254.jpg){.lightbox}
 
-c) Impulse Response
-
 ![](../images/page-0276-bbox_477_171_694_250.jpg){.lightbox}
-
-d) Ramp Response
 
 ::: {.textbook-figure-caption}
 **Figure 8.3.** Response of the pure time-delay process to various inputs.
@@ -399,7 +391,9 @@ or even more complex forms. The response of such a process is simply a summation
 
 The following example is used to illustrate how to obtain the response of a time-delay system.
 
-### Example 8.1 UNIT STEP RESPONSE OF A FIRST-ORDER SYSTEM WITH TIME DELAY {#sec-example-8-1-unit-step-response-of-a-first-order-system-with-time-delay}
+<a class="textbook-anchor example-anchor" id="sec-example-8-1-unit-step-response-of-a-first-order-system-with-time-delay"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 8.1 UNIT STEP RESPONSE OF A FIRST-ORDER SYSTEM WITH TIME DELAY"}
 
 The dynamic behavior of a certain process is well represented as a first-order system with steady-state gain 0.66, time constant 6.7 minutes, and a time delay of 2.6 minutes.
 
@@ -432,6 +426,8 @@ If we now combine with this the effect of the time delay, which is to shift the 
 $$ y(t)=\left\{\begin{array}{ll}0;&t<2.6\\0.66(1-e^{-(t-2.6)/6.7});t>2.6\end{array}\right. \tag{8.33} $$
 
 This response is shown in Figure 8.8.
+
+:::
 
 ### 8.3.3 Approximate Behavior of Very High Order Systems {#sec-8-3-3}
 
@@ -560,7 +556,9 @@ The disturbance transfer function  $g_{d}(s)$ is that of a pure time-delay syste
 
 These facts significantly simplify the dynamic analysis of an otherwise complex system. In fact, contrary to popular expectations (see Coughanowr and Koppel, Ref. [1], pp. 356, 357) the dynamic response of this system is now very easy to obtain, as illustrated by the following examples.
 
-### Example 8.2 UNIT STEP RESPONSE OF THE STEAM-HEATED HEAT EXCHANGER PROCESS {#sec-example-8-2-unit-step-response-of-the-steam-heated-heat-exchanger-process}
+<a class="textbook-anchor example-anchor" id="sec-example-8-2-unit-step-response-of-the-steam-heated-heat-exchanger-process"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 8.2 UNIT STEP RESPONSE OF THE STEAM-HEATED HEAT EXCHANGER PROCESS"}
 
 Obtain an expression for the dynamic behavior of the temperature of the fluid leaving the heat exchanger of Figure 8.10 in response to a unit step change in the steam temperature, assuming the inlet temperature  $T(0,t)$ has remained constant.
 
@@ -604,7 +602,11 @@ where we have made use of Eq. (8.41) in place of the surviving  $K_{1}$ term in 
 
 The expression in Eq. (8.48) indicates that the change observed in the temperature of the fluid at the heat exchanger outlet (as a deviation from the initial steady-state value) starts out increasing exponentially, with no delay, and after  $\alpha$ time units have elapsed (the time required for any incoming fluid element to travel through the entire inner pipe) the temperature change takes on a constant value,  $1 - e^{-\alpha\beta}$. The response is shown in Figure 8.11. (It is left as an exercise to the reader to confirm that, on purely physical grounds, this response is indeed what we should expect.)
 
-### Example 8.3 RESPONSE OF THE STEAM-HEATED HEAT EXCHANGER PROCESS TO A UNIT STEP CHANGE IN THE DISTURBANCE {#sec-example-8-3-response-of-the-steam-heated-heat-exchanger-process-to-a-unit-step-change-in-the-disturbance}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-8-3-response-of-the-steam-heated-heat-exchanger-process-to-a-unit-step-change-in-the-disturbance"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 8.3 RESPONSE OF THE STEAM-HEATED HEAT EXCHANGER PROCESS TO A UNIT STEP CHANGE IN THE DISTURBANCE"}
 
 Obtain the response of the temperature of the fluid leaving the heat exchanger to a unit step change in the inlet temperature  $T(0,t)$ when the steam temperature is kept constant.
 
@@ -632,6 +634,8 @@ $$ y(t)=\left\{\begin{array}{ll}0;&t<\alpha\\e^{-\alpha\beta};&t>\alpha\end{arra
 
 ::: {.textbook-figure-caption}
 **Figure 8.11.** Response of the heat exchanger exit temperature to a unit step change in steam temperature.
+:::
+
 :::
 
 ## 8.5 RATIONAL TRANSFER FUNCTION APPROXIMATIONS {#sec-8-5}

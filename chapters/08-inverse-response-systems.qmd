@@ -94,11 +94,7 @@ i.e., the initial slope of the opposing system response is greater than the init
 <a class="textbook-anchor figure-anchor" id="fig-7-2"></a>
 ![](../images/page-0253-bbox_221_542_637_696.jpg){.lightbox}
 
-a)
-
 ![](../images/page-0253-bbox_217_737_626_891.jpg){.lightbox}
-
-b)
 
 ::: {.textbook-figure-caption}
 **Figure 7.2.** Initial and final aspects of the behavior of the composite system of Figure 7.1.
@@ -305,7 +301,9 @@ $$ \mu_{i}=\frac{\tau_{i}+\eta}{\tau_{i}}\quad;\quad i=1,2 \tag{7.19} $$
 
 A second differentiation of Eq. (7.15) establishes that this is truly a minimum point.
 
-### Example 7.1 CHARACTERIZING THE UNIT STEP RESPONSE OF AN INVERSE-RESPONSE SYSTEM {#sec-example-7-1-characterizing-the-unit-step-response-of-an-inverse-response-system}
+<a class="textbook-anchor example-anchor" id="sec-example-7-1-characterizing-the-unit-step-response-of-an-inverse-response-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 7.1 CHARACTERIZING THE UNIT STEP RESPONSE OF AN INVERSE-RESPONSE SYSTEM"}
 
 For the system whose transfer function is given in Eq. (7.16) and whose step response is given in Eq. (7.17) show from this step-response expression that this is an inverse-responding system and find the time at which the response experiences "turn around."
 
@@ -348,6 +346,8 @@ or
 $$ t_{m}=1.488\mathrm{~m i n} $$
 
 Alternatively, one could substitute directly into the general result Eqs. (7.18) and (7.19) to obtain  $t_{m}$.
+
+:::
 
 ### 7.3.3 Effect of Additional Poles and Zeros {#sec-7-3-3}
 

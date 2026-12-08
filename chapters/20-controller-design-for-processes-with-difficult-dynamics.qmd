@@ -21,11 +21,7 @@ So far in our discussion on control system design, we have tacitly assumed that,
 <a class="textbook-anchor figure-anchor" id="fig-17-1"></a>
 ![](../images/page-0626-bbox_229_61_521_226.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0626-bbox_587_59_879_226.jpg){.lightbox}
-
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 17.1.** Step responses for processes with "normal" open-loop dynamics.
@@ -60,15 +56,9 @@ A process with time delay thus violates the first condition noted above for norm
 <a class="textbook-anchor figure-anchor" id="fig-17-2"></a>
 ![](../images/page-0626-bbox_297_770_444_875.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0626-bbox_476_769_625_875.jpg){.lightbox}
 
-(b)
-
 ![](../images/page-0626-bbox_657_766_809_876.jpg){.lightbox}
-
-(c)
 
 ::: {.textbook-figure-caption}
 **Figure 17.2.** Step responses for processes with difficult dynamics: (a) time delay, (b) inverse response, (c) open-loop unstable.
@@ -373,7 +363,9 @@ Thus, at the initial stage, when the initial, temporary increase in the error wo
 
 As demonstrated by Waller and Nygardas [5], the Ziegler-Nichols settings for PID controllers yield acceptable control of inverse-response systems. (Later in Chapter 19, we will uncover another justification for why, of all conventional feedback controllers, only the PID type can be used to control the inverse-response system with any degree of success.) Let us illustrate with an example.
 
-### Example 17.1 DESIGN OF A CONVENTIONAL PID CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM BY THE ZIEGLER-NICHOLS METHOD {#sec-example-17-1-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-ziegler-nichols-method}
+<a class="textbook-anchor example-anchor" id="sec-example-17-1-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-ziegler-nichols-method"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 17.1 DESIGN OF A CONVENTIONAL PID CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM BY THE ZIEGLER-NICHOLS METHOD"}
 
 Design a PID controller for the inverse-response system of Eq. (17.25) using the frequency-response Ziegler-Nichols technique.
 
@@ -416,6 +408,8 @@ $$ K_{c}=1.2;\qquad\tau_{I}=5.7;\qquad\tau_{D}=1.4 $$
 
 We will evaluate the performance of this controller shortly.
 
+:::
+
 ## Classical Techniques: Cohen and Coon Designs {#sec-classical-techniques-cohen-and-coon-designs}
 
 It is also possible to use the Cohen and Coon process reaction curve technique for obtaining PID controller designs for inverse-response systems; again the procedure is the same as before:
@@ -444,7 +438,9 @@ $$ 1-\eta s\approx(1+\eta s)e^{-2\eta s} \tag{17.28} $$
 
 Let us illustrate how to apply this procedure with the following example.
 
-### Example 17.2 APPROXIMATE TIME-DELAY MODEL FOR AN INVERSE-RESPONSE SYSTEM USING A REVERSE PADÉ APPROXIMATION {#sec-example-17-2-approximate-time-delay-model-for-an-inverse-response-system-using-a-reverse-pad-approximation}
+<a class="textbook-anchor example-anchor" id="sec-example-17-2-approximate-time-delay-model-for-an-inverse-response-system-using-a-reverse-pad-approximation"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 17.2 APPROXIMATE TIME-DELAY MODEL FOR AN INVERSE-RESPONSE SYSTEM USING A REVERSE PADÉ APPROXIMATION"}
 
 Obtain an approximate time-delay model for the inverse-response system of Eq. (17.25) using the reverse Padé approximation and compare the unit step responses of both the inverse-response system and its time-delay approximation.
 
@@ -468,9 +464,15 @@ Figure 17.7 shows the unit step response of the original inverse-response system
 
 Let us now demonstrate the design of a PID controller by the Cohen and Coon process reaction method with the following example.
 
-### Example 17.3 DESIGN OF A CONVENTIONAL PID CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM BY THE COHEN AND COON METHOD {#sec-example-17-3-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-cohen-and-coon-method}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-17-3-design-of-a-conventional-pid-controller-for-an-inverse-response-system-by-the-cohen-and-coon-method"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 17.3 DESIGN OF A CONVENTIONAL PID CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM BY THE COHEN AND COON METHOD"}
 
 Design a PID controller for the inverse-response system of Example 17.1 (whose transfer function is given in Eq. (17.25)) using the process reaction curve method to obtain the Cohen and Coon controller parameter recommendations. Compare the behavior of the closed system in response to a unit step change in the set-point under this controller with the corresponding behavior under the Ziegler-Nichols PID controller.
+
+:::
 
 ## Solution: {#sec-solution}
 
@@ -589,7 +591,9 @@ is optimal, providing minimum mean square deviation of plant output from desired
 
 Let us demonstrate the design of the inverse-response compensator and the influence on closed-loop system stability with the following examples.
 
-### Example 17.4 DESIGN OF AN INVERSE-RESPONSE COMPENSATOR {#sec-example-17-4-design-of-an-inverse-response-compensator}
+<a class="textbook-anchor example-anchor" id="sec-example-17-4-design-of-an-inverse-response-compensator"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 17.4 DESIGN OF AN INVERSE-RESPONSE COMPENSATOR"}
 
 Design an inverse-response compensator for the inverse-response system of Eq. (17.25).
 
@@ -623,7 +627,11 @@ which does not have a RHP zero.
 
 The influence that the inverse-response compensator has on the closed-loop system stability characteristics can be dramatic, as illustrated in the following example.
 
-### Example 17.5 CLOSED-LOOP STABILITY OF AN INVERSE-RESPONSE SYSTEM UNDER CONVENTIONAL FEEDBACK CONTROL WITH AND WITHOUT THE COMPENSATOR {#sec-example-17-5-closed-loop-stability-of-an-inverse-response-system-under-conventional-feedback-control-with-and-without-the-compensator}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-17-5-closed-loop-stability-of-an-inverse-response-system-under-conventional-feedback-control-with-and-without-the-compensator"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 17.5 CLOSED-LOOP STABILITY OF AN INVERSE-RESPONSE SYSTEM UNDER CONVENTIONAL FEEDBACK CONTROL WITH AND WITHOUT THE COMPENSATOR"}
 
 Investigate the closed-loop stability properties of the inverse-response system of Eq. (17.25) under proportional-only feedback control, first without any compensation, and then with the inverse-response compensator designed in Example 17.4.
 
@@ -689,13 +697,17 @@ As demonstrated in Example 17.4, this simply involves obtaining the appropriate 
 
 Once the compensator has been designed, its effect is to make the controller "think" it is interfaced to the process  $g^{*}(s)$ which has no RHP zero. Again, as with the time-delay compensator, we now simply design the controller for  $g^{*}(s)$; and the absence of the RHP zero permits the use of higher controller gains than would otherwise be possible. However, because of process/model mismatch, one must be careful not to increase the controller gains too aggressively.
 
+:::
+
 ## 17.4 OPEN-LOOP UNSTABLE SYSTEMS {#sec-17-4}
 
 The transfer function that describes the dynamic behavior of an open-loop unstable system has at least one RHP pole. The obvious problem with such a system is that, in its natural state, it is unstable, so that any upset in any direction will result in unstable response. This creates one of the most significant difficulties in control system design; i.e., one cannot use the standard process model identification procedures, but must keep the process under control while carrying out the modeling experiments. If one wishes to obtain only the critical controller gains, we can use the "auto tuning relay controller" of Chapter 15 to determine the upper bound on controller gain and then decrease the gain in closed-loop experiments until the lower bound is determined. If one wishes to obtain an explicit model, one can identify the model under feedback control with known controller parameters using a sequence of set-point changes and disturbances. The open-loop model can then be determined.
 
 This difficult model identification problem is balanced by the fact that a process which is unstable in the open loop can usually be controlled quite well by conventional feedback control if the controller parameters are carefully chosen. Let us illustrate with some examples.
 
-### Example 17.6 STABILIZATION OF A FIRST-ORDER OPEN-LOOP UNSTABLE SYSTEM BY PROPORTIONAL FEEDBACK CONTROL {#sec-example-17-6-stabilization-of-a-first-order-open-loop-unstable-system-by-proportional-feedback-control}
+<a class="textbook-anchor example-anchor" id="sec-example-17-6-stabilization-of-a-first-order-open-loop-unstable-system-by-proportional-feedback-control"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 17.6 STABILIZATION OF A FIRST-ORDER OPEN-LOOP UNSTABLE SYSTEM BY PROPORTIONAL FEEDBACK CONTROL"}
 
 Obtain the range of  $K_{c}$ values required to ensure that the closed-loop system involving the first-order system:
 
@@ -734,7 +746,11 @@ Beyond merely stabilizing the system, observe that we may go one step further an
 
 Let us demonstrate this with the following example.
 
-### Example 17.7 STABILIZATION OF AN OPEN-LOOP UNSTABLE SYSTEM BY CLOSED-LOOP POLE PLACEMENT {#sec-example-17-7-stabilization-of-an-open-loop-unstable-system-by-closed-loop-pole-placement}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-17-7-stabilization-of-an-open-loop-unstable-system-by-closed-loop-pole-placement"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 17.7 STABILIZATION OF AN OPEN-LOOP UNSTABLE SYSTEM BY CLOSED-LOOP POLE PLACEMENT"}
 
 Design a PI controller for the system of Example 17.6 that will stabilize the closed-loop system with the closed-loop system poles located at s = -2, and at s = -4.
 
@@ -771,7 +787,11 @@ Here either a PD or a PID controller is required for stabilization. This illustr
 
 Open-loop unstable systems can also have conditional closed-loop stability, where there is only a range of controller gains,  $K_{c_l} < K_c < K_{c_u}$, which stabilize the process. This occurs whenever there is an upper limit in controller gain (e.g., when the open-loop phase angle is less than  $-180^\circ$ for some frequency) combined with the lower threshold level of controller gain necessary for closed-loop stability of the open-loop unstable system. Let us illustrate with an example.
 
-### Example 17.8 CONDITIONAL CLOSED-LOOP STABILITY OF AN OPEN-LOOP UNSTABLE SYSTEM {#sec-example-17-8-conditional-closed-loop-stability-of-an-open-loop-unstable-system}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-17-8-conditional-closed-loop-stability-of-an-open-loop-unstable-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 17.8 CONDITIONAL CLOSED-LOOP STABILITY OF AN OPEN-LOOP UNSTABLE SYSTEM"}
 
 Consider the open-loop unstable process given by:
 
@@ -788,6 +808,8 @@ The characteristic equation for the closed-loop system is given by:
 $$ 8s^{2}+2(1-K_{c})s+(2K_{c}-1)\;=\;0 \tag{17.64} $$
 
 and by inspection, the stable range of controller gain is  $\frac{1}{2} < K_c < 1$. Thus the system exhibits conditional stability.
+
+:::
 
 ## 17.5 SUMMARY {#sec-17-5}
 

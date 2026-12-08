@@ -131,7 +131,9 @@ to give:
 <a class="textbook-anchor equation-anchor" id="eq-3-5"></a>
 $$ \hat{f}(s)=L\{1\}\;=\;\frac{1}{s} \tag{3.5} $$
 
-### Example 3.2 LAPLACE TRANSFORM OF SIMPLE FUNCTIONS {#sec-example-3-2-laplace-transform-of-simple-functions}
+<a class="textbook-anchor example-anchor" id="sec-example-3-2-laplace-transform-of-simple-functions"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 3.2 LAPLACE TRANSFORM OF SIMPLE FUNCTIONS"}
 
 Find the Laplace transform of the function  $f(t) = e^{-at}$.
 
@@ -153,6 +155,8 @@ and finally :
 $$ \hat{f}(s)=L\{e^{-at}\}\;=\;\frac{1}{s\;+\;a} \tag{3.8} $$
 
 Similar results for any Laplace-transformable function can, in principle, be obtained in the same manner as in the foregoing examples. However, this is hardly ever done in practice. Firstly, note that because of the integration involved, the exercise can be quite tedious for all but the very simple functions. However, more important is the fact that extensive tables of various functions and their corresponding transforms have been compiled and are commonly available (see Appendix C). It is therefore more customary to make use of such tables.
+
+:::
 
 ## Some Properties of the Laplace Transform {#sec-some-properties-of-the-laplace-transform}
 
@@ -278,7 +282,9 @@ An example will serve to illustrate the application of this property.
 
 <!-- OCR source: page-0102.md -->
 
-### Example 3.3 {#sec-example-3-3}
+<a class="textbook-anchor example-anchor" id="sec-example-3-3"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 3.3"}
 
 Given that the Laplace transform of  $f(t) = 1$ is:
 
@@ -296,6 +302,8 @@ From Eq. (3.22) we obtain immediately that:
 
 <a class="textbook-anchor equation-anchor" id="eq-3-23"></a>
 $$ \begin{aligned}L^{-1}\left\{\frac{1}{s+a}\right\}&=e^{-at}.1\\&=e^{-at}\end{aligned} \tag{3.23} $$
+
+:::
 
 ### 2. Shift in Time {#sec-2-shift-in-time}
 
@@ -384,7 +392,9 @@ Regardless of the complexity of the general differential equation in the variabl
 
 Let us illustrate the above procedure with the following example.
 
-### Example 3.4 SOLUTION OF LINEAR ODE'S BY LAPLACE TRANSFORMS {#sec-example-3-4-solution-of-linear-ode-s-by-laplace-transforms}
+<a class="textbook-anchor example-anchor" id="sec-example-3-4-solution-of-linear-ode-s-by-laplace-transforms"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 3.4 SOLUTION OF LINEAR ODE'S BY LAPLACE TRANSFORMS"}
 
 Solve the following differential equation:
 
@@ -424,6 +434,8 @@ Inverting Eq. (3.34) finally leads to the required solution:
 
 <a class="textbook-anchor equation-anchor" id="eq-3-35"></a>
 $$ y(t)\;=\;\frac{1}{6}+\frac{5}{2}e^{-2t}-\frac{5}{3}e^{-3t} \tag{3.35} $$
+
+:::
 
 ### 3.3.4 Main Process Control Application {#sec-3-3-4}
 

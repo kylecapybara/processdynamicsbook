@@ -985,7 +985,9 @@ In converting from the transform-domain transfer function model to the state-spa
 
 There are several ways of obtaining such “realizations” of the transform-domain models. The general procedure is best illustrated using one of the most straightforward realization techniques on several examples.
 
-### Example 4.1 REALIZATION OF A FIRST-ORDER TRANSFORM-DOMAIN TRANSFER FUNCTION {#sec-example-4-1-realization-of-a-first-order-transform-domain-transfer-function}
+<a class="textbook-anchor example-anchor" id="sec-example-4-1-realization-of-a-first-order-transform-domain-transfer-function"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 4.1 REALIZATION OF A FIRST-ORDER TRANSFORM-DOMAIN TRANSFER FUNCTION"}
 
 Given the following transfer function model:
 
@@ -1061,7 +1063,11 @@ Regarding the actual “mechanics” of the procedure we note:
 
 When the process model includes, in addition, a disturbance transfer function, the same basic principles of obtaining realizations apply. However, some additional considerations are called for. Let us illustrate with the following example.
 
-### Example 4.2 REALIZATION OF PROCESS AND DISTURBANCE TRANSFORM-DOMAIN TRANSFER FUNCTIONS {#sec-example-4-2-realization-of-process-and-disturbance-transform-domain-transfer-functions}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-4-2-realization-of-process-and-disturbance-transform-domain-transfer-functions"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 4.2 REALIZATION OF PROCESS AND DISTURBANCE TRANSFORM-DOMAIN TRANSFER FUNCTIONS"}
 
 Given the following transfer function model:
 
@@ -1120,6 +1126,8 @@ $$ y(t)\;=\;x_{1}(t)+x_{2}(t) \tag{4.68} $$
 
 Along with the initial conditions with  $x_{1}(0)=0$, and  $x_{2}(0)=0$, Eqs. (4.67a,b) and (4.68) constitute one possible state-space equivalent of the model given in Eq. (4.64.)
 
+:::
+
 ## Remarks {#sec-remarks}
 
 In the special case for which  $\tau = \tau_d$, we may add Eq. (4.66a) to Eq. (4.66b) to obtain (by means of Eq. (4.65a)):
@@ -1139,7 +1147,9 @@ $$ \begin{aligned}\tau\frac{dx}{dt}+x(t)&=Ku(t)+K_{d}d(t)\\y(t)&=x(t)\end{aligne
 
 In Chapter 8 we will discuss the dynamic behavior of a very important class of process systems called time-delay systems. The transform-domain transfer function for such a system has the term  $e^{-\alpha s}$ in the numerator. The following example illustrates how to obtain a realization for such transfer functions involving time delays.
 
-### Example 4.3 REALIZATION OF A FIRST-ORDER-PLUS-TIME-DELAY TRANSFORM-DOMAIN TRANSFER FUNCTION {#sec-example-4-3-realization-of-a-first-order-plus-time-delay-transform-domain-transfer-function}
+<a class="textbook-anchor example-anchor" id="sec-example-4-3-realization-of-a-first-order-plus-time-delay-transform-domain-transfer-function"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 4.3 REALIZATION OF A FIRST-ORDER-PLUS-TIME-DELAY TRANSFORM-DOMAIN TRANSFER FUNCTION"}
 
 Given the following transfer function model:
 
@@ -1178,6 +1188,8 @@ $$ y(t)\;=\;x(t) \tag{4.71b} $$
 and this will then provide a state-space equivalent of the model given in Eq. (4.69).
 
 The issues involved in obtaining realizations for multivariable transform-domain transfer function matrix models will be investigated in Chapter 20.
+
+:::
 
 ### 4.7.3 State-Space and Frequency-Response Models {#sec-4-7-3}
 
@@ -1249,7 +1261,9 @@ In most realistic cases, however, these impulse-response functions are available
 
 Nevertheless, for the purpose of illustration, we will consider an example in which the impulse-response function is available as a well-characterized, differentiable function.
 
-### Example 4.4 OBTAINING A STATE-SPACE MODEL FROM AN IMPULSE-RESPONSE MODEL {#sec-example-4-4-obtaining-a-state-space-model-from-an-impulse-response-model}
+<a class="textbook-anchor example-anchor" id="sec-example-4-4-obtaining-a-state-space-model-from-an-impulse-response-model"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 4.4 OBTAINING A STATE-SPACE MODEL FROM AN IMPULSE-RESPONSE MODEL"}
 
 Find an equivalent state-space representation of the following impulse-response model:
 
@@ -1292,6 +1306,8 @@ as required state-space representation.
 
 It is important to recognize that the impulse-response model is a time-domain input/output model form that also does not explicitly contain information about the state variable  $x(t)$; therefore as with the transform-domain model, conversions to the state space will not be unique.
 
+:::
+
 ### 4.7.5 Transform-Domain and Impulse-Response Models {#sec-4-7-5}
 
 Transform-domain and impulse-response models are theoretically quite closely related, because they are just representations of the same input/output model in different domains. The transform-domain model is the Laplace transform version of the impulse-response model; and conversely, the impulse-response model is the time-domain input/output version of the transform-domain model. The impulse-response function  $g(t)$ is the inverse Laplace transform of the transform-domain transfer function  $g(s)$; and  $g(s)$ is the Laplace transform of the impulse-response function  $g(t)$.
@@ -1306,7 +1322,9 @@ In principle, the reverse process of converting the impulse-response form to the
 
 The following examples will illustrate these procedures.
 
-### Example 4.5 IMPULSE-RESPONSE FORM OF A FIRST-ORDER TRANSFORM-DOMAIN TRANSFER FUNCTION {#sec-example-4-5-impulse-response-form-of-a-first-order-transform-domain-transfer-function}
+<a class="textbook-anchor example-anchor" id="sec-example-4-5-impulse-response-form-of-a-first-order-transform-domain-transfer-function"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 4.5 IMPULSE-RESPONSE FORM OF A FIRST-ORDER TRANSFORM-DOMAIN TRANSFER FUNCTION"}
 
 Find the equivalent impulse-response representation of the following transform-domain transfer function model first given in Example 4.1:
 
@@ -1336,7 +1354,11 @@ obtained by taking the inverse Laplace transform of the transfer function model 
 
 We will now use a situation in which the impulse-response function is Laplace transformable to illustrate the reverse procedure.
 
-### Example 4.6 OBTAINING A TRANSFER-DOMAIN FUNCTION MODEL FROM AN IMPULSE-RESPONSE MODEL {#sec-example-4-6-obtaining-a-transfer-domain-function-model-from-an-impulse-response-model}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-4-6-obtaining-a-transfer-domain-function-model-from-an-impulse-response-model"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 4.6 OBTAINING A TRANSFER-DOMAIN FUNCTION MODEL FROM AN IMPULSE-RESPONSE MODEL"}
 
 Find the equivalent transform-domain transfer function representation of the following impulse-response model:
 
@@ -1363,6 +1385,8 @@ $$ y(s)\;=\;\frac{K}{\left(\tau s\;+\;1\right)^{2}}\;u(s) \tag{4.80} $$
 In conclusion, we note that since we are concerned here with two fundamentally similar input/output models having the same information content, all the transformations involved are unique.
 
 <!-- OCR source: page-0152.md -->
+
+:::
 
 ### 4.7.6 Transform-Domain and Frequency-Response Models {#sec-4-7-6}
 

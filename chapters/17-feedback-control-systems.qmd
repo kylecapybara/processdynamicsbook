@@ -379,7 +379,9 @@ $\pi_{L} = \text{product of all the transfer functions in the entire loop.}$
 
 Let us illustrate the application of these results with the following examples.
 
-### Example 14.1 CLOSED-LOOP TRANSFER FUNCTION FROM SINGLE LOOP, FEEDBACK CONTROL SYSTEM BLOCK DIAGRAM {#sec-example-14-1-closed-loop-transfer-function-from-single-loop-feedback-control-system-block-diagram}
+<a class="textbook-anchor example-anchor" id="sec-example-14-1-closed-loop-transfer-function-from-single-loop-feedback-control-system-block-diagram"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.1 CLOSED-LOOP TRANSFER FUNCTION FROM SINGLE LOOP, FEEDBACK CONTROL SYSTEM BLOCK DIAGRAM"}
 
 For the feedback control system whose block diagram is shown in Figure 14.9, first find the closed-loop transfer function relating
 
@@ -424,7 +426,11 @@ As we will see in Chapter 16, it is possible to have a SISO feedback control sys
 
 It is best to illustrate this concept with an example.
 
-### Example 14.2 CLOSED-LOOP TRANSFER FUNCTION FROM MULTILOOP FEEDBACK CONTROL SYSTEM BLOCK DIAGRAM {#sec-example-14-2-closed-loop-transfer-function-from-multiloop-feedback-control-system-block-diagram}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-14-2-closed-loop-transfer-function-from-multiloop-feedback-control-system-block-diagram"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.2 CLOSED-LOOP TRANSFER FUNCTION FROM MULTILOOP FEEDBACK CONTROL SYSTEM BLOCK DIAGRAM"}
 
 Find the overall closed-loop transfer function for the multiloop feedback control system whose block diagram is shown in Figure 14.10. (As we will see later in Chapter 16, this is a cascade control system configuration.)
 
@@ -457,6 +463,8 @@ It is now easy from here to obtain the overall transfer function expression for 
 $$ y=\frac{g g_{a}g_{c1}}{1+g g_{a}g_{c1}h_{1}}y_{d}+\frac{g_{d}}{1+g g_{a}g_{c1}h_{1}}d_{1}+\frac{g g_{b}}{1+g g_{a}g_{c1}h_{1}}d_{2} \tag{14.32} $$
 
 If necessary, the newly introduced transfer functions  $g_{a}$ and  $g_{b}$ may be replaced by their explicit expressions obtainable from Eqs. (14.30) and (14.31).
+
+:::
 
 ## 14.5 CLOSED-LOOP TRANSIENT RESPONSE {#sec-14-5}
 
@@ -920,7 +928,9 @@ Even though computer assisted analysis is currently the common practice, it shou
 
 <!-- OCR source: page-0510.md -->
 
-### Example 14.3 CLOSED-LOOP TRANSIENT RESPONSE OF A THIRD-ORDER SYSTEM UNDER PROPORTIONAL FEEDBACK CONTROL {#sec-example-14-3-closed-loop-transient-response-of-a-third-order-system-under-proportional-feedback-control}
+<a class="textbook-anchor example-anchor" id="sec-example-14-3-closed-loop-transient-response-of-a-third-order-system-under-proportional-feedback-control"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.3 CLOSED-LOOP TRANSIENT RESPONSE OF A THIRD-ORDER SYSTEM UNDER PROPORTIONAL FEEDBACK CONTROL"}
 
 Recall the three tanks in series process of Section 11.5 represented by a third-order linear model whose transfer function is given below. We propose to use proportional-only feedback control of the liquid level in Tank 3 with  $K_{c} = 1$. Find the closed-loop transient response to a unit step change in set-point. What is the final steady-state value to which the system settles, and what is the steady-state offset? The transfer function relating Tank 3 level to Tank 1 inlet flowrate is:
 
@@ -968,6 +978,8 @@ The steady-state offset is obtained by subtracting this from the desired value o
 $$ \mathrm{o f f s e t~=~0.143} $$
 
 The reader may want to verify that this is accurately represented on the computer-generated transient response of Figure 14.15.
+
+:::
 
 ### 14.5.6 Feedback Controllers and Steady-State Offset {#sec-14-5-6}
 
@@ -1108,7 +1120,9 @@ It is interesting to note that the roots of the characteristic equation are iden
 
 Let us illustrate the general principles of closed-loop stability analysis with the following example.
 
-### Example 14.4 CLOSED-LOOP STABILITY ANALYSIS OF A FIRST-ORDER SYSTEM UNDER PI CONTROL {#sec-example-14-4-closed-loop-stability-analysis-of-a-first-order-system-under-pi-control}
+<a class="textbook-anchor example-anchor" id="sec-example-14-4-closed-loop-stability-analysis-of-a-first-order-system-under-pi-control"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.4 CLOSED-LOOP STABILITY ANALYSIS OF A FIRST-ORDER SYSTEM UNDER PI CONTROL"}
 
 A first-order system with a steady-state gain of 2, and time constant of 3 is under PI control with  $K_c = 4$ and  $1/\tau_I = 3/4$. Is this closed-loop system stable or not?
 
@@ -1141,6 +1155,8 @@ and since these roots are all negative, we conclude that the system is stable.
 It should not be too difficult to see from this example that for low-order polynomial characteristic equations, the roots are easy to find, and stability analysis is therefore easy to carry out. For higher order polynomials, however, finding these roots explicitly can be quite tedious. Thus less tedious methods of stability analysis, which cleverly sidetrack the issue of actually calculating these roots, are to be preferred.
 
 Let us now consider some of these stability tests.
+
+:::
 
 ### 14.6.3 Routh's Stability Test {#sec-14-6-3}
 
@@ -1220,7 +1236,9 @@ Let us illustrate the application of the Routh test with the following examples.
 
 <!-- OCR source: page-0517.md -->
 
-### Example 14.5 ROUTH TEST FOR THE ROOTS OF A POLYNOMIAL EQUATION {#sec-example-14-5-routh-test-for-the-roots-of-a-polynomial-equation}
+<a class="textbook-anchor example-anchor" id="sec-example-14-5-routh-test-for-the-roots-of-a-polynomial-equation"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.5 ROUTH TEST FOR THE ROOTS OF A POLYNOMIAL EQUATION"}
 
 Find how many roots of the fourth-order polynomial:
 
@@ -1247,7 +1265,11 @@ And now, since no elements in the first column is negative, the number of roots 
 
 The most important application of this test is in evaluating the range of controller parameter values required for a control system to be stable. Let us illustrate this using the three-tank process we introduced earlier in Section 11.5 of Chapter 11 and which we met again in Example 14.3. Recall that for this system, we found, purely by simulation, that for  $K_{c} = 1$ the system is stable; for  $K_{c} = 1.67$ the system is on the verge of instability, and it goes completely unstable for  $K_{c} = 2$. Let us now establish the precise range of  $K_{c}$ for which the system is stable using the Routh test.
 
-### Example 14.6 CLOSED-LOOP STABILITY LIMITS FOR A THIRD-ORDER SYSTEM UNDER P CONTROL {#sec-example-14-6-closed-loop-stability-limits-for-a-third-order-system-under-p-control}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-14-6-closed-loop-stability-limits-for-a-third-order-system-under-p-control"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.6 CLOSED-LOOP STABILITY LIMITS FOR A THIRD-ORDER SYSTEM UNDER P CONTROL"}
 
 The third-order system whose transfer function was given in Eq. (14.73) is under P control. Find the values of  $K_{c}$ for which the closed-loop system will remain stable.
 
@@ -1292,7 +1314,11 @@ The conclusion therefore is that closed-loop stability requires that the proport
 
 The following example illustrates what happens when there is a pair of purely imaginary roots. From the last example we know that the system is on the verge of instability when  $K_{c} = 5/3$. Let us investigate the nature of the roots of the characteristic equation under these conditions.
 
-### Example 14.7 ROUTH STABILITY ANALYSIS FOR A CLOSED SYSTEM HAVING PURELY IMAGINARY ROOTS {#sec-example-14-7-routh-stability-analysis-for-a-closed-system-having-purely-imaginary-roots}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-14-7-routh-stability-analysis-for-a-closed-system-having-purely-imaginary-roots"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.7 ROUTH STABILITY ANALYSIS FOR A CLOSED SYSTEM HAVING PURELY IMAGINARY ROOTS"}
 
 Investigate the stability characteristics of the system whose closed-loop characteristic equation is given by:
 
@@ -1329,12 +1355,18 @@ $$ s=\pm\frac{1}{2}j \tag{14.99} $$
 
 This example raises a very interesting question regarding what happens when some coefficients of the characteristic equation are missing, especially those that show up in the denominator in determining the values of entries in subsequent rows. The following example illustrates what to do under such circumstances.
 
-### Example 14.8 ROUTH STABILITY ANALYSIS WHEN ONE COEFFICIENT IS ZERO IN THE CHARACTERISTIC EQUATION {#sec-example-14-8-routh-stability-analysis-when-one-coefficient-is-zero-in-the-characteristic-equation}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-14-8-routh-stability-analysis-when-one-coefficient-is-zero-in-the-characteristic-equation"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.8 ROUTH STABILITY ANALYSIS WHEN ONE COEFFICIENT IS ZERO IN THE CHARACTERISTIC EQUATION"}
 
 Determine how many roots of the characteristic equation given below lie in the RHP:
 
 <a class="textbook-anchor equation-anchor" id="eq-14-100"></a>
 $$ s^{3}-3s+2=0 \tag{14.100} $$
+
+:::
 
 ## Solution: {#sec-solution}
 
@@ -1378,7 +1410,9 @@ When a closed-loop system is on the verge of instability, at least one pair of r
 
 This is best illustrated by an example; and once again, we choose the example three-tank system of Section 11.5. We will recall that for this system we established independently in Examples 14.6 and 14.7 that it will be on the verge of instability when  $K_{c} = 5/3$, and that the purely imaginary roots are located at  $s = \pm 1/2 j$. We will reconfirm these results by the method of direct substitution.
 
-### Example 14.9 CLOSED-LOOP STABILITY LIMITS FOR A THIRD-ORDER SYSTEM UNDER P CONTROL BY DIRECT SUBSTITUTION {#sec-example-14-9-closed-loop-stability-limits-for-a-third-order-system-under-p-control-by-direct-substitution}
+<a class="textbook-anchor example-anchor" id="sec-example-14-9-closed-loop-stability-limits-for-a-third-order-system-under-p-control-by-direct-substitution"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.9 CLOSED-LOOP STABILITY LIMITS FOR A THIRD-ORDER SYSTEM UNDER P CONTROL BY DIRECT SUBSTITUTION"}
 
 Using the method of direct substitution, find the limiting value of  $K_{c}$ for which the closed-loop system whose characteristic equation is given below will remain stable:
 
@@ -1423,7 +1457,11 @@ which confirm the earlier results that  $-1/6 < K_c < 5/3$ is the stable range o
 
 When time delays are involved, the solution of the simultaneous equations such as Eq. (14.103) can require some iteration. Let us illustrate this with an example.
 
-### Example 14.10 CLOSED-LOOP STABILITY LIMITS BY DIRECT SUBSTITUTION FOR A FIRST-ORDER SYSTEM WITH TIME DELAY {#sec-example-14-10-closed-loop-stability-limits-by-direct-substitution-for-a-first-order-system-with-time-delay}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-14-10-closed-loop-stability-limits-by-direct-substitution-for-a-first-order-system-with-time-delay"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.10 CLOSED-LOOP STABILITY LIMITS BY DIRECT SUBSTITUTION FOR A FIRST-ORDER SYSTEM WITH TIME DELAY"}
 
 Consider a first-order-plus-time-delay process under proportional-only control with the following characteristics:
 
@@ -1470,13 +1508,19 @@ $$ 10\omega-K_{c}\sin5\omega=0 \tag{14.107b} $$
 
 must be solved for  $K_{c}$,  $\omega$. Because of the sine and cosine functions in Eq. (14.107), there are an infinite number of solutions. Some of these are provided in the table below.
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>$K_c$</td><td>ω</td></tr><tr><td>-1</td><td>0</td></tr><tr><td>3.81</td><td>± 0.367</td></tr><tr><td>15.87</td><td>± 1.583</td></tr><tr><td>28.36</td><td>± 2.834</td></tr><tr><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td></tr></table>
+</div>
+</section>
 
 We can ignore all but the first two solutions because the others are due to the periodic nature of the time delay; i.e., all solutions with  $\omega > 2\pi/5$  in Eq. (14.107) are higher harmonics. Thus the system in Eq. (14.104) will be stable under proportional control for controller gains in the range  $-1.0 < K_c < 3.81$ .
 
 Let us observe in closing that the roots of the characteristic Eq. (14.83) will take on different values as the value of  $K_{c}$  changes. We are sometimes interested in more than just the critical value of  $K_{c}$  (i.e., the stability limit); we want to know the entire history of how changes in  $K_{c}$  values affect the roots of the characteristic equation.
 
 A plot of the entire spectrum of values taken by each root of this characteristic equation as  $K_{c}$  varies from 0 to  $\infty$  is known as a root locus. Because it offers insight into the closed-loop behavior of feedback systems, we will close this chapter with an introduction to the root locus diagram.
+
+:::
 
 ## 14.7 THE ROOT LOCUS DIAGRAM {#sec-14-7}
 
@@ -1505,7 +1549,11 @@ This is a cubic equation with roots  $r_{1}, r_{2}, r_{3}$  which may be calcula
 
 The Root Locus Diagram, a plot of these roots in the complex plane, with  $K_{c}$  as a parameter, is shown in Figure 14.16.
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>$K_c$</td><td>$r_1$</td><td>$r_2$</td><td>$r_3$</td></tr><tr><td>0</td><td>-0.167</td><td>-0.250</td><td>-0.500</td></tr><tr><td>0.0040</td><td>-0.205</td><td>-0.205</td><td>-0.506</td></tr><tr><td>0.05</td><td>-0.182 + 0.126j</td><td>-0.182 - 0.126j</td><td>-0.553</td></tr><tr><td>0.20</td><td>-0.140 + 0.229j</td><td>-0.140 - 0.229j</td><td>-0.637</td></tr><tr><td>0.50</td><td>-0.093 + 0.325j</td><td>-0.093 - 0.325j</td><td>-0.731</td></tr><tr><td>1.00</td><td>-0.045 + 0.417j</td><td>-0.045 - 0.417j</td><td>-0.828</td></tr><tr><td>1.67</td><td>0.500j</td><td>-0.500j</td><td>-0.917</td></tr><tr><td>3.00</td><td>0.062 + 0.613j</td><td>0.062 - 0.613j</td><td>-1.04</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0524.md -->
 
@@ -1695,7 +1743,9 @@ Solution:
 
 (c) When  $K_{c} = 3.21$, the root locus diagram shows that two of the branches are on the imaginary axis and about to cross into the RHP. The conclusion is therefore that this is the controller gain value for which the system is on the verge of instability.
 
-### Example 14.12 ANALYSIS OF CLOSED-LOOP SYSTEM BEHAVIOR FROM A ROOT LOCUS DIAGRAM WHEN THERE ARE TIME DELAYS {#sec-example-14-12-analysis-of-closed-loop-system-behavior-from-a-root-locus-diagram-when-there-are-time-delays}
+<a class="textbook-anchor example-anchor" id="sec-example-14-12-analysis-of-closed-loop-system-behavior-from-a-root-locus-diagram-when-there-are-time-delays"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 14.12 ANALYSIS OF CLOSED-LOOP SYSTEM BEHAVIOR FROM A ROOT LOCUS DIAGRAM WHEN THERE ARE TIME DELAYS"}
 
 As was indicated above, the presence of a time delay adds additional branches to the root locus plot. Figure 14.18 shows the root locus diagram of the first-order process with a time delay and a proportional-only controller considered earlier in Example 14.10:
 
@@ -1729,6 +1779,8 @@ We have shown that the roots of the closed-loop system characteristic equation s
 On the other hand, the presence of a RHP zero has the effect of attracting the poles into the RHP as  $K_{c}$ increases and therefore encouraging instability. Thus while a RHP zero does not imply instability (remember, only poles determine stability), the RHP zero is a catalyst for instability.
 
 As we will discuss in greater detail later, it is clear from just these root locus considerations that a system with a RHP zero is more prone to instability under feedback control than one with no zero at all; and the system with a LHP zero is less prone to instability than both of the other classes of systems.
+
+:::
 
 ## 14.8 SUMMARY {#sec-14-8}
 

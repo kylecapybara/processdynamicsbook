@@ -50,9 +50,13 @@ The classical approach to controller design for nonlinear systems involves using
 
 <!-- OCR source: page-0653.md -->
 
-#### Example 18.1 PI CONTROLLER DESIGN FOR THE LIQUID LEVEL PROCESS OF EXAMPLE 10.2 {#sec-example-18-1-pi-controller-design-for-the-liquid-level-process-of-example-10-2}
+<a class="textbook-anchor example-anchor" id="sec-example-18-1-pi-controller-design-for-the-liquid-level-process-of-example-10-2"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 18.1 PI CONTROLLER DESIGN FOR THE LIQUID LEVEL PROCESS OF EXAMPLE 10.2"}
 
 Design a PI controller for the liquid level system of Example 10.2 using an approximate linear model. Choose the controller parameters  $K_c$ and  $\tau_I$ such that the closed-loop poles for the approximate linear system are located at  $r_1, r_2 = -2 \pm 2j$.
+
+:::
 
 ## Solution: {#sec-solution}
 
@@ -117,7 +121,9 @@ In practice this often reduces to a table look-up procedure.
 
 Let us illustrate scheduled adaptive control with an example.
 
-### Example 18.2 PROGRAMMED ADAPTIVE CONTROL OF A CATALYTIC REACTOR {#sec-example-18-2-programmed-adaptive-control-of-a-catalytic-reactor}
+<a class="textbook-anchor example-anchor" id="sec-example-18-2-programmed-adaptive-control-of-a-catalytic-reactor"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 18.2 PROGRAMMED ADAPTIVE CONTROL OF A CATALYTIC REACTOR"}
 
 Let us consider the situation in which the effect of catalyst decay on the dynamic behavior of a catalytic reactor control system is to change the effective steady-state gain of the entire process (including the measuring device, and final control element) according to the equation:
 
@@ -134,6 +140,8 @@ $$ K_{c}(t)\;=\;\frac{K_{0}K_{co}}{K(t)} \tag{18.5} $$
 The actual process gain,  $K(t)$, can be determined at any time from measurements of  $u(t)$,  $y(t)$ as shown in Figure 18.1. Thus the controller parameter adjustment would involve calculating  $K(t)$ and using Eq. (18.5) to adjust  $K_c(t)$.
 
 Another common type of scheduled adaptive control involves predetermined a set of controller tuning parameters, and possibly a process model, for each region of operating space (e.g., as indicated by u and y) and then applying this schedule of appropriate controller parameters for each part of phase space. Such preprogrammed adaptive control schemes can be very effective when there is a large amount of prior knowledge about the process; however, in other situations in which the process is not so well known as to permit the use of scheduled adaptive control, there are more self-adaptive schemes, in which the measured value of the process inputs and outputs are used to deduce the required controller parameter adaptation by using some learning mechanism. These will be discussed next.
+
+:::
 
 ### 18.3.2 Model Reference Adaptive Control {#sec-18-3-2}
 
@@ -179,7 +187,9 @@ Since the model estimated determines the effectiveness of the controller, the mo
 
 Let us illustrate the general principles with a simple example.
 
-### Example 18.4 SELF-TUNING CONTROL OF A CATALYTIC REACTOR {#sec-example-18-4-self-tuning-control-of-a-catalytic-reactor}
+<a class="textbook-anchor example-anchor" id="sec-example-18-4-self-tuning-control-of-a-catalytic-reactor"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 18.4 SELF-TUNING CONTROL OF A CATALYTIC REACTOR"}
 
 Again, let us revisit the catalytic reactor of Example 18.2. In order to implement a self-tuning controller for the reactor, we would need to update our process model as the catalyst decays. Let us assume that we will use an approximate process model of the form:
 
@@ -194,6 +204,8 @@ $$ K_{c}=\frac{0.586}{K}\bigg(\frac{\tau}{\alpha}\bigg)^{0.916};\qquad\frac{1}{\
 Thus if we have good current estimates of the model parameters, the controller parameters are determined. The implementation would involve using a test sequence of small set-point changes to provide data on u and y in order to estimate K,  $\alpha$, and  $\tau$ in the process model, Eq. (18.6). This would provide the initial process model. The model parameters could be updated continuously if there is enough dynamic movement in u and y for proper estimation. Otherwise, the estimation should only be turned on periodically when the test sequence of small set-point changes is applied to update the model parameters. Leaving the estimator on without dynamic movement in u and y is very dangerous because the process model will degrade and the resulting controller based on Eq. (18.7) could be very bad.
 
 <!-- OCR source: page-0658.md -->
+
+:::
 
 ### 18.3.4 A Comparison of Adaptive Controllers {#sec-18-3-4}
 
@@ -323,10 +335,6 @@ will transform the nonlinear Eq. (18.15) to the linear Eq. (18.13) with constant
 
 <a class="textbook-anchor figure-anchor" id="fig-18-4"></a>
 ![](../images/page-0661-bbox_239_69_719_231.jpg){.lightbox}
-
-q(·)
-
-Linear Pseudo System
 
 ![](../images/page-0661-bbox_116_254_764_465.jpg){.lightbox}
 

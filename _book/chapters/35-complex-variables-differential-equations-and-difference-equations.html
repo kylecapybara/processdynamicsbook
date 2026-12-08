@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.57">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Complex Variables, Differential Equations, And Difference Equations – Process dynamics, modeling, and control</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,16 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <link href="../chapters/36-review-of-matrix-algebra.html" rel="next">
 <link href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-bf8541b1296accc9344c8d492b94c564.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -91,7 +98,7 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -104,7 +111,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -123,7 +130,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked">
+<body class="nav-sidebar docked quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -132,7 +139,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html">Complex Variables, Differential Equations, And Difference Equations</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -159,202 +166,242 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Process dynamics, modeling, and control</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introductory Concepts Of Process Control</span></a>
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductory Concepts Of Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Control System Implementation</span></a>
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction To Control System Implementation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></a>
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Basic Elements Of Dynamic Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Process Model</span></a>
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Process Model</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></a>
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></a>
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Inverse-Response Systems</span></a>
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Inverse-Response Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Time-Delay Systems</span></a>
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Time-Delay Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Frequency-Response Analysis</span></a>
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Frequency-Response Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nonlinear Systems</span></a>
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Nonlinear Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Stability</span></a>
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Stability</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part III</span></a>
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part III</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Theoretical Process Modeling</span></a>
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Theoretical Process Modeling</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Identification: Empirical Process Modeling</span></a>
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Process Identification: Empirical Process Modeling</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part IV</span></a>
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part IV</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feedback Control Systems</span></a>
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Feedback Control Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conventional Feedback Controller Design</span></a>
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Conventional Feedback Controller Design</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of More Complex Control Structures</span></a>
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Design Of More Complex Control Structures</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></a>
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Nonlinear Systems</span></a>
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model-Based Control</span></a>
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Model-Based Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Multivariable Systems</span></a>
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Introduction To Multivariable Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a>
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Multivariable Controllers</span></a>
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Design Of Multivariable Controllers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Sampled-Data Systems</span></a>
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Introduction To Sampled-Data Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></a>
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></a>
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Digital Controllers</span></a>
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Design Of Digital Controllers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Predictive Control</span></a>
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Model Predictive Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Statistical Process Control</span></a>
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Statistical Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selected Topics In Advanced Process Control</span></a>
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Selected Topics In Advanced Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></a>
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a>
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Complex Variables, Differential Equations, And Difference Equations</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review Of Matrix Algebra</span></a>
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Review Of Matrix Algebra</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Computer-Aided Control System Design</span></a>
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Computer-Aided Control System Design</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Author Index</span></a>
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Author Index</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Subject Index</span></a>
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subject Index</span></a>
   </div>
 </li>
     </ul>
@@ -431,7 +478,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="chapter-35-complex-variables-differential-equations-and-difference-equations" class="quarto-section-identifier"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></span></h1>
+<h1 class="title"><span id="chapter-35-complex-variables-differential-equations-and-difference-equations" class="quarto-section-identifier">Complex Variables, Differential Equations, And Difference Equations</span></h1>
 </div>
 
 
@@ -461,10 +508,7 @@ window.Quarto = {
 <p>The real numbers x and y are called, respectively, the real and the imaginary parts of z; and it is customary to express this as:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-2"></a> <span class="math display">\[ \mathrm{Re}z=x;\mathrm{Im}z=y \]</span></p>
 <p>(B.2)</p>
-<p>1155</p>
 <!-- OCR source: page-1182.md -->
-<p>1156</p>
-<p>APPENDIX B</p>
 <p><a href="../images/page-1182-bbox_351_48_731_224.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-1182-bbox_351_48_731_224.jpg" class="img-fluid"></a></p>
 <p>Figure B.1. The complex number.</p>
 </section>
@@ -490,7 +534,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-5"></a> <span class="math display">\[ |z|^{2}\;=\;(\mathrm{Re}\;z)^{2}+(\mathrm{Im}\;z)^{2} \]</span></p>
 <p>(B.4)</p>
 <!-- OCR source: page-1183.md -->
-<p>1157</p>
 </section>
 <section id="sec-complex-conjugate" class="level2">
 <h2 class="anchored" data-anchor-id="sec-complex-conjugate">Complex Conjugate</h2>
@@ -530,8 +573,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-13"></a> <span class="math display">\[ |z|=r\sqrt{\cos^{2}\theta+\sin^{2}\theta}=r \]</span></p>
 <p>(B.11)</p>
 <!-- OCR source: page-1184.md -->
-<p>1158</p>
-<p>APPENDIX B</p>
 <p>The angle <span class="math inline">\(\theta\)</span> is called the argument of z, and we may write: <span class="math inline">\(\theta = \arg z\)</span>. If the complex number z is interpreted as a directed line segment in the complex plane connecting the point <span class="math inline">\((x, y)\)</span> and the origin, then, as stated earlier, r is the length (or magnitude) of this line and <span class="math inline">\(\theta\)</span> the angle (in radians) that this line makes with the positive real axis. Observe, however, that <span class="math inline">\(\theta\)</span> is not unique because for any positive integer k, the angles given by <span class="math inline">\((\theta + 2k\pi)\)</span> equally qualify as arguments of the same complex number. Thus we define the principal value of <span class="math inline">\(\arg z\)</span> (sometimes denoted by <span class="math inline">\(\arg z\)</span>) as that unique value of <span class="math inline">\(\theta\)</span> for which:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-14"></a> <span class="math display">\[ -\pi&lt;\theta\leq\pi \]</span></p>
 <p>(B.12)</p>
@@ -559,7 +600,6 @@ window.Quarto = {
 <p>(B.15b)</p>
 <p>In using Eq. (B.15b) care must be taken to ensure that the quadrant in which the point <span class="math inline">\((x, y)\)</span> falls is taken into consideration. The potential pitfall lies in the fact that the individual signs associated with x and with y — the most critical information needed to determine <span class="math inline">\(\theta\)</span> accurately — are lost in the process of evaluating the ratio y/x. The information about the quadrant in which z is located is not “automatically” contained in Eq. (B.15b); it must be “manually” supplied. Observe therefore that as it stands, Eq. (B.15b) will always give <span class="math inline">\(\theta\)</span> values in the range <span class="math inline">\([-\pi/2, \pi/2]\)</span>; this will be valid as long as x is positive. When x is negative, the appropriate value of <span class="math inline">\(\theta\)</span> is obtained by adding <span class="math inline">\(\pi\)</span>.</p>
 <!-- OCR source: page-1185.md -->
-<p>1159</p>
 </section>
 <section id="sec-2-from-polar-to-cartesian" class="level3">
 <h3 class="anchored" data-anchor-id="sec-2-from-polar-to-cartesian">2. From Polar to Cartesian</h3>
@@ -596,8 +636,6 @@ window.Quarto = {
 <p>Using the alternative Cartesian form, we obtain:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-27"></a> <span class="math display">\[ z_{1}.z_{2}=\left(x_{1}+j y_{1}\right)\left(x_{2}+j y_{2}\right) \]</span></p>
 <!-- OCR source: page-1186.md -->
-<p>1160</p>
-<p>APPENDIX B</p>
 <p>which, upon expanding and rearranging becomes:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-28"></a> <span class="math display">\[ z_{1}.z_{2}=\left(x_{1}x_{2}-y_{1}y_{2}\right)+j\left(x_{1}y_{2}+y_{1}x_{2}\right) \]</span></p>
 <p>(B.21)</p>
@@ -631,7 +669,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-36"></a> <span class="math display">\[ \arg\left(z\right)=\arg\left(z_{1}\right)-\arg\left(z_{2}\right) \]</span></p>
 <p>(B.27)</p>
 <!-- OCR source: page-1187.md -->
-<p>1161</p>
 </section>
 <section id="sec-b-1-4-powers-and-roots-of-complex-numbers" class="level4">
 <h4 class="anchored" data-anchor-id="sec-b-1-4-powers-and-roots-of-complex-numbers">B.1.4 Powers and Roots of Complex Numbers</h4>
@@ -665,11 +702,8 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-46"></a> <span class="math display">\[ z=1^{1/n}=\left(\cos2\pi k+j\sin2\pi k\right)^{1/n};\;(k=0,1,2,\ldots,n-1) \]</span></p>
 <p>We may now apply de Moivre’s theorem to the RHS and obtain finally:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-47"></a> <span class="math display">\[ z=\cos\left(\frac{2\pi k}{n}\right)+j\sin\left(\frac{2\pi k}{n}\right)(k=0,1,2,\ldots,n-1) \]</span></p>
-<p>(B.35)</p>
+<p>(B.35) as the expression for the n roots of the Eq. (B.32).</p>
 <!-- OCR source: page-1188.md -->
-<p>1162</p>
-<p>APPENDIX B</p>
-<p>as the expression for the n roots of the Eq. (B.32).</p>
 <p>The references provided at the end of the Appendix (particularly Ref. [6]) are recommended to the reader interested in further information on complex variables.</p>
 </section>
 </section>
@@ -696,7 +730,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-52"></a> <span class="math display">\[ y(t)=\exp\left[-\int\alpha(t)dt\right]\left\{y(0)+\int\exp\left[\int\alpha(t)dt\right]q(t)dt\right\} \]</span></p>
 <p>(B.40)</p>
 <!-- OCR source: page-1189.md -->
-<p>1163</p>
 <p>In the special case when the coefficient <span class="math inline">\(\alpha\)</span> is a constant, the first-order differential Eq. (B. 39) becomes:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-53"></a> <span class="math display">\[ \frac{dy(t)}{dt}+\alpha y(t)=q(t) \]</span></p>
 <p>(B.41)</p>
@@ -726,8 +759,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-61"></a> <span class="math display">\[ a_{0}m^{n}+a_{1}m^{n-1}+\ldots+a_{n-1}m+a_{n}=0 \]</span></p>
 <p>(B.47)</p>
 <!-- OCR source: page-1190.md -->
-<p>1164</p>
-<p>APPENDIX B</p>
 <p>The specific form of the solution is most easily found from the method of Laplace transforms (see Appendix C); it is also possible to solve these equations by matrix methods as shown below.</p>
 </section>
 </section>
@@ -747,7 +778,6 @@ window.Quarto = {
 <p>(B.50)</p>
 <p>where the <span class="math inline">\(n\)</span>-dimensional vectors <span class="math inline">\(\mathbf{z}(t)\)</span>, <span class="math inline">\(\mathbf{f}(t)\)</span>, and the <span class="math inline">\(n \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> are given by:</p>
 <!-- OCR source: page-1191.md -->
-<p>1165</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-66"></a> <span class="math display">\[ \mathbf{z}(t)=\begin{bmatrix}z_{1}(t)\\ z_{2}(t)\\ \cdots\\ z_{n}(t)\end{bmatrix};\quad\mathbf{f}(t)=\begin{bmatrix}0\\ 0\\ \cdots\\ \frac{q(t)}{a_{0}}\end{bmatrix}; \]</span></p>
 <p>(B.51)</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-67"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{c c c c c}{{{0}}}&amp;{{{1}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{1}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{1}}} \\{{{\frac{-a_{n}}{a_{0}}}}}&amp;{{{\frac{-a_{n-1}}{a_{0}}}}}&amp;{{{\frac{-a_{n-2}}{a_{0}}}}}&amp;{{{\cdots}}}&amp;{{{\frac{-a_{1}}{a_{0}}}}}\end{array}\right] \]</span></p>
@@ -765,8 +795,6 @@ window.Quarto = {
 <p>where the matrix exponentials may be computed using Eq. (D.87) of Appendix D.</p>
 <p>In the special case where the coefficient matrices A, B, <span class="math inline">\(\Gamma\)</span>, C in Eq. (B.53) are functions of t, the solution takes the form shown in Eqs. (D.91) and (D.92) in Appendix D.</p>
 <!-- OCR source: page-1192.md -->
-<p>1166</p>
-<p>APPENDIX B</p>
 <section id="sec-b-2-3-delay-differential-equations" class="level4">
 <h4 class="anchored" data-anchor-id="sec-b-2-3-delay-differential-equations">B.2.3 Delay-Differential Equations</h4>
 <p>In modeling the dynamic behavior of certain processes, the resulting equations indicate relations between the dependent variable (say, y) and its derivatives evaluated at different time arguments, for example:</p>
@@ -790,7 +818,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-74"></a> <span class="math display">\[ y(1)\;=\;-y(0)\;\alpha_{,}+q(1) \]</span></p>
 <p>and subsequent substitution into Eq. (B.57) for consecutive values of k gives:</p>
 <!-- OCR source: page-1193.md -->
-<p>1167</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-75"></a> <span class="math display">\[ y(2)\;=\;y(0)\left(-\alpha\right)^{2}-\alpha q(1)+q(2) \]</span></p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-76"></a> <span class="math display">\[ y(3)\;=\;y(0)\left(-\alpha\right)^{3}+\left(-\alpha\right)^{2}q(1)-\alpha q(2)\;+\;q(3) \]</span></p>
 <p>from which we see that, in general:</p>
@@ -818,8 +845,6 @@ window.Quarto = {
 <p>(B.63)</p>
 <p>Just as we use Laplace transforms with ordinary differential equations, it is possible to use z-transforms (the “discrete counterpart” of Laplace transforms) to solve linear difference equations having constant coefficients. The technique involved is discussed in Appendix C. It is also possible to convert the nth-order difference equation into a system of n first-order difference equations and employ matrix methods.</p>
 <!-- OCR source: page-1194.md -->
-<p>1168</p>
-<p>APPENDIX B</p>
 <p>By introducing <span class="math inline">\(n\)</span> new variables <span class="math inline">\(z_{1}(k), z_{2}(k), \ldots, z_{n}(k)\)</span> defined as follows:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-83"></a> <span class="math display">\[ \begin{aligned}z_{1}(k)\quad&amp;=\quad y(k-n+1)\\z_{2}(k)\quad&amp;=\quad y(k-n+2)\\z_{3}(k)\quad&amp;=\quad y(k-n+3)\\&amp;\cdots\quad\cdots\quad\cdots\\z_{n-2}(k)\quad&amp;=\quad y(k-2)\\z_{n-1}(k)\quad&amp;=\quad y(k-1)\\z_{n}(k)\quad&amp;=\quad y(k)\end{aligned} \]</span></p>
 <p>(B.64)</p>
@@ -834,7 +859,6 @@ window.Quarto = {
 <p>where we see that the <span class="math inline">\(n\)</span>-dimensional vectors <span class="math inline">\(\mathbf{z}(k)\)</span>, <span class="math inline">\(\mathbf{f}(k)\)</span>, and the <span class="math inline">\(n \times n\)</span> matrix <span class="math inline">\(\Phi\)</span> are given by:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-87"></a> <span class="math display">\[ \mathbf{z}(k)=\begin{bmatrix}z_{1}(k)\\ z_{2}(k)\\ \cdots\\ z_{n}(k)\end{bmatrix};\qquad\mathbf{f}(k)=\begin{bmatrix}0\\ 0\\ \cdots\\ \frac{q(k)}{a_{0}}\end{bmatrix}; \]</span></p>
 <!-- OCR source: page-1195.md -->
-<p>1169</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-88"></a> <span class="math display">\[ \Phi=\left[\begin{array}{c c c c c}{{{0}}}&amp;{{{1}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{1}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{1}}} \\{{{\frac{-a_{n}}{a_{0}}}}}&amp;{{{\frac{-a_{n-1}}{a_{0}}}}}&amp;{{{\frac{-a_{n-2}}{a_{0}}}}}&amp;{{{\cdots}}}&amp;{{{\frac{-a_{1}}{a_{0}}}}}\end{array}\right] \]</span></p>
 <p>This is now the matrix representation of the nth-order linear difference equation. Again, it is important to note the similarity between Eqs. (B.66) and (B.57); instead of the scalar functions and coefficients we now have vector functions and matrix coefficients. By following precisely the same arguments that led to the derivation of the solution in Eq. (B.58) — paying due respect to the peculiar laws of matrix algebra (see Appendix D) — we may obtain the solution to Eq. (B.66) just as straightforwardly; the result is:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-89"></a> <span class="math display">\[ \mathbf{z}(k)\;=\;\Phi^{k}\mathbf{z}(0)+\sum_{i=1}^{k}\Phi^{k-i}\;\mathbf{f}(i) \]</span></p>
@@ -858,8 +882,6 @@ window.Quarto = {
 <p>(B.71)</p>
 <p>where <span class="math inline">\(f(\cdot)\)</span> is some nonlinear function of the indicated arguments.</p>
 <!-- OCR source: page-1196.md -->
-<p>1170</p>
-<p>APPENDIX B</p>
 <p>For linear equations, there are well-defined, systematic procedures for finding solutions in all cases, some of which were reviewed in Section B.2. Unfortunately there are no corresponding general procedures for generating solutions to all nonlinear equations. In fact, the determination of analytical solutions for nonlinear equations of any order is not always possible in general; only in a few very special cases are there some specialized methods for obtaining analytical solutions. In the vast majority of cases, one must resort to numerical techniques for constructing the approximate solutions. Thus, this section will be devoted to describing the basic approaches to numerical solution of nonlinear differential equations.</p>
 </section>
 </section>
@@ -879,11 +901,9 @@ window.Quarto = {
 </ol>
 <p>Before reviewing specific numerical techniques, we note the following important issues and questions raised by numerical methods:</p>
 <ol type="1">
-<li>The numerical solution <span class="math inline">\(y(0)\)</span>, <span class="math inline">\(y(1)\)</span>, <span class="math inline">\(y(2)\)</span>, …, <span class="math inline">\(y(k)\)</span>, … constitutes only an approximation to the exact but unknown solution because of unavoidable errors introduced in the course of its computation. These errors arise from two separate sources: (a) from the numerical methods formula itself (which must be obtained by introducing some approximations), and (b) from the fact that in any computation, only a finite number of significant</li>
+<li>The numerical solution <span class="math inline">\(y(0)\)</span>, <span class="math inline">\(y(1)\)</span>, <span class="math inline">\(y(2)\)</span>, …, <span class="math inline">\(y(k)\)</span>, … constitutes only an approximation to the exact but unknown solution because of unavoidable errors introduced in the course of its computation. These errors arise from two separate sources: (a) from the numerical methods formula itself (which must be obtained by introducing some approximations), and (b) from the fact that in any computation, only a finite number of significant digits can be retained. The former is referred to as discretization (or formula) error; the latter as round-off error.</li>
 </ol>
 <!-- OCR source: page-1197.md -->
-<p>1171</p>
-<p>digits can be retained. The former is referred to as discretization (or formula) error; the latter as round-off error.</p>
 <ol start="2" type="1">
 <li><p>Is it always possible to estimate the magnitude of these errors? This question is important from the point of view of evaluating the integrity of the solutions generated by various numerical methods.</p></li>
 <li><p>As <span class="math inline">\(\Delta t\)</span> the interval between the discrete points <span class="math inline">\(t_{0}, t_{1}, t_{2}, \ldots, t_{k}, \ldots\)</span> tends to zero, will the values taken by the numerical approximation also tend to the values of the exact, but unknown, solution? This question addresses the issue of convergence.</p></li>
@@ -912,8 +932,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-99"></a> <span class="math display">\[ y(k+1)\;=\;y(k)\;+\;\Delta t f(t_{k},y(k)) \]</span></p>
 <p>(B.77)</p>
 <!-- OCR source: page-1198.md -->
-<p>1172</p>
-<p>APPENDIX B</p>
 <p>Observe now that starting with the initial value <span class="math inline">\(y(0)\)</span>, Eq. (B.77) can be used recursively to generate the sequence <span class="math inline">\(y(1)\)</span>, <span class="math inline">\(y(2)\)</span>, <span class="math inline">\(y(3)\)</span>, … as the required approximate solution to Eq. (B.73).</p>
 <p>The formula in Eq. (B.75) is known as Euler’s method; it represents one of the simplest schemes available for solving initial-value problems. It has the advantage that it is very straightforward to use, and very easy to program on the computer; its main disadvantage is that it is not very accurate. It can be shown that the local formula error for Euler’s method is proportional to <span class="math inline">\((\Delta t)^{2}\)</span> and to the second derivative of <span class="math inline">\(\eta(t)\)</span>, the true, but unknown solution.</p>
 <p>While it is true, in general, that the accuracy of Euler’s method may be improved by reducing the interval size <span class="math inline">\(\Delta t\)</span>, unfortunately there is a limit beyond which any further reduction in interval size actually worsens the accuracy. Observe that as <span class="math inline">\(\Delta t\)</span> is reduced, many more steps are required in going from <span class="math inline">\(t_{0}\)</span> to the final point <span class="math inline">\(t_{N}\)</span>; but round-off error is introduced at each step of the calculation so that the accumulated round-off error actually increases as the interval size <span class="math inline">\(\Delta t\)</span> is reduced. Clearly it is possible to cross a point where the increased accuracy achieved by the interval size reduction is offset by the increase in the accumulated round-off error.</p>
@@ -933,7 +951,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-103"></a> <span class="math display">\[ f(t,\eta(t))\approx\frac{f(t_{k},\eta(t_{k}))+f(t_{k+1},\eta(t_{k+1}))}{2} \]</span></p>
 <p>and upon replacing <span class="math inline">\(\eta(t_k)\)</span> and <span class="math inline">\(\eta(t_{k+1})\)</span> with their respective approximate values <span class="math inline">\(y(k)\)</span> and <span class="math inline">\(y(k+1)\)</span> we obtain the improved formula:</p>
 <!-- OCR source: page-1199.md -->
-<p>1173</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-104"></a> <span class="math display">\[ y(k+1)\;=\;y(k)\;+\;\Delta t\left\{\frac{f(t_{k},y(k))\;+\;f(t_{k+1},y(k+1))}{2}\right\} \]</span></p>
 <p>(B.79)</p>
 <p>The only complication now is the appearance of the unknown <span class="math inline">\(y(k+1)\)</span> in the RHS of Eq. (B.79); this is resolved by introducing the simpler Euler formula Eq. (B.77) in its place. Simplifying the notation further by using <span class="math inline">\(y'(k)\)</span> to represent <span class="math inline">\(f(t_k, y(k))\)</span> we obtain the final result:</p>
@@ -959,8 +976,6 @@ window.Quarto = {
 <p>This is the formula for the (fourth-order) Runge-Kutta method; it is a very accurate and very popular method for obtaining numerical solutions to initial-value problems (despite the fact that it is more complicated than any of the Euler methods). It can be shown that the local formula error for this method is proportional to <span class="math inline">\((\Delta t)^{5}\)</span>.</p>
 <p>It should be mentioned that there are many other categories of numerical methods (e.g., variable step-size, multistep, etc.) which are discussed at length in standard texts on numerical methods. However, the reader should also note that computer software packages abound which offer a wide variety of these numerical techniques so that it is no longer necessary for one to write one’s own program for carrying out the required computations. It is, however, important for one to understand the implications of using one method as opposed to another.</p>
 <!-- OCR source: page-1200.md -->
-<p>1174</p>
-<p>APPENDIX B</p>
 </section>
 <section id="sec-higher-order-equations" class="level2">
 <h2 class="anchored" data-anchor-id="sec-higher-order-equations">Higher Order Equations</h2>
@@ -994,7 +1009,6 @@ window.Quarto = {
 <li><p>Milne-Thompson, L. M., The Calculus of Finite Differences, Macmillan, London (1933)</p></li>
 </ol>
 <!-- OCR source: page-1201.md -->
-<p>1175</p>
 <p>There are numerous useful references on the general subject of Numerical Methods; the following is somewhat of a representative sample in terms of breadth and depth of coverage.</p>
 <ol start="14" type="1">
 <li><p>Hornbeck, R. W., Numerical Methods, Quantum Publishers, New York (1975)</p></li>
@@ -1026,10 +1040,7 @@ window.Quarto = {
 <p>(C.1)</p>
 <p>This is an expression for the general integral transform; <span class="math inline">\(K(s,t)\)</span>, the function of two variables that serves as the multiplier in the transform formula is called the kernel of the transform.</p>
 <p>By specifying various kernels and limits of integration, several useful integral transforms can be obtained from Eq. (C.1). For example, when <span class="math inline">\(a = 0\)</span>, <span class="math inline">\(b = \infty\)</span>, and <span class="math inline">\(K(s, t) = e^{-st}\)</span>, we have the Laplace transform defined in Eq. (3.1). Some other examples are:</p>
-<p>1177</p>
 <!-- OCR source: page-1204.md -->
-<p>1178</p>
-<p>APPENDIX C</p>
 <ol type="1">
 <li><p>FOURIER TRANSFORM: <span class="math inline">\(a = -\infty, b = \infty, K(\omega, t) = e^{-j\omega t}\)</span></p></li>
 <li><p>HANKEL TRANSFORM: <span class="math inline">\(a = 0, b = \infty, K(\lambda, t) = t J_v(\lambda t)\)</span>, where <span class="math inline">\(J_v(\lambda t)\)</span> is Bessel’s function (of the first kind) of order <span class="math inline">\(v &gt; -1/2\)</span></p></li>
@@ -1054,7 +1065,6 @@ window.Quarto = {
 <p>where the coefficients are given by:</p>
 <!-- OCR source: page-1205.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1179</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-116"></a> <span class="math display">\[ a_{n}=\frac{1}{L}\int_{-L}^{L}f(t)\cos\left(\frac{n\pi t}{L}\right)dt \]</span></p>
 <p>(C.4a)</p>
 <p>and</p>
@@ -1075,8 +1085,6 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="sec-c-3-the-laplace-transform">C.3 THE LAPLACE TRANSFORM</h3>
 <p>Not all functions are Fourier transformable. In particular, some important functions employed in process dynamics and control — for example, the step function, and the ramp function — are not Fourier transformable because they are functions that do not decay to zero fast enough as <span class="math inline">\(t \to \infty\)</span>. Also, the domain of the functions encountered in process dynamics and control is usually the semi-infinite region <span class="math inline">\(0 \leq t &lt; \infty\)</span> and not the infinite region of the Fourier transform. Thus the Fourier transform may not be the most natural for process dynamics and control problems in general. The Laplace transform is the result of modifying the Fourier transform to better suit such problems.</p>
 <!-- OCR source: page-1206.md -->
-<p>1180</p>
-<p>APPENDIX C</p>
 <section id="sec-c-3-1-definition-and-inverse-formula" class="level4">
 <h4 class="anchored" data-anchor-id="sec-c-3-1-definition-and-inverse-formula">C.3.1 Definition and Inverse Formula</h4>
 <p>Consider a function <span class="math inline">\(f(t)\)</span> that satisfies the following conditions:</p>
@@ -1105,7 +1113,6 @@ window.Quarto = {
 <p>Eq. (C.11) immediately becomes:</p>
 <!-- OCR source: page-1207.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1181</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-127"></a> <span class="math display">\[ f(t)=\lim_{\omega\to\infty}\frac{1}{2\pi j}\int_{\alpha-j\omega}^{\alpha+j\omega}\hat{f}(s)e^{st}ds \]</span></p>
 <p>(C.13)</p>
 <p>giving the Laplace transform and its inversion formula.</p>
@@ -1138,11 +1145,8 @@ window.Quarto = {
 <p>When all the initial conditions are zero, then:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-132"></a> <span class="math display">\[ L\left\{f^{(n)}(t)\right\}=s^{n}\hat{f}(s) \]</span></p>
 <p>(C.18)</p>
-<p>and an nth derivative is turned to an nth power of s. This result is very useful in obtaining transfer functions from differential equation models; it provides the</p>
+<p>and an nth derivative is turned to an nth power of s. This result is very useful in obtaining transfer functions from differential equation models; it provides the motivation for working with deviation variables, since, by definition, these have zero initial conditions.</p>
 <!-- OCR source: page-1208.md -->
-<p>1182</p>
-<p>APPENDIX C</p>
-<p>motivation for working with deviation variables, since, by definition, these have zero initial conditions.</p>
 </section>
 <section id="sec-3-transform-of-integrals" class="level3">
 <h3 class="anchored" data-anchor-id="sec-3-transform-of-integrals">3. Transform of Integrals</h3>
@@ -1183,7 +1187,6 @@ window.Quarto = {
 <p>Conversely:</p>
 <!-- OCR source: page-1209.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1183</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-141"></a> <span class="math display">\[ f(t)\;=\;\frac{-1}{t}L^{-1}\left\{\frac{d}{d s}\hat{f}(s)\right\} \]</span></p>
 <p>(C.24b)</p>
 <p>Typical application: since <span class="math inline">\(L\{e^{-at}\} = 1/(s + a)\)</span>, then by Eq. (C.24a):</p>
@@ -1213,8 +1216,6 @@ window.Quarto = {
 <p>(C.28)</p>
 <p>then</p>
 <!-- OCR source: page-1210.md -->
-<p>1184</p>
-<p>APPENDIX C</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-150"></a> <span class="math display">\[ L\{f(t)\}\;=\;\frac{\Phi(s)}{1-e^{-Ts}} \]</span></p>
 <p>(C.29)</p>
 <p>For example, if <span class="math inline">\(f(t)\)</span> is a train of spikes of unit height, precisely <span class="math inline">\(\Delta t\)</span> time units apart, then because <span class="math inline">\(\Phi(s) = 1\)</span>, we have in this case that:</p>
@@ -1248,7 +1249,6 @@ window.Quarto = {
 <p>(C.34b)</p>
 <!-- OCR source: page-1211.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1185</p>
 <p>It has the following properties:</p>
 <p>• Commutativity:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-157"></a> <span class="math display">\[ f(t)*g(t)\;=\;g(t)*f(t) \]</span></p>
@@ -1275,8 +1275,6 @@ window.Quarto = {
 <p>(C.38)</p>
 <p>By the linearity property of Laplace transforms, and by the fact that:</p>
 <!-- OCR source: page-1212.md -->
-<p>1186</p>
-<p>APPENDIX C</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-164"></a> <span class="math display">\[ L^{-1}\{1/(s-a)\}\;=\;e^{a t} \]</span></p>
 <p>we now obtain the required <span class="math inline">\(y(t)\)</span> as:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-165"></a> <span class="math display">\[ y(t)\;=\;A_{1}\;e^{r_{1}t}\;+\;A_{2}\;e^{r_{2}t}\;+\;\ldots\;+\;A_{n}\;e^{r_{n}t} \]</span></p>
@@ -1307,7 +1305,6 @@ window.Quarto = {
 <p>(C.43)</p>
 <!-- OCR source: page-1213.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1187</p>
 <p>In general:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-170"></a> <span class="math display">\[ A_{i}=\lim_{s\to r_{i}}\left[(s-r_{i})\frac{P(s)}{Q(s)}\right] \]</span></p>
 <p>(C.44)</p>
@@ -1336,8 +1333,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-179"></a> <span class="math display">\[ \Phi_{2}(s)=(s^{2}+5s+1)/s(s+3) \]</span></p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-180"></a> <span class="math display">\[ \Phi_{3}(s)=(s^{2}+5s+1)/s(s+2) \]</span></p>
 <!-- OCR source: page-1214.md -->
-<p>1188</p>
-<p>APPENDIX C</p>
 <p>Thus:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-181"></a> <span class="math display">\[ A_{1}=\Phi_{1}(0)=\frac{1}{6} \]</span></p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-182"></a> <span class="math display">\[ A_{2}=\Phi_{2}(-2)=\frac{5}{2} \]</span></p>
@@ -1367,7 +1362,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-c-52"></a> <span class="math display">\[ \begin{align*}(s-r_{m})^{k}R(s)&amp;=(s-r_{m})^{k}R^{0}(s)+B_{k}^{^{\prime}}+(s-r_{m})B_{k-1}+(s-r_{m})^{2}B_{k-2}+\cdots+\\&amp;\quad(s-r_{m})^{k-2}B_{2}+(s-r_{m})^{k-1}B_{1}\tag{C.52}\end{align*} \]</span></p>
 <!-- OCR source: page-1215.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1189</p>
 <p>And now, by differentiating with respect to s and setting <span class="math inline">\(s = r_{m}\)</span>, we obtain:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-191"></a> <span class="math display">\[ \lim_{s\to r_{m}}\frac{d}{ds}\left[(s-r_{m})^{k}R(s)\right]=B_{k-1} \]</span></p>
 <p>(C.53)</p>
@@ -1397,8 +1391,6 @@ window.Quarto = {
 <p>Thus, we obtain, in the usual manner (multiplying by s and setting s = 0):</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-200"></a> <span class="math display">\[ A_{1}=\frac{1}{9} \]</span></p>
 <!-- OCR source: page-1216.md -->
-<p>1190</p>
-<p>APPENDIX C</p>
 <p>Next, we obtain:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-201"></a> <span class="math display">\[ B_{2}\;=\;\Phi^{*}(-3)\;=\;-\frac{1}{3} \]</span></p>
 <p>and finally, since:</p>
@@ -1429,7 +1421,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-210"></a> <span class="math display">\[ R(s)\;=\;\frac{4}{s(s^{2}+2s+2)} \]</span></p>
 <!-- OCR source: page-1217.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1191</p>
 <p>Solution:</p>
 <p>Factoring the denominator quadratic gives:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-211"></a> <span class="math display">\[ R(s)\;=\;\frac{4}{s(s-r)(s-r^{*})} \]</span></p>
@@ -1455,8 +1446,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-220"></a> <span class="math display">\[ \alpha=\operatorname{Re}(C_{1})=\operatorname{Re}\left[\frac{\varPhi^{+}(r)}{(r-r^{*})}\right] \]</span></p>
 <p>(C.63a)</p>
 <!-- OCR source: page-1218.md -->
-<p>1192</p>
-<p>APPENDIX C</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-221"></a> <span class="math display">\[ \beta=\mathrm{Im}(C_{1})=\mathrm{Im}\left[\frac{\Phi^{+}(r)}{(r-r^{*})}\right] \]</span></p>
 <p>(C.63b)</p>
 <p>The Laplace inversion of Eq. (C.62) will therefore be:</p>
@@ -1484,11 +1473,12 @@ window.Quarto = {
 <p>obtaining in the usual manner that <span class="math inline">\(A_{1}=3\)</span>, and <span class="math inline">\(A_{2}=-8\)</span>. The complete partial fraction expansion is now given by:</p>
 <!-- OCR source: page-1219.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1193</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-230"></a> <span class="math display">\[ R (s) = 1 + \frac {3}{(s + 4)} - \frac {8}{(s + 5)} \]</span></p>
 <p>The transfer function of the lead/lag system is an example of a rational function which is not strictly proper.</p>
 <p>Reference [1] should be consulted for more information about the Laplace transform and its application in engineering. A table of Laplace transforms of some common functions is provided below in Table C.1. References [2, 3] contain more extensive tables of Laplace transforms.</p>
 <p>Table C.1. Table of Laplace Transforms of Some Common Functions</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -1666,10 +1656,12 @@ t
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <!-- OCR source: page-1220.md -->
-<p>1194</p>
-<p>APPENDIX C</p>
 <p>Table C.1. Continued</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -1803,6 +1795,8 @@ cosh bt
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 </section>
 </section>
 <section id="sec-c-4-the-z-transform" class="level2">
@@ -1814,7 +1808,6 @@ cosh bt
 <p>Consider the situation in which the continuous function <span class="math inline">\(f(t)\)</span> in the Laplace transform expression Eq. (C.12) is sampled so that it takes on finite values <span class="math inline">\(f(t_k)\)</span> at discrete points, <span class="math inline">\(t_0, t_1, \ldots, t_i, \ldots\)</span> in time, at regular intervals of size <span class="math inline">\(\Delta t\)</span> . Let this sampled version of <span class="math inline">\(f(t)\)</span> be <span class="math inline">\(f^*(t)\)</span> . Then <span class="math inline">\(f^*(t) = f(t_k)\)</span> only at the sample point <span class="math inline">\(t_k = k\Delta t\)</span> , for <span class="math inline">\(k = 0, 1, 2, \ldots\)</span> ; it is zero elsewhere. It therefore appears as a “train”</p>
 <!-- OCR source: page-1221.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1195</p>
 <p>of spikes at the discrete sample points <span class="math inline">\(t_{0}, t_{1}, \ldots, t_{i}, \ldots\)</span>, and may therefore be represented mathematically as:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-231"></a> <span class="math display">\[ f^{*}(t)\;=\;\sum_{k=0}^{\infty}f(t_{k})\;\delta(t-t_{k}) \]</span></p>
 <p>(C.66)</p>
@@ -1839,11 +1832,8 @@ cosh bt
 <p>(C.70)</p>
 <p>and refer to the resulting <span class="math inline">\(L[f^{*}(t)]\)</span> as the “z-transform” of <span class="math inline">\(f^{*}(t)\)</span>, then Eq. (C.69) becomes:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-238"></a> <span class="math display">\[ \hat{f}(z)\;=\;\mathcal{Z}\{f^{*}(t)\}\;=\;\sum_{k=0}^{\infty}f(t_{k})z^{-k} \]</span></p>
-<p>(C.71)</p>
+<p>(C.71) which is the “formal” definition of the z-transform of the sampled signal <span class="math inline">\(f^{*}(t)\)</span>.</p>
 <!-- OCR source: page-1222.md -->
-<p>1196</p>
-<p>APPENDIX C</p>
-<p>which is the “formal” definition of the z-transform of the sampled signal <span class="math inline">\(f^{*}(t)\)</span>.</p>
 <p>Because Eq. (C.69) is a valid Laplace transform, its inverse transform is given by Eq. (C.13); and upon introducing the transformation in Eq. (C.70), we obtain:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-239"></a> <span class="math display">\[ f(t_{k})=f^{*}(t)=\frac{1}{2\pi j}\int_{\zeta_{1}}^{\zeta_{2}}\hat{f}(z)z^{k}\frac{d z}{z} \]</span></p>
 <p>(C.72)</p>
@@ -1868,7 +1858,6 @@ cosh bt
 <p>(C.75)</p>
 <!-- OCR source: page-1223.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1197</p>
 <p>Also:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-244"></a> <span class="math display">\[ \mathcal{Z}\{f(k+2)\}\;=\;z^{2}\hat{f}(z)-z^{2}f(0)-z f(1) \]</span></p>
 <p>(C.76)</p>
@@ -1909,11 +1898,8 @@ cosh bt
 <p>(C.86)</p>
 <p>Similarly, since from Eq. (C.85):</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-255"></a> <span class="math display">\[ \nabla^{2}f(k)\;=\;\nabla(\nabla f(k))\;=\;f(k)-2f(k-1)\;+\;f(k-2) \]</span></p>
-<p>(C.86)</p>
+<p>(C.86) then</p>
 <!-- OCR source: page-1224.md -->
-<p>1198</p>
-<p>APPENDIX C</p>
-<p>then</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-256"></a> <span class="math display">\[ \mathcal{Z}\{\nabla^{2}f(k)\}\;=\;(1-z^{-1})^{2}\hat{f}(z) \]</span></p>
 <p>(C.87)</p>
 <p>and in general:</p>
@@ -1950,7 +1936,6 @@ cosh bt
 <p>Typical application: since the z-transform of the unit step function <span class="math inline">\(f(k) = 1(k)\)</span> is known to be <span class="math inline">\(1/(1 - z^{-1})\)</span>, then by Eq. (C.93), the z-transform of the unit ramp function <span class="math inline">\(f(k) = k\)</span> is obtained as:</p>
 <!-- OCR source: page-1225.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1199</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-265"></a> <span class="math display">\[ \begin{aligned}\mathcal{Z}\{k\}&amp;=\mathcal{Z}\{k\;1(k)\}=-z\frac{d}{dz}\left(\frac{1}{1-z^{-1}}\right)\\&amp;=\frac{z^{-1}}{(1-z^{-1})^{-2}}\end{aligned} \]</span></p>
 </section>
 <section id="sec-8-complex-integration" class="level3">
@@ -1983,8 +1968,6 @@ cosh bt
 <p>(C.99)</p>
 <p>By taking z-transforms of both sides (and dropping the ^ for convenience), we obtain:</p>
 <!-- OCR source: page-1226.md -->
-<p>1200</p>
-<p>APPENDIX C</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-271"></a> <span class="math display">\[ \left(1+a_{1}z^{-1}+\ldots+a_{n}z^{-n}\right)y(z)=\left(b_{1}z^{-1}+\ldots+b_{m}z^{-m}\right)u(z) \]</span></p>
 <p>which is solved for <span class="math inline">\(y(z)\)</span> to yield:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-272"></a> <span class="math display">\[ y(z)=\frac{\left(b_{1}z^{-1}+\ldots+b_{m}z^{-m}\right)}{\left(1+a_{1}z^{-1}+\ldots+a_{n}z^{-n}\right)}u(z) \]</span></p>
@@ -2015,7 +1998,6 @@ cosh bt
 <p>Since the roots of the denominator polynomial are real and distinct (they are located at <span class="math inline">\(z=1\)</span> and <span class="math inline">\(z=0.7\)</span>), we proceed as in Section C.3.4: multiplying in Eq. (C.103) by <span class="math inline">\((1-z^{-1})\)</span></p>
 <!-- OCR source: page-1227.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1201</p>
 <p>and setting <span class="math inline">\(z = 1\)</span> we obtain immediately <span class="math inline">\(A_{1} = 5\)</span>. Similarly, multiplying by <span class="math inline">\((1 - 0.7z^{-1})\)</span> and setting <span class="math inline">\(s = 0.7\)</span> gives <span class="math inline">\(A_{2} = -5\)</span>.</p>
 <p>Thus, by partial fraction expansion Eq. (C.102) becomes:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-35-complex-variables-differential-equations-and-difference-equations-277"></a> <span class="math display">\[ y(z)=\frac{5}{(1-z^{-1})}-\frac{5}{(1-0.7z^{-1})} \]</span></p>
@@ -2044,9 +2026,9 @@ cosh bt
 <p>The references given below should be consulted for more information about the theory of the z-transform, and its various applications.</p>
 <p>A table of z-transforms of some common functions is provided below in Table C.2; Table C.3 contains some common s transfer functions and the corresponding pulse transfer functions incorporating the zero-order hold element.</p>
 <!-- OCR source: page-1228.md -->
-<p>1202</p>
-<p>APPENDIX C</p>
 <p>Table C.2 Table of z-Transforms of Some Common Functions (Sample Time = <span class="math inline">\(\Delta t\)</span>)</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -2286,12 +2268,15 @@ cos bkt
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <!-- OCR source: page-1229.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1203</p>
 <p>Table C.3. Some Common Continuous Transfer Functions and Equivalent Pulse Transfer</p>
 <p>Functions with Zero-Order Hold Sampling.</p>
 <p>(Sample Time = <span class="math inline">\(\Delta t\)</span>)</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -2363,10 +2348,12 @@ cos bkt
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <!-- OCR source: page-1230.md -->
-<p>1204</p>
-<p>APPENDIX C</p>
 <p>Table C.3. Continued</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -2411,10 +2398,13 @@ cos bkt
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <!-- OCR source: page-1231.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1205</p>
 <p>Table C.3. Continued</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -2458,10 +2448,12 @@ cos bkt
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <!-- OCR source: page-1232.md -->
-<p>1206</p>
-<p>APPENDIX C</p>
 <p>Table C.3. Continued</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -2505,9 +2497,10 @@ cos bkt
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <!-- OCR source: page-1233.md -->
 <p>LAPLACE AND z-TRANSFORMS</p>
-<p>1207</p>
 <p>A general reference that covers several aspects of Laplace transforms theory and applications is:</p>
 <ol type="1">
 <li>Churchill, R. V., Modern Operational Mathematics in Engineering, McGraw-Hill, New York (1958)</li>
@@ -2531,239 +2524,243 @@ cos bkt
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -2771,199 +2768,175 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="pagination-link" aria-label="Control System Symbols Used In Process And Instrumentation Diagrams">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Control System Symbols Used In Process And Instrumentation Diagrams</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/36-review-of-matrix-algebra.html" class="pagination-link" aria-label="Review Of Matrix Algebra">
-        <span class="nav-page-text"><span class="chapter-title">Review Of Matrix Algebra</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text">Review Of Matrix Algebra</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","openEffect":"zoom","selector":".lightbox","closeEffect":"zoom","loop":false});
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {

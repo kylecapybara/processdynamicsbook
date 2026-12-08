@@ -379,7 +379,9 @@ $$ \mathcal{Z}\left\{\left[e^{-a t}f(t)\right]^{*}\right\}=f(r z) \tag{24.26} $$
 
 Let us illustrate the application of this result with the following example.
 
-### Example 24.3 z-TRANSFORM OF THE SAMPLED, DAMPED SINE FUNCTION {#sec-example-24-3-z-transform-of-the-sampled-damped-sine-function}
+<a class="textbook-anchor example-anchor" id="sec-example-24-3-z-transform-of-the-sampled-damped-sine-function"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 24.3 z-TRANSFORM OF THE SAMPLED, DAMPED SINE FUNCTION"}
 
 Find the z-transform of the discrete function  $f^{*}(t)$ obtained by sampling the continuous, damped sine function  $f(t) = e^{-at} \sin \omega t$ ( $t \geq 0$) at intervals of  $\Delta t$ time units.
 
@@ -438,6 +440,8 @@ We now observe that the desired z-transform,  $f(z)$, for the sampled damped sin
 
 <a class="textbook-anchor equation-anchor" id="eq-24-34"></a>
 $$ f(z)~=~\frac{\left(z e^{a\Delta t}\right)^{-1}\sin\left(\omega\Delta t\right)}{1-2\left(z e^{a\Delta t}\right)^{-1}\cos\left(\omega\Delta t\right)+\left(z e^{a\Delta t}\right)^{-2}} \tag{24.34} $$
+
+:::
 
 ## Effect of Sampling Time on z-Transforms {#sec-effect-of-sampling-time-on-z-transforms}
 
@@ -705,7 +709,9 @@ In summary, to invert a z-transform by infinite series expansion:
 
 Let us now illustrate this procedure with an example.
 
-### Example 24.4 INVERTING A z-TRANSFORM BY INFINITE SERIES EXPANSION {#sec-example-24-4-inverting-a-z-transform-by-infinite-series-expansion}
+<a class="textbook-anchor example-anchor" id="sec-example-24-4-inverting-a-z-transform-by-infinite-series-expansion"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 24.4 INVERTING A z-TRANSFORM BY INFINITE SERIES EXPANSION"}
 
 Using the technique of infinite series expansion, find the inverse z-transform of
 
@@ -784,6 +790,8 @@ The same conclusion could have been arrived at immediately from Eq. (24.62), by 
 
 Note that this sequence also represents the discrete exponential function, with  $\phi = 1/r$, or  $\phi = e^{-a\Delta t}$
 
+:::
+
 ### 24.3.3 Inversion Through Partial Fraction Expansion {#sec-24-3-3}
 
 In a manner completely analogous to the procedure for obtaining Laplace transform inversions by partial fraction expansion, we will invert a complex z-transform through a two-step procedure:
@@ -853,7 +861,9 @@ $$ f(k)\;=\;C_{1}\;e^{-q_{1}k\Delta t}\;+\;C_{2}\;e^{-q_{2}k\Delta t}\;+\;\ldots
 
 Let us illustrate this procedure with an example.
 
-### Example 24.5 INVERTING A z-TRANSFORM BY PARTIAL FRACTION EXPANSION {#sec-example-24-5-inverting-a-z-transform-by-partial-fraction-expansion}
+<a class="textbook-anchor example-anchor" id="sec-example-24-5-inverting-a-z-transform-by-partial-fraction-expansion"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 24.5 INVERTING A z-TRANSFORM BY PARTIAL FRACTION EXPANSION"}
 
 Find the inverse z-transform of:
 
@@ -890,6 +900,8 @@ or, in terms of the discrete exponential function:
 
 <a class="textbook-anchor equation-anchor" id="eq-24-78"></a>
 $$ f(k)\;=\;1-0.2\;e^{-0.693k} \tag{24.78} $$
+
+:::
 
 ## 24.4 PULSE TRANSFER FUNCTIONS {#sec-24-4}
 
@@ -1067,7 +1079,9 @@ $$ g(z)\;=\;\left(1-z^{-1}\right)\widetilde{g}(z) \tag{24.94} $$
 
 Let us now illustrate the procedure with an example.
 
-### Example 24.7 PULSE TRANSFER FUNCTION OF A FIRST-ORDER SAMPLED-DATA PROCESS INCLUDING A ZERO-ORDER HOLD {#sec-example-24-7-pulse-transfer-function-of-a-first-order-sampled-data-process-including-a-zero-order-hold}
+<a class="textbook-anchor example-anchor" id="sec-example-24-7-pulse-transfer-function-of-a-first-order-sampled-data-process-including-a-zero-order-hold"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 24.7 PULSE TRANSFER FUNCTION OF A FIRST-ORDER SAMPLED-DATA PROCESS INCLUDING A ZERO-ORDER HOLD"}
 
 Find the pulse transfer function for a first-order sampled-data process with a ZOH element, given that:
 
@@ -1139,6 +1153,8 @@ $$ H(z)g_{N H}(z)\;=\;g_{N H}(z) \tag{24.105} $$
 
 which merely reproduces our original isolated process pulse transfer function. Thus one must always deal with  $g(z)$ rather than  $g_{NH}(z)$.
 
+:::
+
 ### 24.4.4 Difference Equations and Pulse Transfer Functions {#sec-24-4-4}
 
 In Section 4.7 of Chapter 4, we discussed the relationships between various forms of continuous time-based models. Of particular interest throughout most of Part II was the relationship between the differential equation model and the classical transfer function  $g(s)$. We will now address the parallel issue in discrete-time analysis, involving difference equations and pulse transfer functions.
@@ -1190,7 +1206,9 @@ $$ Z\{f(k-i)\}\;=\;z^{-i}f(z) \tag{24.112} $$
 
 The next example illustrates these principles.
 
-### Example 24.8 PULSE TRANSFER FUNCTION MODEL FROM A FIRST-ORDER DIFFERENCE EQUATION MODEL {#sec-example-24-8-pulse-transfer-function-model-from-a-first-order-difference-equation-model}
+<a class="textbook-anchor example-anchor" id="sec-example-24-8-pulse-transfer-function-model-from-a-first-order-difference-equation-model"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 24.8 PULSE TRANSFER FUNCTION MODEL FROM A FIRST-ORDER DIFFERENCE EQUATION MODEL"}
 
 Find the pulse transfer function for the process whose discrete-time model is the following first-order difference equation:
 
@@ -1217,6 +1235,8 @@ as the pulse transfer function model corresponding to the example first-order di
 $$ g(z)=\left(\frac{0.2\ z^{-1}}{1-0.5\ z^{-1}}\right) \tag{24.115} $$
 
 which may now be compared with Eqs. (24.99) or (24.101).
+
+:::
 
 ## From Pulse Transfer Functions to Difference Equations {#sec-from-pulse-transfer-functions-to-difference-equations}
 
@@ -1248,7 +1268,9 @@ Let us illustrate once again with an example.
 
 <!-- OCR source: page-0902.md -->
 
-### Example 24.9 DIFFERENCE EQUATION MODEL FROM A PULSE TRANSFER FUNCTION MODEL {#sec-example-24-9-difference-equation-model-from-a-pulse-transfer-function-model}
+<a class="textbook-anchor example-anchor" id="sec-example-24-9-difference-equation-model-from-a-pulse-transfer-function-model"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 24.9 DIFFERENCE EQUATION MODEL FROM A PULSE TRANSFER FUNCTION MODEL"}
 
 Given the pulse transfer function model:
 
@@ -1286,6 +1308,8 @@ The interrelationships between the most common continuous-time and discrete-time
 :::
 
 <!-- OCR source: page-0903.md -->
+
+:::
 
 ## 24.5 SUMMARY {#sec-24-5}
 

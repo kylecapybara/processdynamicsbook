@@ -45,11 +45,7 @@ With these ideas in mind, let us now proceed to the task at hand: the design of 
 <a class="textbook-anchor figure-anchor" id="fig-26-1"></a>
 ![](../images/page-0979-bbox_123_54_737_173.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0979-bbox_182_214_723_336.jpg){.lightbox}
-
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 26.1.** Two equivalent forms of a digital feedback control system.
@@ -3258,7 +3254,9 @@ $$ g_{c}(z)=\left.\frac{\Delta t}{\tau_{r}}\frac{1}{1-z^{-1}}\left(\frac{1}{g}\r
 
 To apply this in a specific situation is particularly simple: we take the process transfer function,  $g(s)$, substitute  $s = (1 - z^{-1}) / \Delta t$, and insert the result in Eq. (26.50). The following example illustrates this procedure.
 
-### Example 26.2 DIGITAL APPROXIMATION TO THE DIRECT SYNTHESIS CONTROLLER FOR A FIRST-ORDER PROCESS {#sec-example-26-2-digital-approximation-to-the-direct-synthesis-controller-for-a-first-order-process}
+<a class="textbook-anchor example-anchor" id="sec-example-26-2-digital-approximation-to-the-direct-synthesis-controller-for-a-first-order-process"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 26.2 DIGITAL APPROXIMATION TO THE DIRECT SYNTHESIS CONTROLLER FOR A FIRST-ORDER PROCESS"}
 
 Obtain the digital approximation for the continuous direct synthesis controller designed for a first-order system whose transfer function is given by :
 
@@ -3290,6 +3288,8 @@ The time-domain realization of this controller is easily obtained as:
 $$ u(k)\;=\;u(k-1)+\left(\frac{\tau+\Delta t}{K\tau_{r}}\right)\varepsilon(k)\;-\left(\frac{\tau}{K\tau_{r}}\right)\varepsilon(k-1) \tag{26.53} $$
 
 which is recognized as a PI controller in the velocity form; it is, of course, also of the general digital controller form in Eq. (26.13).
+
+:::
 
 ## The Digital Feedforward Controller {#sec-the-digital-feedforward-controller}
 
@@ -3454,7 +3454,9 @@ An interesting situation arises when the process  $g(z)$ has a zero located at  
 
 The effect of controller ringing on the process output  $y(k)$ is to produce intersample rippling; i.e., oscillations in the output between samples. This can be illustrated with the following example.
 
-### Example 26.3 DIGITAL DEADBEAT CONTROLLER RINGING AND PROCESS OUTPUT RIPPLING {#sec-example-26-3-digital-deadbeat-controller-ringing-and-process-output-rippling}
+<a class="textbook-anchor example-anchor" id="sec-example-26-3-digital-deadbeat-controller-ringing-and-process-output-rippling"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 26.3 DIGITAL DEADBEAT CONTROLLER RINGING AND PROCESS OUTPUT RIPPLING"}
 
 Consider the continuous underdamped second-order process:
 
@@ -3482,16 +3484,11 @@ which can be realized by inverting the pulse transfer function to:
 <a class="textbook-anchor equation-anchor" id="eq-26-72"></a>
 $$ \begin{aligned}u(k)&=24.68\left[0.0039\ u(k-1)+0.03665\ u(k-2)\right.\\&\left.\quad+\varepsilon(k)-1.664\ \varepsilon(k-1)+0.7408\ \varepsilon(k-2)\right]\end{aligned} \tag{26.72} $$
 
-When this controller is applied to the process, the closed-loop response, in terms of the continuous and discrete outputs y, as well as the discrete input u, is shown in Figure 26.3. Note that the controller pole at  $z_i = -0.9045$ (coming from the process
-
+When this controller is applied to the process, the closed-loop response, in terms of the continuous and discrete outputs y, as well as the discrete input u, is shown in Figure 26.3. Note that the controller pole at  $z_i = -0.9045$ (coming from the process zero) causes ringing of  $u(k)$, and this produces the rippling of the continuous output between samples.
 <!-- OCR source: page-0999.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-26-3"></a>
 ![](../images/page-0999-bbox_225_62_641_270.jpg){.lightbox}
-
-a)
-
-b) zero) causes ringing of  $u(k)$, and this produces the rippling of the continuous output between samples.
 
 ![](../images/page-0999-bbox_227_281_647_482.jpg){.lightbox}
 
@@ -3502,6 +3499,8 @@ b) zero) causes ringing of  $u(k)$, and this produces the rippling of the contin
 Obviously if we did not measure the continuous output and had only the sampled output we would think the controller was outstanding because it caused the sampled process to reach the new set-point in one sample time.
 
 This example illustrates one of the major problems with deadbeat controllers and indeed any other controller with very aggressive controller action and poles close to -1: the sampled process may follow the discrete-time reference trajectory perfectly and yet the actual process is wildly oscillating. See Refs. [3, 6, 7–9] for more discussion of deadbeat controllers.
+
+:::
 
 ## Dahlin Algorithm {#sec-dahlin-algorithm}
 
@@ -3532,7 +3531,9 @@ The following are some points to note about the Dahlin algorithm:
 
 Let us illustrate the detuning possible with the Dahlin algorithm by considering the following example.
 
-### Example 26.4 IMPROVED RESPONSE WITH THE DAHLIN CONTROLLER {#sec-example-26-4-improved-response-with-the-dahlin-controller}
+<a class="textbook-anchor example-anchor" id="sec-example-26-4-improved-response-with-the-dahlin-controller"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 26.4 IMPROVED RESPONSE WITH THE DAHLIN CONTROLLER"}
 
 Let us again consider controlling the second-order system of Example 26.3, but this time using the Dahlin algorithm.
 
@@ -3558,10 +3559,6 @@ $$ \begin{aligned}u(k)&=15.60\left[\varepsilon(k)-1.664\ \varepsilon(k-1)+0.7408
 <a class="textbook-anchor figure-anchor" id="fig-26-4"></a>
 ![](../images/page-1001-bbox_224_61_653_275.jpg){.lightbox}
 
-a)
-
-b)
-
 ![](../images/page-1001-bbox_214_287_661_494.jpg){.lightbox}
 
 ::: {.textbook-figure-caption}
@@ -3573,6 +3570,8 @@ Note that by comparing Eq. (26.77) with the earlier deadbeat controller Eq. (26.
 The closed-loop response of the Dahlin controller in Eq. (26.77) is shown in Figure 26.4. Note that while there is still ringing and rippling, the effects are less pronounced, and the continuous output response is improved. However, the response is still not very good.
 
 It is possible to modify the deadbeat and Dahlin controllers to permit them to handle processes with inverse response and to eliminate ringing. This involves adding detuning filters so that the resulting controller does not strive to cancel process zeros. Vogel and Edgar [8] and later Zafiriou and Morari [9] have proposed specific approaches for the design of these detuning filters. We will discuss only the Vogel and Edgar controller here.
+
+:::
 
 ## Vogel-Edgar Controller {#sec-vogel-edgar-controller}
 
@@ -3597,8 +3596,6 @@ a)
 <a class="textbook-anchor figure-anchor" id="fig-26-5"></a>
 ![](../images/page-1002-bbox_281_297_864_574.jpg){.lightbox}
 
-b)
-
 ![](../images/page-1002-bbox_266_583_864_863.jpg){.lightbox}
 
 ::: {.textbook-figure-caption}
@@ -3607,7 +3604,9 @@ b)
 
 <!-- OCR source: page-1003.md -->
 
-### Example 26.5 CLOSED-LOOP RESPONSE WITH THE VOGEL-EDGAR CONTROLLER {#sec-example-26-5-closed-loop-response-with-the-vogel-edgar-controller}
+<a class="textbook-anchor example-anchor" id="sec-example-26-5-closed-loop-response-with-the-vogel-edgar-controller"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 26.5 CLOSED-LOOP RESPONSE WITH THE VOGEL-EDGAR CONTROLLER"}
 
 Let us again control the second-order system of Example 26.3, but now use the Vogel-Edgar controller.
 
@@ -3631,6 +3630,8 @@ $$ \begin{aligned}u(k)&=0.700u(k-1)+0.300u(k-2)\\&+8.19\varepsilon(k)-13.6\varep
 The closed-loop response to a unit step in set-point (Figure 26.5) shows much improved control action with no ringing and only slightly delayed rise time. Thus for discrete processes with zeros outside the unit circle, or with negative real parts, the Vogel-Edgar controller is far superior to the original deadbeat or Dahlin algorithms.
 
 Zafiriou and Morari [9] provide a review of these and other SISO digital controllers.
+
+:::
 
 ### 26.5.2 Time-Domain Designs {#sec-26-5-2}
 

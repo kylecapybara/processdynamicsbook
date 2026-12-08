@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.57">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Interaction Analysis And Multiple Single-Loop Designs – Process dynamics, modeling, and control</title>
+<title>21&nbsp; Interaction Analysis And Multiple Single-Loop Designs – Process dynamics, modeling, and control</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,16 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <link href="../chapters/25-design-of-multivariable-controllers.html" rel="next">
 <link href="../chapters/23-introduction-to-multivariable-systems.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-bf8541b1296accc9344c8d492b94c564.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -91,7 +98,7 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -104,7 +111,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -123,7 +130,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked">
+<body class="nav-sidebar docked quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -132,7 +139,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -159,202 +166,242 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Process dynamics, modeling, and control</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introductory Concepts Of Process Control</span></a>
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductory Concepts Of Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Control System Implementation</span></a>
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction To Control System Implementation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></a>
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Basic Elements Of Dynamic Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Process Model</span></a>
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Process Model</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></a>
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></a>
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Inverse-Response Systems</span></a>
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Inverse-Response Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Time-Delay Systems</span></a>
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Time-Delay Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Frequency-Response Analysis</span></a>
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Frequency-Response Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nonlinear Systems</span></a>
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Nonlinear Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Stability</span></a>
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Stability</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part III</span></a>
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part III</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Theoretical Process Modeling</span></a>
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Theoretical Process Modeling</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Identification: Empirical Process Modeling</span></a>
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Process Identification: Empirical Process Modeling</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part IV</span></a>
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part IV</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feedback Control Systems</span></a>
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Feedback Control Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conventional Feedback Controller Design</span></a>
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Conventional Feedback Controller Design</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of More Complex Control Structures</span></a>
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Design Of More Complex Control Structures</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></a>
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Nonlinear Systems</span></a>
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model-Based Control</span></a>
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Model-Based Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Multivariable Systems</span></a>
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Introduction To Multivariable Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a>
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Multivariable Controllers</span></a>
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Design Of Multivariable Controllers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Sampled-Data Systems</span></a>
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Introduction To Sampled-Data Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></a>
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></a>
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Digital Controllers</span></a>
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Design Of Digital Controllers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Predictive Control</span></a>
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Model Predictive Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Statistical Process Control</span></a>
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Statistical Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selected Topics In Advanced Process Control</span></a>
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Selected Topics In Advanced Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></a>
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a>
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Complex Variables, Differential Equations, And Difference Equations</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review Of Matrix Algebra</span></a>
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Review Of Matrix Algebra</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Computer-Aided Control System Design</span></a>
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Computer-Aided Control System Design</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Author Index</span></a>
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Author Index</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Subject Index</span></a>
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subject Index</span></a>
   </div>
 </li>
     </ul>
@@ -384,10 +431,7 @@ window.Quarto = {
   <li><a href="#sec-21-3-2" id="toc-sec-21-3-2" class="nav-link" data-scroll-target="#sec-21-3-2">21.3.2 Calculating the RGA</a></li>
   </ul></li>
   <li><a href="#sec-calculating-rga-s-from-first-principles" id="toc-sec-calculating-rga-s-from-first-principles" class="nav-link" data-scroll-target="#sec-calculating-rga-s-from-first-principles">Calculating RGA’s from First Principles</a></li>
-  <li><a href="#sec-the-matrix-method-for-calculating-rga-s" id="toc-sec-the-matrix-method-for-calculating-rga-s" class="nav-link" data-scroll-target="#sec-the-matrix-method-for-calculating-rga-s">The Matrix Method for Calculating RGA’s</a>
-  <ul class="collapse">
-  <li><a href="#sec-example-21-3-rga-for-a-binary-distillation-column-with-a-sidestream-draw-off-using-matrix-methods" id="toc-sec-example-21-3-rga-for-a-binary-distillation-column-with-a-sidestream-draw-off-using-matrix-methods" class="nav-link" data-scroll-target="#sec-example-21-3-rga-for-a-binary-distillation-column-with-a-sidestream-draw-off-using-matrix-methods">Example 21.3 RGA FOR A BINARY DISTILLATION COLUMN WITH A SIDESTREAM DRAW-OFF USING MATRIX METHODS</a></li>
-  </ul></li>
+  <li><a href="#sec-the-matrix-method-for-calculating-rga-s" id="toc-sec-the-matrix-method-for-calculating-rga-s" class="nav-link" data-scroll-target="#sec-the-matrix-method-for-calculating-rga-s">The Matrix Method for Calculating RGA’s</a></li>
   <li><a href="#sec-21-4" id="toc-sec-21-4" class="nav-link" data-scroll-target="#sec-21-4">21.4 LOOP PAIRING USING THE RGA</a>
   <ul class="collapse">
   <li><a href="#sec-21-4-1" id="toc-sec-21-4-1" class="nav-link" data-scroll-target="#sec-21-4-1">21.4.1 Interpreting the RGA Elements</a></li>
@@ -398,30 +442,19 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#sec-21-4-3" id="toc-sec-21-4-3" class="nav-link" data-scroll-target="#sec-21-4-3">21.4.3 Some Applications of the Loop Pairing Rules</a></li>
   </ul></li>
-  <li><a href="#sec-21-5" id="toc-sec-21-5" class="nav-link" data-scroll-target="#sec-21-5">21.5 LOOP PAIRING FOR NONLINEAR SYSTEMS</a>
-  <ul class="collapse">
-  <li><a href="#sec-example-21-6-rga-and-loop-pairing-for-nonlinear-systems-2-the-stirred-mixing-tank" id="toc-sec-example-21-6-rga-and-loop-pairing-for-nonlinear-systems-2-the-stirred-mixing-tank" class="nav-link" data-scroll-target="#sec-example-21-6-rga-and-loop-pairing-for-nonlinear-systems-2-the-stirred-mixing-tank">Example 21.6 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 2. THE STIRRED MIXING TANK</a></li>
-  </ul></li>
-  <li><a href="#sec-21-6" id="toc-sec-21-6" class="nav-link" data-scroll-target="#sec-21-6">21.6 LOOP PAIRING FOR SYSTEMS WITH PURE INTEGRATOR MODES</a>
-  <ul class="collapse">
-  <li><a href="#sec-example-21-7-rga-for-an-industrial-de-ethanizer" id="toc-sec-example-21-7-rga-for-an-industrial-de-ethanizer" class="nav-link" data-scroll-target="#sec-example-21-7-rga-for-an-industrial-de-ethanizer">Example 21.7 RGA FOR AN INDUSTRIAL DE-ETHANIZER</a></li>
-  </ul></li>
+  <li><a href="#sec-21-5" id="toc-sec-21-5" class="nav-link" data-scroll-target="#sec-21-5">21.5 LOOP PAIRING FOR NONLINEAR SYSTEMS</a></li>
+  <li><a href="#sec-21-6" id="toc-sec-21-6" class="nav-link" data-scroll-target="#sec-21-6">21.6 LOOP PAIRING FOR SYSTEMS WITH PURE INTEGRATOR MODES</a></li>
   <li><a href="#sec-21-7" id="toc-sec-21-7" class="nav-link" data-scroll-target="#sec-21-7">21.7 LOOP PAIRING FOR NONSQUARE SYSTEMS</a>
   <ul class="collapse">
   <li><a href="#sec-21-7-1" id="toc-sec-21-7-1" class="nav-link" data-scroll-target="#sec-21-7-1">21.7.1 Classifying Nonsquare Systems</a></li>
   <li><a href="#sec-21-7-2" id="toc-sec-21-7-2" class="nav-link" data-scroll-target="#sec-21-7-2">21.7.2 Underdefined Systems</a></li>
-  <li><a href="#sec-example-21-8-rga-and-loop-pairing-for-an-underdefined-nonsquare-system-a-binary-distillation-column" id="toc-sec-example-21-8-rga-and-loop-pairing-for-an-underdefined-nonsquare-system-a-binary-distillation-column" class="nav-link" data-scroll-target="#sec-example-21-8-rga-and-loop-pairing-for-an-underdefined-nonsquare-system-a-binary-distillation-column">Example 21.8 RGA AND LOOP PAIRING FOR AN UNDERDEFINED NONSQUARE SYSTEM: A BINARY DISTILLATION COLUMN</a></li>
   <li><a href="#sec-21-7-3" id="toc-sec-21-7-3" class="nav-link" data-scroll-target="#sec-21-7-3">21.7.3 Overdefined Systems</a></li>
-  <li><a href="#sec-example-21-9-rga-and-loop-pairing-for-an-overdefined-nonsquare-system" id="toc-sec-example-21-9-rga-and-loop-pairing-for-an-overdefined-nonsquare-system" class="nav-link" data-scroll-target="#sec-example-21-9-rga-and-loop-pairing-for-an-overdefined-nonsquare-system">Example 21.9 RGA AND LOOP PAIRING FOR AN OVERDEFINED NONSQUARE SYSTEM</a></li>
   </ul></li>
   <li><a href="#sec-21-8" id="toc-sec-21-8" class="nav-link" data-scroll-target="#sec-21-8">21.8 FINAL COMMENTS ON LOOP PAIRING AND THE RGA</a>
   <ul class="collapse">
   <li><a href="#sec-21-8-1" id="toc-sec-21-8-1" class="nav-link" data-scroll-target="#sec-21-8-1">21.8.1 Loop Pairing in the Absence of Process Models</a></li>
   <li><a href="#sec-21-8-2" id="toc-sec-21-8-2" class="nav-link" data-scroll-target="#sec-21-8-2">21.8.2 Final Comments on the RGA</a></li>
   <li><a href="#sec-21-8-3" id="toc-sec-21-8-3" class="nav-link" data-scroll-target="#sec-21-8-3">21.8.3 Other Factors Influencing the Choice of Loop Pairing</a></li>
-  <li><a href="#sec-example-21-10-loop-pairing-for-the-stirred-mixing-tank-with-additional-heater" id="toc-sec-example-21-10-loop-pairing-for-the-stirred-mixing-tank-with-additional-heater" class="nav-link" data-scroll-target="#sec-example-21-10-loop-pairing-for-the-stirred-mixing-tank-with-additional-heater">Example 21.10 LOOP PAIRING FOR THE STIRRED MIXING TANK WITH ADDITIONAL HEATER</a></li>
-  <li><a href="#sec-example-21-11-loop-pairing-with-timescale-decoupling" id="toc-sec-example-21-11-loop-pairing-with-timescale-decoupling" class="nav-link" data-scroll-target="#sec-example-21-11-loop-pairing-with-timescale-decoupling">Example 21.11 LOOP PAIRING WITH TIMESCALE DECOUPLING</a></li>
-  <li><a href="#sec-example-21-12-another-form-of-timescale-decoupling" id="toc-sec-example-21-12-another-form-of-timescale-decoupling" class="nav-link" data-scroll-target="#sec-example-21-12-another-form-of-timescale-decoupling">Example 21.12 ANOTHER FORM OF TIMESCALE DECOUPLING</a></li>
   </ul></li>
   <li><a href="#sec-21-9" id="toc-sec-21-9" class="nav-link" data-scroll-target="#sec-21-9">21.9 CONTROLLER DESIGN PROCEDURE</a>
   <ul class="collapse">
@@ -441,7 +474,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="chapter-24-interaction-analysis-and-multiple-single-loop-designs" class="quarto-section-identifier"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></span></h1>
+<h1 class="title"><span id="chapter-24-interaction-analysis-and-multiple-single-loop-designs" class="quarto-section-identifier"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></span></h1>
 </div>
 
 
@@ -655,8 +688,19 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-21-33"></a> <span class="math display">\[ \zeta=\frac{K_{12}K_{21}}{K_{11}K_{22}} \tag{21.33} \]</span></p>
 <p>exactly as we earlier obtained in Eqs. (21.18) and (21.19). By considering each element of the K and R matrices, we can generate an expression for each of the other <span class="math inline">\(\lambda_{ij}\)</span>.</p>
 <p>The following are examples of how to calculate the RGA for some specific systems.</p>
-<section id="sec-example-21-2-rga-for-the-wood-and-berry-distillation-column-of-example-20-6-using-matrix-methods" class="level4">
-<h4 class="anchored" data-anchor-id="sec-example-21-2-rga-for-the-wood-and-berry-distillation-column-of-example-20-6-using-matrix-methods">Example 21.2 RGA FOR THE WOOD AND BERRY DISTILLATION COLUMN OF EXAMPLE 20.6 USING MATRIX METHODS</h4>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-2-rga-for-the-wood-and-berry-distillation-column-of-example-20-6-using-matrix-methods"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.2 RGA FOR THE WOOD AND BERRY DISTILLATION COLUMN OF EXAMPLE 20.6 USING MATRIX METHODS">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.2 RGA FOR THE WOOD AND BERRY DISTILLATION COLUMN OF EXAMPLE 20.6 USING MATRIX METHODS
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Find the RGA for the Wood and Berry binary distillation column whose transfer function matrix is as given in Eq. (20.26).</p>
 <p>Solution:</p>
 <p>For this system, the steady-state gain matrix is easily extracted from the transfer function matrix by setting s = 0, giving:</p>
@@ -669,9 +713,22 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-21-37"></a> <span class="math display">\[ \Lambda=\left[\begin{array}{cc}2.0&amp;-1.0\\ -1.0&amp;2.0\end{array}\right] \tag{21.37} \]</span></p>
 <p>The following example is computationally more burdensome because it involves a <span class="math inline">\(3 \times 3\)</span> system, but the basic principles are the same.</p>
 <!-- OCR source: page-0760.md -->
-</section>
-<section id="sec-example-21-3-rga-for-a-binary-distillation-column-with-a-sidestream-draw-off-using-matrix-methods" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-21-3-rga-for-a-binary-distillation-column-with-a-sidestream-draw-off-using-matrix-methods">Example 21.3 RGA FOR A BINARY DISTILLATION COLUMN WITH A SIDESTREAM DRAW-OFF USING MATRIX METHODS</h3>
+</div>
+</div>
+</div>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-3-rga-for-a-binary-distillation-column-with-a-sidestream-draw-off-using-matrix-methods"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.3 RGA FOR A BINARY DISTILLATION COLUMN WITH A SIDESTREAM DRAW-OFF USING MATRIX METHODS">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.3 RGA FOR A BINARY DISTILLATION COLUMN WITH A SIDESTREAM DRAW-OFF USING MATRIX METHODS
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>In Ref. [2], the transfer function model for a pilot scale, binary distillation column used to separate ethanol and water was given as in Eq. (21.38) below, where the process variables are (in terms of deviations from their respective steady-state values):</p>
 <p><span class="math inline">\(y_{1} = \text{overhead mole fraction ethanol}\)</span></p>
 <p><span class="math inline">\(y_{2} = \text{mole fraction of ethanol in the side stream}\)</span></p>
@@ -692,7 +749,9 @@ window.Quarto = {
 <!-- OCR source: page-0761.md -->
 <p><a class="textbook-anchor equation-anchor" id="eq-21-42"></a> <span class="math display">\[ \Lambda=\left[\begin{array}{ccc}1.95&amp;-0.65&amp;-0.3\\-0.66&amp;1.88&amp;-0.22\\-0.29&amp;-0.23&amp;1.52\end{array}\right] \tag{21.42} \]</span></p>
 <p>Observe carefully that the elements sum to unity across any row, and down any column.</p>
-</section>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-21-4" class="level2">
 <h2 class="anchored" data-anchor-id="sec-21-4">21.4 LOOP PAIRING USING THE RGA</h2>
@@ -853,8 +912,19 @@ window.Quarto = {
 <p>The second approach is usually less tedious than the first one, and is therefore more popular.</p>
 <p>It should not come as a surprise that RGA’s for nonlinear systems are distinguished by their dependence on specific steady-state process conditions. As we may recall from Chapter 10, it is the nature of nonlinear process systems for characteristic process parameters to be different at different steady-state operating conditions. Thus, while RGA’s for linear systems consist only of constant elements, the RGA’s for nonlinear systems are functions of process steady-state operating conditions and will therefore change as these operating conditions change.</p>
 <p>We shall now present examples to illustrate these two procedures for obtaining RGA’s for nonlinear systems, and how such RGA’s are used for loop pairing.</p>
-<section id="sec-example-21-5-rga-and-loop-pairing-for-nonlinear-systems-1-the-blending-process" class="level4">
-<h4 class="anchored" data-anchor-id="sec-example-21-5-rga-and-loop-pairing-for-nonlinear-systems-1-the-blending-process">Example 21.5 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 1. THE BLENDING PROCESS</h4>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-5-rga-and-loop-pairing-for-nonlinear-systems-1-the-blending-process"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.5 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 1. THE BLENDING PROCESS">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.5 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 1. THE BLENDING PROCESS
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>The process shown in Figure 21.2 below is used to blend two process streams containing pure material A and pure material B, with respective (molal) flowrates, <span class="math inline">\(F_{A}\)</span> and <span class="math inline">\(F_{B}\)</span>. The objective is to control both the total product flowrate F, and the product composition, represented as x, and calculated in terms of mole fraction of material A in the blend.</p>
 <p>The mathematical model for the process, assuming negligible mixing dynamics, is obtained from total and component mass balances as follows:</p>
 <p>Total Mass Balance:</p>
@@ -907,9 +977,22 @@ window.Quarto = {
 <p>Nonlinear system models are not always as easy to deal with as the preceding example appears to indicate. In most cases, the nonlinear steady-state model can be quite tedious to handle, especially in obtaining the denominator partial derivative that almost always requires analytical solutions of several nonlinear algebraic equations.</p>
 <p>The technique of utilizing an approximate linear model (obtained by linearization around an operating steady state) is not only more convenient in such cases, it is also consistent with other aspects of nonlinear control system analysis and design we have presented so far.</p>
 <p>The following example illustrates this technique.</p>
-</section>
-<section id="sec-example-21-6-rga-and-loop-pairing-for-nonlinear-systems-2-the-stirred-mixing-tank" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-21-6-rga-and-loop-pairing-for-nonlinear-systems-2-the-stirred-mixing-tank">Example 21.6 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 2. THE STIRRED MIXING TANK</h3>
+</div>
+</div>
+</div>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-6-rga-and-loop-pairing-for-nonlinear-systems-2-the-stirred-mixing-tank"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.6 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 2. THE STIRRED MIXING TANK">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.6 RGA AND LOOP PAIRING FOR NONLINEAR SYSTEMS: 2. THE STIRRED MIXING TANK
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>The stirred mixing tank introduced in Chapter 20 (see Figure 20.1), is a multivariable system in which the cold and hot stream flowrates are to be used in controlling the liquid level and tank temperature.</p>
 <p>The nonlinear modeling equations for this system were obtained in Example 20.3, and an approximate transfer function, obtained by linearizing around some nominal steady-state liquid level <span class="math inline">\(h_{s}\)</span> and temperature <span class="math inline">\(T_{s}\)</span>, has also been obtained in Example 20.5, and presented in Eqs. (20.23) and (20.24).</p>
 <p>Obtain the RGA for this system and use it to recommend which of the input variables should be used to control the liquid level and which should be used to control the tank temperature.</p>
@@ -956,15 +1039,28 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-21-69"></a> <span class="math display">\[ \Lambda=\left[\begin{array}{cc}{{{1}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{1}}}\end{array}\right] \tag{21.69} \]</span></p>
 <p>and it suggests that we can achieve perfect control of the level without interacting with the temperature if we use the hot stream for this purpose. It also indicates the obvious fact that variations in the hot stream flowrate are not able to affect the tank temperature.</p>
 <p>These simple examples have therefore demonstrated that the RGA can indeed be used for nonlinear as well as for linear systems. That the RGA sometimes recommends different pairings at different operating conditions confirms to us that even though the analysis has been based on approximate linearized models, this cardinal property of nonlinear systems is not lost.</p>
-</section>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-21-6" class="level2">
 <h2 class="anchored" data-anchor-id="sec-21-6">21.6 LOOP PAIRING FOR SYSTEMS WITH PURE INTEGRATOR MODES</h2>
 <p>Since interaction analysis via the RGA involves using steady-state information, a particularly interesting situation arises when dealing with processes that contain pure integrator elements, since pure integrator elements show no steady state.</p>
 <!-- OCR source: page-0775.md -->
 <p>Even though McAvoy [7] has several suggestions as to what might be done in such cases, we use the following example to suggest an alternative way of dealing with systems of this nature.</p>
-<section id="sec-example-21-7-rga-for-an-industrial-de-ethanizer" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-21-7-rga-for-an-industrial-de-ethanizer">Example 21.7 RGA FOR AN INDUSTRIAL DE-ETHANIZER</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-7-rga-for-an-industrial-de-ethanizer"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.7 RGA FOR AN INDUSTRIAL DE-ETHANIZER">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.7 RGA FOR AN INDUSTRIAL DE-ETHANIZER
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>The transfer function for a <span class="math inline">\(2 \times 2\)</span> subsystem extracted from the <span class="math inline">\(3 \times 3\)</span> model obtained by Tyreus [8] for an industrial de-ethanizer is given below. Obtain the RGA for this system and use it to recommend loop pairing:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-21-70"></a> <span class="math display">\[ \mathbf{G}(s)=\left[\begin{array}{cc}\frac{1.318e^{-2.5s}}{20s+1}&amp;\frac{-e^{-4s}}{3s}\\\frac{0.038(182s+1)}{(27s+1)(10s+1)(6.5s+1)}&amp;\frac{0.36}{s}\end{array}\right] \tag{21.70} \]</span></p>
 <p>Solution:</p>
@@ -982,7 +1078,9 @@ window.Quarto = {
 <p>Obviously 1-1/2-2 pairing is recommended.</p>
 <p>The approach of representing the integrator element by I, calculating the RGA with this as a parameter, and finally taking the limit as this quantity tends to infinity will work as illustrated in the example whenever the integrating elements occur in such a way that the I terms cancel. When this is not the case, other approaches suggested by McAvoy [7] can be used.</p>
 <!-- OCR source: page-0776.md -->
-</section>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-21-7" class="level2">
 <h2 class="anchored" data-anchor-id="sec-21-7">21.7 LOOP PAIRING FOR NONSQUARE SYSTEMS</h2>
@@ -998,9 +1096,19 @@ window.Quarto = {
 <p>For underdefined systems, the main issue is that not all the outputs can be controlled, since we do not have enough input variables. The loop pairing decision is, however, much simpler in this case:</p>
 <p>By economic considerations, or other such means, decide which m of the n output variables are the most important; these will be paired with the m available input variables; the less important n - m output variables will not be under any form of control.</p>
 <p>Let us illustrate this with an example.</p>
-</section>
-<section id="sec-example-21-8-rga-and-loop-pairing-for-an-underdefined-nonsquare-system-a-binary-distillation-column" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-21-8-rga-and-loop-pairing-for-an-underdefined-nonsquare-system-a-binary-distillation-column">Example 21.8 RGA AND LOOP PAIRING FOR AN UNDERDEFINED NONSQUARE SYSTEM: A BINARY DISTILLATION COLUMN</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-8-rga-and-loop-pairing-for-an-underdefined-nonsquare-system-a-binary-distillation-column"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.8 RGA AND LOOP PAIRING FOR AN UNDERDEFINED NONSQUARE SYSTEM: A BINARY DISTILLATION COLUMN">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.8 RGA AND LOOP PAIRING FOR AN UNDERDEFINED NONSQUARE SYSTEM: A BINARY DISTILLATION COLUMN
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Consider the situation in which the binary distillation column used in Example 21.3 has its sidestream draw-off rate set at a fixed amount that cannot be changed, and yet all three of its output variables, the overhead mole fraction of ethanol, the sidestream mole fraction of ethanol, and the Tray #19 temperature are still being monitored, and are to be controlled. Since we have lost one control variable, the process model now becomes:</p>
 <!-- OCR source: page-0777.md -->
 <p><a class="textbook-anchor equation-anchor" id="eq-21-75"></a> <span class="math display">\[ \begin{bmatrix}y_{1}\\ y_{2}\\ y_{3}\end{bmatrix}=\begin{bmatrix}\frac{0.66e^{-2.6s}}{6.7s+1}&amp;\frac{-0.0049e^{-s}}{9.06s+1}\\\frac{1.11e^{-6.5s}}{3.25s+1}&amp;\frac{-0.012e^{-1.2s}}{7.09s+1}\\\frac{-33.68e^{-9.2s}}{8.15s+1}&amp;\frac{0.87(11.61s+1)e^{-s}}{(3.89s+1)(18.8s+1)}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{2}\end{bmatrix} \tag{21.75} \]</span></p>
@@ -1021,6 +1129,9 @@ window.Quarto = {
 <p>Note that according to this control scheme, as indicated in Eq. (21.77), the sidestream composition will drift as the values of <span class="math inline">\(m_{1}\)</span>, and <span class="math inline">\(m_{2}\)</span> change, but that is the nature of underdefined systems: we can only achieve arbitrarily good control of two out of the three output variables and accept the drift in the third one.</p>
 <!-- OCR source: page-0778.md -->
 <p>This example has shown that for underdefined systems, the strategy is to choose a square subsystem by dropping off the excess number of output variables on the basis of economic importance; the subsequent analysis is the same as for square systems.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-21-7-3" class="level3">
 <h3 class="anchored" data-anchor-id="sec-21-7-3">21.7.3 Overdefined Systems</h3>
@@ -1034,9 +1145,19 @@ window.Quarto = {
 <li><p>Having thus determined the best subsystem, use its RGA to determine which input variable within this subsystem to pair with which output variable.</p></li>
 </ol>
 <p>This is best illustrated with an example.</p>
-</section>
-<section id="sec-example-21-9-rga-and-loop-pairing-for-an-overdefined-nonsquare-system" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-21-9-rga-and-loop-pairing-for-an-overdefined-nonsquare-system">Example 21.9 RGA AND LOOP PAIRING FOR AN OVERDEFINED NONSQUARE SYSTEM</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-9-rga-and-loop-pairing-for-an-overdefined-nonsquare-system"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.9 RGA AND LOOP PAIRING FOR AN OVERDEFINED NONSQUARE SYSTEM">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.9 RGA AND LOOP PAIRING FOR AN OVERDEFINED NONSQUARE SYSTEM
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>A certain multivariable system has two outputs <span class="math inline">\(y_{1}\)</span> and <span class="math inline">\(y_{2}\)</span> that can be controlled by any of three available inputs <span class="math inline">\(m_{1}, m_{2}\)</span>, and <span class="math inline">\(m_{3}\)</span>. Through pulse testing, the following transfer function model was obtained:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-21-80"></a> <span class="math display">\[ \begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix}=\begin{bmatrix}\frac{0.5e^{-0.2s}}{3s+1}&amp;\frac{0.07e^{-0.3s}}{2.5s+1}&amp;\frac{0.04e^{-0.03s}}{2.8s+1}\\\frac{0.004e^{-0.5s}}{1.5s+1}&amp;\frac{-0.003e^{-0.2s}}{s+1}&amp;\frac{-0.001e^{-0.4s}}{1.6s+1}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{2}\\ m_{3}\end{bmatrix} \tag{21.80} \]</span></p>
 <p>Which loop pairing is expected to give the best control?</p>
@@ -1061,6 +1182,9 @@ window.Quarto = {
 <p>Having thus decided on Subsystem 1, the implication is that the input variables <span class="math inline">\(m_{1}\)</span> and <span class="math inline">\(m_{2}\)</span> are to be used for control and <span class="math inline">\(m_{3}\)</span> is to be redundant. The final task is to pair the variables of this subsystem; an easy exercise, since from Eq. (21.84) we see that the best possible loop pairing within this subsystem is: <span class="math inline">\(y_{1} - m_{1}\)</span> and <span class="math inline">\(y_{2} - m_{2}\)</span>.</p>
 <!-- OCR source: page-0780.md -->
 <p>One must realize, of course, that there may be constraints on some of the manipulated variables or time delays in some of the dynamics or other issues that could be important in choosing the best subsystem or pairing. Thus as will be discussed in more detail below, one must consider these as well as the RGA in the final choice of control system design.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-21-8" class="level2">
@@ -1100,9 +1224,19 @@ window.Quarto = {
 </ol>
 <!-- OCR source: page-0782.md -->
 <p>Let us illustrate these ideas with some examples.</p>
-</section>
-<section id="sec-example-21-10-loop-pairing-for-the-stirred-mixing-tank-with-additional-heater" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-21-10-loop-pairing-for-the-stirred-mixing-tank-with-additional-heater">Example 21.10 LOOP PAIRING FOR THE STIRRED MIXING TANK WITH ADDITIONAL HEATER</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-10-loop-pairing-for-the-stirred-mixing-tank-with-additional-heater"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.10 LOOP PAIRING FOR THE STIRRED MIXING TANK WITH ADDITIONAL HEATER">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.10 LOOP PAIRING FOR THE STIRRED MIXING TANK WITH ADDITIONAL HEATER
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Suppose that the stirred mixing tank of Example 20.3 (Figure 20.1) has added an in-tank heater for temperature control with heater power Q, so that the model becomes:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-110"></a> <span class="math display">\[ A_{c}\frac{d h}{d t}=F_{H}+F_{C}+F_{d}-K\sqrt{h} \]</span></p>
 <p><a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-111"></a> <span class="math display">\[ \rho C_{p}A_{c}\frac{d(hT)}{dt}=\rho C_{p}\left(F_{H}T_{H}+F_{C}T_{C}+F_{d}T_{d}+\frac{Q}{\rho C_{p}}-K\sqrt{h}T\right) \]</span></p>
@@ -1124,15 +1258,41 @@ window.Quarto = {
 <!-- OCR source: page-0783.md -->
 <p>so that either Subsystem 2 or 3 using the in-tank heater would be preferred based on RGA analysis. However, suppose that the in-tank heater has limited power and can barely achieve the steady state, <span class="math inline">\(T_{s}\)</span>, at maximum power. Thus it would not be a desirable choice for regulatory temperature control. In this case, Subsystem 1 with the poor RGA pairing would be better than using such a low-power heater.</p>
 <p>Suppose that in order to overcome the heater power limitation, a much larger heater was installed in the tank, but because of its massiveness it has a very large time delay between the control signal and the actual power delivery. The poor RGA choice of Subsystem 1 could still be the best choice because of the sluggish closed-loop response with the heater.</p>
-</section>
-<section id="sec-example-21-11-loop-pairing-with-timescale-decoupling" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-21-11-loop-pairing-with-timescale-decoupling">Example 21.11 LOOP PAIRING WITH TIMESCALE DECOUPLING</h3>
+</div>
+</div>
+</div>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-11-loop-pairing-with-timescale-decoupling"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.11 LOOP PAIRING WITH TIMESCALE DECOUPLING">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.11 LOOP PAIRING WITH TIMESCALE DECOUPLING
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Consider the in-line blending problem of Example 21.5. Recall that when we wish a blend which contains 20% species A, the RGA is:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-116"></a> <span class="math display">\[ \Lambda=\left[\begin{array}{cc}{{{0.2}}}&amp;{{{0.8}}} \\{{{0.8}}}&amp;{{{0.2}}}\end{array}\right] \]</span></p>
 <p>Based on RGA analysis alone, pairing the total flowrate, <span class="math inline">\(y_{1}\)</span>, to the flowrate of <span class="math inline">\(A\)</span>, <span class="math inline">\(m_{1}\)</span>, and the blend composition, <span class="math inline">\(y_{2}\)</span>, to the flowrate of <span class="math inline">\(B\)</span>, <span class="math inline">\(m_{2}\)</span>, would not be a recommended pairing. However, if the flow measurement and valve dynamics were very rapid, then the closed-loop response of the <span class="math inline">\(y_{1}-m_{1}\)</span> loop would be extremely fast (on the order of seconds). By contrast, if the composition analyser had a significant time constant (on the order of minutes), then the <span class="math inline">\(y_{2}-m_{2}\)</span> loop would be 10 - 100 times slower than the <span class="math inline">\(y_{1}-m_{1}\)</span> loop. In this case, timescale decoupling would mean the control loops could be considered virtually independent of each other, and no serious interactions would occur.</p>
-</section>
-<section id="sec-example-21-12-another-form-of-timescale-decoupling" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-21-12-another-form-of-timescale-decoupling">Example 21.12 ANOTHER FORM OF TIMESCALE DECOUPLING</h3>
+</div>
+</div>
+</div>
+<p><a class="textbook-anchor example-anchor" id="sec-example-21-12-another-form-of-timescale-decoupling"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 21.12 ANOTHER FORM OF TIMESCALE DECOUPLING">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 21.12 ANOTHER FORM OF TIMESCALE DECOUPLING
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Consider the <span class="math inline">\(2 \times 2\)</span> system with the transfer function:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-21-88"></a> <span class="math display">\[ \mathbf{G}(s)=\left[\begin{array}{cc}\frac{2}{10s+1}&amp;\frac{2}{s+1}\\\frac{1}{s+1}&amp;\frac{-4}{10s+1}\end{array}\right] \tag{21.88} \]</span></p>
 <p>with RGA given by:</p>
@@ -1150,6 +1310,9 @@ window.Quarto = {
 <p><strong>Figure 21.4.</strong> Set-point response for adverse RGA pairing in Example 21.12.</p>
 </div>
 <!-- OCR source: page-0785.md -->
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-21-9" class="level2">
@@ -1209,9 +1372,6 @@ window.Quarto = {
 <li></li>
 </ol>
 <p><a class="textbook-anchor figure-anchor" id="fig-21-7"></a> <a href="../images/page-0788-bbox_287_50_841_316.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../images/page-0788-bbox_287_50_841_316.jpg" class="img-fluid"></a></p>
-<ol start="2" type="a">
-<li></li>
-</ol>
 <p><a href="../images/page-0788-bbox_287_344_841_610.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="../images/page-0788-bbox_287_344_841_610.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 21.7.</strong> Closed-loop response when both loops are closed simultaneously: (a) <span class="math inline">\(y_{1}\)</span>, (b) <span class="math inline">\(y_{2}\)</span>.</p>
@@ -1230,16 +1390,11 @@ window.Quarto = {
 <li></li>
 </ol>
 <p><a class="textbook-anchor figure-anchor" id="fig-21-8"></a> <a href="../images/page-0789-bbox_162_56_750_331.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="../images/page-0789-bbox_162_56_750_331.jpg" class="img-fluid"></a></p>
-<ol start="2" type="a">
-<li></li>
-</ol>
 <p><a href="../images/page-0789-bbox_175_356_756_627.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="../images/page-0789-bbox_175_356_756_627.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 21.8.</strong> Closed-loop response with both loops closed and “detuned” controllers: (a) <span class="math inline">\(y_{1}\)</span>, (b) <span class="math inline">\(y_{2}\)</span>.</p>
 </div>
 <p>Figure 21.7. Thus we must detune both loops. Using the detuning rule in Eq. (21.89), for <span class="math inline">\(\lambda = 2\)</span> we see that the original controller gains must be multiplied by a factor of 0.59 so that the new tuning is:</p>
-<p>Loop 1</p>
-<p>Loop 2</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-128"></a> <span class="math display">\[ K_{c_{1}}=0.47 \]</span></p>
 <p><a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-129"></a> <span class="math display">\[ K_{c_{2}}=-0.088 \]</span></p>
 <p><a class="textbook-anchor equation-anchor" id="eq-24-interaction-analysis-and-multiple-single-loop-designs-130"></a> <span class="math display">\[ \tau_{I_{1}}=3.26. \]</span></p>
@@ -1461,239 +1616,243 @@ window.Quarto = {
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -1701,199 +1860,175 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/23-introduction-to-multivariable-systems.html" class="pagination-link" aria-label="Introduction To Multivariable Systems">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Introduction To Multivariable Systems</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Introduction To Multivariable Systems</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/25-design-of-multivariable-controllers.html" class="pagination-link" aria-label="Design Of Multivariable Controllers">
-        <span class="nav-page-text"><span class="chapter-title">Design Of Multivariable Controllers</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Design Of Multivariable Controllers</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"selector":".lightbox","loop":false,"openEffect":"zoom","closeEffect":"zoom","descPosition":"bottom"});
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {

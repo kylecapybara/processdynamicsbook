@@ -240,8 +240,6 @@ A careful examination of what we have just said will reveal three types of crite
 <a class="textbook-anchor figure-anchor" id="fig-15-2"></a>
 ![](../images/page-0546-bbox_371_651_701_761.jpg){.lightbox}
 
-(b)
-
 ![](../images/page-0546-bbox_371_779_714_892.jpg){.lightbox}
 
 ::: {.textbook-figure-caption}
@@ -264,7 +262,9 @@ Figure 15.2 illustrates several types of closed-loop responses that can arise de
 
 Obviously there may be some trade-offs with these criteria. Let us use an example to illustrate.
 
-### Example 15.1 THE EFFECT OF CONTROLLER TUNING FOR THE THREE WATER TANK SYSTEM {#sec-example-15-1-the-effect-of-controller-tuning-for-the-three-water-tank-system}
+<a class="textbook-anchor example-anchor" id="sec-example-15-1-the-effect-of-controller-tuning-for-the-three-water-tank-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 15.1 THE EFFECT OF CONTROLLER TUNING FOR THE THREE WATER TANK SYSTEM"}
 
 Let us recall the three water tank system of Section 11.5 which had the open-loop transfer function relating the level in tank 3 to the feedrate of tank 1 as:
 
@@ -291,8 +291,6 @@ $$ y(s)=\frac{6K_{c}\left(\tau_{I}s+1\right)}{6K_{c}\left(\tau_{I}s+1\right)+\ta
 
 <a class="textbook-anchor figure-anchor" id="fig-15-3"></a>
 ![](../images/page-0548-bbox_237_56_846_334.jpg){.lightbox}
-
-(b)  $\overline{1}\tau_{1}=0.2$
 
 ![](../images/page-0548-bbox_231_342_846_619.jpg){.lightbox}
 
@@ -333,6 +331,8 @@ $$ \mathrm{ITSE}=\int_{0}^{\infty}t\varepsilon^{2}(t)dt \tag{15.11d} $$
 which more heavily penalizes large errors at long times.
 
 Typical responses resulting from applying these criteria will be illustrated with an example in the next section.
+
+:::
 
 ### 15.2.2 The Controller-Type Decision {#sec-15-2-2}
 
@@ -378,7 +378,9 @@ A number of controller tuning strategies can be employed when a fundamental proc
 
 It is possible, given any arbitrary process model, to use standard computer programs (e.g., the expert system, CONSYDEX [2]) to find the optimal tuning parameters  $K_{c}$,  $\tau_{I}$,  $\tau_{D}$ for any mathematical objective such as shown in Eq. (15.11). The procedure simply involves optimizing over the controller tuning parameters in order to minimize the chosen error criterion. To illustrate, the following example shows the results of this type of design for a three-tank system under feedback level control.
 
-### Example 15.2 CONTROLLER DESIGN BASED ON TIME-INTEGRAL OBJECTIVES {#sec-example-15-2-controller-design-based-on-time-integral-objectives}
+<a class="textbook-anchor example-anchor" id="sec-example-15-2-controller-design-based-on-time-integral-objectives"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 15.2 CONTROLLER DESIGN BASED ON TIME-INTEGRAL OBJECTIVES"}
 
 For the three-tank system of Example 15.1, determine the optimal PI controller settings and the optimal closed-loop responses for each of the integral-time criteria in Eq. (15.11).
 
@@ -404,6 +406,8 @@ ITSE:  $K_{c}=0.343;\quad1/\tau_{I}=0.0708;$
 <!-- OCR source: page-0552.md -->
 
 The various closed-loop responses obtained using these settings are shown in Figure 15.4. The results indicate that ISE and ITSE produce shorter rise times than IAE and ITAE but larger overshoot. Also the time weighted objectives ITSE and ITAE have longer rise times because deviations at short times are not penalized heavily. All criteria provide rather good settling times.
+
+:::
 
 ### 15.3.2 Model Following PID Controller Designs {#sec-15-3-2}
 
@@ -505,7 +509,9 @@ $$ \begin{aligned}K_{c}&=\frac{\tau_{1}}{\beta}\\\tau_{I}&=\tau_{1}\end{aligned}
 
 Let us illustrate the tuning procedure with a concrete example.
 
-### Example 15.3 DIRECT SYNTHESIS CONTROLLER TUNING FOR THE MULTIPLE-TANK PROCESS {#sec-example-15-3-direct-synthesis-controller-tuning-for-the-multiple-tank-process}
+<a class="textbook-anchor example-anchor" id="sec-example-15-3-direct-synthesis-controller-tuning-for-the-multiple-tank-process"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 15.3 DIRECT SYNTHESIS CONTROLLER TUNING FOR THE MULTIPLE-TANK PROCESS"}
 
 Use the direct synthesis tuning procedure to obtain PID controller parameters for the three-tank system of Example 15.1. Recall that for this system:
 
@@ -536,6 +542,8 @@ which produces the underdamped trajectory shown in Figure 15.5. Note that from E
 :::
 
 If we apply the same type of design to the two-tank system with the model given by Eq. (15.24), we see that we may choose  $\tau_r = 4.0$,  $\zeta_r = 0.5$ again yielding the reference trajectory in Eq. (15.25) with  $\phi = 4$,  $\beta = 24$. The resulting PI controller parameters are now given by  $K_c = 0.250$,  $1/\tau_I = 0.1667$. With this controller, the desired reference trajectory is achieved exactly — this time by a PI controller for the two-tank system. Note that because we chose the same reference trajectory for each problem, the closed-loop responses for both problems are identical and shown in Figure 15.5.
+
+:::
 
 ## IMC Tuning {#sec-imc-tuning}
 
@@ -595,7 +603,11 @@ A less ambitious, but often effective, means of controller tuning is to use the 
 Table 15.1
 Ziegler-Nichols Stability Margin Controller Tuning Parameters, Ref. [3]
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Controller Type</td><td>$K_c$</td><td>$\tau_I$</td><td>$\tau_D$</td></tr><tr><td>P</td><td>$0.5K_{cu}$</td><td>—</td><td>—</td></tr><tr><td>PI</td><td>$0.45K_{cu}$</td><td>$P_u/1.2$</td><td>—</td></tr><tr><td>PID</td><td>$0.6K_{cu}$</td><td>$P_u/2$</td><td>$P_u/8$</td></tr></table>
+</div>
+</section>
 
 Let us illustrate this procedure with an example.
 
@@ -725,7 +737,9 @@ We now illustrate this procedure with an example.
 **Figure 15.9.** Process reaction curve for the three-tank system and the graphically determined approximate model.
 :::
 
-### Example 15.5 FITTING PARAMETERS TO THE PROCESS REACTION CURVE FOR THE THREE-TANK SYSTEM {#sec-example-15-5-fitting-parameters-to-the-process-reaction-curve-for-the-three-tank-system}
+<a class="textbook-anchor example-anchor" id="sec-example-15-5-fitting-parameters-to-the-process-reaction-curve-for-the-three-tank-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 15.5 FITTING PARAMETERS TO THE PROCESS REACTION CURVE FOR THE THREE-TANK SYSTEM"}
 
 Let us apply this approximate modeling procedure to the three-tank system of Example 15.1 (which we recall has the actual third-order transfer function given by Eq. (14.73)). If we introduce a unit step change (A = 1) in the process input, the resulting process reaction curve is given in Figure 15.9. Applying the graphical procedure outlined above gives the approximate model:
 
@@ -743,6 +757,8 @@ Figure 15.10 shows a comparison of the responses of the exact and the approximat
 
 <!-- OCR source: page-0562.md -->
 
+:::
+
 ### 15.4.2 Controller Tuning Rules for the Approximate Model {#sec-15-4-2}
 
 Having obtained an approximate model in the form of Eq. (15.30), Cohen and Coon [5] (and later many others) have developed controller tuning rules based on the approximate model parameters $K$, $\tau$, $\alpha$. We shall present several of these tuning rules and then illustrate their performance by example.
@@ -759,13 +775,19 @@ Table 15.2
 Ziegler-Nichols Approximate Model PID Tuning Rules [3]
 (as reinterpreted by Smith and Corripio [6])
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Controller Type</td><td>$K_c$</td><td>$\tau_I$</td><td>$\tau_D$</td></tr><tr><td>P</td><td>$\frac{1}{K}\left(\frac{\tau}{\alpha}\right)$</td><td>—</td><td>—</td></tr><tr><td>PI</td><td>$\frac{0.9}{K}\left(\frac{\tau}{\alpha}\right)$</td><td>3.33$\alpha$</td><td>—</td></tr><tr><td>PID</td><td>$\frac{1.2}{K}\left(\frac{\tau}{\alpha}\right)$</td><td>2.0$\alpha$</td><td>0.5$\alpha$</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0563.md -->
-
-Table 15.3 Cohen-Coon Approximate Model PID Tuning Rules [5]
-
+<section class="ocr-table">
+<p class="ocr-table-title">Table 15.3 Cohen-Coon Approximate Model PID Tuning Rules [5]</p>
+<div class="table-scroll">
 <table border=1><tr><td>Controller Type</td><td>$K_c$</td><td>$\tau_I$</td><td>$\tau_D$</td></tr><tr><td>P</td><td>$\frac{1}{K}\left(\frac{\tau}{\alpha}\right)\left[1+\frac{1}{3}\left(\frac{\alpha}{\tau}\right)\right]$</td><td>-</td><td>-</td></tr><tr><td>PI</td><td>$\frac{1}{K}\left(\frac{\tau}{\alpha}\right)\left[0.9+\frac{1}{12}\left(\frac{\alpha}{\tau}\right)\right]$</td><td>$\alpha\left[\frac{30+3\left(\frac{\alpha}{\tau}\right)}{9+20\left(\frac{\alpha}{\tau}\right)}\right]$</td><td>-</td></tr><tr><td>PD</td><td>$\frac{1}{K}\left(\frac{\tau}{\alpha}\right)\left[\frac{5}{4}+\frac{1}{6}\left(\frac{\alpha}{\tau}\right)\right]$</td><td>-</td><td>$\alpha\left[\frac{6-2\left(\frac{\alpha}{\tau}\right)}{22+3\left(\frac{\alpha}{\tau}\right)}\right]$</td></tr><tr><td>PID</td><td>$\frac{1}{K}\left(\frac{\tau}{\alpha}\right)\left[\frac{4}{3}+\frac{1}{4}\left(\frac{\alpha}{\tau}\right)\right]$</td><td>$\alpha\left[\frac{32+6\left(\frac{\alpha}{\tau}\right)}{13+8\left(\frac{\alpha}{\tau}\right)}\right]$</td><td>$\alpha\left[\frac{4}{11+2\left(\frac{\alpha}{\tau}\right)}\right]$</td></tr></table>
+</div>
+</section>
 
 Time-Integral Tuning Rules
 
@@ -780,7 +802,11 @@ It is particularly interesting to note now how these different tuning rules base
 Table 15.4
 Minimum ITAE Approximate Model Controller Tuning Rules [7–9]
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Controller Type</td><td>Type of Response</td><td>$K_c$</td><td>$\tau_I$</td><td>$\tau_D$</td></tr><tr><td>P</td><td>Disturb.</td><td>$\frac{0.49}{K}\left(\frac{\tau}{\alpha}\right)^{1.084}$</td><td>-</td><td>-</td></tr><tr><td>PI</td><td>Set-point</td><td>$\frac{0.586}{K}\left(\frac{\tau}{\alpha}\right)^{0.916}$</td><td>$\frac{\tau}{\left[1.03 - 0.165\left(\frac{\alpha}{\tau}\right)\right]}$</td><td>-</td></tr><tr><td>PI</td><td>Disturb.</td><td>$\frac{0.859}{K}\left(\frac{\tau}{\alpha}\right)^{0.977}$</td><td>$\frac{\tau}{0.674}\left(\frac{\alpha}{\tau}\right)^{0.680}$</td><td>-</td></tr><tr><td>PID</td><td>Set-point</td><td>$\frac{0.965}{K}\left(\frac{\tau}{\alpha}\right)^{0.855}$</td><td>$\frac{\tau}{\left[0.796 - 0.147\left(\frac{\alpha}{\tau}\right)\right]}$</td><td>$0.308\tau\left(\frac{\alpha}{\tau}\right)^{0.929}$</td></tr><tr><td>PID</td><td>Disturb.</td><td>$\frac{1.357}{K}\left(\frac{\tau}{\alpha}\right)^{0.947}$</td><td>$\frac{\tau}{0.842}\left(\frac{\alpha}{\tau}\right)^{0.738}$</td><td>$0.381\tau\left(\frac{\alpha}{\tau}\right)^{0.995}$</td></tr></table>
+</div>
+</section>
 
 Direct Synthesis Approximate Model Tuning Rules
 
@@ -789,7 +815,11 @@ As shown in Chapter 19, given an approximate model as in Eq. (15.30), it is poss
 Table 15.5
 Direct Synthesis Approximate Model Controller Tuning Rules (cf. Chapter 19)
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Controller Type</td><td>$K_c$</td><td>$\tau_I$</td><td>$\tau_D$</td><td>Additional First-Order Filter Parameter $\theta^*$</td></tr><tr><td>PI</td><td>$\frac{\tau}{K(\tau_r + \alpha)}$</td><td>$\tau$</td><td>-</td><td>-</td></tr><tr><td>PID</td><td>$\frac{2\tau + \alpha}{2K(\tau_r + \alpha)}$</td><td>$\tau + \frac{\alpha}{2}$</td><td>$\frac{\tau\alpha}{2\tau + \alpha}$</td><td>$\frac{\alpha\tau_r}{2(\tau_r + \alpha)}$</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0565.md -->
 
@@ -800,7 +830,11 @@ As noted in Section 15.3, Rivera and Morari et al. [4, 10] have proposed tuning 
 Table 15.6
 IMC Approximate Model Controller Tuning Rules [4,10]
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Controller Type</td><td>$K_c$</td><td>$\tau_I$</td><td>$\tau_D$</td><td>Recommended Choice of $\lambda$ ($\lambda &gt; 0.2 \tau$ Always)</td></tr><tr><td>PI</td><td>$\frac{\tau}{\lambda K}$</td><td>$\tau$</td><td>-</td><td>$\frac{\lambda}{\alpha} &gt; 1.7$</td></tr><tr><td>&quot;Improved&quot; PI</td><td>$\frac{2\tau + \alpha}{2\lambda K}$</td><td>$\tau + \frac{\alpha}{2}$</td><td>-</td><td>$\frac{\lambda}{\alpha} &gt; 1.7$</td></tr><tr><td>PID</td><td>$\frac{2\tau + \alpha}{2K(\lambda + \alpha)}$</td><td>$\tau + \frac{\alpha}{2}$</td><td>$\frac{\tau\alpha}{2\tau + \alpha}$</td><td>$\frac{\lambda}{\alpha} &gt; 0.25$</td></tr></table>
+</div>
+</section>
 
 Note the similarity between the direct synthesis tuning rules and those based on IMC. We shall have more to say about this in Chapter 19.
 
@@ -816,7 +850,11 @@ Based on all of the tuning rules discussed above, the controller tuning paramete
 
 <!-- OCR source: page-0566.md -->
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td></td><td colspan="2">PI</td><td></td><td colspan="3">PID</td></tr><tr><td>Tuning Rules</td><td>$K_c$</td><td>$\frac{1}{\tau_I}$</td><td></td><td>$K_c$</td><td>$\frac{1}{\tau_I}$</td><td>$\tau_D$</td></tr><tr><td>Ziegler-Nichols (Table 15.2)</td><td>0.75</td><td>0.100</td><td></td><td>1.00</td><td>0.167</td><td>1.50</td></tr><tr><td>Cohen-Coon (Table 15.3)</td><td>0.764</td><td>0.142</td><td></td><td>1.15</td><td>0.147</td><td>1.05</td></tr><tr><td>ITAE (Table (15.4)</td><td>0.427</td><td>0.066</td><td></td><td>0.637</td><td>0.051</td><td>1.04</td></tr><tr><td>Direct Synthesis (Table 15.5)$\tau_r = 3$ for PI$\tau_r = 2$ for PID</td><td>0.417</td><td>0.067</td><td></td><td>0.55</td><td>0.061</td><td>1.36; ($\theta^* = 0.6$)</td></tr><tr><td>IMC (Table 15.6)$\lambda = 6$ for PI$\lambda = 2$ for PID</td><td>0.417</td><td>0.067</td><td></td><td>0.55</td><td>0.061</td><td>1.36</td></tr></table>
+</div>
+</section>
 
 <a class="textbook-anchor figure-anchor" id="fig-15-11"></a>
 ![](../images/page-0566-bbox_167_537_907_879.jpg){.lightbox}
@@ -1041,7 +1079,9 @@ Let us illustrate this procedure with an example:
 
 <!-- OCR source: page-0573.md -->
 
-### Example 15.7 NYQUIST STABILITY TEST OF THREE-TANK SYSTEM UNDER PID CONTROL {#sec-example-15-7-nyquist-stability-test-of-three-tank-system-under-pid-control}
+<a class="textbook-anchor example-anchor" id="sec-example-15-7-nyquist-stability-test-of-three-tank-system-under-pid-control"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 15.7 NYQUIST STABILITY TEST OF THREE-TANK SYSTEM UNDER PID CONTROL"}
 
 Consider the three-tank system investigated earlier, now operating with a PID controller, a perfect measuring device (h = 1), and a perfectly responding control valve ( $g_v = 1$). In this case the open-loop transfer function  $g_L(s)$ will be given by:
 
@@ -1087,11 +1127,7 @@ the entire curve shifts beyond the point  $(-1,0)$ and the system becomes stable
 <a class="textbook-anchor figure-anchor" id="fig-15-16"></a>
 ![](../images/page-0574-bbox_293_57_772_289.jpg){.lightbox}
 
-(b)
-
 ![](../images/page-0574-bbox_301_327_764_614.jpg){.lightbox}
-
-(c)
 
 ![](../images/page-0574-bbox_316_654_781_891.jpg){.lightbox}
 
@@ -1111,6 +1147,8 @@ the entire curve shifts beyond the point  $(-1,0)$ and the system becomes stable
 Thus with the PID controller, the system is “conditionally stable,” i.e., for  $K_c < 0.051$ and  $K_c > 0.674$ the system is stable, but in the range  $0.051 < K_c < 0.674$, the system is unstable.
 
 The explanation for this type of behavior may be made more explicit by the Root Locus diagram of Figure 15.17. There it is seen that a pair of closed-loop poles cross into the RHP when  $K_c = 0.051$, but turn around and cross back into the LHP when  $K_c = 0.674$.
+
+:::
 
 ### 15.5.2 Bode Stability Criterion {#sec-15-5-2}
 
@@ -1139,7 +1177,9 @@ As illustrated by the example in Figure 15.16(c), we must hasten to add the rest
 
 Let us now illustrate the application of the Bode stability criterion with an example.
 
-### Example 15.8 BODE STABILITY TEST OF THREE-TANK PROCESS UNDER PID CONTROL {#sec-example-15-8-bode-stability-test-of-three-tank-process-under-pid-control}
+<a class="textbook-anchor example-anchor" id="sec-example-15-8-bode-stability-test-of-three-tank-process-under-pid-control"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 15.8 BODE STABILITY TEST OF THREE-TANK PROCESS UNDER PID CONTROL"}
 
 For the PID controller applied to the three-tank process discussed in Example 15.7, determine the range of stable controller gains using the Bode stability criterion.
 
@@ -1151,20 +1191,16 @@ a) P control
 
 b) PI control  $(1/\tau_{I}=0.05)$
 
-c) PID control  $(1/\tau_{I}=1.33,\tau_{D}=10)$
+c) PID control  $(1/\tau_{I}=1.33,\tau_{D}=10)$ are shown in Figures 15.18 – 15.20.
 
 <a class="textbook-anchor figure-anchor" id="fig-15-18"></a>
 ![](../images/page-0576-bbox_276_597_806_899.jpg){.lightbox}
-
-FREQUENCY (RADIANS/TIME)
 
 ::: {.textbook-figure-caption}
 **Figure 15.18.** Open-loop Bode plot for three-tank process with P control; $K_{c}=1$.
 :::
 
 <!-- OCR source: page-0577.md -->
-
-are shown in Figures 15.18 – 15.20.
 
 <a class="textbook-anchor figure-anchor" id="fig-15-19"></a>
 ![](../images/page-0577-bbox_171_60_702_361.jpg){.lightbox}
@@ -1197,6 +1233,8 @@ A little thought will show that this is exactly the same procedure as followed f
 (b) For PI control, the crossover frequency is  $\omega_c = 0.457$ and  $AR_c = 0.732$ so that the closed-loop system is stable for  $K_c < 1.37$.
 
 (c) For PID control, note that there are two crossover frequencies,  $\omega_{c_1} = 0.172$,  $\omega_{c_2} = 0.338$, and two critical amplitude ratios  $AR_{c_1} = 19.8$,  $AR_{c_2} = 1.48$, and thus the Bode stability criterion does not apply. If one were to apply it in this case, the system would be declared unstable for  $K_c = 1$ which is clearly incorrect.
+
+:::
 
 ### 15.5.3 Stability Margin Tuning Methods in the Frequency Domain {#sec-15-5-3}
 
@@ -1274,7 +1312,9 @@ $$ P_{u}=\frac{2\pi}{\omega_{c}} \tag{15.49} $$
 
 Clearly, any other tuning rules which depend only on a knowledge of the ultimate gain and ultimate period could be used as well. Alternatively, there are tuning rules that depend on other aspects of the frequency response; these will be discussed in a later chapter.
 
-### Example 15.9 ZIEGLER-NICHOLS STABILITY MARGIN TUNING FROM A BODE PLOT {#sec-example-15-9-ziegler-nichols-stability-margin-tuning-from-a-bode-plot}
+<a class="textbook-anchor example-anchor" id="sec-example-15-9-ziegler-nichols-stability-margin-tuning-from-a-bode-plot"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 15.9 ZIEGLER-NICHOLS STABILITY MARGIN TUNING FROM A BODE PLOT"}
 
 Consider the three-tank system with P control having the Bode plot of Figure 15.18. Determine the Ziegler-Nichols settings for P, PI, PID control.
 
@@ -1283,6 +1323,8 @@ Solution:
 From Figure 15.18, we see that  $\omega_{c}=0.5$,  $K_{cu}=1.667$ with proportional control. Thus the ultimate period is  $P_{u}=12.56$ and the Ziegler-Nichols P, PI, PID settings are as given in Example 15.4.
 
 <!-- OCR source: page-0581.md -->
+
+:::
 
 ## 15.6 CONTROLLER TUNING WITHOUT A MODEL {#sec-15-6}
 
@@ -1307,14 +1349,10 @@ This approach, termed "auto tuning," allows one to determine the essential stabi
 
 <!-- OCR source: page-0582.md -->
 
-(a)
+(a) verge of instability.
 
 <a class="textbook-anchor figure-anchor" id="fig-15-23"></a>
 ![](../images/page-0582-bbox_267_69_859_159.jpg){.lightbox}
-
-(b)
-
-Controller output, u verge of instability.
 
 ![](../images/page-0582-bbox_351_182_707_384.jpg){.lightbox}
 
@@ -1328,8 +1366,6 @@ Thus this approach is much more convenient and safer than the first approach. Th
 
 <a class="textbook-anchor figure-anchor" id="fig-15-24"></a>
 ![](../images/page-0582-bbox_361_557_741_725.jpg){.lightbox}
-
-(b)
 
 ![](../images/page-0582-bbox_360_725_741_889.jpg){.lightbox}
 

@@ -618,7 +618,9 @@ f is some functional relationship, between these variables; it may be an explici
 
 Let us illustrate with an example.
 
-### Example 12.1 EXPLICIT FUNCTIONAL FORM FOR THE MODEL OF AN ISOTHERMAL BATCH REACTOR {#sec-example-12-1-explicit-functional-form-for-the-model-of-an-isothermal-batch-reactor}
+<a class="textbook-anchor example-anchor" id="sec-example-12-1-explicit-functional-form-for-the-model-of-an-isothermal-batch-reactor"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 12.1 EXPLICIT FUNCTIONAL FORM FOR THE MODEL OF AN ISOTHERMAL BATCH REACTOR"}
 
 A batch reactor in which the isothermal, first-order conversion of reactant A to product is taking place is modeled by:
 
@@ -649,6 +651,8 @@ Let us now state the objective of parameter estimation:
 Parameter estimation is concerned with the determination from experimental data the best set of values for the unknown parameters  $\theta$ in a process model of known form.
 
 Conceptually, this involves matching the process model solution to experimentally obtained data, for various values of the unknown model parameters; the set of values of the unknown parameters for which the process model prediction matches the experimental data the “closest” is then chosen as the “best” set of parameter estimates.
+
+:::
 
 ## Linear or Nonlinear Parameter Estimation {#sec-linear-or-nonlinear-parameter-estimation}
 
@@ -757,7 +761,9 @@ $$ \hat{\boldsymbol{\theta}}=(\mathbf{X}^{T}\mathbf{X})^{-1}\mathbf{X}^{T}\mathb
 
 Let us illustrate these concepts with a concrete example process control system, the pure capacity system.
 
-### Example 12.2 CONSIDERATIONS FOR LINEAR PARAMETER ESTIMATION IN A PURE CAPACITY SYSTEM {#sec-example-12-2-considerations-for-linear-parameter-estimation-in-a-pure-capacity-system}
+<a class="textbook-anchor example-anchor" id="sec-example-12-2-considerations-for-linear-parameter-estimation-in-a-pure-capacity-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 12.2 CONSIDERATIONS FOR LINEAR PARAMETER ESTIMATION IN A PURE CAPACITY SYSTEM"}
 
 The theoretical model for a storage tank was given in Chapter 5 as:
 
@@ -829,7 +835,11 @@ $$ \mathbf{Y}=\mathbf{X}\boldsymbol{\theta}+\mathbf{E} $$
 
 From here it is straightforward to employ Eq. (12.48) in finding a least square estimate of the integrator gain  $K^{*}$ as the next example demonstrates.
 
-### Example 12.3 LEAST SQUARES ESTIMATE OF THE INTEGRATOR GAIN OF A PURE CAPACITY SYSTEM {#sec-example-12-3-least-squares-estimate-of-the-integrator-gain-of-a-pure-capacity-system}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-12-3-least-squares-estimate-of-the-integrator-gain-of-a-pure-capacity-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 12.3 LEAST SQUARES ESTIMATE OF THE INTEGRATOR GAIN OF A PURE CAPACITY SYSTEM"}
 
 For the storage tank in Example 12.2, obtain an expression for the least squares parameter estimate of its integrator gain  $K^{*}$, in terms of experimental level measurements (denoted as  $y_{k}$, deviations from the initial steady-state value) and time  $t_{k}$.
 
@@ -883,7 +893,11 @@ with two unknown parameters,  $C_{1}$ and  $C_{2}$. These parameters characteriz
 
 (b) Because Eq. (12.58) is linear in these unknown parameters, they are relatively easy to estimate. The following experimental data were obtained from a particular system (from temperature probes placed at various positions along the radial direction of the ingot) after a unit step change was implemented in the quantity of heat applied to the boundary of the ingot by the furnace. Use the data to obtain a least squares estimate of the two characterizing parameters  $C_{1}$ and  $C_{2}$.
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>r (cms)</td><td>T (°C)</td></tr><tr><td>0.5</td><td>18</td></tr><tr><td>1.0</td><td>21</td></tr><tr><td>1.5</td><td>23</td></tr><tr><td>2.0</td><td>24</td></tr><tr><td>2.5</td><td>26</td></tr></table>
+</div>
+</section>
 
 Solution:
 
@@ -942,6 +956,8 @@ $$ \begin{bmatrix}\hat{C}_{1}\\ \hat{C}_{2}\end{bmatrix}=\begin{bmatrix}5.0\\ 21
 
 <!-- OCR source: page-0416.md -->
 
+:::
+
 ## Nonlinear Estimation {#sec-nonlinear-estimation}
 
 The more common situation with process models for which analytical solutions exist, is for the functional form of  $f(z, \theta)$ to be nonlinear in  $\theta$. For example, for any first-order system, as we recall from Chapter 5, the process model, is:
@@ -970,7 +986,9 @@ $$ \ln\xi=-k t \tag{12.67} $$
 
 which is now linear in the parameter k. Another such linearizing transformation frequently used to “convert” models that are nonlinear in the parameters to linear ones is illustrated in the following example.
 
-### Example 12.5 LEAST SQUARE ESTIMATE OF THE OVERALL HEAT TRANSFER COEFFICIENT FOR HEAT LOSS FROM A HEATED PLATE {#sec-example-12-5-least-square-estimate-of-the-overall-heat-transfer-coefficient-for-heat-loss-from-a-heated-plate}
+<a class="textbook-anchor example-anchor" id="sec-example-12-5-least-square-estimate-of-the-overall-heat-transfer-coefficient-for-heat-loss-from-a-heated-plate"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 12.5 LEAST SQUARE ESTIMATE OF THE OVERALL HEAT TRANSFER COEFFICIENT FOR HEAT LOSS FROM A HEATED PLATE"}
 
 The heated plate shown below in Figure 12.7 is heated up to an initial temperature  $T_{0}$ and allowed to lose heat to the atmosphere.
 
@@ -1035,6 +1053,8 @@ In other words, the transformation is taken before the error is added, implying 
 In general, nonlinear estimation will be required in most of the cases in which the analytical solution to the differential equation model is a nonlinear function. As noted earlier, this involves employing numerical optimization techniques to find the parameter vector  $\hat{\theta}$ which minimizes the objective function  $S(\theta)$, in Eqs. (12.44) and (12.45). However, in many cases even such an analytical solution may not be possible, so that we must perform nonlinear parameter estimation on the differential equations themselves.
 
 In this case numerical methods will be required both to solve the process model as well as to find the “best” parameter estimates. To be very general, then, we note that nonlinear parameter estimation can be applied to differential equation models, whether or not analytical solutions are possible. Because this procedure is applicable to all process models occurring as differential equations, it will now be briefly discussed. The reader interested in more detailed discussion about the theory and practice of nonlinear estimation is referred to Bard [8] and to Seinfeld and Lapidus [10].
+
+:::
 
 ### 12.4.3 Parameter Estimation in Differential Equation Models: Numerical Methods {#sec-12-4-3}
 
@@ -1184,14 +1204,18 @@ $$ k _ {0} = 1 5 8, 3 0 0 \left(\mathrm{hr} ^ {- 1}\right) $$
 
 <a class="textbook-anchor equation-anchor" id="eq-14-theoretical-process-modeling-109"></a>
 $$ E = 7 9 9 6 (\text { cal / gm - mole }) $$
-
-TABLE 12.1
-
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE 12.1</p>
+<div class="table-scroll">
 <table border=1><tr><td>$y = \frac{c_{Af}}{c_{As}} - 1$</td><td>Mean Residence Time θ (hr)</td><td>Temperature (°C)</td></tr><tr><td>0.445</td><td>1.00</td><td>40.0</td></tr><tr><td>0.910</td><td>2.00</td><td>40.0</td></tr><tr><td>1.340</td><td>3.00</td><td>40.0</td></tr><tr><td>0.490</td><td>0.50</td><td>60.0</td></tr><tr><td>0.960</td><td>1.00</td><td>60.0</td></tr><tr><td>1.920</td><td>2.00</td><td>60.0</td></tr><tr><td>0.490</td><td>0.25</td><td>80.0</td></tr><tr><td>0.950</td><td>0.50</td><td>80.0</td></tr><tr><td>2.860</td><td>1.50</td><td>80.0</td></tr></table>
-
-TABLE 12.2
-
+</div>
+</section>
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE 12.2</p>
+<div class="table-scroll">
 <table border=1><tr><td>Temperature (°C)</td><td>$k(\text{hr}^{-1})$</td></tr><tr><td>40.0</td><td>0.45</td></tr><tr><td>60.0</td><td>0.96</td></tr><tr><td>80.0</td><td>1.91</td></tr></table>
+</div>
+</section>
 
 <!-- OCR source: page-0423.md -->
 
@@ -1224,10 +1248,12 @@ $$ y=\ln\left[1+\frac{1}{\theta U q_{c}}\left(\frac{T_{s}-T_{f}}{T_{s}-T_{cf}}\r
 Thus experiments in which  $q_c$ and  $T_f$ vary independently would allow estimation of  $\alpha$ by linear regression. To illustrate, consider the data in Table 12.3 taken for  $\theta = 0.5$ hr,  $T_{cf} = 30^\circ C$,  $U = 0.5$:
 
 <!-- OCR source: page-0424.md -->
-
-TABLE 12.3
-
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE 12.3</p>
+<div class="table-scroll">
 <table border=1><tr><td>$q_c(m^3/hr)$</td><td>$\left[1+\frac{1}{\theta Uq_c}\left(\frac{T_s-T_f}{T_s-T_{cf}}\right)\right]$</td><td>$T_f(°C)$</td><td>$T_s(°C)$</td></tr><tr><td>1</td><td>0.37</td><td>85.0</td><td>77.5</td></tr><tr><td>3</td><td>0.70</td><td>85.0</td><td>75.3</td></tr><tr><td>5</td><td>0.81</td><td>85.0</td><td>74.8</td></tr><tr><td>1</td><td>0.36</td><td>100.0</td><td>90.4</td></tr><tr><td>3</td><td>0.71</td><td>100.0</td><td>87.7</td></tr><tr><td>5</td><td>0.82</td><td>100.0</td><td>87.0</td></tr></table>
+</div>
+</section>
 
 Using the linear least squares technique to fit Eq. (12.87) to the data in Table 12.3, the parameter $\alpha$ is estimated as:
 
@@ -1409,7 +1435,11 @@ TABLE P12.1
 
 Temperature Response Data from a Thermometer
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Time (s)</td><td>Temperature (°F)</td></tr><tr><td>0.0</td><td>78</td></tr><tr><td>10.0</td><td>88</td></tr><tr><td>20.0</td><td>102</td></tr><tr><td>30.0</td><td>113</td></tr><tr><td>40.0</td><td>120</td></tr><tr><td>50.0</td><td>126</td></tr><tr><td>60.0</td><td>130</td></tr><tr><td>70.0</td><td>132</td></tr><tr><td>80.0</td><td>135</td></tr><tr><td>90.0</td><td>136</td></tr><tr><td>100.0</td><td>138</td></tr><tr><td>120.0</td><td>139</td></tr></table>
+</div>
+</section>
 
 12.2 The water heater shown below in Figure P12.1 is a well-mixed, constant volume  $(V_{l})$ , tank through which fluid flows at a constant mass flowrate w (or  $\rho_{l}F$  if F is the volumetric flowrate, and  $\rho_{l}$  is the liquid density); the specific heat capacity of the fluid is  $C_{p_i}$.
 <!-- OCR source: page-0430.md -->
@@ -1573,4 +1603,8 @@ Given that initially the nominal operating reactor conditions were such that  $x
 TABLE P12.2
 Reactor Experimental Data
 
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border=1><tr><td>Time t (min)</td><td>Normalized Product Conc, y (Deviation from nominal value)</td></tr><tr><td>0.0</td><td>0.00</td></tr><tr><td>1.0</td><td>- 0.160</td></tr><tr><td>2.0</td><td>- 0.175</td></tr><tr><td>3.0</td><td>- 0.090</td></tr><tr><td>4.0</td><td>0.025</td></tr><tr><td>5.0</td><td>0.150</td></tr><tr><td>6.0</td><td>0.259</td></tr><tr><td>7.0</td><td>0.401</td></tr><tr><td>8.0</td><td>0.490</td></tr><tr><td>9.0</td><td>0.555</td></tr><tr><td>10.0</td><td>0.650</td></tr><tr><td>11.0</td><td>0.725</td></tr><tr><td>12.0</td><td>0.750</td></tr><tr><td>13.0</td><td>0.801</td></tr><tr><td>14.0</td><td>0.852</td></tr><tr><td>16.0</td><td>0.901</td></tr><tr><td>18.0</td><td>0.922</td></tr><tr><td>20.0</td><td>0.947</td></tr><tr><td>22.0</td><td>0.965</td></tr><tr><td>24.0</td><td>0.971</td></tr><tr><td>26.0</td><td>0.985</td></tr><tr><td>28.0</td><td>0.990</td></tr><tr><td>30.0</td><td>0.992</td></tr></table>
+</div>
+</section>

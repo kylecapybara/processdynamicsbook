@@ -202,11 +202,7 @@ Having overheard the successful design and installation of a control system, let
 <a class="textbook-anchor figure-anchor" id="fig-1-6"></a>
 ![](../images/page-0038-bbox_274_71_601_221.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0038-bbox_591_66_828_212.jpg){.lightbox}
-
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 1.6.** The feedback control system.
@@ -215,11 +211,7 @@ Having overheard the successful design and installation of a control system, let
 <a class="textbook-anchor figure-anchor" id="fig-1-7"></a>
 ![](../images/page-0038-bbox_291_279_590_416.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0038-bbox_600_276_828_407.jpg){.lightbox}
-
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 1.7.** The feedforward control system.
@@ -228,11 +220,7 @@ Having overheard the successful design and installation of a control system, let
 <a class="textbook-anchor figure-anchor" id="fig-1-8"></a>
 ![](../images/page-0038-bbox_267_474_575_643.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0038-bbox_601_514_826_645.jpg){.lightbox}
-
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 1.8.** The feedforward/feedback control system.
@@ -241,11 +229,7 @@ Having overheard the successful design and installation of a control system, let
 <a class="textbook-anchor figure-anchor" id="fig-1-9"></a>
 ![](../images/page-0038-bbox_231_704_551_892.jpg){.lightbox}
 
-(a)
-
 ![](../images/page-0038-bbox_583_729_834_876.jpg){.lightbox}
-
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 1.9.** The final control system (feedforward/feedback-plus-cascade).
@@ -315,7 +299,9 @@ Let us now formally consider the variables of the industrial furnace discussed i
 
 <!-- OCR source: page-0041.md -->
 
-### Example 1.2 THE VARIABLES OF AN INDUSTRIAL FURNACE {#sec-example-1-2-the-variables-of-an-industrial-furnace}
+<a class="textbook-anchor example-anchor" id="sec-example-1-2-the-variables-of-an-industrial-furnace"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 1.2 THE VARIABLES OF AN INDUSTRIAL FURNACE"}
 
 Referring back to the description of the process given earlier in Section 1.2, it is clear that T, the outlet temperature, is our output variable. Next, we note that the value of this variable is affected by a host of other variables that must be carefully considered in order to classify them properly.
 
@@ -336,6 +322,8 @@ d — the disturbance variable, and
 x — the state variable (whenever needed)
 
 The appropriate corresponding vector quantities, y, u, d, and x, are used whenever the variables involved in each category number more than one. We shall adopt this notation in our subsequent discussion.
+
+:::
 
 ## 1.4 THE CONCEPT OF A PROCESS CONTROL SYSTEM {#sec-1-4}
 
@@ -460,15 +448,7 @@ The design of effective control systems is the main objective of the process con
 <a class="textbook-anchor figure-anchor" id="fig-1-15"></a>
 ![](../images/page-0046-bbox_326_67_766_221.jpg){.lightbox}
 
-(a)
-
-Time
-
 ![](../images/page-0046-bbox_330_224_770_381.jpg){.lightbox}
-
-(b)
-
-Time
 
 ::: {.textbook-figure-caption}
 **Figure 1.15.** Possible process responses under (a) servo; (b) regulatory control.

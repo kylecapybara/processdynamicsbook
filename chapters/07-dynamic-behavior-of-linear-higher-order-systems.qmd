@@ -245,13 +245,17 @@ Observe now that the difference between the transfer function for the noninterac
 
 The following example will assist us in appreciating the effect of interaction on the dynamic behavior of interacting first-order systems in series.
 
-### Example 6.1 COMPARISON OF THE DYNAMIC BEHAVIOR OF LIQUID LEVEL FOR INTERACTING AND NONINTERACTING CONFIGURATIONS {#sec-example-6-1-comparison-of-the-dynamic-behavior-of-liquid-level-for-interacting-and-noninteracting-configurations}
+<a class="textbook-anchor example-anchor" id="sec-example-6-1-comparison-of-the-dynamic-behavior-of-liquid-level-for-interacting-and-noninteracting-configurations"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 6.1 COMPARISON OF THE DYNAMIC BEHAVIOR OF LIQUID LEVEL FOR INTERACTING AND NONINTERACTING CONFIGURATIONS"}
 
 Consider the situation in which the system of Figure 6.1 consists of two identical tanks with identical time constants  $\tau_1 = \tau_2 = 1$ minute. The steady-state gains are also identical, and equal to 1; i.e.,  $K_1 = K_2 = 1$.
 
 1. Obtain an expression for the response of  $y_{2}$ (the level in the second tank as a deviation from its initial steady-state value) to a unit step change in the inlet flowrate to tank 1.
 
 2. If these same tanks are now arranged as in Figure 6.2, obtain the unit step response for this interacting configuration and compare with the response obtained in (1) for the noninteracting case.
+
+:::
 
 ## Solution: {#sec-solution}
 
@@ -642,7 +646,9 @@ a pure, undamped sine wave, with frequency  $1/\tau$. This is referred to as the
 
 Having established that there are three categories of second-order systems (underdamped, critically damped, and overdamped) we are now interested in finding out under what category the ensemble of two first-order systems in series falls. The following example is used to resolve this issue.
 
-### Example 6.2 DAMPING CHARACTERISTICS OF TWO FIRST-ORDER SYSTEMS IN SERIES {#sec-example-6-2-damping-characteristics-of-two-first-order-systems-in-series}
+<a class="textbook-anchor example-anchor" id="sec-example-6-2-damping-characteristics-of-two-first-order-systems-in-series"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 6.2 DAMPING CHARACTERISTICS OF TWO FIRST-ORDER SYSTEMS IN SERIES"}
 
 Having shown that two first-order systems in series (be they interacting or otherwise) constitute a second-order system, the following questions are to be answered.
 
@@ -673,12 +679,10 @@ $$ \tau_{1}^{2}+2\tau_{1}\tau_{2}+\tau_{2}^{2}<4\tau_{1}\tau_{2} $$
 
 which simplifies to:
 
-<a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-78"></a>
-$$ \begin{aligned}\tau_{1}^{2}-2\tau_{1}\tau_{2}+\tau_{2}^{2}&<0\\\left(\tau_{1}-\tau_{2}\right)^{2}&<0\end{aligned} $$
+<a class="textbook-anchor equation-anchor" id="eq-6-44"></a>
+$$ \begin{aligned}\tau_{1}^{2}-2\tau_{1}\tau_{2}+\tau_{2}^{2}&<0\\\left(\tau_{1}-\tau_{2}\right)^{2}&<0\end{aligned} \tag{6.44} $$
 
 or
-
-(6.44)
 
 Observe, however, that regardless of the actual values of  $\tau_1$ or  $\tau_2$, a squared quantity can never be less than zero, thus proving false the initial assumption of  $\zeta < 1$. We therefore conclude that  $\zeta \geq 1$.
 
@@ -703,7 +707,11 @@ One of the most important conclusions from this example is that two first-order 
 
 There are a number of other physical systems that do exhibit underdamped behavior. For example, the U-tube manometer of Section 6.2.1 will exhibit underdamped behavior for its most common configuration with water or mercury. Another physical system that can exhibit underdamped response is the spring-shock absorber system of the last section. Let us illustrate with the following example.
 
-### Example 6.3 THE DYNAMIC BEHAVIOR OF A SUSPENSION SYSTEM {#sec-example-6-3-the-dynamic-behavior-of-a-suspension-system}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-6-3-the-dynamic-behavior-of-a-suspension-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 6.3 THE DYNAMIC BEHAVIOR OF A SUSPENSION SYSTEM"}
 
 A suspension system similar to the one shown in Figure 6.7 has been designed as part of a special cart to carry delicate instrumentation around the plant for special tests and measurements. Unfortunately the shock absorbers tend to wear out with use, and must be replaced. In order to determine the performance of the system with various types of shock absorbers and to construct a model for the system, some experiments are to be performed with the following equipment:
 
@@ -757,7 +765,11 @@ Note that for this example, the characteristic time  $\tau$, or equivalently, th
 
 Underdamped behavior in chemical process systems often arises as a result of combining a feedback controller and the process itself. Since the issue of feedback control is not to be addressed until later, we will at this point settle for satisfying ourselves about this issue with the following example.
 
-### Example 6.4 UNDERDAMPED BEHAVIOR ARISING FROM THE COMBINATION OF A FIRST-ORDER SYSTEM AND A PROPORTIONAL + INTEGRAL CONTROLLER {#sec-example-6-4-underdamped-behavior-arising-from-the-combination-of-a-first-order-system-and-a-proportional-integral-controller}
+:::
+
+<a class="textbook-anchor example-anchor" id="sec-example-6-4-underdamped-behavior-arising-from-the-combination-of-a-first-order-system-and-a-proportional-integral-controller"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 6.4 UNDERDAMPED BEHAVIOR ARISING FROM THE COMBINATION OF A FIRST-ORDER SYSTEM AND A PROPORTIONAL + INTEGRAL CONTROLLER"}
 
 As we know, the differential equation model for a first-order system with time constant  $\tau_{1}$ and steady-state gain K is given as:
 
@@ -811,6 +823,8 @@ For the specific situation where  $K = 2$, and  $\tau_1 = 4$; and  $K_c = 0.5$, 
 In light of this example, we now state that the dynamic behavior of many systems under feedback control is very similar to the underdamped second-order response. For this reason, the underdamped response takes on special significance in process control practice, and as a result, some special terminology (which will now be defined) has been developed to characterize this behavior.
 
 <!-- OCR source: page-0222.md -->
+
+:::
 
 ## Characteristics of the Underdamped Response {#sec-characteristics-of-the-underdamped-response}
 

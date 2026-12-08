@@ -1,4 +1,4 @@
-# Author Index {#chapter-38-author-index}
+# Author Index {.unnumbered #chapter-38-author-index}
 
 <!-- OCR source: page-1277.md -->
 
@@ -218,13 +218,7 @@ Gerstle, 1029
 
 Gillette, 1030
 
-1251
-
 <!-- OCR source: page-1278.md -->
-
-1252
-
-INDEX
 
 Goldberg, 1174
 
@@ -511,8 +505,6 @@ Penlidis, 1146
 Piovoso, 1095
 
 <!-- OCR source: page-1279.md -->
-
-1253
 
 Pouliquen, 1030
 

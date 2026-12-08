@@ -238,7 +238,9 @@ We may also obtain  $\tau$ by utilizing the fact that at  $t = \tau$ the value o
 
 Let us illustrate some of the issues involved in analyzing the dynamic behavior of first-order systems with the following examples.
 
-### Example 5.1 DYNAMIC BEHAVIOR OF THE LIQUID LEVEL IN A STORAGE TANK {#sec-example-5-1-dynamic-behavior-of-the-liquid-level-in-a-storage-tank}
+<a class="textbook-anchor example-anchor" id="sec-example-5-1-dynamic-behavior-of-the-liquid-level-in-a-storage-tank"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 5.1 DYNAMIC BEHAVIOR OF THE LIQUID LEVEL IN A STORAGE TANK"}
 
 A 250 liter tank used for liquid storage is configured as in Figure 5.1 so that its mathematical model and its dynamic behavior are as discussed in Section 5.1.1.
 
@@ -253,6 +255,8 @@ The entire system was initially at steady state with the inlet flowrate  $F_i$ a
 2. If the inlet flowrate was suddenly changed to 87 liters/min (0.087 m³/min), obtain an expression for how the liquid level in the tank will vary with time.
 
 3. When will the liquid level in the tank be at the 0.86 m mark? And to what final value will the liquid level ultimately settle?
+
+:::
 
 ## Solution: {#sec-solution}
 
@@ -286,7 +290,9 @@ $$ h(t)\;=\;0.37+0.5\left(1-e^{-0.4t}\right) $$
 
 3. Introducing  $h = 0.86$ into the expression shown above, it is easily solved for  $t$ to give the time required to attain to the 0.86 m mark as 9.78 min. The final value to which the liquid level eventually settles is easily obtained as  $0.37 + 0.5 = 0.87$ m.
 
-### Example 5.2 DYNAMIC BEHAVIOR OF LIQUID LEVEL, CONTINUED {#sec-example-5-2-dynamic-behavior-of-liquid-level-continued}
+<a class="textbook-anchor example-anchor" id="sec-example-5-2-dynamic-behavior-of-liquid-level-continued"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 5.2 DYNAMIC BEHAVIOR OF LIQUID LEVEL, CONTINUED"}
 
 Suppose now that for the system of Example 5.1 the flowrate had been suddenly changed instead to 137 liters/min (0.137 m³/min) from its initial value of 37 liters/min (0.037 m³/min). An experienced plant operator says that such a change in the input flowrate will result in liquid spillage from the tank. Is this true? If so, when will the liquid begin to overflow?
 
@@ -320,6 +326,8 @@ $$ \begin{array}{r l r}{y(t)}&{=}&{1.0\left(1-e^{-0.4t}\right)}\end{array} $$
 We may now use either expression to find the time when  $h = 1$, or  $y = 0.63$; the result is  $t = 2.5$ min.
 
 We therefore conclude that for this magnitude of inlet flowrate change to the liquid level system, liquid spillage will commence at about 2.5 min after implementing the flow rate change.
+
+:::
 
 ### 5.2.2 Rectangular Pulse Response {#sec-5-2-2}
 
@@ -361,7 +369,9 @@ $$ y(t)=\begin{cases}AK\left(1-e^{-t/\tau}\right)&;t<b\\AK[(1-e^{-t/\tau})-(1-e^
 
 This response is shown graphically in Figure 5.5. Note the change in direction experienced at $t = b$ in response to the change in the input function at this same instant. It is easy to establish that the value of the peak response at this point is $y_{\max} = y(b) = AK(1 - e^{-b/\tau})$.
 
-### Example 5.3 RECTANGULAR PULSE RESPONSE OF THE LIQUID LEVEL SYSTEM {#sec-example-5-3-rectangular-pulse-response-of-the-liquid-level-system}
+<a class="textbook-anchor example-anchor" id="sec-example-5-3-rectangular-pulse-response-of-the-liquid-level-system"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 5.3 RECTANGULAR PULSE RESPONSE OF THE LIQUID LEVEL SYSTEM"}
 
 Let us return once again to the system of Example 5.1. The flowrate is again to be changed suddenly to 87 liters/min (0.087 m²/min), but this time we hold it at this value only for 2.5 min; returning it to its initial value of 37 liters/min (0.037 m³/min).
 
@@ -387,6 +397,8 @@ or
 
 <a class="textbook-anchor equation-anchor" id="eq-06-dynamic-behavior-of-linear-low-order-systems-43"></a>
 $$ h_{\mathrm{m a x}}=0.686\mathrm{~m} $$
+
+:::
 
 ### 5.2.3 Impulse Response {#sec-5-2-3}
 
@@ -804,25 +816,15 @@ a response that starts out as a ramp function, and subsequently settles down to 
 <a class="textbook-anchor figure-anchor" id="fig-5-12"></a>
 ![](../images/page-0186-bbox_207_66_509_175.jpg){.lightbox}
 
-(a) Step response
-
 ![](../images/page-0186-bbox_532_66_843_173.jpg){.lightbox}
-
-(b) Rectangular pulse response
 
 ![](../images/page-0186-bbox_217_211_509_319.jpg){.lightbox}
 
-(c) Impulse response
-
 ![](../images/page-0186-bbox_551_206_841_316.jpg){.lightbox}
-
-d) Ramp response
 
 ::: {.textbook-figure-caption}
 **Figure 5.12.** Pure capacity system responses.
 :::
-
-Impulse Response
 
 <a class="textbook-anchor equation-anchor" id="eq-5-51"></a>
 $$ y(t)\;=\;A K^{*} \tag{5.51} $$
@@ -1126,8 +1128,6 @@ Cold Water
 
 <a class="textbook-anchor figure-anchor" id="fig-p5-1"></a>
 ![](../images/page-0194-bbox_372_727_740_881.jpg){.lightbox}
-
-Heater
 
 ::: {.textbook-figure-caption}
 **Figure P5.1.** The water heater.

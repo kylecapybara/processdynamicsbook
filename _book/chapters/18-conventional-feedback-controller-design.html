@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.57">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Conventional Feedback Controller Design – Process dynamics, modeling, and control</title>
+<title>15&nbsp; Conventional Feedback Controller Design – Process dynamics, modeling, and control</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,16 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <link href="../chapters/19-design-of-more-complex-control-structures.html" rel="next">
 <link href="../chapters/17-feedback-control-systems.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-bf8541b1296accc9344c8d492b94c564.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -91,7 +98,7 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -104,7 +111,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -123,7 +130,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked">
+<body class="nav-sidebar docked quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -132,7 +139,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/18-conventional-feedback-controller-design.html"><span class="chapter-title">Conventional Feedback Controller Design</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/18-conventional-feedback-controller-design.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Conventional Feedback Controller Design</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -159,202 +166,242 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Process dynamics, modeling, and control</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introductory Concepts Of Process Control</span></a>
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductory Concepts Of Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Control System Implementation</span></a>
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction To Control System Implementation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Basic Elements Of Dynamic Analysis</span></a>
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Basic Elements Of Dynamic Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Process Model</span></a>
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Process Model</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></a>
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></a>
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Inverse-Response Systems</span></a>
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Inverse-Response Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Time-Delay Systems</span></a>
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Time-Delay Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Frequency-Response Analysis</span></a>
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Frequency-Response Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nonlinear Systems</span></a>
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Nonlinear Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Stability</span></a>
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Stability</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part III</span></a>
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part III</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Theoretical Process Modeling</span></a>
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Theoretical Process Modeling</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Identification: Empirical Process Modeling</span></a>
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Process Identification: Empirical Process Modeling</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part IV</span></a>
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part IV</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Feedback Control Systems</span></a>
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Feedback Control Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Conventional Feedback Controller Design</span></a>
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Conventional Feedback Controller Design</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of More Complex Control Structures</span></a>
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Design Of More Complex Control Structures</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></a>
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controller Design For Nonlinear Systems</span></a>
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model-Based Control</span></a>
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Model-Based Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Multivariable Systems</span></a>
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Introduction To Multivariable Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></a>
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Multivariable Controllers</span></a>
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Design Of Multivariable Controllers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction To Sampled-Data Systems</span></a>
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Introduction To Sampled-Data Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></a>
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></a>
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Design Of Digital Controllers</span></a>
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Design Of Digital Controllers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Model Predictive Control</span></a>
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Model Predictive Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Statistical Process Control</span></a>
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Statistical Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selected Topics In Advanced Process Control</span></a>
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Selected Topics In Advanced Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></a>
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a>
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Complex Variables, Differential Equations, And Difference Equations</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review Of Matrix Algebra</span></a>
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Review Of Matrix Algebra</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Computer-Aided Control System Design</span></a>
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Computer-Aided Control System Design</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Author Index</span></a>
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Author Index</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Subject Index</span></a>
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subject Index</span></a>
   </div>
 </li>
     </ul>
@@ -386,26 +433,20 @@ window.Quarto = {
   <li><a href="#sec-15-2" id="toc-sec-15-2" class="nav-link" data-scroll-target="#sec-15-2">15.2 CONTROLLER DESIGN PRINCIPLES</a>
   <ul class="collapse">
   <li><a href="#sec-15-2-1" id="toc-sec-15-2-1" class="nav-link" data-scroll-target="#sec-15-2-1">15.2.1 Performance Criteria</a></li>
-  <li><a href="#sec-example-15-1-the-effect-of-controller-tuning-for-the-three-water-tank-system" id="toc-sec-example-15-1-the-effect-of-controller-tuning-for-the-three-water-tank-system" class="nav-link" data-scroll-target="#sec-example-15-1-the-effect-of-controller-tuning-for-the-three-water-tank-system">Example 15.1 THE EFFECT OF CONTROLLER TUNING FOR THE THREE WATER TANK SYSTEM</a></li>
   <li><a href="#sec-15-2-2" id="toc-sec-15-2-2" class="nav-link" data-scroll-target="#sec-15-2-2">15.2.2 The Controller-Type Decision</a></li>
   <li><a href="#sec-15-2-3" id="toc-sec-15-2-3" class="nav-link" data-scroll-target="#sec-15-2-3">15.2.3 Choosing Controller Parameters</a></li>
   </ul></li>
   <li><a href="#sec-15-3" id="toc-sec-15-3" class="nav-link" data-scroll-target="#sec-15-3">15.3 CONTROLLER TUNING WITH FUNDAMENTAL PROCESS MODELS</a>
   <ul class="collapse">
   <li><a href="#sec-15-3-1" id="toc-sec-15-3-1" class="nav-link" data-scroll-target="#sec-15-3-1">15.3.1 Optimization of Time-Integral Criteria</a></li>
-  <li><a href="#sec-example-15-2-controller-design-based-on-time-integral-objectives" id="toc-sec-example-15-2-controller-design-based-on-time-integral-objectives" class="nav-link" data-scroll-target="#sec-example-15-2-controller-design-based-on-time-integral-objectives">Example 15.2 CONTROLLER DESIGN BASED ON TIME-INTEGRAL OBJECTIVES</a></li>
   <li><a href="#sec-15-3-2" id="toc-sec-15-3-2" class="nav-link" data-scroll-target="#sec-15-3-2">15.3.2 Model Following PID Controller Designs</a></li>
   </ul></li>
-  <li><a href="#sec-direct-synthesis-tuning" id="toc-sec-direct-synthesis-tuning" class="nav-link" data-scroll-target="#sec-direct-synthesis-tuning">Direct Synthesis Tuning</a>
-  <ul class="collapse">
-  <li><a href="#sec-example-15-3-direct-synthesis-controller-tuning-for-the-multiple-tank-process" id="toc-sec-example-15-3-direct-synthesis-controller-tuning-for-the-multiple-tank-process" class="nav-link" data-scroll-target="#sec-example-15-3-direct-synthesis-controller-tuning-for-the-multiple-tank-process">Example 15.3 DIRECT SYNTHESIS CONTROLLER TUNING FOR THE MULTIPLE-TANK PROCESS</a></li>
-  </ul></li>
+  <li><a href="#sec-direct-synthesis-tuning" id="toc-sec-direct-synthesis-tuning" class="nav-link" data-scroll-target="#sec-direct-synthesis-tuning">Direct Synthesis Tuning</a></li>
   <li><a href="#sec-imc-tuning" id="toc-sec-imc-tuning" class="nav-link" data-scroll-target="#sec-imc-tuning">IMC Tuning</a></li>
   <li><a href="#sec-pole-placement-designs" id="toc-sec-pole-placement-designs" class="nav-link" data-scroll-target="#sec-pole-placement-designs">Pole Placement Designs</a></li>
   <li><a href="#sec-15-4" id="toc-sec-15-4" class="nav-link" data-scroll-target="#sec-15-4">15.4 CONTROLLER TUNING USING APPROXIMATE PROCESS MODELS</a>
   <ul class="collapse">
   <li><a href="#sec-15-4-1" id="toc-sec-15-4-1" class="nav-link" data-scroll-target="#sec-15-4-1">15.4.1 Process Characterization</a></li>
-  <li><a href="#sec-example-15-5-fitting-parameters-to-the-process-reaction-curve-for-the-three-tank-system" id="toc-sec-example-15-5-fitting-parameters-to-the-process-reaction-curve-for-the-three-tank-system" class="nav-link" data-scroll-target="#sec-example-15-5-fitting-parameters-to-the-process-reaction-curve-for-the-three-tank-system">Example 15.5 FITTING PARAMETERS TO THE PROCESS REACTION CURVE FOR THE THREE-TANK SYSTEM</a></li>
   <li><a href="#sec-15-4-2" id="toc-sec-15-4-2" class="nav-link" data-scroll-target="#sec-15-4-2">15.4.2 Controller Tuning Rules for the Approximate Model</a></li>
   </ul></li>
   <li><a href="#sec-ziegler-nichols-approximate-model-tuning-rules" id="toc-sec-ziegler-nichols-approximate-model-tuning-rules" class="nav-link" data-scroll-target="#sec-ziegler-nichols-approximate-model-tuning-rules">Ziegler-Nichols Approximate Model Tuning Rules</a></li>
@@ -420,16 +461,11 @@ window.Quarto = {
   <li><a href="#sec-the-nyquist-map-of-the-cartesian-complex-plane" id="toc-sec-the-nyquist-map-of-the-cartesian-complex-plane" class="nav-link" data-scroll-target="#sec-the-nyquist-map-of-the-cartesian-complex-plane">The Nyquist Map of the Cartesian Complex Plane</a></li>
   <li><a href="#sec-determining-stability-limits" id="toc-sec-determining-stability-limits" class="nav-link" data-scroll-target="#sec-determining-stability-limits">Determining Stability Limits</a>
   <ul class="collapse">
-  <li><a href="#sec-example-15-7-nyquist-stability-test-of-three-tank-system-under-pid-control" id="toc-sec-example-15-7-nyquist-stability-test-of-three-tank-system-under-pid-control" class="nav-link" data-scroll-target="#sec-example-15-7-nyquist-stability-test-of-three-tank-system-under-pid-control">Example 15.7 NYQUIST STABILITY TEST OF THREE-TANK SYSTEM UNDER PID CONTROL</a></li>
   <li><a href="#sec-15-5-2" id="toc-sec-15-5-2" class="nav-link" data-scroll-target="#sec-15-5-2">15.5.2 Bode Stability Criterion</a></li>
-  <li><a href="#sec-example-15-8-bode-stability-test-of-three-tank-process-under-pid-control" id="toc-sec-example-15-8-bode-stability-test-of-three-tank-process-under-pid-control" class="nav-link" data-scroll-target="#sec-example-15-8-bode-stability-test-of-three-tank-process-under-pid-control">Example 15.8 BODE STABILITY TEST OF THREE-TANK PROCESS UNDER PID CONTROL</a></li>
   <li><a href="#sec-15-5-3" id="toc-sec-15-5-3" class="nav-link" data-scroll-target="#sec-15-5-3">15.5.3 Stability Margin Tuning Methods in the Frequency Domain</a></li>
   </ul></li>
   <li><a href="#sec-gain-and-phase-margin-tuning" id="toc-sec-gain-and-phase-margin-tuning" class="nav-link" data-scroll-target="#sec-gain-and-phase-margin-tuning">Gain and Phase Margin Tuning</a></li>
-  <li><a href="#sec-ziegler-nichols-stability-margin-tuning" id="toc-sec-ziegler-nichols-stability-margin-tuning" class="nav-link" data-scroll-target="#sec-ziegler-nichols-stability-margin-tuning">Ziegler-Nichols Stability Margin Tuning</a>
-  <ul class="collapse">
-  <li><a href="#sec-example-15-9-ziegler-nichols-stability-margin-tuning-from-a-bode-plot" id="toc-sec-example-15-9-ziegler-nichols-stability-margin-tuning-from-a-bode-plot" class="nav-link" data-scroll-target="#sec-example-15-9-ziegler-nichols-stability-margin-tuning-from-a-bode-plot">Example 15.9 ZIEGLER-NICHOLS STABILITY MARGIN TUNING FROM A BODE PLOT</a></li>
-  </ul></li>
+  <li><a href="#sec-ziegler-nichols-stability-margin-tuning" id="toc-sec-ziegler-nichols-stability-margin-tuning" class="nav-link" data-scroll-target="#sec-ziegler-nichols-stability-margin-tuning">Ziegler-Nichols Stability Margin Tuning</a></li>
   <li><a href="#sec-15-6" id="toc-sec-15-6" class="nav-link" data-scroll-target="#sec-15-6">15.6 CONTROLLER TUNING WITHOUT A MODEL</a>
   <ul class="collapse">
   <li><a href="#sec-15-6-1" id="toc-sec-15-6-1" class="nav-link" data-scroll-target="#sec-15-6-1">15.6.1 Experimental Determination of Closed-Loop Stability Boundaries</a></li>
@@ -448,7 +484,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="chapter-18-conventional-feedback-controller-design" class="quarto-section-identifier"><span class="chapter-title">Conventional Feedback Controller Design</span></span></h1>
+<h1 class="title"><span id="chapter-18-conventional-feedback-controller-design" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Conventional Feedback Controller Design</span></span></h1>
 </div>
 
 
@@ -615,9 +651,6 @@ window.Quarto = {
 <li></li>
 </ol>
 <p><a class="textbook-anchor figure-anchor" id="fig-15-2"></a> <a href="../images/page-0546-bbox_371_651_701_761.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-0546-bbox_371_651_701_761.jpg" class="img-fluid"></a></p>
-<ol start="2" type="a">
-<li></li>
-</ol>
 <p><a href="../images/page-0546-bbox_371_779_714_892.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-0546-bbox_371_779_714_892.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 15.2.</strong> Some possible closed-loop responses to a set-point change: (a) oscillatory response with overshoot; (b) some nonoscillatory responses.</p>
@@ -630,9 +663,19 @@ window.Quarto = {
 <p>• Specified maximum overshoot, <span class="math inline">\(a_{1} &lt; a_{1spec}\)</span></p>
 <p>• For oscillatory responses, a specified maximum decay ratio, <span class="math inline">\(a_{2}/a_{1} &lt; d_{r}\)</span>, to ensure sufficiently rapid settling of oscillations</p>
 <p>Obviously there may be some trade-offs with these criteria. Let us use an example to illustrate.</p>
-</section>
-<section id="sec-example-15-1-the-effect-of-controller-tuning-for-the-three-water-tank-system" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-15-1-the-effect-of-controller-tuning-for-the-three-water-tank-system">Example 15.1 THE EFFECT OF CONTROLLER TUNING FOR THE THREE WATER TANK SYSTEM</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-15-1-the-effect-of-controller-tuning-for-the-three-water-tank-system"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 15.1 THE EFFECT OF CONTROLLER TUNING FOR THE THREE WATER TANK SYSTEM">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 15.1 THE EFFECT OF CONTROLLER TUNING FOR THE THREE WATER TANK SYSTEM
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Let us recall the three water tank system of Section 11.5 which had the open-loop transfer function relating the level in tank 3 to the feedrate of tank 1 as:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-15-8"></a> <span class="math display">\[ g(s)=\frac{6}{(2s+1)(4s+1)(6s+1)} \tag{15.8} \]</span></p>
 <p>If one uses a PID controller to control this system, the closed-loop set-point response is given by:</p>
@@ -646,9 +689,6 @@ window.Quarto = {
 <li><span class="math inline">\(1/\tau_{I}=0.05\)</span></li>
 </ol>
 <p><a class="textbook-anchor figure-anchor" id="fig-15-3"></a> <a href="../images/page-0548-bbox_237_56_846_334.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-0548-bbox_237_56_846_334.jpg" class="img-fluid"></a></p>
-<ol start="2" type="a">
-<li><span class="math inline">\(\overline{1}\tau_{1}=0.2\)</span></li>
-</ol>
 <p><a href="../images/page-0548-bbox_231_342_846_619.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-0548-bbox_231_342_846_619.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 15.3.</strong> Closed-loop responses of the three-tank system under PI control.</p>
@@ -676,6 +716,9 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-15-11d"></a> <span class="math display">\[ \mathrm{ITSE}=\int_{0}^{\infty}t\varepsilon^{2}(t)dt \tag{15.11d} \]</span></p>
 <p>which more heavily penalizes large errors at long times.</p>
 <p>Typical responses resulting from applying these criteria will be illustrated with an example in the next section.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-15-2-2" class="level3">
 <h3 class="anchored" data-anchor-id="sec-15-2-2">15.2.2 The Controller-Type Decision</h3>
@@ -712,9 +755,19 @@ window.Quarto = {
 <section id="sec-15-3-1" class="level3">
 <h3 class="anchored" data-anchor-id="sec-15-3-1">15.3.1 Optimization of Time-Integral Criteria</h3>
 <p>It is possible, given any arbitrary process model, to use standard computer programs (e.g., the expert system, CONSYDEX [2]) to find the optimal tuning parameters <span class="math inline">\(K_{c}\)</span>, <span class="math inline">\(\tau_{I}\)</span>, <span class="math inline">\(\tau_{D}\)</span> for any mathematical objective such as shown in Eq. (15.11). The procedure simply involves optimizing over the controller tuning parameters in order to minimize the chosen error criterion. To illustrate, the following example shows the results of this type of design for a three-tank system under feedback level control.</p>
-</section>
-<section id="sec-example-15-2-controller-design-based-on-time-integral-objectives" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-15-2-controller-design-based-on-time-integral-objectives">Example 15.2 CONTROLLER DESIGN BASED ON TIME-INTEGRAL OBJECTIVES</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-15-2-controller-design-based-on-time-integral-objectives"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 15.2 CONTROLLER DESIGN BASED ON TIME-INTEGRAL OBJECTIVES">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 15.2 CONTROLLER DESIGN BASED ON TIME-INTEGRAL OBJECTIVES
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>For the three-tank system of Example 15.1, determine the optimal PI controller settings and the optimal closed-loop responses for each of the integral-time criteria in Eq. (15.11).</p>
 <p>Solution:</p>
 <p>By using the expert system program CONSYDEX to perform the required optimization, the following parameters were determined to minimize the indicated time-integral criteria:</p>
@@ -728,6 +781,9 @@ window.Quarto = {
 </div>
 <!-- OCR source: page-0552.md -->
 <p>The various closed-loop responses obtained using these settings are shown in Figure 15.4. The results indicate that ISE and ITSE produce shorter rise times than IAE and ITAE but larger overshoot. Also the time weighted objectives ITSE and ITAE have longer rise times because deviations at short times are not penalized heavily. All criteria provide rather good settling times.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-15-3-2" class="level3">
 <h3 class="anchored" data-anchor-id="sec-15-3-2">15.3.2 Model Following PID Controller Designs</h3>
@@ -775,8 +831,19 @@ window.Quarto = {
 <p>shows that the controller would be a PI controller with:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-15-23"></a> <span class="math display">\[ \begin{aligned}K_{c}&amp;=\frac{\tau_{1}}{\beta}\\\tau_{I}&amp;=\tau_{1}\end{aligned} \tag{15.23} \]</span></p>
 <p>Let us illustrate the tuning procedure with a concrete example.</p>
-<section id="sec-example-15-3-direct-synthesis-controller-tuning-for-the-multiple-tank-process" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-15-3-direct-synthesis-controller-tuning-for-the-multiple-tank-process">Example 15.3 DIRECT SYNTHESIS CONTROLLER TUNING FOR THE MULTIPLE-TANK PROCESS</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-15-3-direct-synthesis-controller-tuning-for-the-multiple-tank-process"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 15.3 DIRECT SYNTHESIS CONTROLLER TUNING FOR THE MULTIPLE-TANK PROCESS">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 15.3 DIRECT SYNTHESIS CONTROLLER TUNING FOR THE MULTIPLE-TANK PROCESS
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Use the direct synthesis tuning procedure to obtain PID controller parameters for the three-tank system of Example 15.1. Recall that for this system:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-14-73"></a> <span class="math display">\[ g(s)\;=\;\frac{6}{(2s+1)(4s+1)(6s+1)} \tag{14.73} \]</span></p>
 <p>Assume that a reasonable closed-loop response given by Eq. (15.14) is desired. Repeat the design for the situation in which there are only two tanks so that:</p>
@@ -791,7 +858,9 @@ window.Quarto = {
 <p><strong>Figure 15.5.</strong> Results of direct synthesis tuning of the three-tank (PID) and two-tank (PI) processes. The reference and feedback trajectories are identical here as are the resulting trajectories for the two problems.</p>
 </div>
 <p>If we apply the same type of design to the two-tank system with the model given by Eq. (15.24), we see that we may choose <span class="math inline">\(\tau_r = 4.0\)</span>, <span class="math inline">\(\zeta_r = 0.5\)</span> again yielding the reference trajectory in Eq. (15.25) with <span class="math inline">\(\phi = 4\)</span>, <span class="math inline">\(\beta = 24\)</span>. The resulting PI controller parameters are now given by <span class="math inline">\(K_c = 0.250\)</span>, <span class="math inline">\(1/\tau_I = 0.1667\)</span>. With this controller, the desired reference trajectory is achieved exactly — this time by a PI controller for the two-tank system. Note that because we chose the same reference trajectory for each problem, the closed-loop responses for both problems are identical and shown in Figure 15.5.</p>
-</section>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-imc-tuning" class="level2">
 <h2 class="anchored" data-anchor-id="sec-imc-tuning">IMC Tuning</h2>
@@ -824,6 +893,8 @@ window.Quarto = {
 <li><p>To provide good controller tuning parameters for each type of controller, use the relations in Table 15.1.</p></li>
 </ol>
 <p>Table 15.1 Ziegler-Nichols Stability Margin Controller Tuning Parameters, Ref. [3]</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -882,6 +953,8 @@ PID
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <p>Let us illustrate this procedure with an example.</p>
 <p>Example 15.4 ZIEGLER-NICHOLS TUNING USING A FUNDAMENTAL PROCESS MODEL.</p>
 <p>Design P, PI, and PID controllers for the three-tank system of Example 15.1 using Ziegler-Nichols tuning rules.</p>
@@ -959,9 +1032,19 @@ PID
 <div class="textbook-figure-caption">
 <p><strong>Figure 15.9.</strong> Process reaction curve for the three-tank system and the graphically determined approximate model.</p>
 </div>
-</section>
-<section id="sec-example-15-5-fitting-parameters-to-the-process-reaction-curve-for-the-three-tank-system" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-15-5-fitting-parameters-to-the-process-reaction-curve-for-the-three-tank-system">Example 15.5 FITTING PARAMETERS TO THE PROCESS REACTION CURVE FOR THE THREE-TANK SYSTEM</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-15-5-fitting-parameters-to-the-process-reaction-curve-for-the-three-tank-system"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 15.5 FITTING PARAMETERS TO THE PROCESS REACTION CURVE FOR THE THREE-TANK SYSTEM">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 15.5 FITTING PARAMETERS TO THE PROCESS REACTION CURVE FOR THE THREE-TANK SYSTEM
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Let us apply this approximate modeling procedure to the three-tank system of Example 15.1 (which we recall has the actual third-order transfer function given by Eq. (14.73)). If we introduce a unit step change (A = 1) in the process input, the resulting process reaction curve is given in Figure 15.9. Applying the graphical procedure outlined above gives the approximate model:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-15-33"></a> <span class="math display">\[ g(s)\approx\frac{6e^{-3s}}{(15s+1)} \tag{15.33} \]</span></p>
 <p>Figure 15.10 shows a comparison of the responses of the exact and the approximate models to a unit step input for the three-tank system.</p>
@@ -970,6 +1053,9 @@ PID
 <p><strong>Figure 15.10.</strong> Comparison of actual and approximate unit step responses for the three-tank system.</p>
 </div>
 <!-- OCR source: page-0562.md -->
+</div>
+</div>
+</div>
 </section>
 <section id="sec-15-4-2" class="level3">
 <h3 class="anchored" data-anchor-id="sec-15-4-2">15.4.2 Controller Tuning Rules for the Approximate Model</h3>
@@ -984,6 +1070,8 @@ PID
 <h2 class="anchored" data-anchor-id="sec-cohen-coon-tuning-rules">Cohen-Coon Tuning Rules</h2>
 <p>Cohen and Coon [5] also developed tuning rules based on the concept of achieving a quarter decay ratio. However, because this criterion does not produce a unique set of tuning parameters, the Cohen-Coon rules given in Table 15.3 are somewhat different from those of Ziegler-Nichols. Again, these should be applied only for a limited range <span class="math inline">\(0.1 &lt; (\alpha/\tau) &lt; 1.0\)</span>.</p>
 <p>Table 15.2 Ziegler-Nichols Approximate Model PID Tuning Rules [3] (as reinterpreted by Smith and Corripio [6])</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -1042,8 +1130,14 @@ PID
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <!-- OCR source: page-0563.md -->
-<p>Table 15.3 Cohen-Coon Approximate Model PID Tuning Rules [5]</p>
+<section class="ocr-table">
+<p class="ocr-table-title">
+Table 15.3 Cohen-Coon Approximate Model PID Tuning Rules [5]
+</p>
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -1116,12 +1210,16 @@ PID
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <p>Time-Integral Tuning Rules</p>
 <p>Smith, Murrill and coworkers [7–9] have developed correlations for PID tuning parameters which minimize integral-time objectives such as IAE, ISE, ITAE, and ITSE. Their correlations distinguish between set-point changes and disturbance-rejection responses. A rather complete set of results are summarized in Ref. [6]; however, we will choose to present only the ITAE results in Table 15.4 because these are often the best solution in a practical sense (e.g., see Figure 15.4).</p>
 <p>Again, these should only be applied in the approximate range <span class="math inline">\(0.1 &lt; (\alpha/\tau) &lt; 1.0\)</span> .</p>
 <p>It is particularly interesting to note now how these different tuning rules based on somewhat different criteria all depend on the time-constant-to-time-delay ratio. It is therefore easy to see why many practical industrial control engineers consider this ratio to be a very crucial process parameter when it comes to tuning feedback controllers.</p>
 <!-- OCR source: page-0564.md -->
 <p>Table 15.4 Minimum ITAE Approximate Model Controller Tuning Rules [7–9]</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -1226,9 +1324,13 @@ Disturb.
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <p>Direct Synthesis Approximate Model Tuning Rules</p>
 <p>As shown in Chapter 19, given an approximate model as in Eq. (15.30), it is possible to develop tuning rules for PID controllers based upon requiring a closed-loop trajectory <span class="math inline">\(q(s)\)</span> which is first-order-plus-time-delay with a time constant indicated by the parameter <span class="math inline">\(\tau_{r}\)</span> . This determines the desired speed of the closed-loop response, so that for small <span class="math inline">\(\tau_{r}\)</span> , the controller will respond more quickly than for larger <span class="math inline">\(\tau_{r}\)</span> . The tuning rules are given in Table 15.5.</p>
 <p>Table 15.5 Direct Synthesis Approximate Model Controller Tuning Rules (cf.&nbsp;Chapter 19)</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -1282,12 +1384,16 @@ PID
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <!-- OCR source: page-0565.md -->
 </section>
 <section id="sec-imc-approximate-model-tuning-rules" class="level2">
 <h2 class="anchored" data-anchor-id="sec-imc-approximate-model-tuning-rules">IMC Approximate Model Tuning Rules</h2>
 <p>As noted in Section 15.3, Rivera and Morari et al.&nbsp;[4, 10] have proposed tuning rules for PID controllers based on the Internal Model Control (IMC) methodology. In addition to the model parameters, the designer must select a “filter parameter,” <span class="math inline">\(\lambda\)</span>, which amounts to the desired closed-loop time constant for a first-order response. Thus for <span class="math inline">\(\lambda\)</span> small, the controller will respond more quickly than if <span class="math inline">\(\lambda\)</span> is larger. The tuning rules are given in Table 15.6.</p>
 <p>Table 15.6 IMC Approximate Model Controller Tuning Rules [4,10]</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -1358,6 +1464,8 @@ PID
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <p>Note the similarity between the direct synthesis tuning rules and those based on IMC. We shall have more to say about this in Chapter 19.</p>
 <p>A number of other approximate model tuning rules are available, but the ones presented here are certainly sufficient to provide a wide choice. Let us now compare the performance of the various tuning rules with an example.</p>
 </section>
@@ -1369,6 +1477,8 @@ PID
 <h2 class="anchored" data-anchor-id="sec-solution">Solution:</h2>
 <p>Based on all of the tuning rules discussed above, the controller tuning parameters for PI and PID control are given in the following table (where we recall, for the approximate model <span class="math inline">\(K = 6\)</span>, <span class="math inline">\(\tau = 15\)</span>, <span class="math inline">\(\alpha = 3\)</span>).</p>
 <!-- OCR source: page-0566.md -->
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
 <table border="1">
 <tbody><tr>
 <td>
@@ -1515,6 +1625,8 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 </td>
 </tr>
 </tbody></table>
+</div>
+</section>
 <p><a class="textbook-anchor figure-anchor" id="fig-15-11"></a> <a href="../images/page-0566-bbox_167_537_907_879.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="../images/page-0566-bbox_167_537_907_879.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 15.11.</strong> Closed-loop set-point change responses for the three-tank process using a PI controller designed with various controller tuning rules (the IMC and direct synthesis results are identical).</p>
@@ -1641,8 +1753,19 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 <p>However as we shall see later, for multiple intersections of the real axis, the situation is more complex.</p>
 <p>Let us illustrate this procedure with an example:</p>
 <!-- OCR source: page-0573.md -->
-<section id="sec-example-15-7-nyquist-stability-test-of-three-tank-system-under-pid-control" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-15-7-nyquist-stability-test-of-three-tank-system-under-pid-control">Example 15.7 NYQUIST STABILITY TEST OF THREE-TANK SYSTEM UNDER PID CONTROL</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-15-7-nyquist-stability-test-of-three-tank-system-under-pid-control"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 15.7 NYQUIST STABILITY TEST OF THREE-TANK SYSTEM UNDER PID CONTROL">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 15.7 NYQUIST STABILITY TEST OF THREE-TANK SYSTEM UNDER PID CONTROL
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Consider the three-tank system investigated earlier, now operating with a PID controller, a perfect measuring device (h = 1), and a perfectly responding control valve ( <span class="math inline">\(g_v = 1\)</span>). In this case the open-loop transfer function <span class="math inline">\(g_L(s)\)</span> will be given by:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-15-44"></a> <span class="math display">\[ g_{L}(s)=\frac{6K_{c}\left(1+\tau_{I}s+\tau_{D}\tau_{I}s^{2}\right)}{\tau_{I}s\left(s+2\right)\left(s+4\right)\left(s+6\right)} \tag{15.44} \]</span></p>
 <p>Determine the range of stable controller gains when:</p>
@@ -1669,13 +1792,7 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 <li></li>
 </ol>
 <p><a class="textbook-anchor figure-anchor" id="fig-15-16"></a> <a href="../images/page-0574-bbox_293_57_772_289.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="../images/page-0574-bbox_293_57_772_289.jpg" class="img-fluid"></a></p>
-<ol start="2" type="a">
-<li></li>
-</ol>
 <p><a href="../images/page-0574-bbox_301_327_764_614.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="../images/page-0574-bbox_301_327_764_614.jpg" class="img-fluid"></a></p>
-<ol start="3" type="a">
-<li></li>
-</ol>
 <p><a href="../images/page-0574-bbox_316_654_781_891.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="../images/page-0574-bbox_316_654_781_891.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 15.16.</strong> Nyquist plots of the three-tank system under (a) P control, (b) PI control ( <span class="math inline">\(\tau_{I}=20\)</span>), (c) PID control ( <span class="math inline">\(\tau_{I}=0.75\)</span>, <span class="math inline">\(\tau_{D}=10\)</span>).</p>
@@ -1687,7 +1804,9 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 </div>
 <p>Thus with the PID controller, the system is “conditionally stable,” i.e., for <span class="math inline">\(K_c &lt; 0.051\)</span> and <span class="math inline">\(K_c &gt; 0.674\)</span> the system is stable, but in the range <span class="math inline">\(0.051 &lt; K_c &lt; 0.674\)</span>, the system is unstable.</p>
 <p>The explanation for this type of behavior may be made more explicit by the Root Locus diagram of Figure 15.17. There it is seen that a pair of closed-loop poles cross into the RHP when <span class="math inline">\(K_c = 0.051\)</span>, but turn around and cross back into the LHP when <span class="math inline">\(K_c = 0.674\)</span>.</p>
-</section>
+</div>
+</div>
+</div>
 <section id="sec-15-5-2" class="level3">
 <h3 class="anchored" data-anchor-id="sec-15-5-2">15.5.2 Bode Stability Criterion</h3>
 <p>An alternate form of frequency domain representation is the Bode plot, discussed in some detail in Chapter 9. Because it is closely related to the Nyquist diagram, it can also be used for determining closed-loop stability from open-loop frequency-response data.</p>
@@ -1704,24 +1823,32 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 <p><a class="textbook-anchor equation-anchor" id="eq-15-45"></a> <span class="math display">\[ K_{cu}=\frac{1}{\mathrm{AR}_{c}} \tag{15.45} \]</span></p>
 <p>As illustrated by the example in Figure 15.16(c), we must hasten to add the restriction that the Bode stability criterion only applies to systems that cross <span class="math inline">\(\phi = -180^{\circ}\)</span> once. For multiple crossings one must use the Nyquist criterion.</p>
 <p>Let us now illustrate the application of the Bode stability criterion with an example.</p>
-</section>
-<section id="sec-example-15-8-bode-stability-test-of-three-tank-process-under-pid-control" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-15-8-bode-stability-test-of-three-tank-process-under-pid-control">Example 15.8 BODE STABILITY TEST OF THREE-TANK PROCESS UNDER PID CONTROL</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-15-8-bode-stability-test-of-three-tank-process-under-pid-control"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 15.8 BODE STABILITY TEST OF THREE-TANK PROCESS UNDER PID CONTROL">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 15.8 BODE STABILITY TEST OF THREE-TANK PROCESS UNDER PID CONTROL
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>For the PID controller applied to the three-tank process discussed in Example 15.7, determine the range of stable controller gains using the Bode stability criterion.</p>
 <p>Solution:</p>
 <p>The “gain neutral” Bode plots for the control system (when <span class="math inline">\(K_{c}=1\)</span>) under:</p>
 <ol type="a">
 <li><p>P control</p></li>
 <li><p>PI control <span class="math inline">\((1/\tau_{I}=0.05)\)</span></p></li>
-<li><p>PID control <span class="math inline">\((1/\tau_{I}=1.33,\tau_{D}=10)\)</span></p></li>
+<li><p>PID control <span class="math inline">\((1/\tau_{I}=1.33,\tau_{D}=10)\)</span> are shown in Figures 15.18 – 15.20.</p></li>
 </ol>
 <p><a class="textbook-anchor figure-anchor" id="fig-15-18"></a> <a href="../images/page-0576-bbox_276_597_806_899.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="../images/page-0576-bbox_276_597_806_899.jpg" class="img-fluid"></a></p>
-<p>FREQUENCY (RADIANS/TIME)</p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 15.18.</strong> Open-loop Bode plot for three-tank process with P control; <span class="math inline">\(K_{c}=1\)</span>.</p>
 </div>
 <!-- OCR source: page-0577.md -->
-<p>are shown in Figures 15.18 – 15.20.</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-15-19"></a> <a href="../images/page-0577-bbox_171_60_702_361.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img src="../images/page-0577-bbox_171_60_702_361.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 15.19.</strong> Open-loop Bode plot for three-tank process with PI control; <span class="math inline">\(K_{c}=1, 1/\tau_{I}=0.05\)</span>.</p>
@@ -1743,6 +1870,9 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 <li><p>For PI control, the crossover frequency is <span class="math inline">\(\omega_c = 0.457\)</span> and <span class="math inline">\(AR_c = 0.732\)</span> so that the closed-loop system is stable for <span class="math inline">\(K_c &lt; 1.37\)</span>.</p></li>
 <li><p>For PID control, note that there are two crossover frequencies, <span class="math inline">\(\omega_{c_1} = 0.172\)</span>, <span class="math inline">\(\omega_{c_2} = 0.338\)</span>, and two critical amplitude ratios <span class="math inline">\(AR_{c_1} = 19.8\)</span>, <span class="math inline">\(AR_{c_2} = 1.48\)</span>, and thus the Bode stability criterion does not apply. If one were to apply it in this case, the system would be declared unstable for <span class="math inline">\(K_c = 1\)</span> which is clearly incorrect.</p></li>
 </ol>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-15-5-3" class="level3">
 <h3 class="anchored" data-anchor-id="sec-15-5-3">15.5.3 Stability Margin Tuning Methods in the Frequency Domain</h3>
@@ -1795,13 +1925,26 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 <li>With the values of the ultimate gain and period thus determined, the Ziegler-Nichols stability margin settings for different controller types may be determined from Table 15.1 in Section 15.3.3.</li>
 </ol>
 <p>Clearly, any other tuning rules which depend only on a knowledge of the ultimate gain and ultimate period could be used as well. Alternatively, there are tuning rules that depend on other aspects of the frequency response; these will be discussed in a later chapter.</p>
-<section id="sec-example-15-9-ziegler-nichols-stability-margin-tuning-from-a-bode-plot" class="level3">
-<h3 class="anchored" data-anchor-id="sec-example-15-9-ziegler-nichols-stability-margin-tuning-from-a-bode-plot">Example 15.9 ZIEGLER-NICHOLS STABILITY MARGIN TUNING FROM A BODE PLOT</h3>
+<p><a class="textbook-anchor example-anchor" id="sec-example-15-9-ziegler-nichols-stability-margin-tuning-from-a-bode-plot"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 15.9 ZIEGLER-NICHOLS STABILITY MARGIN TUNING FROM A BODE PLOT">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 15.9 ZIEGLER-NICHOLS STABILITY MARGIN TUNING FROM A BODE PLOT
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
 <p>Consider the three-tank system with P control having the Bode plot of Figure 15.18. Determine the Ziegler-Nichols settings for P, PI, PID control.</p>
 <p>Solution:</p>
 <p>From Figure 15.18, we see that <span class="math inline">\(\omega_{c}=0.5\)</span>, <span class="math inline">\(K_{cu}=1.667\)</span> with proportional control. Thus the ultimate period is <span class="math inline">\(P_{u}=12.56\)</span> and the Ziegler-Nichols P, PI, PID settings are as given in Example 15.4.</p>
 <!-- OCR source: page-0581.md -->
-</section>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-15-6" class="level2">
 <h2 class="anchored" data-anchor-id="sec-15-6">15.6 CONTROLLER TUNING WITHOUT A MODEL</h2>
@@ -1819,13 +1962,9 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 <p>This approach, termed “auto tuning,” allows one to determine the essential stability character of the closed-loop system with only one experiment involving relatively low-amplitude inputs, (with magnitude h), and outputs (with magnitude A). This introduces only small disturbances into the normal process operation and does not require the entire process to be brought to the</p>
 <!-- OCR source: page-0582.md -->
 <ol type="a">
-<li></li>
+<li>verge of instability.</li>
 </ol>
 <p><a class="textbook-anchor figure-anchor" id="fig-15-23"></a> <a href="../images/page-0582-bbox_267_69_859_159.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-27"><img src="../images/page-0582-bbox_267_69_859_159.jpg" class="img-fluid"></a></p>
-<ol start="2" type="a">
-<li></li>
-</ol>
-<p>Controller output, u verge of instability.</p>
 <p><a href="../images/page-0582-bbox_351_182_707_384.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-28"><img src="../images/page-0582-bbox_351_182_707_384.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 15.23.</strong> Feedback control with relay controller: (a) block diagram, (b) relay controller with amplitude h and dead zone <span class="math inline">\(\delta\)</span>.</p>
@@ -1835,9 +1974,6 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 <li></li>
 </ol>
 <p><a class="textbook-anchor figure-anchor" id="fig-15-24"></a> <a href="../images/page-0582-bbox_361_557_741_725.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-29"><img src="../images/page-0582-bbox_361_557_741_725.jpg" class="img-fluid"></a></p>
-<ol start="2" type="a">
-<li></li>
-</ol>
 <p><a href="../images/page-0582-bbox_360_725_741_889.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-30"><img src="../images/page-0582-bbox_360_725_741_889.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 15.24.</strong> Closed-loop response with the relay controller: (a) <span class="math inline">\(\varepsilon = y_d - y\)</span>; (b) u.</p>
@@ -2052,239 +2188,243 @@ IMC (Table 15.6)<span class="math inline">\(\lambda = 6\)</span> for PI<span cla
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -2292,199 +2432,175 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/17-feedback-control-systems.html" class="pagination-link" aria-label="Feedback Control Systems">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Feedback Control Systems</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Feedback Control Systems</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/19-design-of-more-complex-control-structures.html" class="pagination-link" aria-label="Design Of More Complex Control Structures">
-        <span class="nav-page-text"><span class="chapter-title">Design Of More Complex Control Structures</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Design Of More Complex Control Structures</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","selector":".lightbox","loop":false,"closeEffect":"zoom","openEffect":"zoom"});
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {

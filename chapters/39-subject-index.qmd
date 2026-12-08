@@ -1,4 +1,4 @@
-# Subject Index {#chapter-39-subject-index}
+# Subject Index {.unnumbered #chapter-39-subject-index}
 
 <!-- OCR source: page-1281.md -->
 
@@ -218,17 +218,9 @@ performance criteria, 520
 
 principles, 519
 
-via optimization, 522
-
-1255
+via optimization, 522 controller tuning,
 
 <!-- OCR source: page-1282.md -->
-
-1256
-
-INDEX
-
-controller tuning,
 
 auto tuning, 555
 
@@ -522,13 +514,9 @@ first order hold, 831
 
 first order system, 139-154,
 
-884, 912
+884, 912 first order plus time delay
 
 <!-- OCR source: page-1283.md -->
-
-1257
-
-first order plus time delay
 
 model, 253
 
@@ -802,10 +790,6 @@ control, 629
 
 <!-- OCR source: page-1284.md -->
 
-1258
-
-INDEX
-
 MPC, see model predictive control,
 
 multi-input, multi-output (MIMO) systems, 683-807
@@ -1076,13 +1060,9 @@ forms, 115, 128
 
 various forms of:
 
-state-space, 104
+state-space, 104 frequency response, 99
 
 <!-- OCR source: page-1285.md -->
-
-1259
-
-frequency response, 99
 
 impulse response, 100
 
@@ -1372,15 +1352,9 @@ statistical process control,
 
 steady state decoupler
 
-designs, 790
+designs, 790 step response,
 
 <!-- OCR source: page-1286.md -->
-
-1260
-
-INDEX
-
-step response,
 
 idealized input, 80
 

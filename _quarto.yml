@@ -60,5 +60,6 @@ format:
     lightbox: true
     toc: true
     toc-depth: 3
-    number-sections: false
+    number-sections: true
+    number-depth: 1
     smooth-scroll: true

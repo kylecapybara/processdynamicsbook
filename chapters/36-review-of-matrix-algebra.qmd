@@ -1,4 +1,4 @@
-# Review Of Matrix Algebra {#chapter-36-review-of-matrix-algebra}
+# Review Of Matrix Algebra {.unnumbered #chapter-36-review-of-matrix-algebra}
 
 <!-- OCR source: page-1235.md -->
 
@@ -24,13 +24,7 @@ As in the case of scalar quantities, matrices can also be added, subtracted, mul
 
 Only matrices having the same dimensions (i.e., same number of rows and columns) can be added or subtracted. For example, given the matrices A, B, C:
 
-1209
-
 <!-- OCR source: page-1236.md -->
-
-1210
-
-APPENDIX D
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-2"></a>
 $$ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\ &\\ a_{21}&a_{22}&a_{23}\end{array}\right];\mathbf{B}=\left[\begin{array}{ccc}b_{11}&b_{12}&b_{13}\\ &\\ b_{21}&b_{22}&b_{23}\\ &\\ b_{31}&b_{32}&b_{33}\end{array}\right];\mathbf{C}=\left[\begin{array}{ccc}c_{11}&c_{12}&c_{13}\\ &\\ c_{21}&c_{22}&c_{23}\end{array}\right](D.2) $$
@@ -60,8 +54,6 @@ $$ \left[\begin{array}{cc}{{{1}}}&{{{4}}} \\{{{6}}}&{{{9}}}\end{array}\right]+\l
 $$ 4\left[\begin{array}{cc}{{{1}}}&{{{4}}} \\{{{6}}}&{{{9}}}\end{array}\right]-3\left[\begin{array}{cc}{{{2}}}&{{{3}}} \\{{{9}}}&{{{5}}}\end{array}\right]=\left[\begin{array}{cc}{{{-2}}}&{{{7}}} \\{{{-3}}}&{{{21}}}\end{array}\right] $$
 
 <!-- OCR source: page-1237.md -->
-
-1211
 
 ### D.2 MULTIPLICATION {#sec-d-2-multiplication}
 
@@ -94,10 +86,6 @@ The following are some simple examples to illustrate how matrix multiplication i
 $$ \begin{aligned}\left[\begin{array}{cc}{{{3}}}&{{{4}}} \\{{{-2}}}&{{{-1}}}\end{array}\right]\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{2}}}&{{{5}}}\end{array}\right]\\=\left[\begin{array}{cc}{{{(3\times1+4\times2)}}}&{{{(3\times2+4\times5)}}} \\{{{(-2\times1-1\times2)}}}&{{{(-2\times2-1\times5)}}}\end{array}\right]=\left[\begin{array}{cc}{{{11}}}&{{{26}}} \\{{{-4}}}&{{{-9}}}\end{array}\right]\end{aligned} $$
 
 <!-- OCR source: page-1238.md -->
-
-1212
-
-APPENDIX D
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-11"></a>
 $$ \left[x\ y\ z\right]\begin{bmatrix}a\\ b\\ c\end{bmatrix}=ax+by+cz;a scalar quantity $$
@@ -135,8 +123,6 @@ $$ \begin{aligned}\mathbf{A}\mathbf{B}&=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \
 and BA:
 
 <!-- OCR source: page-1239.md -->
-
-1213
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-16"></a>
 $$ \begin{aligned}\mathbf{B}\mathbf{A}&=\begin{bmatrix}{{{5}}}&{{{6}}} \\{{{7}}}&{{{8}}}\end{bmatrix}\begin{bmatrix}{{{1}}}&{{{2}}} \\{{{3}}}&{{{4}}}\end{bmatrix}=\begin{bmatrix}{{{(5+18)}}}&{{{(10+24)}}} \\{{{(7+24)}}}&{{{(14+32)}}}\end{bmatrix}\\&=\begin{bmatrix}{{{23}}}&{{{34}}} \\{{{31}}}&{{{46}}}\end{bmatrix}\end{aligned} $$
@@ -183,10 +169,6 @@ $$ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&{{{2}}} \\{{{3}}}&{{{4}}}\end{array
 and from Example D.3 we recall that:
 
 <!-- OCR source: page-1240.md -->
-
-1214
-
-APPENDIX D
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-22"></a>
 $$ \mathbf{A}\mathbf{B}=\left[\begin{array}{cc}{{{19}}}&{{{22}}} \\ \\{{{43}}}&{{{50}}}\end{array}\right] $$
@@ -238,8 +220,6 @@ $$ \mathrm{Tr}(\mathbf{C})=(0+2+1)=3 $$
 
 <!-- OCR source: page-1241.md -->
 
-1215
-
 #### D.4.2 Determinants and Cofactors {#sec-d-4-2-determinants-and-cofactors}
 
 Of all the scalar properties of a matrix, none is perhaps more important than the determinant. By way of definition, the “absolute value” of a square matrix A, denoted  $|A|$, is called its determinant. For a simple  $2 \times 2$ matrix:
@@ -288,15 +268,9 @@ For the general  $n \times n$ matrix A whose elements  $a_{ij}$ have correspondi
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-35"></a>
 $$ |\mathbf{A}|=\sum_{i=1}^{n}a_{ij}C_{ij}\qquad(for any column j) $$
 
-(D.17)
+(D.17) or
 
 <!-- OCR source: page-1242.md -->
-
-1216
-
-APPENDIX D
-
-or
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-36"></a>
 $$ |\mathbf{A}|=\sum_{j=1}^{n}a_{ij}C_{ij}\qquad(for any row i) $$
@@ -341,8 +315,6 @@ Thus for this matrix,  $|A| = 0$. We will have cause to refer to this matrix lat
 
 <!-- OCR source: page-1243.md -->
 
-1217
-
 ## Properties of Determinants {#sec-properties-of-determinants}
 
 The following are some important properties of determinants frequently used to simplify determinant evaluation.
@@ -381,10 +353,6 @@ $$ D_{1}=\left|\begin{array}{ccc}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{
 then  $D_{2}=D_{1}$
 
 <!-- OCR source: page-1244.md -->
-
-1218
-
-APPENDIX D
 
 7. The value of a determinant that contains a whole row (column) of zeros is zero.
 
@@ -430,13 +398,9 @@ A very important implication of these facts is that if we form a matrix C from t
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-49"></a>
 $$ \mathbf{A}\mathbf{C}^{T}=\mathbf{C}^{T}\mathbf{A}=\left[\begin{array}{c c c c c}{{{|\mathbf{A}|}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{|\mathbf{A}|}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{0}}}&{{{|\mathbf{A}|}}}&{{{\ldots}}}&{{{0}}} \\{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{|\mathbf{A}|}}}\end{array}\right] $$
 
-(D.22)
+(D.22) a diagonal matrix with the determinant of A on the main diagonal. We shall refer to this result later.
 
 <!-- OCR source: page-1245.md -->
-
-1219
-
-a diagonal matrix with the determinant of A on the main diagonal. We shall refer to this result later.
 
 #### D.4.3 Minors and Rank of a Matrix {#sec-d-4-3-minors-and-rank-of-a-matrix}
 
@@ -460,10 +424,6 @@ If all the elements of a square matrix are zero except those on the main diagona
 $$ \mathbf{A}=\left[\begin{array}{cc}{{{a_{11}}}}&{{{0}}} \\{{{0}}}&{{{a_{22}}}}\end{array}\right];\quad\mathbf{B}=\left[\begin{array}{ccc}{{{b_{11}}}}&{{{0}}}&{{{0}}} \\{{{0}}}&{{{b_{22}}}}&{{{0}}} \\{{{0}}}&{{{0}}}&{{{b_{33}}}}\end{array}\right] $$
 
 <!-- OCR source: page-1246.md -->
-
-1220
-
-APPENDIX D
 
 ### 2. The Triangular Matrix {#sec-2-the-triangular-matrix}
 
@@ -511,8 +471,6 @@ $$ a_{ij}=a_{ji} $$
 Some examples of symmetric matrices are:
 
 <!-- OCR source: page-1247.md -->
-
-1221
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-56"></a>
 $$ \mathbf{A}=\left[\begin{array}{ll}{{{1}}}&{{{3}}} \\{{{3}}}&{{{4}}}\end{array}\right];\qquad\mathbf{B}=\left[\begin{array}{rrr}{{{2}}}&{{{1}}}&{{{5}}} \\{{{1}}}&{{{0}}}&{{{-2}}} \\{{{5}}}&{{{-2}}}&{{{4}}}\end{array}\right] $$
@@ -579,10 +537,6 @@ A matrix whose determinant is zero is said to be singular. Thus, for example, th
 
 <!-- OCR source: page-1248.md -->
 
-1222
-
-APPENDIX D
-
 ### 8. Idempotent Matrices {#sec-8-idempotent-matrices}
 
 A matrix A is said to be idempotent if:
@@ -632,8 +586,6 @@ $^{\dagger}$Generalizing the concept of an inverse to include nonsquare matrices
 
 <!-- OCR source: page-1249.md -->
 
-1223
-
 Clearly because  $|A| = 0$ for singular matrices, the matrix inverse as expressed in Eq. (D.30) does not exist for such matrices.
 
 It should be noted that:
@@ -680,10 +632,6 @@ Thus the matrix is nonsingular, and we may proceed to compute the inverse. We re
 
 <!-- OCR source: page-1250.md -->
 
-1224
-
-APPENDIX D
-
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-76"></a>
 $$ C_{11}=\left|\begin{array}{cc}{{{5}}}&{{{6}}} \\{{{8}}}&{{{9}}}\end{array}\right|=-3;\ C_{12}=(-1)\left|\begin{array}{cc}{{{4}}}&{{{6}}} \\{{{7}}}&{{{9}}}\end{array}\right|=6;\ C_{13}=\left|\begin{array}{cc}{{{4}}}&{{{5}}} \\{{{7}}}&{{{8}}}\end{array}\right|=-3 $$
 
@@ -722,13 +670,9 @@ Much of the motivation behind developing matrix operations is due to their parti
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-83"></a>
 $$ \begin{aligned}a_{11}x_{1}+a_{12}x_{2}+a_{13}x_{3}&=b_{1}\\a_{21}x_{1}+a_{22}x_{2}+a_{23}x_{3}&=b_{2}\\a_{31}x_{1}+a_{32}x_{2}+a_{33}x_{3}&=b_{3}\end{aligned} $$
 
-(D.32)
+(D.32) containing the unknowns  $x_{1}$,  $x_{2}$,  $x_{3}$ can be represented by the single matrix equation:
 
 <!-- OCR source: page-1251.md -->
-
-1225
-
-containing the unknowns  $x_{1}$,  $x_{2}$,  $x_{3}$ can be represented by the single matrix equation:
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-84"></a>
 $$ \mathbf{A}\mathbf{x}=\mathbf{b} $$
@@ -780,10 +724,6 @@ $$ \mathbf{A}\mathbf{x}=\mathbf{b} $$
 
 <!-- OCR source: page-1252.md -->
 
-1226
-
-APPENDIX D
-
 where A, b, x are:
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-92"></a>
@@ -816,8 +756,6 @@ a matrix whose determinant had previously been obtained as 0 and whose rank was 
 Observe now that by adding the first and third equations we obtain an equation that is exactly twice the second equation; thus, the three equations are in fact not completely independent. It is easily shown that we can solve these equations independently only for two of the unknowns; the third unknown can only be obtained as a linear combination of these two. Thus there are only two linearly independent solutions to this new set of equations, exactly the same as the rank of A.
 
 <!-- OCR source: page-1253.md -->
-
-1227
 
 ### D.8 GENERALIZED INVERSES {#sec-d-8-generalized-inverses}
 
@@ -865,10 +803,6 @@ CASE 3: m < n
 - An infinite set of solutions exist (in the sense that the excess n - m unknowns can be assigned any arbitrary set of values and the remaining m unknowns solved for in terms of these arbitrary values).
 
 <!-- OCR source: page-1254.md -->
-
-1228
-
-APPENDIX D
 
 For the Case 1 problem, as discussed in Section D.7, whenever  $|A| \neq 0$, the required solution is obtained as given in Eq. (D.35):
 
@@ -939,8 +873,6 @@ Because only when A is multiplied on the left by  $A^{L}$ do we get an identity 
 
 <!-- OCR source: page-1255.md -->
 
-1229
-
 ## Underdefined Systems {#sec-underdefined-systems}
 
 The problem here is that there is an infinite set of vectors x for which Ax exactly equals b. However, it is possible to obtain a solution vector x of minimum norm by posing the following constrained optimization problem:
@@ -1008,10 +940,6 @@ with A as a general  $m \times n$ matrix (for which m is not necessarily equal t
 
 <!-- OCR source: page-1256.md -->
 
-1230
-
-APPENDIX D
-
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-114"></a>
 $$ \mathbf{x}=\mathbf{A}^{+}\mathbf{b} $$
 
@@ -1061,8 +989,6 @@ where, recalling Eq. (D.40):
 
 <!-- OCR source: page-1257.md -->
 
-1231
-
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-119"></a>
 $$ \mathbf{A}^{+}\;=\;(\mathbf{A}^{T}\mathbf{A})^{-1}\mathbf{A}^{T} $$
 
@@ -1108,10 +1034,6 @@ a  $2 \times 2$ identity matrix; also:
 $$ \mathbf{A}\mathbf{A}^{+}=\frac{1}{50}\left[\begin{array}{rr}{{{1}}}&{{{2}}} \\{{{2}}}&{{{-1}}} \\{{{-2}}}&{{{-1}}}\end{array}\right]\left[\begin{array}{rrr}{{{2}}}&{{{14}}}&{{{-10}}} \\{{{16}}}&{{{-13}}}&{{{-5}}}\end{array}\right] $$
 
 <!-- OCR source: page-1258.md -->
-
-1232
-
-APPENDIX D
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-127"></a>
 $$ =\left[\begin{array}{ccc}0.68&-0.24&-0.4\\-0.24&0.82&-0.3\\-0.4&-0.3&0.5\end{array}\right] $$
@@ -1170,8 +1092,6 @@ $$ (\mathbf{A}\mathbf{A}^{T})^{-1}=\frac{1^{1}}{20}\left[\begin{array}{cc}4&-10\
 
 <!-- OCR source: page-1259.md -->
 
-1233
-
 Thus, we have that  $A^{+}$is given by:
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-136"></a>
@@ -1206,10 +1126,6 @@ $$ \mathbf{A}^{+}\mathbf{A}=\left[\begin{array}{cccc}0.7&0.4&0.1&-0.2\\0.4&0.3&0
 The eigenvalue/eigenvector problem arises in the determination of the values of a constant  $\lambda$ for which the following set of n linear algebraic equations has nontrivial solutions:
 
 <!-- OCR source: page-1260.md -->
-
-1234
-
-APPENDIX D
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-141"></a>
 $$ \begin{aligned}&a_{11}x_{1}+a_{12}x_{2}+\ldots+a_{1n}x_{n}=\lambda x_{1}\\ &\\ &a_{21}x_{1}+a_{22}x_{2}+\ldots+a_{2n}x_{n}=\lambda x_{2}\\ &\\ &\ldots\quad\ldots\quad\ldots\quad\ldots\quad\ldots\\ &\\ &a_{n1}x_{1}+a_{n2}x_{2}+\ldots+a_{nn}x_{n}=\lambda x_{n}\\ \end{aligned} $$
@@ -1268,8 +1184,6 @@ $$ \lambda_{1},\lambda_{2}=-5,2 $$
 
 <!-- OCR source: page-1261.md -->
 
-1235
-
 Thus in this case the eigenvalues are both real. Note that  $\lambda_1 + \lambda_2 = -3$, and that  $\lambda_1 \lambda_2 = -10$; also note that  $\text{Tr}(\mathbf{A}) = 1 - 4 = -3$ and  $|\mathbf{A}| = -10$. Thus, we see that  $\lambda_1 + \lambda_2 = \text{Tr}(\mathbf{A})$ and  $\lambda_1 \lambda_2 = |\mathbf{A}|$.
 
 If we change A slightly to:
@@ -1319,10 +1233,6 @@ The following are some useful properties of eigenvectors:
 
 <!-- OCR source: page-1262.md -->
 
-1236
-
-APPENDIX D
-
 1. Eigenvectors associated with separate, distinct eigenvalues are linearly independent.
 
 2. The eigenvectors  $x_j$ are solutions of a set of homogeneous linear equations Eq. (D.59) and are thus determined only up to a scalar multiplier; i.e.,  $x_j$ and  $kx_j$ will both be a solution to Eq. (D.59), if  $k$ is a scalar constant. We obtain a normalized eigenvector  $\bar{x}_j$ when the eigenvector  $x_j$ is scaled by the vector norm  $\|x_j\|$, i.e.:
@@ -1361,8 +1271,6 @@ $$ \mathbf{x}_{1}=\begin{bmatrix}1\\ -3\end{bmatrix} $$
 as the eigenvector for  $\lambda_1 = -5$. Since the norm of this vector is  $\sqrt{1^2 + (-3)^2} = \sqrt{10}$, the normalized eigenvector corresponding to  $\lambda_1 = -5$ will be:
 
 <!-- OCR source: page-1263.md -->
-
-1237
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-162"></a>
 $$ \overline{\mathbf{x}}_{1}=\begin{bmatrix}\frac{1}{\sqrt{10}}\\ \frac{-3}{\sqrt{10}}\end{bmatrix} $$
@@ -1414,10 +1322,6 @@ If we define the diagonal matrix  $\Lambda$ as:
 
 <!-- OCR source: page-1264.md -->
 
-1238
-
-APPENDIX D
-
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-170"></a>
 $$ \Lambda=\left[\begin{array}{c c c c c}{{{\lambda_{1}}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{0}}}&{{{\lambda_{2}}}}&{{{0}}}&{{{\ldots}}}&{{{0}}} \\{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}}&{{{\ldots}}} \\{{{0}}}&{{{0}}}&{{{0}}}&{{{\ldots}}}&{{{\lambda_{n}}}}\end{array}\right] $$
 
@@ -1468,8 +1372,6 @@ $$ \mathbf{M}=\left[\mathbf{x}_{1}\vdots\mathbf{x}_{2}\right]=\left[\begin{array
 
 <!-- OCR source: page-1265.md -->
 
-1239
-
 while
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-178"></a>
@@ -1505,10 +1407,6 @@ $$ \mathrm{Tr}(\mathbf{A})=\sum_{j=1}^{n}\lambda_{j} $$
 $$ |\mathbf{A}|=\prod_{j=1}^{n}\lambda_{j} $$
 
 <!-- OCR source: page-1266.md -->
-
-1240
-
-APPENDIX D
 
 3. A singular matrix has at least one zero eigenvalue.
 
@@ -1560,8 +1458,6 @@ By virtue of their being composed of orthonormal vectors, the matrices W and V a
 $$ \mathbf{W}^{T}\mathbf{W}=\mathbf{I}=\mathbf{W}\mathbf{W}^{T} $$
 
 <!-- OCR source: page-1267.md -->
-
-1241
 
 so that
 
@@ -1621,10 +1517,6 @@ a slightly modified version of which was studied in Example D.8. For this matrix
 
 <!-- OCR source: page-1268.md -->
 
-1242
-
-APPENDIX D
-
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-197"></a>
 $$ \mathbf{A}^{T}\mathbf{A}=\begin{bmatrix}9&-2\\ -2&6\end{bmatrix} $$
 
@@ -1663,8 +1555,6 @@ Thus:
 $$ \mathbf{V}=\left[\begin{array}{cc}\frac{2}{\sqrt{5}}&\frac{1}{\sqrt{5}}\\ \frac{-1}{\sqrt{5}}&\frac{2}{\sqrt{5}}\end{array}\right] $$
 
 <!-- OCR source: page-1269.md -->
-
-1243
 
 and therefore:
 
@@ -1711,10 +1601,6 @@ $$ \mathbf{w}_{1}=\begin{bmatrix}0\\ \frac{1}{\sqrt{2}}\\ \frac{-1}{\sqrt{2}}\en
 
 <!-- OCR source: page-1270.md -->
 
-1244
-
-APPENDIX D
-
 By a similar procedure the second and third left singular vectors respectively corresponding to the eigenvalues  $\lambda_{2}=5$, and  $\lambda_{3}=0$ are obtained as:
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-211"></a>
@@ -1755,8 +1641,6 @@ so that:
 (D.79)
 
 <!-- OCR source: page-1271.md -->
-
-1245
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-216"></a>
 $$ \mathbf{x}(t)\;=\;\mathbf{M}\mathbf{z}(t) $$
@@ -1822,10 +1706,6 @@ $$ \mathbf{M}^{-1}\mathbf{x}(t)\;=\;e^{\Lambda t}\mathbf{M}^{-1}\mathbf{x}_{0} $
 
 <!-- OCR source: page-1272.md -->
 
-1246
-
-APPENDIX D
-
 or
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-228"></a>
@@ -1880,8 +1760,6 @@ Thus the solution given by Eq. (D.86) is:
 
 <!-- OCR source: page-1273.md -->
 
-1247
-
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-236"></a>
 $$ \mathbf{x}(t)=e^{\mathbf{A}t}\mathbf{x}_{0}=\begin{bmatrix}\frac{e^{-5t}+6e^{2t}}{7}&\frac{-2e^{-5t}+2e^{2t}}{7}\\ \frac{-3e^{-5t}+3e^{2t}}{7}&\frac{6e^{-5t}+e^{2t}}{7}\end{bmatrix}\begin{bmatrix}1\\ 2\end{bmatrix} $$
 
@@ -1924,10 +1802,6 @@ $$ \mathbf{x}(t)~=~e^{\mathbf{A}t}\mathbf{x}_{0}+\int_{0}^{t}e^{\mathbf{A}(t-\ta
 Substituting for  $e^{At}$, and  $e^{At}x_{0}$ calculated in the Example D.14, we obtain the solution:
 
 <!-- OCR source: page-1274.md -->
-
-1248
-
-APPENDIX D
 
 <a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-243"></a>
 $$ \mathbf{x}(t)=\begin{bmatrix}\frac{-3e^{-5t}+10e^{2t}}{7}\\ \frac{9e^{-5t}+5e^{2t}}{7}\end{bmatrix}+\int_{0}^{t}\begin{bmatrix}\frac{e^{-5(t-\tau)}+6e^{2(t-\tau)}}{7}\\ \frac{-3e^{-5(t-\tau)}+3e^{2(t-\tau)}}{7}\end{bmatrix}d\tau $$

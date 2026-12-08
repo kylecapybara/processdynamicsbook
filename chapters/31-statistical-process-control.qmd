@@ -12,13 +12,7 @@ At one extreme, with its roots in the Quality Control movement spearheaded by Sh
 
 The objective in this chapter is to present SPC in its broadest and more modern sense: as the use of statistics for the objective analysis and rational design of effective process control strategies, in the face of inherent process "variability," and taking the cost of control action into consideration. Our discussion will therefore include — but will not be limited to — classical SPC, i.e., the methodology of Quality Control charting.
 
-1033
-
 <!-- OCR source: page-1060.md -->
-
-1034
-
-SPECIAL CONTROL TOPICS
 
 ## 28.1 INTRODUCTION {#sec-28-1}
 
@@ -60,13 +54,9 @@ The primary issue involved in the analysis problem is therefore that of deciding
 
 ### 28.1.2 Two Traditional Approaches {#sec-28-1-2}
 
-The traditional Quality Control (QC) methods were developed to solve the analysis problem systematically by employing statistics and probability
+The traditional Quality Control (QC) methods were developed to solve the analysis problem systematically by employing statistics and probability theory to detect special cause variations in the midst of unavoidable common cause variation. The philosophy of approach to the control strategy problem is more vague: the source of any confirmed special cause variation is to be "identified" and "eliminated." The underlying assumption is that the process tends to remain "on-target" for long periods of time, with only occasional (abrupt) shifts "off-target"; that such shifts are caused by infrequent "special events" that can be identified and rectified at source; and that significant costs are incurred whenever adjustments are made in the manipulated variables. Traditional QC schemes therefore naturally place more emphasis on the analysis problem.
 
 <!-- OCR source: page-1061.md -->
-
-1035
-
-theory to detect special cause variations in the midst of unavoidable common cause variation. The philosophy of approach to the control strategy problem is more vague: the source of any confirmed special cause variation is to be "identified" and "eliminated." The underlying assumption is that the process tends to remain "on-target" for long periods of time, with only occasional (abrupt) shifts "off-target"; that such shifts are caused by infrequent "special events" that can be identified and rectified at source; and that significant costs are incurred whenever adjustments are made in the manipulated variables. Traditional QC schemes therefore naturally place more emphasis on the analysis problem.
 
 On the other hand, standard process control addresses the analysis problem by assuming that common cause variations are almost always negligible compared to special cause variations. The control strategies associated with standard process control are thus fundamentally designed to eliminate all deviations from target. The assumption is that the process is always subjected to disturbances of known and unknown sources, and will therefore not remain "on-target" without external intervention from the control system. Furthermore, it is assumed that little or no cost is incurred in implementing control action. Standard process control therefore naturally places more emphasis on the control strategy problem.
 
@@ -79,10 +69,6 @@ The rest of the chapter is organized as follows: the most widely used traditiona
 In Section 28.5 we discuss how our knowledge of process dynamics and deterministic process modeling can be combined appropriately with statistics in dealing with both the analysis as well as the control strategy problems simultaneously and systematically. The discussion generalizes both the QC methods and standard process control, presenting this framework of "Stochastic Process Control" as a true hybrid between the traditional QC philosophy favored by statisticians, and standard process control favored and practiced routinely by engineers. Section 28.6 provides a brief summary of some of the more advanced multivariate topics.
 
 <!-- OCR source: page-1062.md -->
-
-1036
-
-SPECIAL CONTROL TOPICS
 
 ## 28.2 TRADITIONAL QUALITY CONTROL METHODS {#sec-28-2}
 
@@ -126,8 +112,6 @@ With this simple fact, we may now observe that whenever the process is truly “
 
 <!-- OCR source: page-1063.md -->
 
-1037
-
 Thus the properties of the Gaussian distribution function permits us to test the hypothesis that the discrepancy between each observed value  $y(k)$ and its desired target value  $y_d$ is due solely to inherent measurement variability (commonly known as the null hypothesis,  $H_0$), as opposed to the alternative hypothesis,  $H_a$, that it is due to a special, assignable cause.
 
 ## Risks and Errors in Hypothesis Testing {#sec-risks-and-errors-in-hypothesis-testing}
@@ -164,10 +148,6 @@ Thus the classical Shewart Chart consists of a sequential time plot of process d
 
 <!-- OCR source: page-1064.md -->
 
-1038
-
-SPECIAL CONTROL TOPICS
-
 <a class="textbook-anchor figure-anchor" id="fig-28-1"></a>
 ![](../images/page-1064-bbox_287_53_843_302.jpg){.lightbox}
 
@@ -192,12 +172,13 @@ The following is a typical procedure for constructing and using the Shewart Char
 5. A "signal" occurs whenever an observation falls outside the control limits; in such a case, find an assignable cause, and take "corrective action."
 
 <!-- OCR source: page-1065.md -->
-
-1039
-
-TABLE 23.1 Hourly Mooney Viscosity Data For Figure 28.1
-
+<section class="ocr-table">
+<p class="ocr-table-title">TABLE 23.1 Hourly Mooney Viscosity Data For Figure 28.1</p>
+<div class="table-scroll">
 <table border=1><tr><td>Time Sequence (in hours)</td><td>Mooney Viscosity (Standard Industry Units)</td></tr><tr><td>1.0</td><td>49.763</td></tr><tr><td>2.0</td><td>50.050</td></tr><tr><td>3.0</td><td>51.079</td></tr><tr><td>4.0</td><td>49.310</td></tr><tr><td>5.0</td><td>49.855</td></tr><tr><td>6.0</td><td>51.056</td></tr><tr><td>7.0</td><td>49.887</td></tr><tr><td>8.0</td><td>49.806</td></tr><tr><td>9.0</td><td>49.735</td></tr><tr><td>10.0</td><td>50.799</td></tr><tr><td>11.0</td><td>50.699</td></tr><tr><td>12.0</td><td>50.469</td></tr><tr><td>13.0</td><td>50.007</td></tr><tr><td>14.0</td><td>50.341</td></tr><tr><td>15.0</td><td>49.798</td></tr><tr><td>16.0</td><td>50.767</td></tr><tr><td>17.0</td><td>48.678</td></tr><tr><td>18.0</td><td>50.372</td></tr><tr><td>19.0</td><td>50.782</td></tr><tr><td>20.0</td><td>49.648</td></tr><tr><td>21.0</td><td>49.889</td></tr><tr><td>22.0</td><td>49.669</td></tr><tr><td>23.0</td><td>49.544</td></tr><tr><td>24.0</td><td>50.472</td></tr><tr><td>25.0</td><td>50.837</td></tr></table>
+</div>
+</section>
+
 
 Western Electric Rules
 
@@ -208,10 +189,6 @@ The most compelling justification for the low  $\alpha$  risk employed by the cl
 As a result of practical experience with the Shewart Chart at the Western Electric Company, four additional rules have been included for use with the
 
 <!-- OCR source: page-1066.md -->
-
-1040
-
-SPECIAL CONTROL TOPICS
 
 Shewart Chart. These are now commonly known as the "Western Electric" rules. The rules state that a "signal" is declared when:
 
@@ -244,8 +221,6 @@ The ARL is defined as the number of sequential observations expected to pass bef
 
 <!-- OCR source: page-1067.md -->
 
-1041
-
 Let us now consider a situation in which there is a positive shift of  $2\sigma$ in the mean level of the process measurement (i.e., the true mean has shifted from  $y^*$ to  $y^*_1 = y^* + 2\sigma$). Under these circumstances, for an observation  $y(k)$ to trigger a signal by falling outside the upper limit, normal variation around the new mean will have to exceed one standard deviation, i.e.,  $(y - y^*_1) > \sigma$; for the observation to fall outside the lower limit will require that  $(y^*_1 - y) > 5\sigma$ (see Figure 28.2).
 
 Now from the properties of the normal distribution with mean  $y^{*}_{1}$, and variance  $\sigma^{2}$, we know that:
@@ -264,12 +239,11 @@ $$ y(k)\;=\;y^{*}+e(k) \tag{28.4} $$
 
 By subtracting the target value from either side, we obtain:
 
-<a class="textbook-anchor equation-anchor" id="eq-31-statistical-process-control-13"></a>
-$$ \begin{aligned}&[y(k)-y_{d}]=(y^{*}-y_{d})+e(k)\\ &\\ &[y(k)-y_{d}]=\delta+e(k)\\ \end{aligned} $$
+<a class="textbook-anchor equation-anchor" id="eq-28-12"></a>
+$$ \begin{aligned}&[y(k)-y_{d}]=(y^{*}-y_{d})+e(k)\\ &\\ &[y(k)-y_{d}]=\delta+e(k)\\ \end{aligned} \tag{28.12} $$
 
 or
 
-(28.12)
 
 where  $\delta$ represents the discrepancy between the true mean value of the process variable, and the desired target value. Now define  $S(k)$ as:
 
@@ -289,10 +263,6 @@ in which case  $S(k)$ will appear as a random walk, wandering randomly around ze
 $$ S(k)\;=\;k\delta\;+\;\sum_{i=1}^{k}e(i) \tag{28.15} $$
 
 <!-- OCR source: page-1068.md -->
-
-1042
-
-SPECIAL CONTROL TOPICS
 
 and the plot of  $S(k)$ will show a sustained, systematic increase or decrease, depending on the whether  $\delta$ is positive or negative.
 
@@ -316,16 +286,12 @@ There are many other variations of the CUSUM method (including a method combinin
 
 <!-- OCR source: page-1069.md -->
 
-1043
-
 <a class="textbook-anchor figure-anchor" id="fig-28-3"></a>
 ![](../images/page-1069-bbox_107_79_786_374.jpg){.lightbox}
 
-(a)
 
 ![](../images/page-1069-bbox_111_416_784_702.jpg){.lightbox}
 
-(b)
 
 ::: {.textbook-figure-caption}
 **Figure 28.3.** (a) Example Shewart plots for an “on-target” (o) and shifted (•) process variable; (b) the corresponding CUSUM plots.
@@ -333,15 +299,9 @@ There are many other variations of the CUSUM method (including a method combinin
 
 ### 28.2.4 EWMA: The Exponentially Weighted Moving Average {#sec-28-2-4}
 
-Each quality control charting technique discussed thus far uses process data differently: the classical Shewart Chart essentially uses  $e(k)$, the difference between  $y(k)$ and the desired target value, comparing it at each point in time against  $\pm 3\sigma$ limits; the CUSUM chart uses the sum,  $\sum_{i=1}^{k} e(i)$ instead. Thus while the Shewart method focuses entirely on the most current information, paying no attention whatsoever to past information, the CUSUM method pays
+Each quality control charting technique discussed thus far uses process data differently: the classical Shewart Chart essentially uses  $e(k)$, the difference between  $y(k)$ and the desired target value, comparing it at each point in time against  $\pm 3\sigma$ limits; the CUSUM chart uses the sum,  $\sum_{i=1}^{k} e(i)$ instead. Thus while the Shewart method focuses entirely on the most current information, paying no attention whatsoever to past information, the CUSUM method pays equal attention to the entire data history as it pays to the most current information. There is a class of “moving average” techniques that fall somewhere in between the Shewart and the CUSUM methods in the manner in which historical data is utilized; the Exponentially Weighted Moving Average (EWMA) method, first proposed by Roberts [20], is the most widely used in this class.
 
 <!-- OCR source: page-1070.md -->
-
-1044
-
-SPECIAL CONTROL TOPICS
-
-equal attention to the entire data history as it pays to the most current information. There is a class of “moving average” techniques that fall somewhere in between the Shewart and the CUSUM methods in the manner in which historical data is utilized; the Exponentially Weighted Moving Average (EWMA) method, first proposed by Roberts [20], is the most widely used in this class.
 
 The EWMA of the observation  $y(k)$ is given by the expression:
 
@@ -391,8 +351,6 @@ The parameter  $\lambda$ that, from Eq. (28.20), determines the memory length, a
 
 <!-- OCR source: page-1071.md -->
 
-1045
-
 ## Plotting and Using the EWMA {#sec-plotting-and-using-the-ewma}
 
 For the purposes of plotting the EWMA statistic, Hunter [5] suggests that  $\hat{y}(k)$ in Eq. (28.17) be considered as a “one-step-ahead forecast” of  $y(k+1)$, say,  $y_f(k+1)$, and plotted as such. The EWMA plot is initialized by setting  $y_f(1)$ equal to the target value, i.e.,  $y_f(1) = y_d$. The three-sigma control limits for the EWMA are obtained from Eq. (28.22), i.e.:
@@ -423,10 +381,6 @@ For the purpose of comparison, it is often recommended to combine a Shewart plot
 
 <!-- OCR source: page-1072.md -->
 
-1046
-
-SPECIAL CONTROL TOPICS
-
 <a class="textbook-anchor figure-anchor" id="fig-28-5"></a>
 ![](../images/page-1072-bbox_207_46_881_335.jpg){.lightbox}
 
@@ -450,13 +404,9 @@ We will have cause to meet the EWMA in a different context in Section 28.5.
 
 ### 28.3.1 The Nature of Industrial Processes and Disturbances {#sec-28-3-1}
 
-The typical industrial chemical process consists of an interconnected network of individual processing units such as chemical reactors, distillation columns, heat exchangers, mixing tanks, etc. The inherent inertial components present in each of these units, the presence of recycle loops, the transportation lag due to flow through connecting pipes, and the fact that many process variables of
+The typical industrial chemical process consists of an interconnected network of individual processing units such as chemical reactors, distillation columns, heat exchangers, mixing tanks, etc. The inherent inertial components present in each of these units, the presence of recycle loops, the transportation lag due to flow through connecting pipes, and the fact that many process variables of importance are sampled and measured frequently, all conspire to guarantee that current observations will be strongly related to past observations. Measurements of controlled process variables will therefore be expected to be strongly serially correlated, but such correlations can be represented reasonably well with (deterministic) dynamic process models: the study of process dynamics in Part II was predicated upon this very fact.
 
 <!-- OCR source: page-1073.md -->
-
-1047
-
-importance are sampled and measured frequently, all conspire to guarantee that current observations will be strongly related to past observations. Measurements of controlled process variables will therefore be expected to be strongly serially correlated, but such correlations can be represented reasonably well with (deterministic) dynamic process models: the study of process dynamics in Part II was predicated upon this very fact.
 
 There is the additional factor, however, of the unavoidable variations in raw materials, the build up of impurities, constant fluctuations in ambient conditions, catalyst deactivation, heat exchanger fouling, etc., that combine to "disturb" the process in ways that are virtually impossible to predict, or to represent with any reasonable deterministic model.
 
@@ -480,10 +430,6 @@ The alternative approach is more systematic: variations in  $y^{*}(k)$ are model
 
 <!-- OCR source: page-1074.md -->
 
-1048
-
-SPECIAL CONTROL TOPICS
-
 (explainable) component of the data; disturbance models that go beyond setting  $d(k) = e(k)$ are also developed to reflect the nature of the typical disturbances experienced by the process. The use of such techniques specifically for the purpose of developing quality control charts is discussed in detail in Keats and Hubele [7], and also in Harris and Ross [4]. In Section 28.5 we will discuss how this same approach is used for controller design.
 
 ### 28.3.3 Standard Process Control {#sec-28-3-3}
@@ -500,13 +446,9 @@ The most serious criticism of this standard process control philosophy lies in t
 
 ## 28.4 WHEN IS TRADITIONAL SPC APPROPRIATE? {#sec-28-4}
 
-Under the appropriate conditions, traditional SPC has provided very powerful tools for improving product quality. That these traditional SPC techniques
+Under the appropriate conditions, traditional SPC has provided very powerful tools for improving product quality. That these traditional SPC techniques have enjoyed widespread use in many manufacturing operations is a testimony to their simplicity and power. However, it is important to know when these tools are appropriate and when they are not.
 
 <!-- OCR source: page-1075.md -->
-
-1049
-
-have enjoyed widespread use in many manufacturing operations is a testimony to their simplicity and power. However, it is important to know when these tools are appropriate and when they are not.
 
 ### 28.4.1 Three Basic Process and Control Attributes {#sec-28-4-1}
 
@@ -538,10 +480,6 @@ Condition 1 also permits the operator time to "find" and "eliminate" the assigna
 
 <!-- OCR source: page-1076.md -->
 
-1050
-
-SPECIAL CONTROL TOPICS
-
 ### 28.4.3 When Standard Process Control is More Appropriate {#sec-28-4-3}
 
 Standard process control is more appropriate:
@@ -570,13 +508,9 @@ Classical process control apparently does not employ any explicit model either f
 
 ### 28.5.2 Models for Stochastic Process Control {#sec-28-5-2}
 
-Within the context of the current discussion, linear difference equations models (and the equivalent pulse transfer function models) are the most commonly employed deterministic models. Representing the process output as  $y(k)$, as
+Within the context of the current discussion, linear difference equations models (and the equivalent pulse transfer function models) are the most commonly employed deterministic models. Representing the process output as  $y(k)$, as usual, and the process input (manipulated variable) as  $u(k)$, the following are some example models:
 
 <!-- OCR source: page-1077.md -->
-
-1051
-
-usual, and the process input (manipulated variable) as  $u(k)$, the following are some example models:
 
 <a class="textbook-anchor equation-anchor" id="eq-28-24"></a>
 $$ \left(y(k)-y_{0}\right)=K u(k-1) \tag{28.24} $$
@@ -636,15 +570,9 @@ and the "integrated first-order moving average," or IMA(1,1) model:
 $$ d(k)\;=\;d(k-1)\;+\;e(k)\;-\;\theta\;e(k-1) \tag{28.31} $$
 
 
-The most general linear time series model is the ARIMA $(p,D,q)$ model, the AutoRegressive, Integrated, Moving Average model, with p as the order of the
+The most general linear time series model is the ARIMA $(p,D,q)$ model, the AutoRegressive, Integrated, Moving Average model, with p as the order of the autoregressive part q as the order of the moving average part, and D as the degree of differencing (or integration). It has the form:
 
 <!-- OCR source: page-1078.md -->
-
-1052
-
-SPECIAL CONTROL TOPICS
-
-autoregressive part q as the order of the moving average part, and D as the degree of differencing (or integration). It has the form:
 
 <a class="textbook-anchor equation-anchor" id="eq-28-32"></a>
 $$ \phi(z^{-1})\nabla^{D}d(k)\;=\;\theta(z^{-1})e(k) \tag{28.32} $$
@@ -685,13 +613,9 @@ It can now be shown (cf. Box and Jenkins [1], MacGregor [15]) that the control a
 $$ u(k)\;=\;\frac{1}{P(z^{-1})}\;[-\hat{d}(k+m+1|k)] \tag{28.35} $$
 
 
-where  $\hat{d}(k+m+1|k)$ is the minimum variance forecast of  $d(k+m+1)$ given information up to the present time  $k$. Such a forecast is obtained using procedures discussed in detail in Box and Jenkins [1], and some illustrative examples will be given below. For now, we simply note that the procedure is
+where  $\hat{d}(k+m+1|k)$ is the minimum variance forecast of  $d(k+m+1)$ given information up to the present time  $k$. Such a forecast is obtained using procedures discussed in detail in Box and Jenkins [1], and some illustrative examples will be given below. For now, we simply note that the procedure is equivalent to applying a “forecast filter” on the currently available disturbance information,  $d(k)$, i.e.:
 
 <!-- OCR source: page-1079.md -->
-
-1053
-
-equivalent to applying a “forecast filter” on the currently available disturbance information,  $d(k)$, i.e.:
 
 <a class="textbook-anchor equation-anchor" id="eq-28-36"></a>
 $$ \hat{d}(k+m+1|k)\;=\;F(z^{-1})\,d(k) \tag{28.36} $$
@@ -731,10 +655,6 @@ For certain specific simple forms of dynamic process and disturbance models, the
 :::
 
 <!-- OCR source: page-1080.md -->
-
-1054
-
-SPECIAL CONTROL TOPICS
 
 1. Pure gain process with Gaussian disturbance.
 
@@ -799,8 +719,6 @@ $$ d(k+1)\;=\;d(k)\;+\;e(k+1)\;-\;\theta\;e(k) \tag{28.46} $$
 
 <!-- OCR source: page-1081.md -->
 
-1055
-
 so that:
 
 <a class="textbook-anchor equation-anchor" id="eq-28-47"></a>
@@ -828,7 +746,9 @@ recognizable either as a first-order filter on  $d(k)$, or equivalently, as an E
 
 Thus, if  $\hat{d}(k+1|k)$ is not significant (in the sense that the EWMA plot does not trigger a signal), then Eq. (28.45) implies that no control action is necessary; if  $\hat{d}(k+1|k)$ is significant, then the minimum variance control to be implemented is as given in Eq. (28.45).
 
-### Example 28.1 MINIMUM VARIANCE CONTROLLER FOR PURE GAIN PROCESS WITH IMA(1,1) DISTURBANCE {#sec-example-28-1-minimum-variance-controller-for-pure-gain-process-with-ima-1-1-disturbance}
+<a class="textbook-anchor example-anchor" id="sec-example-28-1-minimum-variance-controller-for-pure-gain-process-with-ima-1-1-disturbance"></a>
+
+::: {.callout-note .example-callout collapse="false" appearance="simple" icon="false" title="Example 28.1 MINIMUM VARIANCE CONTROLLER FOR PURE GAIN PROCESS WITH IMA(1,1) DISTURBANCE"}
 
 Obtain an expression for the minimum variance controller for the process whose model has been identified as :
 
@@ -861,9 +781,7 @@ $$ d(k)\;=\;[y(k)-y_{d}]-5.0u(k-1) $$
 
 <!-- OCR source: page-1082.md -->
 
-1056
-
-SPECIAL CONTROL TOPICS
+:::
 
 ### 3. Pure gain process with IMA(1,1) disturbance: (Control action to be implemented at every time instant k) {#sec-3-pure-gain-process-with-ima-1-1-disturbance-control-action-to-be-implemented-at-every-time-instant-k}
 
@@ -924,8 +842,6 @@ $$ u(k)\;=\;0.08\;\sum_{i=1}^{k}\varepsilon(i) $$
 
 <!-- OCR source: page-1083.md -->
 
-1057
-
 4. First-order process with IMA(1,1) disturbance: (Control action to be implemented at every time instant k).
 
 The model in this case is:
@@ -977,10 +893,6 @@ with the accompanying stochastic disturbance model given by:
 
 <!-- OCR source: page-1084.md -->
 
-1058
-
-SPECIAL CONTROL TOPICS
-
 <a class="textbook-anchor equation-anchor" id="eq-28-59"></a>
 $$ d(k)\;=\;d(k-1)\;+\;e(k)\;-\;0.6\;e(k-1) \tag{28.59} $$
 
@@ -1029,8 +941,6 @@ The application of these multivariate SPC techniques to the design and implement
 
 <!-- OCR source: page-1085.md -->
 
-1059
-
 ## 28.7 SUMMARY {#sec-28-7}
 
 The industrially important issue of process and quality control in the face of inherent variability has been the main focus of this chapter. We have reviewed the traditional Quality Control (QC) methods — the Shewart, CUSUM, and EWMA charts — highlighting the salient points and the basic assumptions underlying each technique. The role of standard process control within the framework of traditional statistical process control (SPC) was also discussed. Traditional SPC is not applicable in all situations, and neither is standard process control; the circumstances under which each approach is most appropriate have been carefully noted.
@@ -1070,10 +980,6 @@ Stochastic process control was presented in this chapter as a technique in which
 15. MacGregor, J. F., "On-line Statistical Process Control," Chem. Eng. Prog., 21 (1988)
 
 <!-- OCR source: page-1086.md -->
-
-1060
-
-SPECIAL CONTROL TOPICS
 
 16. MacGregor, J. F., "A Different View of the Funnel Experiment," Journal of Quality Technology, 22, 255 (1990)
 
@@ -1124,8 +1030,6 @@ SPECIAL CONTROL TOPICS
 14. What is the average run length, (ARL), and how does this concept help in assessing the usefulness of a QC method?
 
 <!-- OCR source: page-1087.md -->
-
-1061
 
 15. What process variable is plotted on a CUSUM chart?
 
