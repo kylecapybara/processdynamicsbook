@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>22&nbsp; Controller Design For Nonlinear Systems – Process dynamics, modeling, and control</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/22-model-based-control.html" rel="next">
+<link href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bf8541b1296accc9344c8d492b94c564.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/21-controller-design-for-nonlinear-systems.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Process dynamics, modeling, and control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introductory Concepts Of Process Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Introduction To Control System Implementation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Basic Elements Of Dynamic Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Process Model</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Inverse-Response Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Time-Delay Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Frequency-Response Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Nonlinear Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Stability</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Part III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Theoretical Process Modeling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Process Identification: Empirical Process Modeling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Part IV</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Feedback Control Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Conventional Feedback Controller Design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Design Of More Complex Control Structures</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Model-Based Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Introduction To Multivariable Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Design Of Multivariable Controllers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Introduction To Sampled-Data Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Design Of Digital Controllers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Model Predictive Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Statistical Process Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Selected Topics In Advanced Process Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Review Of Matrix Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Computer-Aided Control System Design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Author Index</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Subject Index</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-18-1" id="toc-sec-18-1" class="nav-link active" data-scroll-target="#sec-18-1">18.1 NONLINEAR CONTROLLER DESIGN PHILOSOPHIES</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-local-linearization" id="toc-sec-1-local-linearization" class="nav-link" data-scroll-target="#sec-1-local-linearization">1. Local Linearization</a></li>
+  <li><a href="#sec-2-local-linearization-with-adaptation" id="toc-sec-2-local-linearization-with-adaptation" class="nav-link" data-scroll-target="#sec-2-local-linearization-with-adaptation">2. Local Linearization with Adaptation</a></li>
+  <li><a href="#sec-3-exact-linearization-by-variable-transformations" id="toc-sec-3-exact-linearization-by-variable-transformations" class="nav-link" data-scroll-target="#sec-3-exact-linearization-by-variable-transformations">3. Exact Linearization by Variable Transformations</a></li>
+  <li><a href="#sec-4-special-purpose-procedures" id="toc-sec-4-special-purpose-procedures" class="nav-link" data-scroll-target="#sec-4-special-purpose-procedures">4. “Special Purpose” Procedures</a></li>
+  </ul></li>
+  <li><a href="#sec-18-2" id="toc-sec-18-2" class="nav-link" data-scroll-target="#sec-18-2">18.2 LINEARIZATION AND THE CLASSICAL APPROACH</a></li>
+  <li><a href="#sec-solution" id="toc-sec-solution" class="nav-link" data-scroll-target="#sec-solution">Solution:</a></li>
+  <li><a href="#sec-18-3" id="toc-sec-18-3" class="nav-link" data-scroll-target="#sec-18-3">18.3 ADAPTIVE CONTROL PRINCIPLES</a>
+  <ul class="collapse">
+  <li><a href="#sec-18-3-1" id="toc-sec-18-3-1" class="nav-link" data-scroll-target="#sec-18-3-1">18.3.1 Scheduled Adaptive Control</a></li>
+  <li><a href="#sec-18-3-2" id="toc-sec-18-3-2" class="nav-link" data-scroll-target="#sec-18-3-2">18.3.2 Model Reference Adaptive Control</a></li>
+  <li><a href="#sec-18-3-3" id="toc-sec-18-3-3" class="nav-link" data-scroll-target="#sec-18-3-3">18.3.3 Self-Tuning Adaptive Control</a></li>
+  <li><a href="#sec-18-3-4" id="toc-sec-18-3-4" class="nav-link" data-scroll-target="#sec-18-3-4">18.3.4 A Comparison of Adaptive Controllers</a></li>
+  </ul></li>
+  <li><a href="#sec-18-4" id="toc-sec-18-4" class="nav-link" data-scroll-target="#sec-18-4">18.4 VARIABLE TRANSFORMATIONS</a>
+  <ul class="collapse">
+  <li><a href="#sec-18-4-1" id="toc-sec-18-4-1" class="nav-link" data-scroll-target="#sec-18-4-1">18.4.1 Transformation of Nonlinear Models</a></li>
+  <li><a href="#sec-18-4-2" id="toc-sec-18-4-2" class="nav-link" data-scroll-target="#sec-18-4-2">18.4.2 Application to Level Control in a Cylindrical Tank</a></li>
+  </ul></li>
+  <li><a href="#sec-controller-design-and-simulation-results" id="toc-sec-controller-design-and-simulation-results" class="nav-link" data-scroll-target="#sec-controller-design-and-simulation-results">Controller Design and Simulation Results</a></li>
+  <li><a href="#sec-18-5" id="toc-sec-18-5" class="nav-link" data-scroll-target="#sec-18-5">18.5 SUMMARY</a></li>
+  <li><a href="#sec-references-and-suggested-further-reading" id="toc-sec-references-and-suggested-further-reading" class="nav-link" data-scroll-target="#sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</a></li>
+  <li><a href="#sec-review-questions" id="toc-sec-review-questions" class="nav-link" data-scroll-target="#sec-review-questions">REVIEW QUESTIONS</a></li>
+  <li><a href="#sec-problems" id="toc-sec-problems" class="nav-link" data-scroll-target="#sec-problems">PROBLEMS</a></li>
+  <li><a href="#sec-18-6" id="toc-sec-18-6" class="nav-link" data-scroll-target="#sec-18-6">18.6 The mathematical model for the level of gasoline in a hemispherical storage tank was given in Problem 10.4 as:</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="chapter-21-controller-design-for-nonlinear-systems" class="quarto-section-identifier"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-0651.md -->
+<p>It was in Chapter 10, after having devoted five chapters to the analysis of various classes of linear systems, that we first stated that virtually all physical systems are nonlinear in character. The implications of this statement of fact are just as serious now, after having devoted four chapters to various aspects of linear control systems design.</p>
+<p>Traditionally, chemical process control has focused, almost entirely, on the analysis and control of linear systems; and therefore most existing control systems design and analysis techniques are suitable only for linear systems. It is possible to justify this state of affairs by recognizing the fortunate circumstance that many processes are in fact only mildly nonlinear; and that all nonlinear processes take on approximately linear behavior as they approach steady state (see Chapter 10). Thus for such mildly nonlinear processes, and for close regulatory control of arbitrary nonlinear processes near steady state, it is entirely reasonable to use linear control system design methods. Nature has been kind in that the majority of real process control problems fall into these categories.</p>
+<p>Nevertheless, for those nonlinear processes whose nonlinearities are strong, and for sufficiently large excursions from steady state, linear controller design techniques often prove inadequate, and more effective alternatives must be considered. The objective in this chapter is to examine the main aspects of the rapidly developing subject of nonlinear process control, and to provide a summary of the various alternative techniques available for designing control systems, including those that explicitly recognize the nonlinearities of the process.</p>
+<section id="sec-18-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-18-1">18.1 NONLINEAR CONTROLLER DESIGN PHILOSOPHIES</h2>
+<p>Controller design may be carried out for nonlinear systems along the lines indicated by any of the following four schemes:</p>
+<!-- OCR source: page-0652.md -->
+<section id="sec-1-local-linearization" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-local-linearization">1. Local Linearization</h3>
+<p>This involves linearizing the modeling equations around a steady-state operating condition and applying linear control systems design results. It is obvious that the controller performance will deteriorate as the process moves further away from the steady state around which the model was linearized, but quite often, adequate controllers can be designed this way.</p>
+</section>
+<section id="sec-2-local-linearization-with-adaptation" class="level3">
+<h3 class="anchored" data-anchor-id="sec-2-local-linearization-with-adaptation">2. Local Linearization with Adaptation</h3>
+<p>This scheme seeks to improve on Scheme 1 by recognizing the presence of nonlinearities and consequently providing the controller a means for systematically adapting whenever the adequacy of the linear approximation becomes questionable.</p>
+</section>
+<section id="sec-3-exact-linearization-by-variable-transformations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-exact-linearization-by-variable-transformations">3. Exact Linearization by Variable Transformations</h3>
+<p>This is a scheme by which a system model that is nonlinear in its original variables is converted into one that is exactly linear in a different set of variables by the use of appropriate nonlinear transformations; controller design may then be carried out for the transformed system with greater facility since it is now linear.</p>
+</section>
+<section id="sec-4-special-purpose-procedures" class="level3">
+<h3 class="anchored" data-anchor-id="sec-4-special-purpose-procedures">4. “Special Purpose” Procedures</h3>
+<p>These are usually custom made for specific processes, or specific types of nonlinearities.</p>
+<p>Some of the factors that typically determine which of these approach philosophies one adopts are now summarized below:</p>
+<ul>
+<li>The specific nature of the nonlinear control problem at hand; the nature of the process, and the control system performance objectives,</li>
+</ul>
+<p>• The amount of time available for carrying out the design,</p>
+<p>• The type of hardware available for implementing the controller,</p>
+<p>• The availability and quality of the process model.</p>
+<p>We will now discuss these approaches in more detail.</p>
+</section>
+</section>
+<section id="sec-18-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-18-2">18.2 LINEARIZATION AND THE CLASSICAL APPROACH</h2>
+<p>It is always possible to obtain an approximate linear model for any nonlinear system, either by linearizing the nonlinear modeling equations (as discussed in Chapter 10), or by correlating input/output data, on the assumption that within the range covered by the experimental data, the process is approximately linear. Either way, the result is an approximate linear model, usually in the transfer function form.</p>
+<p>The classical approach to controller design for nonlinear systems involves using the approximate linear model as the basis for the design and applying standard linear control systems design strategies. The following example illustrates how this may be done when a nonlinear process model is available.</p>
+<!-- OCR source: page-0653.md -->
+<p><a class="textbook-anchor example-anchor" id="sec-example-18-1-pi-controller-design-for-the-liquid-level-process-of-example-10-2"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 18.1 PI CONTROLLER DESIGN FOR THE LIQUID LEVEL PROCESS OF EXAMPLE 10.2">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 18.1 PI CONTROLLER DESIGN FOR THE LIQUID LEVEL PROCESS OF EXAMPLE 10.2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Design a PI controller for the liquid level system of Example 10.2 using an approximate linear model. Choose the controller parameters <span class="math inline">\(K_c\)</span> and <span class="math inline">\(\tau_I\)</span> such that the closed-loop poles for the approximate linear system are located at <span class="math inline">\(r_1, r_2 = -2 \pm 2j\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-solution" class="level2">
+<h2 class="anchored" data-anchor-id="sec-solution">Solution:</h2>
+<p>A linear approximation for this system’s nonlinear model was obtained earlier on in Example 10.3; it is the first-order transfer function model given below:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-1"></a> <span class="math display">\[ y(s)=\frac{2h_{s}^{1/2}/c}{\left(A\frac{2h_{s}^{1/2}}{c}s\quad+\quad1\right)}u(s) \tag{18.1} \]</span></p>
+<p>Making use of the specific process parameters given in Example 10.2, the approximate model, for the indicated steady-state conditions, has an apparent steady-state gain <span class="math inline">\(K = 2.4 \, m^{-2} \, \text{min}\)</span>, and apparent time constant <span class="math inline">\(\tau = 0.6 \, \text{min}\)</span>.</p>
+<p>Using the results given in Chapter 15 on controller design by closed-loop pole specification (in particular, Eq. (15.28) for first-order systems under PI control), we obtain the following equations to be solved for the PI controller parameters required for placing the approximate system’s closed-loop poles in the indicated positions:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-2"></a> <span class="math display">\[ -\left(r_{1}+r_{2}\right)\;=\;4=\;\frac{1}{0.6}+\frac{K_{c}}{0.25} \tag{18.2} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-3"></a> <span class="math display">\[ r_{1},r_{2}=8=\frac{K_{c}}{0.25\tau_{I}} \tag{18.3} \]</span></p>
+<p>which when solved simultaneously yield:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-4"></a> <span class="math display">\[ K_{c}=0.58;\tau_{I}=0.29 \]</span></p>
+<p>When a nonlinear process model is not available, the identification methods of Chapter 13 may be applied. The magnitude of the test inputs used should span the range of expected process operation so that the approximate linear model is valid in the operating regime of interest.</p>
+<p>The classical approach of linearization and subsequent linear control systems design may therefore be used with success when:</p>
+<p>• The system is only mildly nonlinear,</p>
+<ul>
+<li><p>The performance objectives are not too stringent, so that very tight control is not required,</p></li>
+<li><p>Large deviations from nominal steady-state operating conditions (e.g., for regulatory control) are not expected.</p></li>
+</ul>
+<p>With strong linearities, the classical scheme should not be used for carrying out large set-point changes, which, by definition, require moving the nonlinear process from one steady state to another, quite different, steady state.</p>
+<!-- OCR source: page-0654.md -->
+</section>
+<section id="sec-18-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-18-3">18.3 ADAPTIVE CONTROL PRINCIPLES</h2>
+<p>A controller designed for the system in Example 18.1 using the approximate transfer function model given in Eq. (18.1) will function acceptably as long as the level, h, is maintained at, or close to, the steady-state value <span class="math inline">\(h_{s}\)</span>. Under these conditions <span class="math inline">\((h - h_{s})\)</span> will be small enough to make the linear approximation adequate. However, if the level is required to change over a wide range, the farther away from <span class="math inline">\(h_{s}\)</span> the level gets, the poorer the linear approximation.</p>
+<p>Observe also from the approximate transfer function model in Eq. (18.1) that the apparent steady-state gain and time constant are dependent on the steady state around which the linearization was carried out. This implies that in going from one steady state to the other, the approximate process parameters will change.</p>
+<p>The main problem with applying the classical approach under these circumstances is that it ignores the fact that the characteristics of the approximate model must change as the process moves away from <span class="math inline">\(h_{s}\)</span>, if the approximate model is to remain reasonably accurate. The immediate implication is that any controller designed on the basis of this changing approximate model must also have its parameters adjusted if it is to remain effective.</p>
+<p>In the adaptive control scheme, the controller parameters are adjusted (in an automatic fashion) to keep up with the changes in the process characteristics. We know intuitively that, if properly designed, this scheme will be a significant improvement over the classical scheme.</p>
+<p>There are various types of adaptive control schemes, differing mainly in the way the controller parameters are adjusted. The three most popular schemes are: scheduled adaptive control, model reference adaptive control, and self-tuning controllers. We shall discuss each of these in the following sections.</p>
+<section id="sec-18-3-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-18-3-1">18.3.1 Scheduled Adaptive Control</h3>
+<p>A scheduled adaptive control scheme is one in which, as a result of a priori knowledge and easy quantification of what is responsible for the changes in the process characteristics, the commensurate changes required in the controller parameters are programmed (or scheduled) ahead of time. This type of adaptive control, sometimes referred to as gain scheduling, is illustrated by the block diagram in Figure 18.1. As the input and output variables of the process change significantly, this information is sent to the controller, and its parameters are adjusted according to the preprogrammed adjustment schedule.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-18-1"></a> <a href="../images/page-0654-bbox_222_726_877_896.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-0654-bbox_222_726_877_896.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 18.1.</strong> Scheduled adaptive control scheme.</p>
+</div>
+<p>In practice this often reduces to a table look-up procedure.</p>
+<p>Let us illustrate scheduled adaptive control with an example.</p>
+<p><a class="textbook-anchor example-anchor" id="sec-example-18-2-programmed-adaptive-control-of-a-catalytic-reactor"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 18.2 PROGRAMMED ADAPTIVE CONTROL OF A CATALYTIC REACTOR">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 18.2 PROGRAMMED ADAPTIVE CONTROL OF A CATALYTIC REACTOR
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Let us consider the situation in which the effect of catalyst decay on the dynamic behavior of a catalytic reactor control system is to change the effective steady-state gain of the entire process (including the measuring device, and final control element) according to the equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-4"></a> <span class="math display">\[ K(t)\;=\;K_{0}f(t) \tag{18.4} \]</span></p>
+<p>where <span class="math inline">\(K_{0}\)</span> is the process gain with fresh catalyst, t is the age of the catalyst in days, and <span class="math inline">\(f(t)\)</span> is some unknown catalyst decay function.</p>
+<p>If <span class="math inline">\(K_c\)</span> is the proportional gain of the feedback controller attached to this process, then the overall gain in the control loop will be <span class="math inline">\(KK_c\)</span>. If we now wish to keep this overall gain constant at its initial value of <span class="math inline">\(K_0K_{co}\)</span> (since, for example, closed-loop stability analysis was carried out on this basis), then observe that this would require <span class="math inline">\(K_c\)</span> to change according to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-5"></a> <span class="math display">\[ K_{c}(t)\;=\;\frac{K_{0}K_{co}}{K(t)} \tag{18.5} \]</span></p>
+<p>The actual process gain, <span class="math inline">\(K(t)\)</span>, can be determined at any time from measurements of <span class="math inline">\(u(t)\)</span>, <span class="math inline">\(y(t)\)</span> as shown in Figure 18.1. Thus the controller parameter adjustment would involve calculating <span class="math inline">\(K(t)\)</span> and using Eq. (18.5) to adjust <span class="math inline">\(K_c(t)\)</span>.</p>
+<p>Another common type of scheduled adaptive control involves predetermined a set of controller tuning parameters, and possibly a process model, for each region of operating space (e.g., as indicated by u and y) and then applying this schedule of appropriate controller parameters for each part of phase space. Such preprogrammed adaptive control schemes can be very effective when there is a large amount of prior knowledge about the process; however, in other situations in which the process is not so well known as to permit the use of scheduled adaptive control, there are more self-adaptive schemes, in which the measured value of the process inputs and outputs are used to deduce the required controller parameter adaptation by using some learning mechanism. These will be discussed next.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-18-3-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-18-3-2">18.3.2 Model Reference Adaptive Control</h3>
+<p>The first of these self-adaptive schemes is called the model reference adaptive controller (sometimes abbreviated MRAC) and is illustrated by the block diagram of Figure 18.2. The key component of the MRAC scheme is the reference model that consists of a reasonable closed-loop model of how the process should respond to a set-point change. This could be as simple as a reference trajectory, or it could be a more detailed closed-loop model. The reference model output is compared with the actual process output and the observed error <span class="math inline">\(\varepsilon_{m}\)</span> is used to drive some adaptation scheme to cause the controller parameters to be adjusted so as to reduce <span class="math inline">\(\varepsilon_{m}\)</span> to zero. The adaptation scheme could be some control parameter optimization algorithm that reduces the integral squared value of <span class="math inline">\(\varepsilon_{m}\)</span> or some other procedure. <!-- OCR source: page-0656.md --></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-18-2"></a> <a href="../images/page-0656-bbox_195_57_884_276.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-0656-bbox_195_57_884_276.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 18.2.</strong> The model reference adaptive control scheme.</p>
+</div>
+<p>Let us illustrate a simple MRAC with the following example.</p>
+<p>Example 18.3</p>
+<p>MODEL REFERENCE ADAPTIVE CONTROL OF A CATALYTIC REACTOR.</p>
+<p>Let us revisit the reactor of Example 18.2 in which the catalyst decays in an unknown way over time. In this case we wish to design a very simple MRAC in order to maintain good control system response over the entire lifetime of the catalyst. Let us assume that we have a PI controller and wish to update the controller parameters by using an optimization algorithm to choose <span class="math inline">\(K_{c}, \tau_{l}\)</span> in order to minimize:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-7"></a> <span class="math display">\[ ISE=\int_{0}^{t_{f}}\varepsilon_{m}^{2}(t)dt \]</span></p>
+<p>for a fixed test sequence of small set-point changes. The test sequence is repeated with optimization until the ISE reaches a specific low level. As the catalyst decays, this optimization scheme is applied periodically to ensure that the desired control system response to the test sequence is maintained.</p>
+<p>A discussion of the great variety of methods for the design and implementation of MRAC schemes fall outside the intended scope of this book; such information may be found, for example, in Refs. [1, 2].</p>
+</section>
+<section id="sec-18-3-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-18-3-3">18.3.3 Self-Tuning Adaptive Control</h3>
+<p>Self-tuning adaptive controllers such as the self-tuning regulator differ from the model-reference adaptive controller in basic principle. The self-tuning controller, illustrated by the block diagram in Figure 18.3, makes use of the process input and output to estimate recursively, on-line, the parameters of an approximate process model. Thus as the actual nonlinear process changes operating region or changes with time, an approximate linear model is continuously updated with new parameters. The updated model is then used in a prespecified control system design procedure to generate updated controller parameters. The controller could be a PID controller or some of the model-based controllers discussed in Chapter 16, 19, and 26.</p>
+<!-- OCR source: page-0657.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-18-3"></a> <a href="../images/page-0657-bbox_71_67_811_293.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-0657-bbox_71_67_811_293.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 18.3.</strong> The self-tuning adaptive control scheme.</p>
+</div>
+<p>Since the model estimated determines the effectiveness of the controller, the most essential feature of the self-tuning controller is reliable and robust model identification. This requires a good parameter estimation algorithm and procedures for ensuring adequate dynamic experimental design. More details on the design and implementation of self-tuning controllers may be found in Refs. [1, 3, 4].</p>
+<p>Let us illustrate the general principles with a simple example.</p>
+<p><a class="textbook-anchor example-anchor" id="sec-example-18-4-self-tuning-control-of-a-catalytic-reactor"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 18.4 SELF-TUNING CONTROL OF A CATALYTIC REACTOR">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 18.4 SELF-TUNING CONTROL OF A CATALYTIC REACTOR
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Again, let us revisit the catalytic reactor of Example 18.2. In order to implement a self-tuning controller for the reactor, we would need to update our process model as the catalyst decays. Let us assume that we will use an approximate process model of the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-6"></a> <span class="math display">\[ g(s)\;=\;\frac{K e^{-\alpha s}}{\tau s\;+\;1} \tag{18.6} \]</span></p>
+<p>and we will implement a PI controller based on the minimum ITAE tuning rules of Table 15.4:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-7"></a> <span class="math display">\[ K_{c}=\frac{0.586}{K}\bigg(\frac{\tau}{\alpha}\bigg)^{0.916};\qquad\frac{1}{\tau_{I}}=\frac{1.03-0.165\bigg(\frac{\alpha}{\tau}\bigg)}{\tau} \tag{18.7} \]</span></p>
+<p>Thus if we have good current estimates of the model parameters, the controller parameters are determined. The implementation would involve using a test sequence of small set-point changes to provide data on u and y in order to estimate K, <span class="math inline">\(\alpha\)</span>, and <span class="math inline">\(\tau\)</span> in the process model, Eq. (18.6). This would provide the initial process model. The model parameters could be updated continuously if there is enough dynamic movement in u and y for proper estimation. Otherwise, the estimation should only be turned on periodically when the test sequence of small set-point changes is applied to update the model parameters. Leaving the estimator on without dynamic movement in u and y is very dangerous because the process model will degrade and the resulting controller based on Eq. (18.7) could be very bad.</p>
+<!-- OCR source: page-0658.md -->
+</div>
+</div>
+</div>
+</section>
+<section id="sec-18-3-4" class="level3">
+<h3 class="anchored" data-anchor-id="sec-18-3-4">18.3.4 A Comparison of Adaptive Controllers</h3>
+<p>There is clear differentiation in the philosophy behind each of the three adaptive controllers discussed above. Let us use an analogy to illustrate. When parents send a child off to college, they usually try to provide them with “adaptive controllers” to help them deal with the perils of unknown situations they will encounter out on their own. The reader will easily recognize the types of adaptive controllers in use:</p>
+<ol type="1">
+<li><p>Scheduled Adaptive Control is used by parents who use a list of “if this occurs, do this” instances. This means they assume they can anticipate and enumerate all the situations that can occur and specify preprogrammed remedies. No thinking or decision making is expected of their children. Thus scheduled adaptive control will work when all the possibilities are known in advance.</p></li>
+<li><p>Model-Reference Adaptive Control is employed by parents when they have a good role model (such as an older sibling) available. They simply tell their child to emulate the behavior of the role model; i.e., “do whatever they do in the same situation.” In this case there is some limited decision making on the part of the child, but it is constrained to deciding how best to emulate their role model. So long as such emulation is possible, then MRAC works well.</p></li>
+<li><p>Self-Tuning Adaptive Control is the strategy recommended by parents who have a little more confidence in the thinking ability of their children. While they do not recommend complete independence of action, they ask that the child carefully evaluate the situation based on the data at hand (model building) and then based on their judgment of the situation, take action based on fixed principles. Self-tuning adaptive control allows the most freedom to the controller and thus provides the broadest range of adaptation to unknown situations; however, it is also the most dangerous, potentially unstable, form of adaptive control because poor model identification (poor assessment of situations) can lead to unstable systems and process runaway.</p></li>
+</ol>
+<p>All of these types of adaptive controllers are commercially available and have enjoyed a certain level of industrial acceptance. By their very nature, adaptive controllers can be applied to any system for which the process parameters vary with time; they are also applicable to other systems for which these parameter variations are not due to nonlinearities per se, but to other physical phenomena such as fouling in heat exchangers, catalyst decay in catalytic reactors, etc. More information about the applications of adaptive control may be found in Ref. [5].</p>
+</section>
+</section>
+<section id="sec-18-4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-18-4">18.4 VARIABLE TRANSFORMATIONS</h2>
+<p>As was briefly noted in Chapter 10, it is sometimes possible to find transformations that convert the nonlinear modeling equations of a process into one that is exactly linear; i.e., the process that is nonlinear in its original variables is transformed to one that is linear in a new set of variables.</p>
+<!-- OCR source: page-0659.md -->
+<p>The idea of variable transformation can be exploited for nonlinear controller design in the following manner:</p>
+<ol type="1">
+<li><p>Obtain an equivalent linear system by variable transformation.</p></li>
+<li><p>Design a linear controller for the transformed system, in terms of the new variables.</p></li>
+<li><p>Implement the controller in terms of the original variables of the nonlinear system (such a controller will, of course, be nonlinear).</p></li>
+</ol>
+<p>Several different methods have been reported in the literature for carrying out such variable transformations for nonlinear systems and utilizing the result for controller design (see Refs. [6–10]). The following is a simple illustration of the general principles involved (cf.&nbsp;Ref. [6]).</p>
+<section id="sec-18-4-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-18-4-1">18.4.1 Transformation of Nonlinear Models</h3>
+<p>To illustrate the essential idea of transformation methods consider the SISO nonlinear system whose model is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-8"></a> <span class="math display">\[ \frac{dx}{dt}=f(x,u) \tag{18.8} \]</span></p>
+<p>where <span class="math inline">\(f(\cdot, \cdot)\)</span> is an arbitrary nonlinear function of x, the system state variable, and u the input (control) variable.</p>
+<p>Now, it is always possible to separate out the part of this function that is a function of x, and x alone; let this be, say, <span class="math inline">\(c_{1}f_{1}(x)\)</span>. Then <span class="math inline">\(f(x,u)\)</span> may always be represented as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-9"></a> <span class="math display">\[ f(x,u)\;=\;c_{1}f_{1}(x)+c_{2}f_{2}(x,u) \tag{18.9} \]</span></p>
+<p>where <span class="math inline">\(c_{2}f_{2}(x,u)\)</span> is what is left after separating out that portion of <span class="math inline">\(f(x,u)\)</span> that is a function of x alone. Both <span class="math inline">\(f_{1}\)</span> and <span class="math inline">\(f_{2}\)</span> are taken to be nonlinear, and no restrictions are placed on their functional forms; <span class="math inline">\(c_{1}\)</span> and <span class="math inline">\(c_{2}\)</span> are constants.</p>
+<p>Thus the process model can be written as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-10"></a> <span class="math display">\[ \frac{dx}{dt}=c_{1}f_{1}(x)+c_{2}f_{2}(x,u) \tag{18.10} \]</span></p>
+<p>Now consider the transformation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-11"></a> <span class="math display">\[ z=g(x) \tag{18.11} \]</span></p>
+<p>where <span class="math inline">\(g(\cdot)\)</span> is a function of x alone, to be determined such that the process model Eqs. (18.8) or (18.10), which is nonlinear in the original variables x and u, is transformed to, for example:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-12"></a> <span class="math display">\[ \frac{dz}{dt}=az+bv \tag{18.12} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-13"></a> <span class="math display">\[ \frac{dz}{dt}=a+bv \tag{18.13} \]</span></p>
+<p>models that are linear in z and v.</p>
+<!-- OCR source: page-0660.md -->
+<p>By differentiating Eq. (18.11) with respect to t, we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-14"></a> <span class="math display">\[ \frac{dz}{dt}=\frac{dz}{dx}\frac{dx}{dt} \tag{18.14} \]</span></p>
+<p>and introducing Eq. (18.10) into Eq. (18.14), we have:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-15"></a> <span class="math display">\[ \frac{dz}{dt}=c_{1}f_{1}(x)\frac{dz}{dx}+c_{2}f_{2}(x,u)\frac{dz}{dx} \tag{18.15} \]</span></p>
+<p>Observe now that if the function <span class="math inline">\(z = g(x)\)</span> were to be chosen such that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-16"></a> <span class="math display">\[ \frac{dz}{dx}=\frac{z}{f_{1}(x)} \tag{18.16} \]</span></p>
+<p>with</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-17"></a> <span class="math display">\[ f_{2}(x,u)\frac{dz}{dx}=\nu \tag{18.17} \]</span></p>
+<p>then Eq. (18.15) will become identical to Eq. (18.12), with constants <span class="math inline">\(a = c_{1}\)</span>, and <span class="math inline">\(b = c_{2}\)</span>.</p>
+<p>The required transformation is therefore obtained from Eq. (18.16), i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-20"></a> <span class="math display">\[ \frac{dz}{z}=\frac{dx}{f_{1}(x)} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-21"></a> <span class="math display">\[ \ln z=\int\frac{dx}{f_{1}(x)} \]</span></p>
+<p>which finally gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-18"></a> <span class="math display">\[ z=exp\left[\int\frac{dx}{f_{1}(x)}\right] \tag{18.18} \]</span></p>
+<p>an expression reminiscent of the integrating factor used in solving first-order, linear differential equations.</p>
+<p>The control equation relating the old variable u to the new v, is obtained from Eq. (18.17), which, with the aid of Eq. (18.16) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-19"></a> <span class="math display">\[ f_{2}(x,u)\;=\;\frac{v f_{1}(x)}{z} \tag{18.19} \]</span></p>
+<p>To find an alternate transformation leading to a linear model, one may follow a similar procedure to establish that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-20"></a> <span class="math display">\[ z=\int\frac{dx}{f_{1}(x)} \tag{18.20} \]</span></p>
+<p>along with:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-21"></a> <span class="math display">\[ f_{2}(x,u)\;=\;v f_{1}(x) \tag{18.21} \]</span></p>
+<p>will transform the nonlinear Eq. (18.15) to the linear Eq. (18.13) with constants <span class="math inline">\(a = c_{1}\)</span>, and <span class="math inline">\(b = c_{2}\)</span>.</p>
+<!-- OCR source: page-0661.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-18-4"></a> <a href="../images/page-0661-bbox_239_69_719_231.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-0661-bbox_239_69_719_231.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-0661-bbox_116_254_764_465.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-0661-bbox_116_254_764_465.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 18.4.</strong> (Top) Conceptual configuration of the transformation controller. (Bottom) Block diagram configuration of the nonlinear transformation controller (adapted from Ref. [6]).</p>
+</div>
+<p>Once the specific forms of the indicated functions in Eqs. (18.19) or (18.21) are given, these equations can be solved for u (explicitly, or if necessary, numerically) as a function of x and v to obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-22"></a> <span class="math display">\[ u=q(x,v) \tag{18.22} \]</span></p>
+<p>Figure 18.4 shows the conceptual configuration, and the block diagram of the control system based on these transformation ideas. The control system is implemented as follows:</p>
+<ol type="1">
+<li><p>A conventional (e.g., a PI) controller is designed for the transformed system in Eqs. (18.12) or (18.13).</p></li>
+<li><p>As far as the controller is concerned, it is interfaced with a linear system whose state variable is z and whose input variable is v.</p></li>
+<li><p>The controller receives information about z (obtained by transforming the actual system variable x according to Eq. (18.11)) and its desired set-point, and calculates the input v required to adequately control this linear pseudo-system.</p></li>
+<li><p>The control action implemented on the real, nonlinear system is u, obtained from Eq. (18.22).</p></li>
+</ol>
+<p>The procedure will be made clearer by considering a specific application.</p>
+<!-- OCR source: page-0662.md -->
+</section>
+<section id="sec-18-4-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-18-4-2">18.4.2 Application to Level Control in a Cylindrical Tank</h3>
+<p>The process model for this system, as obtained earlier (see Eq. (10.1)), is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-23"></a> <span class="math display">\[ A\frac{dh}{dt}=F_{i}-c\sqrt{h} \tag{18.23} \]</span></p>
+<p>which could be rewritten as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-24"></a> <span class="math display">\[ \frac{dx}{dt}=c_{1}x^{1/2}+c_{2}u \tag{18.24} \]</span></p>
+<p>where x and u have respectively replaced h and <span class="math inline">\(F_{i}\)</span>, and the constants are given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-29"></a> <span class="math display">\[ c_{1}=-\frac{c}{A};c_{2}=\frac{1}{A} \]</span></p>
+<p>Thus in accordance with Eq. (18.9) we have, for this specific system that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-25"></a> <span class="math display">\[ f_{1}(x)\;=\;x^{1/2} \tag{18.25} \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-26"></a> <span class="math display">\[ f_{2}(x,u)\;=\;u \tag{18.26} \]</span></p>
+<p>If, for example, we wish to transform this system to the linear type shown in Eq. (18.13), then from Eq. (18.20) the new variable z is obtained from:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-32"></a> <span class="math display">\[ z=\int\frac{dx}{x^{1/2}} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-27"></a> <span class="math display">\[ z=2x^{1/2} \tag{18.27} \]</span></p>
+<p>and from Eq. (18.21) in conjunction with Eqs. (18.25) and (18.26), the control equation is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-28"></a> <span class="math display">\[ u\;=\;\nu x^{1/2} \tag{18.28} \]</span></p>
+</section>
+</section>
+<section id="sec-controller-design-and-simulation-results" class="level2">
+<h2 class="anchored" data-anchor-id="sec-controller-design-and-simulation-results">Controller Design and Simulation Results</h2>
+<p>We now wish to apply these results to a specific flow system shown in Figure 18.5, a cylindrical pipe for which <span class="math inline">\(A = 22.062 \, cm^2\)</span> (I.D. is 5.3 cm) and, from previous experimentation, it is known that the dependence of the outflowrate on the liquid level in the pipe is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-21-controller-design-for-nonlinear-systems-35"></a> <span class="math display">\[ F_{o u t}=A\times0.1176\ h^{1/2}\ cm^{3}/s \]</span></p>
+<p>(These are actual specifications for a level control system used for instructional purposes in the Process Control laboratory at the University of Wisconsin–Madison.)</p>
+<!-- OCR source: page-0663.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-18-5"></a> <a href="../images/page-0663-bbox_277_67_613_270.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../images/page-0663-bbox_277_67_613_270.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 18.5.</strong> The liquid level system.</p>
+</div>
+<p>The control system is implemented as follows:</p>
+<ol type="1">
+<li><p>Obtain the actual measurement x (in this case h) from the process.</p></li>
+<li><p>Calculate z from Eq. (18.27); i.e., take the square root, and multiply by 2 (the constant multiplication is actually unnecessary, as it merely scales the variable).</p></li>
+<li><p>From the same expression, given the desired value for x, obtain the desired value for z; i.e., <span class="math inline">\(z_d = 2\sqrt{x_d}\)</span>.</p></li>
+<li><p>The PI controller (tuned for the linear, transformed system Eq. (18.13)) receives z and <span class="math inline">\(z_{d}\)</span>, and prescribes <span class="math inline">\(v(t)\)</span>, the control action required for the linear pseudo-system.</p></li>
+<li><p>The actual flowrate implemented on the real, nonlinear flow system is obtained from Eq. (18.28); a control law nonlinear in the original process variable x.</p></li>
+</ol>
+<p>It is interesting to note that the transformation controller bases the prescribed inflowrate on a product of the control action for the linear pseudo-system and the square root of the liquid level in the tank. The physical implications of this are particularly important: the nonlinearity in the flow system is caused by the fact that the outflow is proportional to the square root of the liquid level in the tank; the transformation controller is seen to take advantage of this fact by adopting the indicated strategy. The conventional PI control strategy will base the inlet flowrate on the actual liquid level in the tank; the transformation controller bases its action on the product of the output of a linear controller, and the square root of the liquid level.</p>
+<p>Using controller parameters <span class="math inline">\(K_c = 90\)</span> and <span class="math inline">\(K_I = K_c / \tau_I = 0.2\)</span> (for the PI controller tuned for the linear pseudo-system), the response of the example flow system to a set-point change in the liquid level from 40 to 75 cm, operating under the nonlinear transformation controller, is shown in the dashed line in Figure 18.6.</p>
+<p>A conventional PI controller using the same controller parameters resulted in an almost unstable system. Upon further reducing the controller settings to <span class="math inline">\(K_{c}=9\)</span> and <span class="math inline">\(K_{I}=K_{c}/\tau_{I}=1\)</span>, the system response to the same set-point change under conventional PI control (i.e., decisions on the inlet flowrate are taken using direct level measurements) is shown in the solid line. <!-- OCR source: page-0664.md --></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-18-6"></a> <a href="../images/page-0664-bbox_247_59_852_311.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../images/page-0664-bbox_247_59_852_311.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 18.6.</strong> Flow system response to set-point change; dashed line: nonlinear controller; solid line: conventional PI controller.</p>
+</div>
+<p>As we would expect, the transformation controller performs better than the conventional PI controller.</p>
+<p>Application of the nonlinear transformation strategy is restricted by the following considerations:</p>
+<p>• The nonlinear transformations are not always easy to find (see Refs. [8, 9] for some general approaches).</p>
+<p>• The success of the controller design is dependent on having a good nonlinear process model — something that is unusual in practice.</p>
+<p>Thus it is not a universally applicable control system design procedure.</p>
+</section>
+<section id="sec-18-5" class="level2">
+<h2 class="anchored" data-anchor-id="sec-18-5">18.5 SUMMARY</h2>
+<p>What we have presented in this chapter is no more than a somewhat brief overview of what is available for designing more effective controllers for nonlinear processes. We have indicated the conditions under which the classical approach of linearization followed by linear controller design will yield acceptable behavior and provided strong reasons for why this approach is still very pervasive in practice despite the fact that virtually all process systems of interest are nonlinear.</p>
+<p>When the nonlinearities of a process are mild, the classical approach is recommended, as there is no real advantage in using any of the more complicated approaches. When the nonlinearities are more pronounced, the classical controller will not be as effective, and alternative approaches are called for. The various adaptive control schemes will usually work well under these conditions.</p>
+<p>The technique of variable transformations was also presented for those situations in which the nonlinearities in the process are to be recognized explicitly and taken into account in the design of effective controllers. Like most other model-based controller design techniques, it is expected to be susceptible to modeling errors.</p>
+<!-- OCR source: page-0665.md -->
+<p>Research in nonlinear process control is rapidly developing and useful results are continuing to appear. Thus in the future there will be more to be learned about nonlinear control system designs.</p>
+</section>
+<section id="sec-references-and-suggested-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</h2>
+<ol type="1">
+<li><p>Sastry, S. and M. Bodson, Adaptive Control, Prentice-Hall, Englewood Cliffs, NJ (1989)</p></li>
+<li><p>Landau, I. D., Adaptive Control—The Model Reference Approach, Marcel-Dekker, New York (1979)</p></li>
+<li><p>Åström, K. J. and B. Wittenmark, Adaptive Control, Addison-Wesley, New York (1989)</p></li>
+<li><p>Åström, K. J. and B. Wittenmark, “On Self-Tuning Regulators,” Automatica, 9, 185 (1973)</p></li>
+<li><p>Narendra, K. S. and R. V. Monopoli, Applications of Adaptive Control, Academic Press, New York (1980)</p></li>
+<li><p>Ogunnaike, B. A., “Controller Design for Nonlinear Processes via Variable Transformations,” I.&amp;EC Proc. Des. Dev., 25 (1), 241 (1986)</p></li>
+<li><p>Hoo, K. and J. C. Kantor, “An Exothermic Reactor is Feedback Equivalent to a Linear System,” Chem. Eng. Comm., 37, 1 (1985)</p></li>
+<li><p>Hunt, L. R., R. Su, and G. Meyer, “Design for Multi-Input Nonlinear Systems,” Differential Geometry Control Theory (R.W. Brockett, R.S. Millman, H.J. Sussmann, ed.), Birkhäuser (1983)</p></li>
+<li><p>Su, R., “On Linear Equivalents of Nonlinear Systems,” Systems and Control Letters, 2(1), 48 (1982)</p></li>
+<li><p>Reboulet, C. and C. Champetier, “A New Method for Linearizing Nonlinear Systems: The Pseudolinearization,” Int. J. Control, 40 (4), 631 (1984)</p></li>
+</ol>
+</section>
+<section id="sec-review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-review-questions">REVIEW QUESTIONS</h2>
+<ol type="1">
+<li><p>Why is it that despite the fact that virtually all physical systems are nonlinear in character, much of chemical process control focuses on linear systems?</p></li>
+<li><p>What are the different ways by which controller design may be carried out for nonlinear systems?</p></li>
+<li><p>What are some of the important factors to consider in deciding on which nonlinear controller design strategy to adopt?</p></li>
+<li><p>In dealing with nonlinear systems, when is it appropriate to use the popular classical approach of linearizing and subsequent linear controller design?</p></li>
+<li><p>When is it inadvisable to adopt the classical approach to nonlinear controller design?</p></li>
+<li><p>What are the three most popular adaptive control schemes, and what differentiates one from the other?</p></li>
+<li><p>What is required for a typical scheduled adaptive control scheme to be effective?</p></li>
+<li><p>What are the basic principles and the key components of model reference adaptive control?</p></li>
+</ol>
+<!-- OCR source: page-0666.md -->
+<ol start="9" type="1">
+<li><p>What are the basic principles of self-tuning adaptive control?</p></li>
+<li><p>What is the single most essential feature of the self-tuning controller?</p></li>
+<li><p>What is the fundamental premise of the variable transformation approach to nonlinear controller design?</p></li>
+<li><p>Why is the variable transformation approach not always very practical?</p></li>
+</ol>
+</section>
+<section id="sec-problems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-problems">PROBLEMS</h2>
+<p>18.1 A reactor similar to the one discussed in Doyle, Ogunnaike, and Pearson (1992), <span class="math inline">\(^{\dagger}\)</span> used for the free-radical polymerization of methylmethacrylate (MMA) using azo-bis-isobutyronitrile (AIBN) as initiator, and toluene as solvent, is modeled by the following set of equations:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-1"></a> <span class="math display">\[ \frac{d\xi_{1}}{d t}\;=\;3(6-\xi_{1})-1.4\xi_{1}\sqrt{\xi_{2}} \tag{P18.1} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-2"></a> <span class="math display">\[ \frac{d\xi_{2}}{d t}\;=\;50\mu\;-\;3\xi_{2} \tag{P18.2} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-3"></a> <span class="math display">\[ \frac{d\xi_{3}}{d t}\;=\;0.001\xi_{1}\sqrt{\xi_{2}}\;+\;0.035\;\xi_{2}\;-\;10\xi_{3} \tag{P18.3} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-4"></a> <span class="math display">\[ \frac{d\xi_{4}}{d t}\;=\;130\xi_{1}\sqrt{\xi_{2}}\;-\;10\xi_{4} \tag{P18.4} \]</span></p>
+<p>along with:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-5"></a> <span class="math display">\[ \eta\;=\;\frac{\xi_{4}}{\xi_{3}} \tag{P18.5} \]</span></p>
+<p>As previously noted in Problem 10.9, <span class="math inline">\(\xi_{1}\)</span>, <span class="math inline">\(\xi_{2}\)</span>, <span class="math inline">\(\xi_{3}\)</span>, and <span class="math inline">\(\xi_{4}\)</span>, respectively represent the dimensionless monomer concentration, initiator concentration, bulk zeroth moment, and bulk first moment; <span class="math inline">\(\eta\)</span> is the number average molecular weight; and <span class="math inline">\(\mu\)</span> is the volumetric flowrate of the initiator.</p>
+<ol type="a">
+<li><p>Given an operating steady-state value, <span class="math inline">\(\mu^* = 0.02\)</span>, obtain from the modeling equations the corresponding steady-state values for <span class="math inline">\(\xi_1^*\)</span>, <span class="math inline">\(\xi_2^*\)</span>, <span class="math inline">\(\xi_3^*\)</span>, <span class="math inline">\(\xi_4^*\)</span>, and <span class="math inline">\(\eta^*\)</span>.</p></li>
+<li><p>Starting from these steady-state conditions, obtain a process reaction curve directly from these nonlinear set of equations (using a differential equation solver), for a 25% increase in the nominal value of <span class="math inline">\(\mu\)</span>. Design a PID controller from this process reaction curve, using the time-integral tuning rules (for set-point changes), and design another PID controller using the Ziegler-Nichols tuning rules. Which controller is more conservative?</p></li>
+<li><p>Evaluate the performance of the Ziegler-Nichols controller (on the nonlinear model equations) for a step change of 2,000 in the number average molecular weight set-point. Plot the closed-loop system response</p></li>
+</ol>
+<p>18.2 (a) Revisit Problem 18.1. This time, linearize the model equations around the steady-state values obtained in part (a), define the deviation variables <span class="math inline">\(x_1 = \xi_1 - \xi_1^*\)</span>, <span class="math inline">\(i = 1, 2, 3, 4\)</span>; <span class="math inline">\(y = \eta - \eta^*\)</span>; <span class="math inline">\(u = \mu - \mu^*\)</span>; and obtain an approximate transfer function model relating <span class="math inline">\(y\)</span> to <span class="math inline">\(u\)</span>. Using the Bode stability criterion and the Ziegler-Nichols tuning</p>
+<p>† F. J. Doyle, III, B. A. Ogunnaike, and R. K. Pearson, “Nonlinear Model Predictive Control Using Second-Order Volterra Models,” Preprints of the annual A.I.Ch.E. meeting, Miami Beach, FL, Nov.&nbsp;1992.</p>
+<!-- OCR source: page-0667.md -->
+<p>rules, design a PID controller for the polymerization reactor with the aid of this approximate transfer function. Implement the controller and evaluate its performance for the same step change of 2,000 in the number average molecular weight set-point investigated in Problem 18.1(c); compare the performance of the two controllers.</p>
+<ol start="2" type="a">
+<li>If confronted with this polymer reactor control problem in practice, under what conditions would the controller design procedure illustrated in Problem 18.1 be preferable over the one used in part (a); and under what conditions will the preference be reversed?</li>
+</ol>
+<p>18.3 The dynamic behavior of the isothermal series/parallel Van de Vusse reaction taking place in a CSTR may be modeled by the following equations (cf.&nbsp;E. Hernandez (1992), Ph. D. thesis, Georgia Institute of Technology, Chapter 4):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-6"></a> <span class="math display">\[ \frac{d\xi_{1}}{d t}=-50\xi_{1}-10\xi_{1}^{2}+(10-\xi_{1})\mu \tag{P18.6} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-7"></a> <span class="math display">\[ \frac{d\xi_{2}}{d t}=50\xi_{1}-100\xi_{2}-\xi_{2}\mu \tag{P18.7} \]</span></p>
+<p>along with:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-8"></a> <span class="math display">\[ \eta\;=\;\xi_{2} \tag{P18.8} \]</span></p>
+<p>where <span class="math inline">\(\xi_{1}, \xi_{2}\)</span>, are, respectively, the dimensionless reactant and product concentration in the reactor, <span class="math inline">\(\mu\)</span> is the dimensionless dilution rate, and <span class="math inline">\(\eta\)</span> is a measurement of the dimensionless product concentration.</p>
+<ol type="a">
+<li><p>Given an operating steady-state value of <span class="math inline">\(\mu^* = 17.5\)</span> for the dilution rate, obtain from the modeling equations the corresponding steady-state values for <span class="math inline">\(\xi_1^*\)</span>, <span class="math inline">\(\xi_2^*\)</span> (and hence <span class="math inline">\(\eta^*\)</span>). Linearize the model around this steady state, define the deviation variables <span class="math inline">\(x_1 = \xi_1 - \xi_1^*\)</span>; <span class="math inline">\(i = 1, 2\)</span>; <span class="math inline">\(y = \eta - \eta^*\)</span>; <span class="math inline">\(u = \mu - \mu^*\)</span>; and obtain an approximate transfer function model relating <span class="math inline">\(y\)</span> to <span class="math inline">\(u\)</span> for this process. What does the transfer function reveal about the character of this process at this particular steady state?</p></li>
+<li><p>Using a nonlinear differential equation solver, obtain a simulation of the process response to a step change in dilution rate from 17.5 to 30.0. Obtain the commensurate step response using the linearized model derived in part (a). Compare these two responses and comment on whether or not the approximate linear model captures the qualitative process behavior adequately.</p></li>
+<li><p>Using the Bode stability criterion and the Ziegler-Nichols tuning rules, design a PI controller for this process with the aid of the approximate transfer function. Implement this controller on the nonlinear process and evaluate its performance if a step change in the value of <span class="math inline">\(\xi_{2}\)</span> from the initial steady-state value obtained in part (a) to a new value of 1.0 is desired.</p></li>
+<li><p>Again, using the Bode stability criterion and the Ziegler-Nichols tuning rules, design a PID controller for the process and repeat part (c). Compare the performance of the PI and PID controllers. It is normally expected that for such processes as this, the PID controller should provide the superior performance. Why should this be the case, and does this particular PID controller live up to these expectations?</p></li>
+</ol>
+<p>18.4 Revisit Problem 18.3. With the aid of the approximate transfer function obtained in part (a), design an appropriate compensator for this process, and implement this along with the PI controller designed in part (c) on the nonlinear system. Evaluate the performance for the same step change investigated in Problem 18.3(c). Compare this performances first with that of the PI controller without the compensator, and then with the performance of the PID controller investigated in Problem 18.3(d).</p>
+<!-- OCR source: page-0668.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-18-23-2"></a> <span class="math display">\[ A\frac{dh}{dt}=F_{i}-c\sqrt{h} \tag{18.23} \]</span></p>
+<ol type="a">
+<li><p>Revisit Example 18.1, where, using the approximate transfer function given in Eq. (18.1), a static PI controller was designed for this process by pole placement. The process parameters taken from Example 10.2 are: <span class="math inline">\(A = 0.25 \, m^2\)</span>, <span class="math inline">\(c = 0.5 \, m^{5/2}/min\)</span>, <span class="math inline">\(h_s = 0.36 \, m\)</span>. Implement this controller on the nonlinear system, and evaluate its performance for a step change in the level set-point from 0.36 to 0.5 m. Plot this response.</p></li>
+<li><p>Design a scheduled adaptive PI controller for this process if, with the controller used in part (a) as the basis, the objective is to maintain constant the product of the controller gain and the apparent process gain. Write an explicit expression for how the controller gain should change with the level in the tank. Implement this scheduled adaptive PI controller on the nonlinear process, using the same static integral time constant as in part (a), and evaluate the performance for the same step change in the level set-point. Compare the responses.</p></li>
+</ol>
+</section>
+<section id="sec-18-6" class="level2">
+<h2 class="anchored" data-anchor-id="sec-18-6">18.6 The mathematical model for the level of gasoline in a hemispherical storage tank was given in Problem 10.4 as:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-p10-9"></a> <span class="math display">\[ \frac{dh}{dt}=\frac{1}{\pi}\frac{1}{(2Rh-h^{2})}\left(F_{i}-ch^{1/2}\right) \tag{P10.9} \]</span></p>
+<p>where R is the radius of the hemispherical tank, and <span class="math inline">\(F_{i}\)</span> is the flowrate of gasoline into the storage tank. Follow the procedure of Section 18.4.1 and derive the expressions for the transformations required to convert this model to the form given in Eq. (18.12):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-12-2"></a> <span class="math display">\[ \frac{dz}{dt}=az+bv \tag{18.12} \]</span></p>
+<p>If instead it is desired to convert the model to the form in Eq. (18.13):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-18-13-2"></a> <span class="math display">\[ \frac{dz}{dt}=a+bv \tag{18.13} \]</span></p>
+<p>what nonlinear transformation will be required?</p>
+<p>18.7 A mathematical model for the isolated population dynamics of a typical autoregenerative biological system is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-9"></a> <span class="math display">\[ \frac{d\xi}{d t}=\alpha\xi\left(\mu-\xi\right) \tag{P18.9} \]</span></p>
+<p>where</p>
+<p><span class="math inline">\(\xi\)</span> is the instantaneous population variable</p>
+<p><span class="math inline">\(\alpha\)</span> is a characteristic constant of the biological system</p>
+<p><span class="math inline">\(\mu\)</span> is the independent “source” term</p>
+<ol type="a">
+<li>For any given constant value <span class="math inline">\(\mu = \mu^*\)</span>, solve the model Eq. (P18.9) explicitly, given the initial population <span class="math inline">\(\xi_0\)</span> at <span class="math inline">\(t = 0\)</span>, and show that the time behavior of <span class="math inline">\(\xi\)</span> is given by:</li>
+</ol>
+<!-- OCR source: page-0669.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-10"></a> <span class="math display">\[ \xi=\frac{\mu^{*}}{1+\left(\frac{\mu^{*}}{\xi_{0}}-1\right)e^{-\alpha\mu^{*}t}} \tag{P18.10} \]</span></p>
+<p>and hence establish that at steady state, as <span class="math inline">\(t \to \infty\)</span>, <span class="math inline">\(\xi \to \mu^*\)</span>. Also establish from the nonlinear model in Eq. (P18.9) the steady-state relationship between the nontrivial equilibrium points <span class="math inline">\(\xi^*\)</span> and <span class="math inline">\(\mu^*\)</span>. What does this indicate about the process steady-state gain?</p>
+<ol start="2" type="a">
+<li><p>Linearize this model around an arbitrarily specified equilibrium point indicated by <span class="math inline">\(\xi^*\)</span> and <span class="math inline">\(\mu^*\)</span>, define the deviation variables <span class="math inline">\(x = \xi - \xi^*\)</span> and <span class="math inline">\(u = \mu - \mu^*\)</span>, obtain an approximate transfer function relating <span class="math inline">\(x\)</span> to <span class="math inline">\(u\)</span>, and show that the steady-state gain indicated by this approximate transfer function is in fact entirely independent of the actual equilibrium point around which the model was linearized. What is the indicated apparent time constant?</p></li>
+<li><p>For a particular system with characteristic constant <span class="math inline">\(\alpha = 2.5\)</span>, and an initial population variable <span class="math inline">\(\xi_0 = 2\)</span>, obtain the response to a change in the source term from its initial value to <span class="math inline">\(\mu = 5.0\)</span> using the nonlinear model. Obtain the commensurate response using the approximate transfer function. Plot and compare these two responses.</p></li>
+<li><p>Given that the population variable <span class="math inline">\(\xi\)</span> can only be measured with a device that introduces a time delay of 5 units, i.e.:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p18-11"></a> <span class="math display">\[ \eta\;=\;\xi(t-5) \tag{P18.11} \]</span></p>
+<p>introduce the deviation variable, <span class="math inline">\(y = \eta - \eta^*\)</span>, and obtain the transfer function relating y to u. With the aid of this transfer function, design a PID controller for the process using the time integral tuning criteria (for set-point changes). Implement this controller on the nonlinear process and evaluate its performance for a unit step change in the desired set-point of the measured value of <span class="math inline">\(\xi\)</span> from its initial value of 2. Plot this response and comment on the controller performance.</p>
+<!-- OCR source: page-0670.md -->
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="pagination-link" aria-label="Controller Design For Processes With Difficult Dynamics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/22-model-based-control.html" class="pagination-link" aria-label="Model-Based Control">
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Model-Based Control</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>23&nbsp; Model-Based Control – Process dynamics, modeling, and control</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/23-introduction-to-multivariable-systems.html" rel="next">
+<link href="../chapters/21-controller-design-for-nonlinear-systems.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bf8541b1296accc9344c8d492b94c564.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/22-model-based-control.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Model-Based Control</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Process dynamics, modeling, and control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introductory Concepts Of Process Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Introduction To Control System Implementation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Basic Elements Of Dynamic Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Process Model</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Inverse-Response Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Time-Delay Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Frequency-Response Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Nonlinear Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Stability</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Part III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Theoretical Process Modeling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Process Identification: Empirical Process Modeling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Part IV</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Feedback Control Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Conventional Feedback Controller Design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Design Of More Complex Control Structures</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Model-Based Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Introduction To Multivariable Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Design Of Multivariable Controllers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Introduction To Sampled-Data Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Design Of Digital Controllers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Model Predictive Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Statistical Process Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Selected Topics In Advanced Process Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Review Of Matrix Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Computer-Aided Control System Design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Author Index</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Subject Index</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-19-1" id="toc-sec-19-1" class="nav-link active" data-scroll-target="#sec-19-1">19.1 INTRODUCTION</a>
+  <ul class="collapse">
+  <li><a href="#sec-19-1-1" id="toc-sec-19-1-1" class="nav-link" data-scroll-target="#sec-19-1-1">19.1.1 Solving the Process Control Problem</a></li>
+  <li><a href="#sec-19-1-2" id="toc-sec-19-1-2" class="nav-link" data-scroll-target="#sec-19-1-2">19.1.2 Model-Based Approaches</a></li>
+  </ul></li>
+  <li><a href="#sec-19-2" id="toc-sec-19-2" class="nav-link" data-scroll-target="#sec-19-2">19.2 CONTROLLER DESIGN BY DIRECT SYNTHESIS</a>
+  <ul class="collapse">
+  <li><a href="#sec-19-2-1" id="toc-sec-19-2-1" class="nav-link" data-scroll-target="#sec-19-2-1">19.2.1 The Controller Synthesis Problem</a></li>
+  </ul></li>
+  <li><a href="#sec-specifying-the-desired-closed-loop-behavior" id="toc-sec-specifying-the-desired-closed-loop-behavior" class="nav-link" data-scroll-target="#sec-specifying-the-desired-closed-loop-behavior">Specifying The Desired Closed-Loop Behavior</a>
+  <ul class="collapse">
+  <li><a href="#sec-19-2-2" id="toc-sec-19-2-2" class="nav-link" data-scroll-target="#sec-19-2-2">19.2.2 Synthesis for Low-Order Systems</a></li>
+  </ul></li>
+  <li><a href="#sec-pure-gain-processes" id="toc-sec-pure-gain-processes" class="nav-link" data-scroll-target="#sec-pure-gain-processes">Pure Gain Processes</a></li>
+  <li><a href="#sec-pure-capacity-processes" id="toc-sec-pure-capacity-processes" class="nav-link" data-scroll-target="#sec-pure-capacity-processes">Pure Capacity Processes</a></li>
+  <li><a href="#sec-first-order-processes" id="toc-sec-first-order-processes" class="nav-link" data-scroll-target="#sec-first-order-processes">First-Order Processes</a>
+  <ul class="collapse">
+  <li><a href="#sec-19-2-3" id="toc-sec-19-2-3" class="nav-link" data-scroll-target="#sec-19-2-3">19.2.3 Synthesis for Higher Order Systems</a></li>
+  <li><a href="#sec-19-2-4" id="toc-sec-19-2-4" class="nav-link" data-scroll-target="#sec-19-2-4">19.2.4 Synthesis for Processes with Complex Dynamics</a></li>
+  </ul></li>
+  <li><a href="#sec-synthesis-for-time-delay-systems" id="toc-sec-synthesis-for-time-delay-systems" class="nav-link" data-scroll-target="#sec-synthesis-for-time-delay-systems">Synthesis for Time-Delay Systems</a></li>
+  <li><a href="#sec-the-direct-synthesis-controller-in-the-smith-predictor-form" id="toc-sec-the-direct-synthesis-controller-in-the-smith-predictor-form" class="nav-link" data-scroll-target="#sec-the-direct-synthesis-controller-in-the-smith-predictor-form">The Direct Synthesis Controller in the Smith Predictor Form</a></li>
+  <li><a href="#sec-approximate-classical-controller-forms" id="toc-sec-approximate-classical-controller-forms" class="nav-link" data-scroll-target="#sec-approximate-classical-controller-forms">Approximate Classical Controller Forms</a></li>
+  <li><a href="#sec-synthesis-for-inverse-response-systems" id="toc-sec-synthesis-for-inverse-response-systems" class="nav-link" data-scroll-target="#sec-synthesis-for-inverse-response-systems">Synthesis for Inverse-Response Systems</a></li>
+  <li><a href="#sec-synthesis-for-open-loop-unstable-systems" id="toc-sec-synthesis-for-open-loop-unstable-systems" class="nav-link" data-scroll-target="#sec-synthesis-for-open-loop-unstable-systems">Synthesis for Open-Loop Unstable Systems</a></li>
+  <li><a href="#sec-robust-stability-problems" id="toc-sec-robust-stability-problems" class="nav-link" data-scroll-target="#sec-robust-stability-problems">Robust Stability Problems</a></li>
+  <li><a href="#sec-robust-controller-synthesis" id="toc-sec-robust-controller-synthesis" class="nav-link" data-scroll-target="#sec-robust-controller-synthesis">Robust Controller Synthesis</a></li>
+  <li><a href="#sec-note" id="toc-sec-note" class="nav-link" data-scroll-target="#sec-note">Note:</a>
+  <ul class="collapse">
+  <li><a href="#sec-19-2-5" id="toc-sec-19-2-5" class="nav-link" data-scroll-target="#sec-19-2-5">19.2.5 Summary of Direct Synthesis Formulas</a></li>
+  <li><a href="#sec-19-2-6" id="toc-sec-19-2-6" class="nav-link" data-scroll-target="#sec-19-2-6">19.2.6 Direct Synthesis for Nonlinear Systems</a></li>
+  </ul></li>
+  <li><a href="#sec-19-3" id="toc-sec-19-3" class="nav-link" data-scroll-target="#sec-19-3">19.3 INTERNAL MODEL CONTROL</a>
+  <ul class="collapse">
+  <li><a href="#sec-19-3-1" id="toc-sec-19-3-1" class="nav-link" data-scroll-target="#sec-19-3-1">19.3.1 Motivation</a></li>
+  <li><a href="#sec-19-3-2" id="toc-sec-19-3-2" class="nav-link" data-scroll-target="#sec-19-3-2">19.3.2 Basic Features and Properties of IMC</a></li>
+  </ul></li>
+  <li><a href="#sec-closed-loop-transfer-function-relations-and-controller-properties" id="toc-sec-closed-loop-transfer-function-relations-and-controller-properties" class="nav-link" data-scroll-target="#sec-closed-loop-transfer-function-relations-and-controller-properties">Closed-Loop Transfer Function Relations and Controller Properties</a>
+  <ul class="collapse">
+  <li><a href="#sec-1-nominal-closed-loop-stability" id="toc-sec-1-nominal-closed-loop-stability" class="nav-link" data-scroll-target="#sec-1-nominal-closed-loop-stability">1. Nominal Closed-Loop Stability</a></li>
+  <li><a href="#sec-2-perfect-control" id="toc-sec-2-perfect-control" class="nav-link" data-scroll-target="#sec-2-perfect-control">2. “Perfect” Control</a></li>
+  <li><a href="#sec-3-offset-free-control" id="toc-sec-3-offset-free-control" class="nav-link" data-scroll-target="#sec-3-offset-free-control">3. “Offset-free” Control</a></li>
+  <li><a href="#sec-19-3-3" id="toc-sec-19-3-3" class="nav-link" data-scroll-target="#sec-19-3-3">19.3.3 Design and Implementation of Internal Model Controllers</a></li>
+  <li><a href="#sec-1-process-model-factorization" id="toc-sec-1-process-model-factorization" class="nav-link" data-scroll-target="#sec-1-process-model-factorization">1. Process model factorization:</a></li>
+  </ul></li>
+  <li><a href="#sec-19-4" id="toc-sec-19-4" class="nav-link" data-scroll-target="#sec-19-4">19.4 GENERIC MODEL CONTROL</a></li>
+  <li><a href="#sec-relationship-between-gmc-and-other-model-based-schemes" id="toc-sec-relationship-between-gmc-and-other-model-based-schemes" class="nav-link" data-scroll-target="#sec-relationship-between-gmc-and-other-model-based-schemes">Relationship between GMC and Other Model-Based Schemes</a></li>
+  <li><a href="#sec-gmc-for-higher-order-systems" id="toc-sec-gmc-for-higher-order-systems" class="nav-link" data-scroll-target="#sec-gmc-for-higher-order-systems">GMC for Higher Order Systems</a></li>
+  <li><a href="#sec-19-5" id="toc-sec-19-5" class="nav-link" data-scroll-target="#sec-19-5">19.5 OPTIMIZATION APPROACHES</a></li>
+  <li><a href="#sec-19-6" id="toc-sec-19-6" class="nav-link" data-scroll-target="#sec-19-6">19.6 SUMMARY</a></li>
+  <li><a href="#sec-references-and-suggested-further-reading" id="toc-sec-references-and-suggested-further-reading" class="nav-link" data-scroll-target="#sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</a></li>
+  <li><a href="#sec-review-questions" id="toc-sec-review-questions" class="nav-link" data-scroll-target="#sec-review-questions">REVIEW QUESTIONS</a></li>
+  <li><a href="#sec-problems" id="toc-sec-problems" class="nav-link" data-scroll-target="#sec-problems">PROBLEMS</a></li>
+  <li><a href="#sec-19-2-2" id="toc-sec-19-2-2" class="nav-link" data-scroll-target="#sec-19-2-2">19.2 Obtain the direct synthesis controller for the process whose transfer function is given as:</a></li>
+  <li><a href="#sec-19-6-2" id="toc-sec-19-6-2" class="nav-link" data-scroll-target="#sec-19-6-2">19.6 Revisit Problem 19.5 for the specific situation in which the true process transfer function is given as:</a></li>
+  <li><a href="#sec-19-11" id="toc-sec-19-11" class="nav-link" data-scroll-target="#sec-19-11">19.11 [This problem is open ended]</a></li>
+  <li><a href="#sec-19-12" id="toc-sec-19-12" class="nav-link" data-scroll-target="#sec-19-12">19.12 The following model has been given for a CSTR in which an isothermal second-order reaction is taking place:</a></li>
+  <li><a href="#sec-part-ivb" id="toc-sec-part-ivb" class="nav-link" data-scroll-target="#sec-part-ivb">part IVB</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="chapter-22-model-based-control" class="quarto-section-identifier"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Model-Based Control</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-0671.md -->
+<p>So far, feedback controller design has been approached from the classical viewpoint in which the controller structure choice is restricted to the PID form, and design guidelines are used merely to choose appropriate parameters for this prespecified class of controllers.</p>
+<p>There is an alternative approach in which what is specified a priori is the dynamic behavior desired of the control system — not the controller structure; the design procedure is then invoked to derive the controller (the structure as well as the parameters) that will achieve the prespecified desired objectives. This completely different controller design paradigm involves the explicit use of a process model directly; it is therefore often referred to as model-based control. The objective of this chapter is to introduce the concepts of model-based control, and then to discuss some of the most common model-based control techniques.</p>
+<section id="sec-19-1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-1">19.1 INTRODUCTION</h2>
+<p>In introducing the subject matter of Part III, it was stated that the three constituent elements of process analysis are: the inputs to the process, the process model (as an abstraction of the process itself), and the outputs from the process. By specifying any two of these elements, and requiring that the unspecified third be determined from the supplied information, we obtain the three fundamental problems of systems analysis illustrated in Figure 19.1:</p>
+<ol type="1">
+<li><p>The “Process Dynamics” problem: in which the input u is specified along with the model, say, in the form of a transfer function g and the resulting output is to be determined. This was the subject of Part II; it is the most straightforward problem.</p></li>
+<li><p>The “Process Modeling/Identification” problem: in which the process input u and output y are provided (sometimes along with some knowledge of the fundamental laws governing the process operation), and it is required to determine the process model g. This was the subject of Part III; it is the most difficult problem.</p></li>
+</ol>
+<!-- OCR source: page-0672.md -->
+<ol start="3" type="1">
+<li>The “Process Control” problem: in which the desired output <span class="math inline">\(y^{*}\)</span> is specified along with the model g, and the input u required to produce such an output is to be determined. This is the subject of Part IV; it is the most important problem.</li>
+</ol>
+<section id="sec-19-1-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-1-1">19.1.1 Solving the Process Control Problem</h3>
+<p>In solving the “process control” problem in practice, there is the important issue of what physical device will be used to generate the process input u, and also how this device is to be configured in relation to the physical process. When constrained to use specific hardware elements to implement the controller, this necessarily imposes limitations on our freedom to schedule input adjustments. At the same time, by insisting on specifying the desired output behavior explicitly and arbitrarily, the resulting controller requirement may be impossible to realize because of hardware limitations.</p>
+<p>Observe therefore that there are two, apparently mutually exclusive, approaches to solving the posed process control problem: one in which the primary basis is the hardware element available for implementing the controller, with the desired output behavior only of secondary concern; the other in which the primary basis is the desired output behavior, with the hardware element for controller implementation of secondary concern.</p>
+<p>The former is the situation with conventional feedback control: with the prespecified hardware element (the PID controller), the desired output behavior must be defined somewhat more loosely, so that feasible solutions can be found within the constraints imposed by the prespecified controller structure.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-19-1"></a> <a href="../images/page-0672-bbox_346_551_774_875.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/page-0672-bbox_346_551_774_875.jpg" class="img-fluid"></a></p>
+<ol type="a">
+<li><p>The Process Dynamics Problem.</p></li>
+<li><p>The Process Modeling/Identification Problem.</p></li>
+<li><p>The Process Control Problem.</p></li>
+</ol>
+<div class="textbook-figure-caption">
+<p><strong>Figure 19.1.</strong> The three fundamental problems of systems analysis.</p>
+</div>
+<!-- OCR source: page-0673.md -->
+<p>The PID controller parameters thus determined, the resulting output behavior must be evaluated (typically by simulation) for acceptability.</p>
+<p>The latter is the situation with model-based control: the desired output behavior is precisely, and explicitly, specified, and, using the process model explicitly, the controller required to obtain the prespecified behavior is derived. In most cases, a microprocessor-based hardware element may be required to implement the resulting controller, but as we shall soon see, the resulting controllers sometimes take the familiar PID form.</p>
+</section>
+<section id="sec-19-1-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-1-2">19.1.2 Model-Based Approaches</h3>
+<p>There are two approaches to model-based control system design:</p>
+<ol type="1">
+<li>The “Direct Synthesis” Approach: in which the desired output behavior is specified in the form of a trajectory, and the process model is used directly to synthesize the controller required to cause the process output to follow this trajectory exactly. Some of the particular techniques falling under this category, and to be discussed in this chapter, are:</li>
+</ol>
+<p>• Direct Synthesis Control</p>
+<p>• Internal Model Control [1]</p>
+<p>• Generic Model Control [2]</p>
+<ol start="2" type="1">
+<li>The “Optimization” Approach: in which the desired output behavior is specified in the form of an objective function (which may or may not involve an output trajectory explicitly), and the process model is used to derive the controller required to minimize (or maximize) this objective. It is also possible to include some known operating constraints in the optimization objective. Apart from “Optimal Control” which we will review briefly in this chapter, most of the other techniques falling under this category deal with discrete, single-variable or multivariable systems; we will consequently discuss them at the appropriate places in later chapters.</li>
+</ol>
+<p>It should be noted that we have already seen some types of model-based controllers in earlier chapters: the feedforward controller of Chapter 16, the Smith predictor, and the inverse-response compensator of Chapter 17 are all model-based controllers. They all use the process model explicitly in deriving the resulting controllers; and without making the issue of the hardware required for implementation the foremost concern, the primary basis for each technique is a clearly defined output behavior objective: For feedforward control it is “perfect” disturbance rejection, while for the Smith predictor and the inverse-response compensator it is elimination of the time-delay term, and the right-half plane zero, respectively, from the closed-loop transfer function.</p>
+<p>Let us now begin our discussion of the other model-based control techniques by starting with the one closest in form to the feedback controllers with which we are already familiar.</p>
+<!-- OCR source: page-0674.md -->
+</section>
+</section>
+<section id="sec-19-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-2">19.2 CONTROLLER DESIGN BY DIRECT SYNTHESIS</h2>
+<section id="sec-19-2-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-2-1">19.2.1 The Controller Synthesis Problem</h3>
+<p>Consider the block diagram of Figure 19.2, where g represents the consolidated transfer function for the process + measurement device + final control element. In this case the closed-loop transfer function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-1"></a> <span class="math display">\[ y(s)\;=\;\frac{g g_{c}}{1+g g_{c}}y_{d}(s) \tag{19.1} \]</span></p>
+<p>Suppose now that we require the closed-loop behavior to be:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-2"></a> <span class="math display">\[ y(s)\;=\;q(s)y_{d}(s) \tag{19.2} \]</span></p>
+<p>where <span class="math inline">\(q(s)\)</span> is a specific, predetermined transfer function of our choice. The choice of the reference trajectory <span class="math inline">\(q(s)\)</span> depends on the type of closed-loop response desired and on the possible responses from the process. Some particular choices for the reference trajectory are shown in Figure 19.3. Note that for systems with no time delays or inverse response, reference trajectories of type (a) or (b) would be appropriate. However, if the process has a significant time delay, then a reference trajectory of type (c) is required because no controller can overcome the initial delay in the closed-loop response. Similarly, if the process has an inverse response, then the reference trajectory must allow inverse response.</p>
+<p>Having defined an appropriate form for the reference trajectory, the controller synthesis problem is now posed as follows:</p>
+<p>What is the form of the controller <span class="math inline">\(g_{c}\)</span> required to produce in the process the closed-loop behavior represented by the reference trajectory <span class="math inline">\(q(s)\)</span>?</p>
+<p>In other words, given q and g, find the <span class="math inline">\(g_{c}\)</span> required to make the process closed-loop transfer function exactly equal to q. Noting that the closed-loop behavior (as represented in Eq. (19.1)) will be as we desire it to be in Eq. (19.2) if, and only if:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-3"></a> <span class="math display">\[ q(s)\;=\;\frac{g g_{c}}{1+g g_{c}} \tag{19.3} \]</span></p>
+<p>then the controller synthesis problem reduces to solving Eq. (19.3) for <span class="math inline">\(g_{c}\)</span> to yield:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-4"></a> <span class="math display">\[ g_{c}=\frac{1}{g}\left(\frac{q}{1-q}\right) \tag{19.4} \]</span></p>
+<p><a class="textbook-anchor figure-anchor" id="fig-19-2"></a> <a href="../images/page-0674-bbox_336_821_771_901.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/page-0674-bbox_336_821_771_901.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 19.2.</strong> Block diagram of a feedback control system.</p>
+</div>
+<!-- OCR source: page-0675.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-19-3"></a> <a href="../images/page-0675-bbox_199_68_673_583.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-0675-bbox_199_68_673_583.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 19.3.</strong> Some possible reference trajectories for model-based control.</p>
+</div>
+<p>This is the controller synthesis formula from which, given the process model g, we may derive the controller <span class="math inline">\(g_{c}\)</span> required for obtaining any desired closed-loop behavior represented by q.</p>
+<p>Observe that there are no restrictions on the form this controller can take; for this reason, we may also expect that there will be no guarantees that the controller will be implementable in all cases. However, we shall see that if q is chosen appropriately, the synthesized controller <span class="math inline">\(g_{c}\)</span> will take on practical forms. In particular, we will show that in some important cases, the synthesized controller actually takes the familiar form of conventional PID controllers.</p>
+</section>
+</section>
+<section id="sec-specifying-the-desired-closed-loop-behavior" class="level2">
+<h2 class="anchored" data-anchor-id="sec-specifying-the-desired-closed-loop-behavior">Specifying The Desired Closed-Loop Behavior</h2>
+<p>The type of controller synthesized using Eq. (19.4) clearly depends on the nature of the transfer function form chosen for q, the desired closed-loop response. To guide us in our choice, let us recall the earlier discussion of Figure 19.3 and supplement this by specifying some of the most important features we would normally expect to find in acceptable closed-loop reference trajectories:</p>
+<!-- OCR source: page-0676.md -->
+<ol type="1">
+<li><p>No steady-state offset,</p></li>
+<li><p>Quick, stable response, having little or no overshoot,</p></li>
+<li><p>A dynamic response which the process is capable of achieving, and</p></li>
+<li><p>A mathematical form which is as simple as possible.</p></li>
+</ol>
+<p>Let us consider first a simple form that is adequate for many processes and that leads to simple controller structures; i.e., the first-order response:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-5"></a> <span class="math display">\[ q(s)\;=\;\frac{1}{\tau_{r}s+1} \tag{19.5} \]</span></p>
+<p>For this choice of q, the controller synthesis formula Eq. (19.4) simplifies to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-6"></a> <span class="math display">\[ g_{c}=\frac{1}{\tau_{r}s}\frac{1}{g} \tag{19.6} \]</span></p>
+<p>Before investigating the various types of controllers prescribed by Eq. (19.6) for various types of process models, it is important to note that this direct synthesis controller involves the inverse of the process model. This feature, common to all model-based controllers, will have significant implications later on, particularly when we consider the issue of synthesis for nonminimum phase systems.</p>
+<p>Also, it is easy to show (see Problem 19.1) that even when the actual plant dynamics are not matched exactly by the model transfer function g, used in Eq. (19.6), provided the overall closed-loop system is stable, this direct synthesis controller does not result in steady-state offset.</p>
+<section id="sec-19-2-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-2-2">19.2.2 Synthesis for Low-Order Systems</h3>
+</section>
+</section>
+<section id="sec-pure-gain-processes" class="level2">
+<h2 class="anchored" data-anchor-id="sec-pure-gain-processes">Pure Gain Processes</h2>
+<p>For these processes, with <span class="math inline">\(g(s) = K\)</span>, Eq. (19.6) gives rise to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-7"></a> <span class="math display">\[ g_{c}=\frac{1}{K\tau_{r}s} \tag{19.7} \]</span></p>
+<p>a pure integral controller with integral time constant <span class="math inline">\(\tau_{I}=K\tau_{r}\)</span>.</p>
+</section>
+<section id="sec-pure-capacity-processes" class="level2">
+<h2 class="anchored" data-anchor-id="sec-pure-capacity-processes">Pure Capacity Processes</h2>
+<p>Since in this case <span class="math inline">\(g(s) = K/s\)</span>, Eq. (19.6) gives rise to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-8"></a> <span class="math display">\[ g_{c}=\frac{1}{K\tau_{r}} \tag{19.8} \]</span></p>
+<p>a pure proportional controller, with gain <span class="math inline">\(K_{c} = 1/K \tau_{r}\)</span>.</p>
+</section>
+<section id="sec-first-order-processes" class="level2">
+<h2 class="anchored" data-anchor-id="sec-first-order-processes">First-Order Processes</h2>
+<p>In this case, with the process transfer function:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-9"></a> <span class="math display">\[ g(s)\;=\;\frac{K}{\tau s\;+\;1} \tag{19.9} \]</span></p>
+<!-- OCR source: page-0677.md -->
+<p>Eq. (19.6) gives the required synthesized controller as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-10"></a> <span class="math display">\[ g_{c}=\frac{\tau s+1}{K\tau_{r}s} \tag{19.10} \]</span></p>
+<p>which may be rearranged to take the more familiar form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-11"></a> <span class="math display">\[ g_{c}=\frac{\tau}{K\tau_{r}}\left(1+\frac{1}{\tau s}\right) \tag{19.11} \]</span></p>
+<p>immediately recognizable as a PI controller with <span class="math inline">\(K_c = \tau/K \tau_r\)</span> and <span class="math inline">\(\tau_I = \tau\)</span>.</p>
+<p>We may summarize the most important implications of the foregoing as follows:</p>
+<ol type="1">
+<li><p>Once the desired speed of the closed-loop response is specified (i.e., a value is chosen for <span class="math inline">\(\tau_{r}\)</span>), for any of the simple low-order processes we have considered, both the controller type and the controller parameters required to achieve the closed-loop objectives specified by Eq. (19.5) are immediately given in the derived controller transfer functions; furthermore, these controller parameters are given in terms of the process model parameters and <span class="math inline">\(\tau_{r}\)</span>.</p></li>
+<li><p>For these simple low-order processes, we observe that the direct synthesis approach prescribes nothing outside of the familiar collection of classical feedback controllers; the advantage with this approach is that it automatically prescribes the controller parameters to go with each controller type.</p></li>
+</ol>
+<p>Let us now consider an illustrative example.</p>
+<p>Example 19.1 DIRECT SYNTHESIS CONTROLLER FOR A FIRST-ORDER SYSTEM.</p>
+<p>Design a controller for the following first-order system:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-12"></a> <span class="math display">\[ g(s)\;=\;\frac{0.66}{6.7s\;+\;1} \tag{19.12} \]</span></p>
+<p>using the direct synthesis approach, and given that the desired closed-loop behavior is as in Eq. (19.5), with <span class="math inline">\(\tau_{r}=5\)</span>. Compare this controller with that resulting from choosing <span class="math inline">\(\tau_{r}=1\)</span>.</p>
+<p>Solution:</p>
+<p>Let us observe first that this is the system used in Problem 15.6 without the time delay.</p>
+<p>Either from first principles, or directly from Eq. (19.11), we obtain that the required direct synthesis controller (for <span class="math inline">\(\tau_{r}=5\)</span>) is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-13"></a> <span class="math display">\[ g_{c}=2.03\left(1+\frac{1}{6.7s}\right) \tag{19.13} \]</span></p>
+<!-- OCR source: page-0678.md -->
+<p>a PI controller with <span class="math inline">\(K_{c}=2.03\)</span> and <span class="math inline">\(\tau_{I}=6.7\)</span>.</p>
+<p>The controller obtained with the choice <span class="math inline">\(\tau_{r}=1\)</span> (the faster closed-loop trajectory) is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-14"></a> <span class="math display">\[ g_{c}=10.15\left(1+\frac{1}{6.7s}\right) \tag{19.14} \]</span></p>
+<p>and the only difference between these controllers is that the latter has a proportional gain value which is five times that of the former; the integral times are identical. As we would expect, a controller with a higher gain value is required to provide the faster closed-loop response indicated by the smaller value chosen for <span class="math inline">\(\tau_{r}\)</span>. Further, it should be noted that a reduction in the value of <span class="math inline">\(\tau_{r}\)</span> by a factor of 5 resulted in a fivefold increase in the value of <span class="math inline">\(K_{c}\)</span>.</p>
+<section id="sec-19-2-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-2-3">19.2.3 Synthesis for Higher Order Systems</h3>
+<p>For the second-order system:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-15"></a> <span class="math display">\[ g(s)\;=\;\frac{K}{\tau^{2}s^{2}+2\zeta\tau s+1} \tag{19.15} \]</span></p>
+<p>it is still possible to require the closed-loop response to be first order with <span class="math inline">\(q(s)\)</span> given by Eq. (19.5). In this case the required controller is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-16"></a> <span class="math display">\[ g_{c}=\frac{\tau^{2}s^{2}+2\zeta\tau s+1}{K\tau_{r}s} \]</span></p>
+<p>which, upon rearrangement into a more familiar form, gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-16"></a> <span class="math display">\[ g_{c}=\frac{2\zeta\tau}{K\tau_{r}}\bigg(1+\frac{1}{2\zeta\tau_{s}}+\frac{\tau}{2\zeta}s\bigg) \tag{19.16} \]</span></p>
+<p>immediately recognizable as a PID controller with the indicated parameters.</p>
+<p><a class="textbook-anchor example-anchor" id="sec-example-19-2-direct-synthesis-controller-for-a-second-order-system"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 19.2 DIRECT SYNTHESIS CONTROLLER FOR A SECOND-ORDER SYSTEM">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 19.2 DIRECT SYNTHESIS CONTROLLER FOR A SECOND-ORDER SYSTEM
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Design a controller for the following second-order system:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-17"></a> <span class="math display">\[ g(s)\;=\;\frac{1}{(2s+1)(5s+1)} \tag{19.17} \]</span></p>
+<p>using the direct synthesis approach, given that the desired closed-loop behavior is as in Eq. (19.5), with <span class="math inline">\(\tau_{r}=5\)</span>. Also compare this controller with that resulting from choosing <span class="math inline">\(\tau_{r}=1\)</span>.</p>
+<p>Solution:</p>
+<p>Once more we observe that this is the example system used in Section 17.3 of Chapter 17 (see Eq. (17.25)) without the RHP zero.</p>
+<p>Either from first principles, or by applying Eq. (19.16) directly (being careful to extract the parameters <span class="math inline">\(\zeta\)</span> and <span class="math inline">\(\tau\)</span> from the given model parameters correctly), we obtain that the required direct synthesis controller (for <span class="math inline">\(\tau_r = 5\)</span>) is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-18"></a> <span class="math display">\[ g_{c}=1.4\left(1+\frac{1}{7s}+1.43s\right) \tag{19.18} \]</span></p>
+<!-- OCR source: page-0679.md -->
+<p>a PID controller with <span class="math inline">\(K_c = 1.4\)</span>, <span class="math inline">\(\tau_I = 7\)</span>, and <span class="math inline">\(\tau_D = 1.43\)</span>.</p>
+<p>Upon reducing the value of <span class="math inline">\(\tau_{r}\)</span> to 1, we obtain the following controller:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-19"></a> <span class="math display">\[ g_{c}=7\left(1+\frac{1}{7s}+1.43s\right) \tag{19.19} \]</span></p>
+<p>a PID controller which has the same integral and derivative times as the former controller, but whose proportional gain is five times larger.</p>
+<p>We therefore observe that for this form of the direct synthesis controller, changing the value of <span class="math inline">\(\tau_{r}\)</span> only affects the value of the proportional gain; all other controller parameters are unaffected.</p>
+<p>It is easy to show (see Problem 19.2) that for a second-order system with a single zero, the direct synthesis controller resulting from Eq. (19.6) takes the form of a PID controller with a first-order filter. Examples of direct synthesis controller designs for second-order reference trajectories were presented in Chapter 15 where we saw that they also took the form of a PID controller in many cases.</p>
+<p>For processes having models which are third order or higher, it is easy to see that the controllers synthesized using Eq. (19.6) are bound to take increasingly more esoteric forms. We will not pursue this aspect further since it is not of pressing practical interest. What is of practical interest is the synthesis of such controllers for processes with more complex dynamics: time delays, inverse response, and open-loop instability.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-19-2-4" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-2-4">19.2.4 Synthesis for Processes with Complex Dynamics</h3>
+<p>The fact that the general controller synthesis formula in Eq. (19.4) involves the inverse of the process model should make us cautious in applying it for time delay as well as inverse-response systems: the <span class="math inline">\(e^{-\alpha s}\)</span> term in the time-delay system’s transfer function will become <span class="math inline">\(e^{+\alpha s}\)</span> in the controller, thereby requiring prediction; and for the inverse-response system, the relatively harmless right-half plane zero translates to a right-half plane pole for the controller, making it unstable. The primary reason for caution in applying Eq. (19.4) for open-loop unstable systems is not as obvious, but it is equally critical, as we shall soon show.</p>
+</section>
+</section>
+<section id="sec-synthesis-for-time-delay-systems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-synthesis-for-time-delay-systems">Synthesis for Time-Delay Systems</h2>
+<p>In order to focus attention on essentials, we shall consider that the time-delay system in question is represented by the simple transfer function:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-20"></a> <span class="math display">\[ g(s)\;=\;\frac{K e^{-\alpha s}}{\tau s\;+\;1} \tag{19.20} \]</span></p>
+<p>even though the discussion to follow generalizes to other forms of time-delay systems. If the first-order reference trajectory given in Eq. (19.5) is still retained as the desired closed-loop behavior, then the direct synthesis controller that will achieve this objective, as derived from Eq. (19.6), is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-21"></a> <span class="math display">\[ g_{c}=\frac{(\tau s+1)e^{+\alpha s}}{K\tau_{r}s} \tag{19.21} \]</span></p>
+<!-- OCR source: page-0680.md -->
+<p>which is unrealizable, since it requires a prediction. The problem, of course is that the choice of reference trajectory in Eq. (19.5) fails to consider the most critical dynamic characteristic of time-delay systems: their inherent inability to respond instantaneously. Thus one must choose a more realistic form of the reference trajectory:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-22"></a> <span class="math display">\[ q(s)\;=\;\frac{e^{-\alpha_{r}s}}{\tau_{r}s\;+\;1} \tag{19.22} \]</span></p>
+<p>shown in Figure 19.3. If we redefine the controller equation using Eq. (19.22) for q in Eq. (19.4) we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-23"></a> <span class="math display">\[ g_{c}=\frac{(\tau s+1)}{K}\left[\frac{e^{-(\alpha_{r}-\alpha)s}}{(\tau_{r}s+1)-e^{-\alpha_{r}s}}\right] \tag{19.23} \]</span></p>
+<p>which is realizable in practice so long as the delay in the reference trajectory is at least as long as the delay in the process, i.e., <span class="math inline">\(\alpha_r \geq \alpha\)</span>. This condition is necessary to prevent any predictions, <span class="math inline">\(e^{+\alpha s}\)</span>, in the controller equation. In the special case when we choose <span class="math inline">\(\alpha_r = \alpha\)</span>, the controller in Eq. (19.23) reduces to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-24"></a> <span class="math display">\[ g_{c}=\frac{(\tau s+1)}{K}\left(\frac{1}{\tau_{r}s+1-e^{-\alpha s}}\right) \tag{19.24} \]</span></p>
+<p>which we will show is identical to the Smith predictor (Chapter 17), plus a PI controller. We will also show that by using various approximations for the exponential term, this controller simplifies to the classical PI and PID forms.</p>
+</section>
+<section id="sec-the-direct-synthesis-controller-in-the-smith-predictor-form" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-direct-synthesis-controller-in-the-smith-predictor-form">The Direct Synthesis Controller in the Smith Predictor Form</h2>
+<p>To implement the controller as given in Eq. (19.24) implies that control action <span class="math inline">\(u(s)\)</span> will be determined using <span class="math inline">\(u(s) = g_c(s) \varepsilon(s)\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-26"></a> <span class="math display">\[ u(s)\;=\;\frac{(\tau s+1)}{K}\left(\frac{1}{\tau_{r}s+1-e^{-\alpha s}}\right)\varepsilon(s) \]</span></p>
+<p>This equation may now be rearranged to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-27"></a> <span class="math display">\[ K\left(\tau_{r}s+1-e^{-\alpha s}\right)u(s)=\left(\tau s+1\right)\varepsilon(s) \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-25"></a> <span class="math display">\[ \frac{K\tau_{r}s}{(\tau s+1)}u(s)+\frac{K}{\tau s+1}u(s)=\frac{K e^{-\alpha s}}{\tau s+1}u(s)+\varepsilon(s) \tag{19.25} \]</span></p>
+<p>We now recall an earlier discussion in Section 17.2.3 that for:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-29"></a> <span class="math display">\[ y(s)\;=\;\frac{K e^{-\alpha s}}{\tau s\;+\;1}u(s) \]</span></p>
+<p>we defined as <span class="math inline">\(y^{*}(s)\)</span>, the output of the equivalent system without the delay, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-30"></a> <span class="math display">\[ y^{*}(s)\;=\;\frac{K}{\tau s\;+\;1}u(s) \]</span></p>
+<!-- OCR source: page-0681.md -->
+<p>This being the case, Eq. (19.25) then becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-31"></a> <span class="math display">\[ \frac{K\tau_{r}s}{(\tau s+1)}u(s)+y^{*}(s)\;=\;y(s)+\varepsilon(s) \]</span></p>
+<p>so that <span class="math inline">\(u(s)\)</span> is now given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-32"></a> <span class="math display">\[ u(s)\;=\;\left(\frac{\tau s+1}{K\tau_{r}s}\right)\left\{\varepsilon(s)-\left[y^{*}(s)-y(s)\right]\right\} \]</span></p>
+<p>or, finally:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-26"></a> <span class="math display">\[ u(s)\;=\;\frac{\tau}{K\tau_{r}}\Bigg(1\;+\;\frac{1}{\tau s}\Bigg)\left\{\varepsilon(s)-\left[y^{*}(s)-y(s)\right]\right\} \tag{19.26} \]</span></p>
+<p>Observe that this is a PI controller operating on a signal composed of <span class="math inline">\(\varepsilon(s)\)</span>, the regular feedback error signal, augmented by the signal <span class="math inline">\(y^{*}-y\)</span>, recognizable as the signal from the minor loop of the Smith predictor strategy (see Figure 17.4). With the direct synthesis controller however, the parameters required for the PI controller are provided. By contrast with the Smith predictor strategy as presented in Chapter 17, neither the controller type nor the controller parameters are specified; the main “conventional” controller must be designed separately. Thus the direct synthesis approach has some advantages.</p>
+</section>
+<section id="sec-approximate-classical-controller-forms" class="level2">
+<h2 class="anchored" data-anchor-id="sec-approximate-classical-controller-forms">Approximate Classical Controller Forms</h2>
+<p>By using the simple first-order Taylor series approximation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-34"></a> <span class="math display">\[ e^{-\alpha s}\approx1-\alpha s \]</span></p>
+<p>in Eq. (19.24), the direct synthesis controller equation simplifies to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-27"></a> <span class="math display">\[ g_{c}=\frac{\tau}{K(\tau_{r}+\alpha)}\left(1+\frac{1}{\tau s}\right) \tag{19.27} \]</span></p>
+<p>a PI controller with the indicated parameters.</p>
+<p>A much better approximation for <span class="math inline">\(e^{-\alpha s}\)</span> is obtained with the first-order Padé approximation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-36"></a> <span class="math display">\[ e^{-\alpha s}\approx\frac{1-\frac{\alpha}{2}s}{1+\frac{\alpha}{2}s} \]</span></p>
+<p>Upon introducing this into Eq. (19.24), the result may be rearranged to give:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-28a"></a> <span class="math display">\[ g_{c}=\frac{\tau}{K(\tau_{r}+\alpha)}\left(1+\frac{1}{\tau s}\right)\left(\frac{1+\frac{\alpha}{2}s}{1+\tau^{*}s}\right) \tag{19.28a} \]</span></p>
+<!-- OCR source: page-0682.md -->
+<p>with</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-28b"></a> <span class="math display">\[ \tau^{*}=\frac{\alpha\tau_{r}}{2(\alpha+\tau_{r})} \tag{19.28b} \]</span></p>
+<p>This is recognizable as the commercial PID controller form (see Eq. (15.7)), with the controller parameters as indicated. Alternatively, the same controller could also be rearranged to give:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-29"></a> <span class="math display">\[ g_{c}=\frac{\tau+\frac{\alpha}{2}}{K(\tau_{r}+\alpha)}\left[1+\frac{1}{\left(\tau+\frac{\alpha}{2}\right)s}+\left(\frac{\alpha\frac{\tau}{2}}{\tau+\frac{\alpha}{2}}\right)s\right]\left(\frac{1}{\tau^{*}s+1}\right) \tag{19.29} \]</span></p>
+<p>which is in the form of a “standard” PID controller, in conjunction with a first-order filter having a filter time constant <span class="math inline">\(\tau^{*}\)</span>.</p>
+<p><a class="textbook-anchor example-anchor" id="sec-example-19-3-direct-synthesis-controller-for-a-time-delay-system"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 19.3 DIRECT SYNTHESIS CONTROLLER FOR A TIME-DELAY SYSTEM">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 19.3 DIRECT SYNTHESIS CONTROLLER FOR A TIME-DELAY SYSTEM
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Obtain approximate PI and PID controllers for the following first-order-plus-time-delay system:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-40"></a> <span class="math display">\[ g(s)\;=\;\frac{0.66e^{-2.6s}}{6.7s\;+\;1} \]</span></p>
+<p>using the direct synthesis approach, and given the reference trajectory of Eq. (19.22), with <span class="math inline">\(\tau_{r}=5\)</span>. Compare this PI controller with that obtained (using <span class="math inline">\(\tau_{r}=5\)</span>) for the system in Example 19.1 which is identical in all respects to this system except for the presence of the time delay.</p>
+<p>Solution:</p>
+<p>From Eq. (19.27) the required PI controller is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-41"></a> <span class="math display">\[ g_{c}=1.34\left(1+\frac{1}{6.7s}\right) \]</span></p>
+<p>a PI controller with <span class="math inline">\(K_{c}=1.34\)</span> and <span class="math inline">\(\tau_{I}=6.7\)</span>.</p>
+<p>From Eq. (19.29), the required PID-type controller is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-42"></a> <span class="math display">\[ g_{c}=1.59\left(1+\frac{1}{8s}+1.09s\right)\left(\frac{1}{0.86s+1}\right) \]</span></p>
+<p>and if we now neglect the 0.86 filter time constant (considering it as small compared to the system time constant and time delay) we obtain an approximate PID controller with parameters:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-43"></a> <span class="math display">\[ K_{c}=1.59,\tau_{I}=8,\tau_{D}=1.09 \]</span></p>
+<p>For the equivalent system without the time delay treated in Example 19.1, the PI controller recommended in that case has exactly the same integral time, but a higher proportional gain value (2.03 as opposed to 1.34).</p>
+<!-- OCR source: page-0683.md -->
+<p>Thus in designing a PI controller for the time-delay system, the direct synthesis method has recommended a reduction in the proportional controller gain value as compared to the value recommended for the equivalent system without the delay.</p>
+<p>Observe that the controller gain value recommended for the PID controller is slightly higher than that for the PI controller. This is true in general for all types of controller design techniques: the presence of derivative action typically allows the use of higher controller gain values.</p>
+</div>
+</div>
+</div>
+<p><a class="textbook-anchor example-anchor" id="sec-example-19-4-an-exact-direct-synthesis-controller-for-a-time-delay-system"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 19.4 AN EXACT DIRECT SYNTHESIS CONTROLLER FOR A TIME-DELAY SYSTEM">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 19.4 AN EXACT DIRECT SYNTHESIS CONTROLLER FOR A TIME-DELAY SYSTEM
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Obtain the exact direct synthesis controller for the first-order-plus-time-delay system of Example 19.3.</p>
+<p>Solution:</p>
+<p>From the preceding discussion, we observe that the exact direct synthesis controller for the Example 19.3 system:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-44"></a> <span class="math display">\[ g(s)\;=\;\frac{0.66e^{-2.6s}}{6.7s\;+\;1} \]</span></p>
+<p>is the Smith predictor in conjunction with the PI controller:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-45"></a> <span class="math display">\[ g_{c}\;=\;2.03\left(1\;+\frac{1}{6.7s}\right) \]</span></p>
+<p>This is, of course, the same controller obtained for the equivalent system without the time delay in Example 19.1, but the signal operated upon by this controller is not <span class="math inline">\(\varepsilon(s)\)</span>; as a result of its association with the Smith predictor, it is :</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-46"></a> <span class="math display">\[ \left\{\varepsilon(s)-\left[y^{*}(s)-y(s)\right]\right\} \]</span></p>
+<p>where <span class="math inline">\(\varepsilon(s)\)</span> is the regular feedback error, with <span class="math inline">\(y^{*}(s)\)</span> and <span class="math inline">\(y(s)\)</span> obtained by simulation, respectively from:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-47"></a> <span class="math display">\[ y^{*}(s)\;=\;\frac{0.66}{6.7s\;+\;1}u(s) \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-48"></a> <span class="math display">\[ y(s)\;=\;\frac{0.66e^{-2.6s}}{6.7s\;+\;1}u(s) \]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-synthesis-for-inverse-response-systems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-synthesis-for-inverse-response-systems">Synthesis for Inverse-Response Systems</h2>
+<p>Once more, to focus attention on essentials, we shall consider the inverse-response system in question to have the transfer function form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-30"></a> <span class="math display">\[ g(s)\;=\;\frac{K\;(1-\eta s)}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{19.30} \]</span></p>
+<p>Let us now choose as the reference trajectory:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-31"></a> <span class="math display">\[ q(s)\;=\;\frac{(1-\eta_{r}s)}{(\tau_{r_{1}}s+1)}\;\frac{1}{\tau_{r_{2}}s+1} \tag{19.31} \]</span></p>
+<!-- OCR source: page-0684.md -->
+<p>which is shown in Figure 19.3(d) and recognizes the inevitability of inverse-response behavior in the closed-loop response. It is known from Chapter 15 and elsewhere that a good response for an inverse-response system is obtained when a closed-loop pole is placed symmetric with the right-half plane zero. Thus if we choose <span class="math inline">\(\eta_r = \eta\)</span>, <span class="math inline">\(\tau_r = \tau_r\)</span>, <span class="math inline">\(\tau_{r_2} = \eta\)</span> in Eq. (19.31), we obtain a direct synthesis controller that could be arranged in two forms:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-32"></a> <span class="math display">\[ g_{c}=\frac{\tau_{1}}{K(2\eta+\tau_{r})}\left(1+\frac{1}{\tau_{1}s}\right)\left(\frac{\tau_{2}s+1}{\tau^{*}s+1}\right) \tag{19.32} \]</span></p>
+<p>i.e., the commercial PID controller form (with the parameters as indicated), or, alternatively:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-33"></a> <span class="math display">\[ g_{c}=\frac{\left(\tau_{1}+\tau_{2}\right)}{K(2\eta+\tau_{r})}\left[1+\frac{1}{(\tau_{1}+\tau_{2})s}+\frac{\tau_{1}\tau_{2}}{(\tau_{1}+\tau_{2})}s\right]\left(\frac{1}{(\tau^{*}s+1)}\right) \tag{19.33} \]</span></p>
+<p>the standard PID form with the additional first-order filter. In each case:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-34"></a> <span class="math display">\[ \tau^{*}=\frac{\eta\tau_{r}}{2\eta+\tau_{r}} \tag{19.34} \]</span></p>
+<p>Recall that in Section 17.3 of Chapter 17, we had indicated that of all the classical feedback controllers, the PID type is the only one that has been found useful in controlling inverse-response systems; this direct synthesis controller provides another justification for this fact.</p>
+<p><a class="textbook-anchor example-anchor" id="sec-example-19-5-direct-synthesis-controller-for-an-inverse-response-system"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 19.5 DIRECT SYNTHESIS CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 19.5 DIRECT SYNTHESIS CONTROLLER FOR AN INVERSE-RESPONSE SYSTEM
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Design a controller for the following inverse-response system:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-54"></a> <span class="math display">\[ g(s)\;=\;\frac{(1-3s)}{(2s+1)(5s+1)} \]</span></p>
+<p>using the direct synthesis approach, with Eq. (19.31) as the desired closed-loop behavior, with <span class="math inline">\(\tau_{r}=1\)</span>. Compare the resulting controller with that obtained (using <span class="math inline">\(\tau_{r}=1\)</span>) for the Example 19.2 second-order system which, but for the absence of the RHP zero, is identical in all other respects to this system.</p>
+<p>Solution:</p>
+<p>Directly from Eq. (19.33), upon introducing all the appropriate parameters we obtain the direct synthesis controller as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-55"></a> <span class="math display">\[ g_{c}=1\left(1+\frac{1}{7s}+1.43s\right)\left(\frac{1}{0.43s+1}\right) \]</span></p>
+<p>If we now observe that the filter time constant 0.43 is small compared with all the other process time constants, dropping this term simplifies the direct synthesis controller to a PID controller with <span class="math inline">\(K_c = 1\)</span>, <span class="math inline">\(\tau_I = 7\)</span>, and <span class="math inline">\(\tau_D = 1.43\)</span>.</p>
+<!-- OCR source: page-0685.md -->
+<p>In Example 19.2, for the second-order system having identical time constants but no RHP zero, we obtained a PID controller with identical integral and derivative times but whose proportional gain value was seven times larger. We therefore see how the direct synthesis technique recognizes the presence of inverse-response behavior (and its potential problems) and prescribes a substantially lower value of the controller gain.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-synthesis-for-open-loop-unstable-systems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-synthesis-for-open-loop-unstable-systems">Synthesis for Open-Loop Unstable Systems</h2>
+<p>Consider the first-order open-loop unstable system whose transfer function model is given as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-35"></a> <span class="math display">\[ g(s)=\frac{K}{\tau s-1} \tag{19.35} \]</span></p>
+<p>with the indicated single RHP pole; Eq. (19.6) gives the direct synthesis controller required to provide the closed-loop behavior indicated by q in Eq. (19.5) as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-36"></a> <span class="math display">\[ g_{c}=\frac{\tau}{K\tau_{r}}\left(1-\frac{1}{\tau s}\right) \tag{19.36} \]</span></p>
+<p>which looks like a PI controller with <span class="math inline">\(K_c = \tau / K\tau_r\)</span> but with the singular, and very important, difference that its integral time is negative; i.e., <span class="math inline">\(\tau_I = -\tau\)</span>.</p>
+<p>The problem with this controller is that it will only function properly if all the process parameters are exactly equal to the model parameters; if this is not the case the overall closed-loop system will be unstable. In other words, the controller in Eq. (19.36) will give rise to a stable closed-loop system only under the obviously unrealistic situation that the model is an exact representation of the process; the controller therefore has a severe robust stability problem. Let us first establish this important fact before providing a solution.</p>
+</section>
+<section id="sec-robust-stability-problems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-robust-stability-problems">Robust Stability Problems</h2>
+<p>Consider the situation in which the actual open-loop unstable process has the transfer function:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-37"></a> <span class="math display">\[ g_{p}(s)=\frac{K_{p}}{\tau_{p}s-1} \tag{19.37} \]</span></p>
+<p>for which Eq. (19.35) is now only an approximate model. When this system is operating in the closed loop with the controller in Eq. (19.36) derived on the basis of the approximate model of Eq. (19.35), the closed-loop characteristic equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-38"></a> <span class="math display">\[ 1+g_{p}g_{c}=0 \tag{19.38} \]</span></p>
+<p>becomes</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-39"></a> <span class="math display">\[ K\tau_{r}\tau_{p}s^{2}+\left(K_{p}\tau-K\tau_{r}\right)s-K_{p}=0 \tag{19.39} \]</span></p>
+<p>where <span class="math inline">\(K_p \neq K\)</span> and <span class="math inline">\(\tau_p \neq \tau\)</span>.</p>
+<!-- OCR source: page-0686.md -->
+<p>Observe carefully now that because of the negative coefficient of <span class="math inline">\(K_{p}\)</span>, according to the Routh stability test, the system with this characteristic equation will always be unstable. (If the plant and model parameters had been identical, cancellation would have been possible in Eq. (19.38), and the characteristic equation would have indicated a single, closed-loop pole located at <span class="math inline">\(s = -1/\tau_{r}\)</span>).</p>
+<p>The direct synthesis philosophy, as embodied in requiring the closed-loop response to be as in Eq. (19.5), is responsible for this problem. According to Eq. (19.5), the single, closed-loop system pole is to be located at <span class="math inline">\(s = -1/\tau_r\)</span>; to achieve this requires a controller that will do two things simultaneously: cancel the RHP pole, and replace it with the desired LHP pole (the one located at <span class="math inline">\(s = -1/\tau_r\)</span>). Such perfect pole cancellation is, of course, only possible when the location of the RHP pole is exactly known.</p>
+</section>
+<section id="sec-robust-controller-synthesis" class="level2">
+<h2 class="anchored" data-anchor-id="sec-robust-controller-synthesis">Robust Controller Synthesis</h2>
+<p>The indicated robustness problem may be solved by considering the following not-so-obvious modification to q:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-40"></a> <span class="math display">\[ q(s)=\frac{(\eta_{r}s+1)}{(\tau_{r_{2}}s+1)}\frac{1}{\tau_{r_{1}}s+1} \tag{19.40} \]</span></p>
+<p>With this modification:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-41"></a> <span class="math display">\[ \frac{q}{1-q}=\frac{\eta_{r}s+1}{(\tau_{r_{1}}+\tau_{r_{2}}-\eta_{r})s\left(\frac{\tau_{r_{1}}\tau_{r_{2}}}{\tau_{r_{1}}+\tau_{r_{2}}-\eta_{r}}s+1\right)} \tag{19.41} \]</span></p>
+<p>If we now choose the coefficient of s in the denominator term inside the large brackets to be equal to <span class="math inline">\(-\tau\)</span>; i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-63"></a> <span class="math display">\[ \frac{\tau_{r_{1}}\tau_{r_{2}}}{\tau_{r_{1}}+\tau_{r_{2}}-\eta_{r}}=-\tau \]</span></p>
+<p>rearrangement gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-42"></a> <span class="math display">\[ \eta_{r}=\tau_{r_{1}}+\tau_{r_{2}}+\frac{\tau_{r_{1}}\tau_{r_{2}}}{\tau} \tag{19.42} \]</span></p>
+<p>so that Eq. (19.41) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-43"></a> <span class="math display">\[ \frac{q}{1-q}=\frac{\eta_{r}s+1}{\frac{\tau_{r_{1}}\tau_{r_{2}}}{\tau}s\left(\tau s-1\right)} \tag{19.43} \]</span></p>
+<p>Using this result, the direct synthesis controller based on Eqs. (19.43) and (19.4) is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-44"></a> <span class="math display">\[ g_{c}=\frac{\tau\eta_{r}}{K\tau_{r_{1}}\tau_{r_{2}}}\bigg(1+\frac{1}{\eta_{r}s}\bigg) \tag{19.44} \]</span></p>
+<!-- OCR source: page-0687.md -->
+<p>recognizable as a normal PI controller with <span class="math inline">\(K_c = \tau \eta_r / K \tau_{r_1} \tau_{r_2}\)</span> and <span class="math inline">\(\tau_I = \eta_r\)</span>.</p>
+<p>It can be shown that the closed-loop characteristic equation for this system, when there is plant/model mismatch, is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-45"></a> <span class="math display">\[ K\tau_{r_{1}}\tau_{r_{2}}\tau_{p}s^{2}+\left(K_{p}\tau\eta_{r}-K\tau_{r_{1}}\tau_{r_{2}}\right)s+K_{p}\tau=0 \tag{19.45} \]</span></p>
+<p>Thus if the parameters <span class="math inline">\(\tau_{r_{1}}, \tau_{r_{2}}\)</span> are chosen such that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-46"></a> <span class="math display">\[ K\tau_{r_{1}}\tau_{r_{2}}&lt;K_{p}\tau\eta_{r} \tag{19.46} \]</span></p>
+<p>the closed-loop system will be stable even though the parameters of the plant and its model are not exactly the same.</p>
+</section>
+<section id="sec-note" class="level2">
+<h2 class="anchored" data-anchor-id="sec-note">Note:</h2>
+<ol type="1">
+<li>By examining the controller gain indicated in Eq. (19.44), we see that the robust stability condition indicated in Eq. (19.46) is exactly equivalent to requiring that:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-47"></a> <span class="math display">\[ K_{c}&gt;\frac{1}{K_{p}} \tag{19.47} \]</span></p>
+<p>which is the same condition obtained in Chapter 17 for closed-loop stabilization of the open-loop unstable system by conventional feedback control.</p>
+<ol start="2" type="1">
+<li>The condition indicated in Eq. (19.46) is used to choose the parameters that characterize the desired closed-loop response q. Only two of the three parameters can be chosen independently (Eq. (19.42) determines the dependence of <span class="math inline">\(\eta_{r}\)</span> on <span class="math inline">\(\tau_{r_{1}}\)</span> and <span class="math inline">\(\tau_{r_{2}}\)</span>). Thus, Eq. (19.46) can be rearranged to give:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-48"></a> <span class="math display">\[ \frac{K_{p}}{K}\left(\frac{\tau}{\tau_{r_{1}}}+\frac{\tau}{\tau_{r_{2}}}+1\right)&gt;1 \tag{19.48} \]</span></p>
+<p>and the two closed-loop time constants <span class="math inline">\(\tau_{r_{1}}\)</span> and <span class="math inline">\(\tau_{r_{2}}\)</span> are now chosen such that Eq. (19.48) is satisfied.</p>
+<p>For the second-order open-loop unstable system with a single RHP pole:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-49"></a> <span class="math display">\[ g(s)=\frac{K}{(\sigma s+1)(\tau s-1)} \tag{19.49} \]</span></p>
+<p>it is left as an exercise to the reader to show that for the reference trajectory in Eq. (19.40), and with the aid of the same choice of parameters as indicated in Eq. (19.42), the direct synthesis controller is obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-50"></a> <span class="math display">\[ g_{c}=\frac{(\sigma+\eta_{r})\tau}{K\tau_{r_{1}}\tau_{r_{2}}}\left[1+\frac{1}{(\sigma+\eta_{r})s}+\frac{\sigma\eta_{r}}{(\sigma+\eta_{r})}s\right] \tag{19.50} \]</span></p>
+<p>which is a PID controller with the indicated parameters. The accompanying robust stability conditions for this process, akin to those given in Eq. (19.46) for the first-order open-loop unstable system, are also easily derived. Recall the results given for the system in Eq. (17.62) in Chapter 17, and compare with Eq. (19.50). It is by no means obvious that for such a system, only a PD or a PID controller will stabilize the process; the direct synthesis controller, however, indicates this fact directly in Eq. (19.50).</p>
+<!-- OCR source: page-0688.md -->
+<p>Table 19.1</p>
+<p>Some Formulas for Direct Synthesis Tuning of Processes with Simple Dynamics</p>
+<section class="ocr-table ocr-table-untitled">
+<div class="table-scroll">
+<table border="1">
+<tbody><tr>
+<td rowspan="2">
+Process Model
+</td>
+<td colspan="2">
+Reference Trajectory Model
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\frac{1}{\tau_r s + 1}\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{1}{\tau_r^2 s^2 + 2\zeta \tau_r s + 1}\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\frac{K}{\tau s + 1}\)</span>
+</td>
+<td>
+PI Controller:<span class="math inline">\(K_c = \frac{\tau}{K \tau_r}\)</span><span class="math inline">\(\tau_I = \tau\)</span>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\frac{K}{\tau^2 s^2 + 2\zeta \tau s + 1}\)</span><span class="math inline">\(\frac{K}{(\tau_1 s + 1)(\tau_2 s + 1)}\)</span>
+</td>
+<td>
+PID Controller:<span class="math inline">\(K_c = \frac{2\zeta \tau}{K \tau_r}; \left( \text{or} \frac{\tau_1 + \tau_2}{K \tau_r} \right)\)</span><span class="math inline">\(\tau_I = 2\zeta \tau; (\text{or} \tau_1 + \tau_2)\)</span><span class="math inline">\(\tau_D = \frac{\tau}{2\zeta}; \left( \text{or} \frac{\tau_1 \tau_2}{\tau_1 + \tau_2} \right)\)</span>
+</td>
+<td>
+PI Controller with<span class="math inline">\(\frac{\tau_r}{2\zeta_r} = \tau_2; \beta = 2 K \tau_r \zeta_r\)</span><span class="math inline">\(K_c = \tau_1 / \beta\)</span><span class="math inline">\(\tau_I = \tau_1\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\frac{K}{(\tau_1 s + 1)(\tau_2 s + 1)(\tau_3 s + 1)}\)</span>
+</td>
+<td>
+</td>
+<td>
+PID Controller with<span class="math inline">\(\frac{\tau_r}{2\zeta_r} = \tau_3; \beta = 2 K \tau_r \zeta_r\)</span><span class="math inline">\(K_c = \frac{\tau_1 + \tau_2}{\beta}\)</span><span class="math inline">\(\tau_I = \tau_1 + \tau_2\)</span><span class="math inline">\(\tau_D = \left( \frac{\tau_1 \tau_2}{\tau_1 + \tau_2} \right)\)</span>
+</td>
+</tr>
+</tbody></table>
+</div>
+</section>
+<!-- OCR source: page-0689.md -->
+<section class="ocr-table">
+<p class="ocr-table-title">
+Table 19.2 Some Formulas for Direct Synthesis Tuning of Processes with Complex Dynamics
+</p>
+<div class="table-scroll">
+<table border="1">
+<tbody><tr>
+<td>
+Process Model:<span class="math inline">\(\frac{Ke^{-\alpha s}}{\tau s + 1}\)</span>
+</td>
+<td>
+Reference Trajectory:<span class="math inline">\(\frac{e^{-\alpha_r s}}{\tau_r s + 1}\)</span>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+Three alternate designs for <span class="math inline">\(\alpha = \alpha_r\)</span>:a. Smith Predictor with PI Controller:<span class="math inline">\(K_c = \frac{\tau}{K\tau_r}\)</span>; <span class="math inline">\(\tau_I = \tau\)</span>b. Commercial PID Controller:<span class="math inline">\(K_c = \frac{\tau}{K(\tau_r + \alpha)}\)</span>; <span class="math inline">\(\tau_I = \tau\)</span>; <span class="math inline">\(\tau_D = \frac{\alpha}{2}\)</span>; <span class="math inline">\(\tau^* = \frac{\alpha}{2}\left(\frac{\tau_r}{\alpha + \tau_r}\right)\)</span>c.&nbsp;Ideal PID Controller with first-order filter:<span class="math inline">\(K_c = \frac{\tau + \frac{\alpha}{2}}{K(\tau_r + \alpha)}\)</span>; <span class="math inline">\(\tau_I = \tau + \frac{\alpha}{2}\)</span>; <span class="math inline">\(\tau_D = \frac{\frac{\alpha}{2}\tau}{\tau + \frac{\alpha}{2}}\)</span>; <span class="math inline">\(\tau^* = \frac{\alpha}{2}\left(\frac{\tau_r}{\alpha + \tau_r}\right)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+Process Model:<span class="math inline">\(\frac{K(1 - \eta s)}{(\tau_1s + 1)(\tau_2s + 1)}\)</span>
+</td>
+<td>
+Reference Trajectory:<span class="math inline">\(\frac{(1 - \eta_r s)}{(\tau_{r_1}s + 1)(\tau_{r_2}s + 1)}\)</span>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+Two alternate designs for <span class="math inline">\(\eta_r = \eta\)</span>, <span class="math inline">\(\tau_{r_2} = \eta\)</span>:a. Commercial PID Controller:<span class="math inline">\(K_c = \frac{\tau_1}{K(2\eta + \tau_{r_1})}\)</span>; <span class="math inline">\(\tau_I = \tau_1\)</span>; <span class="math inline">\(\tau_D = \tau_2\)</span>; <span class="math inline">\(\tau^* = \frac{\eta\tau_{r_1}}{2\eta + \tau_{r_1}}\)</span>b. Ideal PID Controller with first-order filter:<span class="math inline">\(K_c = \frac{\tau_1 + \tau_2}{K(2\eta + \tau_{r_1})}\)</span>; <span class="math inline">\(\tau_I = \tau_1 + \tau_2\)</span>; <span class="math inline">\(\tau_D = \frac{\tau_1\tau_2}{\tau_1 + \tau_2}\)</span>; <span class="math inline">\(\tau^* = \frac{\eta\tau_{r_1}}{2\eta + \tau_{r_1}}\)</span>
+</td>
+</tr>
+</tbody></table>
+</div>
+</section>
+<!-- OCR source: page-0690.md -->
+<section class="ocr-table">
+<p class="ocr-table-title">
+Table 19.3 Some Formulas for Direct Synthesis Tuning of Unstable Processes
+</p>
+<div class="table-scroll">
+<table border="1">
+<tbody><tr>
+<td>
+Process Model:<span class="math inline">\(\frac{K}{\tau s - 1}\)</span>
+</td>
+<td>
+Reference Trajectory:<span class="math inline">\(\frac{(1 + \eta_r s)}{(\tau_{r_1}s + 1)(\tau_{r_2}s + 1)}\)</span>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+PI Controller with <span class="math inline">\(\eta_r = \tau_{r_1} + \tau_{r_2} + \frac{\tau_{r_1} \tau_{r_2}}{\tau}\)</span>:<span class="math inline">\(K_c = \frac{\tau \eta_r}{K \tau_{r_1} \tau_{r_2}}\)</span>; <span class="math inline">\(\tau_I = \eta_r\)</span>
+</td>
+</tr>
+<tr>
+<td>
+Process Model:<span class="math inline">\(\frac{K}{(\tau_1 s - 1)(\tau_2 s + 1)}\)</span>
+</td>
+<td>
+Reference Trajectory:<span class="math inline">\(\frac{(1 + \eta_r s)}{(\tau_{r_1}s + 1)(\tau_{r_2} + 1)}\)</span>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+PID Controller with <span class="math inline">\(\eta_r = \tau_{r_1} + \tau_{r_2} + \frac{\tau_{r_1} \tau_{r_2}}{\tau_1}\)</span>:<span class="math inline">\(K_c = \frac{(\tau_2 + \eta_r)}{K \tau_{r_1} \tau_{r_2}}\)</span>; <span class="math inline">\(\tau_I = \tau_2 + \eta_r\)</span>; <span class="math inline">\(\tau_D = \frac{\tau_2 \eta_r}{\tau_2 + \eta_r}\)</span>
+</td>
+</tr>
+</tbody></table>
+</div>
+</section>
+<section id="sec-19-2-5" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-2-5">19.2.5 Summary of Direct Synthesis Formulas</h3>
+<p>Although the discussion above would allow the reader to derive the direct synthesis tuning parameters for any class of models and choice of reference trajectories, it is useful to provide a summary of some common cases. Tables 19.1 – 19.3 provide formulas for PI and PID controller tuning based on the most common classes of linear models and for appropriate choices of reference trajectories. These formulas provide an excellent set of tuning parameters for a wide range of problems when an adequate linear model is available for the process.</p>
+</section>
+<section id="sec-19-2-6" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-2-6">19.2.6 Direct Synthesis for Nonlinear Systems</h3>
+<p>Since by its very nature the method of direct synthesis is based on deriving the controller required to make the process output achieve some prespecified objective, it is, in principle, not restricted to linear systems. However, since nonlinear systems are usually not represented in the transform domain by transfer function models, applications to nonlinear systems will have to be carried out in the time domain. A technique particularly suited to this, Generic Model Control, will be discussed in Section 19.4.</p>
+<!-- OCR source: page-0691.md -->
+</section>
+</section>
+<section id="sec-19-3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-3">19.3 INTERNAL MODEL CONTROL</h2>
+<section id="sec-19-3-1" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-3-1">19.3.1 Motivation</h3>
+<p>Consider the process whose dynamic behavior is represented by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-51"></a> <span class="math display">\[ y(s)\;=\;g(s)\;u(s)\;+\;d \tag{19.51} \]</span></p>
+<p>with the block diagram shown in Figure 19.4 Here <span class="math inline">\(d\)</span> represents the collective effect of unmeasured disturbances on the process output <span class="math inline">\(y\)</span>. If it is desired to have “perfect” control, in which the output tracks the desired set-point <span class="math inline">\(y_{d}\)</span> perfectly, the control action required to achieve this objective is easily obtained by substituting <span class="math inline">\(y = y_{d}\)</span> in Eq. (19.51):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-52"></a> <span class="math display">\[ y_{d}(s)\;=\;g(s)\;u(s)\;+\;d \tag{19.52} \]</span></p>
+<p>and then solving for <span class="math inline">\(u(s)\)</span> to obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-53"></a> <span class="math display">\[ u(s)\;=\;\frac{1}{g(s)}\left[y_{d}(s)\;-\;d\right] \tag{19.53} \]</span></p>
+<p>The implication is that if both <span class="math inline">\(d\)</span> and <span class="math inline">\(g(s)\)</span> are known, then for any given <span class="math inline">\(y_{d}\)</span>, Eq. (19.53) provides the controller that will achieve perfect control. Since in reality, <span class="math inline">\(d\)</span> is unmeasured, and hence unknown, and since <span class="math inline">\(g\)</span> may not always be known perfectly, but only modeled approximately by, say, <span class="math inline">\(\widetilde{g}(s)\)</span>, we may now adopt the following strategy for implementing Eq. (19.53):</p>
+<ol type="1">
+<li>Assuming that <span class="math inline">\(\widetilde{g}\)</span> is our best estimate of the plant dynamics g, then our best estimate of d is obtained by subtracting the model prediction, <span class="math inline">\(\widetilde{g}(s)u(s)\)</span>, from the actual plant output y to yield the estimate:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-54"></a> <span class="math display">\[ \hat{d}\;=\;y-\widetilde{g}(s)\;u(s) \tag{19.54} \]</span></p>
+<ol start="2" type="1">
+<li>Let us choose the notation:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-55"></a> <span class="math display">\[ c(s)\;=\;\frac{1}{\widetilde{g}(s)} \tag{19.55} \]</span></p>
+<!-- OCR source: page-0692.md -->
+<p>and rewrite Eq.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-19-4"></a> <a href="../images/page-0691-bbox_94_744_766_891.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-0691-bbox_94_744_766_891.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 19.4.</strong> A process under feedback control with unmeasured disturbances d.</p>
+</div>
+<p>(19.53) as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-56"></a> <span class="math display">\[ u(s)\;=\;c(s)[y_{d}(s)-\hat{d}(s)] \tag{19.56} \]</span></p>
+<p>where <span class="math inline">\(\hat{d}\)</span> is the estimate of d given by Eq. (19.54). A block diagrammatic representation of Eqs. (19.54) and (19.56) takes the form shown in Figure 19.5. This structure, first suggested by Frank in 1974 [3], is now known as the “Internal Model Control” structure [1].</p>
+<p>If we wish to extend consideration to both measured disturbances <span class="math inline">\(d_{1}\)</span>, and unmeasured disturbances <span class="math inline">\(d_{2}\)</span>, we can let:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-79"></a> <span class="math display">\[ d(s)\;=\;g_{d}(s)\;d_{1}(s)+d_{2}(s) \]</span></p>
+<p>in Figure 19.5 and in Eqs. (19.54) and (19.56) so that the “perfect” controller for both set-point changes and measured disturbance rejection is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-57"></a> <span class="math display">\[ u(s)\;=\;\frac{1}{g(s)}\left[y_{d}(s)\;-\;d_{2}\right]\;-\;\frac{g_{d}(s)}{g(s)}\;d_{1}(s) \tag{19.57} \]</span></p>
+<p>Observe now that the additional term in Eq. (19.57) is no more than what has already been derived in Chapter 16 for the feedforward controller used for cancelling out the effect of measured disturbances.</p>
+</section>
+<section id="sec-19-3-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-3-2">19.3.2 Basic Features and Properties of IMC</h3>
+<p>By rearranging the block diagram of Figure 19.5 as indicated in Figure 19.6(a) and consolidating the inner loop into the single block indicated in Figure 19.6(b), it is possible to compare the IMC structure with an equivalent conventional feedback control structure. The following relationships between the conventional feedback controller, <span class="math inline">\(g_{c}(s)\)</span>, and the internal model controller, <span class="math inline">\(c(s)\)</span>, are easy to establish:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-58a"></a> <span class="math display">\[ g_{c}(s)\;=\;\frac{c(s)}{1-c(s)\;\tilde{g}(s)} \tag{19.58a} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-58b"></a> <span class="math display">\[ c(s)\;=\;\frac{g_{c}(s)}{1\;+\;g_{c}(s)\;\tilde{g}(s)} \tag{19.58b} \]</span></p>
+<p>These will be useful in the discussion to follow.</p>
+<p><a class="textbook-anchor figure-anchor" id="fig-19-5"></a> <a href="../images/page-0692-bbox_281_742_812_891.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-0692-bbox_281_742_812_891.jpg" class="img-fluid"></a></p>
+<div class="textbook-figure-caption">
+<p><strong>Figure 19.5.</strong> The internal model control structure.</p>
+</div>
+<!-- OCR source: page-0693.md -->
+<p><a class="textbook-anchor figure-anchor" id="fig-19-6"></a> <a href="../images/page-0693-bbox_157_56_771_221.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="../images/page-0693-bbox_157_56_771_221.jpg" class="img-fluid"></a></p>
+<p><a href="../images/page-0693-bbox_157_257_789_399.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../images/page-0693-bbox_157_257_789_399.jpg" class="img-fluid"></a></p>
+<ol start="2" type="a">
+<li>Equivalent Conventional Control Structure</li>
+</ol>
+<div class="textbook-figure-caption">
+<p><strong>Figure 19.6.</strong> The conventional control structure equivalent to IMC.</p>
+</div>
+</section>
+</section>
+<section id="sec-closed-loop-transfer-function-relations-and-controller-properties" class="level2">
+<h2 class="anchored" data-anchor-id="sec-closed-loop-transfer-function-relations-and-controller-properties">Closed-Loop Transfer Function Relations and Controller Properties</h2>
+<p>From Figure 19.5, it is a straightforward matter to derive the following closed-loop transfer function relations:</p>
+<p>Relation of u to <span class="math inline">\(y_{d}\)</span> and d:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-59"></a> <span class="math display">\[ u=\frac{c}{1+c(g-\widetilde{g})}(y_{d}-d) \tag{19.59} \]</span></p>
+<p>Relation of y to <span class="math inline">\(y_{d}\)</span> and d:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-60a"></a> <span class="math display">\[ y=d+\frac{g c}{1+c(g-\widetilde{g})}(y_{d}-d) \tag{19.60a} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-60b"></a> <span class="math display">\[ y_{.}=\frac{g c}{1+c\left(g-\widetilde{g}\right)}y_{d}+\frac{1-\widetilde{g}c}{1+c\left(g-\widetilde{g}\right)}d \tag{19.60b} \]</span></p>
+<p>From these transfer function relations, we may now establish the following three basic properties of the IMC scheme:</p>
+<section id="sec-1-nominal-closed-loop-stability" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-nominal-closed-loop-stability">1. Nominal Closed-Loop Stability</h3>
+<p>In the nominal case, where the model is perfect so that <span class="math inline">\(\tilde{g} = g\)</span>, Eqs. (19.59) and (19.60a) become, respectively:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-61"></a> <span class="math display">\[ u=c\left(y_{d}-d\right) \tag{19.61} \]</span></p>
+<!-- OCR source: page-0694.md -->
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-62"></a> <span class="math display">\[ y=g c\left(y_{d}-d\right)+d \tag{19.62} \]</span></p>
+<p>From Eq. (19.61) we see that the control u will be bounded if <span class="math inline">\(c(s)\)</span> is stable, and the output <span class="math inline">\(y(s)\)</span> is bounded if <span class="math inline">\(g(s)c(s)\)</span> is stable. Thus for the nominal case in which the model is assumed to be perfect, the IMC structure guarantees that the closed-loop system will be stable whenever the process <span class="math inline">\(g(s)\)</span> is open-loop stable, and the controller <span class="math inline">\(c(s)\)</span> is also stable. The requirement that <span class="math inline">\(g(s)\)</span> also be stable is not so stringent, but to require <span class="math inline">\(c(s) = 1/g(s)\)</span> to be stable is often difficult to satisfy in practice.</p>
+</section>
+<section id="sec-2-perfect-control" class="level3">
+<h3 class="anchored" data-anchor-id="sec-2-perfect-control">2. “Perfect” Control</h3>
+<p>If <span class="math inline">\(g = \widetilde{g}\)</span>, and <span class="math inline">\(c = g^{-1}\)</span>, then from Eq. (19.60), <span class="math inline">\(y = y_d\)</span> for all time and for all <span class="math inline">\(d\)</span>. Thus the IMC structure provides “perfect” control. However, in practice, one has limited controller power so that requiring <span class="math inline">\(c(s) = g^{-1}\)</span> can seldom be satisfied in reality.</p>
+</section>
+<section id="sec-3-offset-free-control" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-offset-free-control">3. “Offset-free” Control</h3>
+<p>So long as <span class="math inline">\(c(s)\)</span> is chosen such that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-88"></a> <span class="math display">\[ \lim_{s\to0}c(s)=\frac{1}{\widetilde{g}(0)} \]</span></p>
+<p>then regardless of the fact that <span class="math inline">\(g \neq \widetilde{g}\)</span>, Eq. (19.60) shows that <span class="math inline">\(y = y_d\)</span> at steady state. Thus so long as the steady-state gain of the controller is the same as the reciprocal of the gain of the process model, the IMC structure guarantees offset-free control.</p>
+<p>The IMC structure is an idealization that can seldom be realized in practice; however, it is a useful ideal for purposes of discussion, and by adding some approximations and additional constraints, IMC can be implemented in some cases.</p>
+</section>
+<section id="sec-19-3-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-19-3-3">19.3.3 Design and Implementation of Internal Model Controllers</h3>
+<p>In implementing the IMC scheme, the following practical issues must be taken into consideration:</p>
+<ol type="1">
+<li><p><span class="math inline">\(\tilde{g}\)</span> is never equal to g in practice.</p></li>
+<li><p>Implementing <span class="math inline">\(c(s)\)</span> as <span class="math inline">\(\tilde{g}^{-1}\)</span> is rarely feasible because the transfer function is “improper,” and there may be time delays or right-half plane zeros in the model.</p></li>
+<li><p>Even in the absence of such “noninvertible” dynamics, observe from Eq. (19.58a) that implementing <span class="math inline">\(c(s)\)</span> as <span class="math inline">\(\tilde{g}^{-1}\)</span> will often require controllers with infinitely large control action, which is both inadvisable and impractical.</p></li>
+</ol>
+<p>As a result, the IMC design procedure has to be modified as follows:</p>
+<!-- OCR source: page-0695.md -->
+</section>
+<section id="sec-1-process-model-factorization" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-process-model-factorization">1. Process model factorization:</h3>
+<p>The process model is separated into two parts:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-63"></a> <span class="math display">\[ \tilde{g}=\tilde{g}_{+}\tilde{g}_{-} \tag{19.63} \]</span></p>
+<p>where <span class="math inline">\(\tilde{g}_{+}\)</span> contains all the noninvertible aspects (time delays, right-half plane zeros), with a steady-state gain of 1, with <span class="math inline">\(\tilde{g}_{-}\)</span> as the remaining, invertible part.</p>
+<ol start="2" type="1">
+<li>Controller Specification and Filter Design: The controller is specified as:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-64"></a> <span class="math display">\[ c(s)=\frac{1}{\tilde{g}_{-}}f(s) \tag{19.64} \]</span></p>
+<p>where <span class="math inline">\(f(s)\)</span> is a filter usually of the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-65"></a> <span class="math display">\[ f(s)=\frac{1}{(\lambda s+1)^{n}} \tag{19.65} \]</span></p>
+<p>with parameters <span class="math inline">\(\lambda\)</span> and n chosen to ensure that <span class="math inline">\(c(s)\)</span> is proper (i.e., the numerator order is less than, or at most equal to, the denominator order).</p>
+<ol start="3" type="1">
+<li>Equivalent Conventional Controller form:</li>
+</ol>
+<p>If necessary, the IMC controller, <span class="math inline">\(c(s)\)</span>, may be converted to the conventional form, <span class="math inline">\(g_{c}(s)\)</span>, for implementation. This is accomplished by using Eq. (19.58a).</p>
+<p><a class="textbook-anchor example-anchor" id="sec-example-19-6-imc-design-for-a-first-order-process"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 19.6 IMC DESIGN FOR A FIRST-ORDER PROCESS">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 19.6 IMC DESIGN FOR A FIRST-ORDER PROCESS
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Design a controller for the first-order process whose transfer function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-66"></a> <span class="math display">\[ g(s)=\frac{5.0}{8s+1} \tag{19.66} \]</span></p>
+<p>using the IMC strategy. Convert this controller to the conventional feedback form.</p>
+<p>Solution:</p>
+<p>Observing that the transfer function in Eq. (19.66) is completely invertible, we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-93"></a> <span class="math display">\[ \frac{1}{g(s)}=\frac{8s+1}{5.0} \]</span></p>
+<p>which requires only a first-order filter <span class="math inline">\((n = 1)\)</span> in order that <span class="math inline">\(c(s) = f/g\)</span> be proper. Thus, from Eq. (19.64), we have, in this case:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-67"></a> <span class="math display">\[ c(s)=\frac{1}{g(s)}f(s)=\frac{1}{5.0}\bigg(\frac{8s+1}{\lambda s+1}\bigg) \tag{19.67} \]</span></p>
+<!-- OCR source: page-0696.md -->
+<p>which can be implemented using a lead/lag element.</p>
+<p>Introducing Eqs. (19.67) and (19.66) into Eq. (19.58a), we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-68"></a> <span class="math display">\[ g_{c}(s)\;=\;\frac{8}{5\lambda}\bigg(1\;+\;\frac{1}{8s}\bigg) \tag{19.68} \]</span></p>
+<p>as the equivalent conventional feedback form, a PI controller whose gain depends on the filter parameter <span class="math inline">\(\lambda\)</span>.</p>
+<p>If the resulting PI controller in Eq. (19.68) appears reminiscent of the direct synthesis controller result of Section 19.2.2, it is because the IMC approach and the direct synthesis approach produce identical controllers under certain conditions.</p>
+<p>Consider the situation for which <span class="math inline">\(\tilde{g}\)</span> is invertible so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-96"></a> <span class="math display">\[ c(s)\;=\;\frac{f(s)}{\tilde{g}(s)} \]</span></p>
+<p>then under these conditions, Eq. (19.58a) becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-97"></a> <span class="math display">\[ g_{c}(s)\;=\;\frac{f(s)/\tilde{g}(s)}{1-f(s)} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-69"></a> <span class="math display">\[ g_{c}(s)\;=\;\frac{1}{\tilde{g}(s)}\bigg[\frac{f(s)}{1-f(s)}\bigg] \tag{19.69} \]</span></p>
+<p>which is identical to Eq. (19.4) with <span class="math inline">\(f(s) = q(s)\)</span>. Thus for minimum phase systems, the filter of the IMC scheme and the reference trajectory of the direct synthesis scheme have the same interpretation. It is easy to show that even when <span class="math inline">\(\tilde{g}\)</span> is not invertible, the IMC scheme and the direct synthesis scheme still give rise to identical controllers, only this time, <span class="math inline">\(f(s)\)</span> and <span class="math inline">\(q(s)\)</span> take on different forms.</p>
+<p>It can also be shown that the equivalence between the IMC controller and the direct synthesis controller is not limited to the nominal case; even in the presence of modeling errors, the direct synthesis controller and the IMC controller also give rise to identical closed-loop responses.</p>
+</div>
+</div>
+</div>
+<p><a class="textbook-anchor example-anchor" id="sec-example-19-7-imc-design-for-a-first-order-process-with-time-delay"></a></p>
+<div class="example-callout callout callout-style-simple callout-note no-icon callout-titled" title="Example 19.7 IMC DESIGN FOR A FIRST-ORDER PROCESS WITH TIME DELAY">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example 19.7 IMC DESIGN FOR A FIRST-ORDER PROCESS WITH TIME DELAY
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Design a controller for the first-order-plus-time-delay process whose transfer function is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-70"></a> <span class="math display">\[ g(s)\;=\;\frac{5.0e^{-3s}}{8s\;+\;1} \tag{19.70} \]</span></p>
+<p>using the IMC strategy.</p>
+<p>Solution:</p>
+<p>Observing that the presence of the time delay makes the transfer function not completely invertible in this case, we proceed to factor the transfer function as follows: Let:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-100"></a> <span class="math display">\[ g_{+}(s)\;=\;e^{-3s} \]</span></p>
+<!-- OCR source: page-0697.md -->
+<p>so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-101"></a> <span class="math display">\[ g_{-}(s)\;=\;\frac{5.0}{8s\;+\;1} \]</span></p>
+<p>The desired controller is then easily determined from Eq. (19.64) as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-71"></a> <span class="math display">\[ c(s)\;=\;\frac{1}{g_{-}(s)}f(s)\;=\;\frac{1}{5.0}\bigg(\frac{8s+1}{\lambda s+1}\bigg) \tag{19.71} \]</span></p>
+<p>where we have chosen a first-order filter.</p>
+<p>Note that this controller is precisely the same as the one obtained in Example 19.6 for the first-order system without the delay. It is left as an exercise to the reader, however, to show that the corresponding conventional feedback forms are in fact not identical. In this regard, the reader may want to keep in mind that in this case, <span class="math inline">\(c(s)\)</span> is based on a “truncated” form of the model, so that the denominator of Eq. (19.58a) will be more complicated.</p>
+<p>Problem (19.9) illustrates how the IMC approach is used to obtain PID tuning rules for processes whose dynamics are represented by first-order-plus-time-delay transfer functions. These results were presented in Chapter 15, in Table 15.6.</p>
+<p>For additional details about the IMC scheme, particularly, regarding how model uncertainty information is used to design a filter that will ensure robustness, the interested reader is referred, for example, to Morari and Zafiriou [4].</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-19-4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-4">19.4 GENERIC MODEL CONTROL</h2>
+<p>Consider the situation in which the dynamics of a process are represented by the first-order differential equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-72"></a> <span class="math display">\[ \frac{dy}{dt}=f(y,u,d) \tag{19.72} \]</span></p>
+<p>where y is the process output, u is the input, d is the disturbance, and <span class="math inline">\(f(\bullet, \bullet, \bullet)\)</span> can be a nonlinear function. Further, consider that we wish for the process output to approach its desired value of <span class="math inline">\(y_d\)</span> along a reference trajectory, <span class="math inline">\(y_r\)</span>, determined by the equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-73"></a> <span class="math display">\[ \left(\frac{d y_{r}}{d t}\right)=K_{1}\left(y_{d}-y\right)+K_{2}\int_{0}^{t}\left(y_{d}-y\right)d t \tag{19.73} \]</span></p>
+<p>This can be related to <span class="math inline">\(q(s)\)</span> in the Laplace domain by taking the Laplace transforms of Eq. (19.73) and letting <span class="math inline">\(y = y_r\)</span>, to yield:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-105"></a> <span class="math display">\[ y_{r}(s)=\frac{K_{1}s+K_{2}}{s^{2}+K_{1}s+K_{2}}y_{d} \]</span></p>
+<p>or <span class="math inline">\(y_{r}=q(s)y_{d}\)</span> where:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-106"></a> <span class="math display">\[ q(s)=\frac{K_{1}s+K_{2}}{s^{2}+K_{1}s+K_{2}} \]</span></p>
+<!-- OCR source: page-0698.md -->
+<p>The process model Eq. (19.72) may be used directly to obtain the controller required to cause the process to follow this trajectory by equating Eqs. (19.72) and (19.73) to obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-74"></a> <span class="math display">\[ f(y,u,d)\;=\;K_{1}\left(y_{d}-y\right)\;+\;K_{2}\int_{0}^{t}\left(y_{d}-y\right)dt \tag{19.74} \]</span></p>
+<p>and solving for u. In general, since it is impossible to model the process perfectly, our best approximation, <span class="math inline">\(\hat{f}(y, u, d)\)</span>, is used instead, and the resulting implicit, nonlinear equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-75"></a> <span class="math display">\[ \hat{f}(y,u,d)-K_{1}\left(y_{d}-y\right)-K_{2}\int_{0}^{t}\left(y_{d}-y\right)dt=0 \tag{19.75} \]</span></p>
+<p>is the control law to be solved for u. Although it may not be obvious, it should be pointed out that solving Eq. (19.75) for u involves an implicit inversion of the process model.</p>
+<p>This technique, known as “Generic Model Control,” was first presented by Lee and Sullivan [2]. It has the following properties:</p>
+<ol type="1">
+<li><p>Any available (possibly nonlinear) process is employed directly in the controller.</p></li>
+<li><p>The integral term provides additional compensation for inevitable modeling errors.</p></li>
+<li><p>The control law has only two parameters, <span class="math inline">\(K_{1}\)</span> and <span class="math inline">\(K_{2}\)</span>, whose values determine the nature of the desired reference trajectory in a well-characterized form.</p></li>
+</ol>
+</section>
+<section id="sec-relationship-between-gmc-and-other-model-based-schemes" class="level2">
+<h2 class="anchored" data-anchor-id="sec-relationship-between-gmc-and-other-model-based-schemes">Relationship between GMC and Other Model-Based Schemes</h2>
+<p>Lee and Sullivan [2] have discussed the similarities between this control scheme and IMC. We will now show that for <span class="math inline">\(K_{2}=0\)</span>, when the process model is linear, first-order, the closed-form solution of the resulting control law yields a PI controller identical to the direct synthesis controller.</p>
+<p>For the first-order system whose transfer function is given in Eq. (19.9), the differential equation model is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-76"></a> <span class="math display">\[ \tau\frac{d y}{d t}=-y+K u(t) \tag{19.76} \]</span></p>
+<p>Setting <span class="math inline">\(K_{2}=0\)</span> in Eq. (19.73) implies a reference trajectory described by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-77"></a> <span class="math display">\[ \begin{aligned}\left(\frac{d y_{r}}{d t}\right)&amp;=K_{1}\left(y_{d}-y\right)\\\left(\frac{d y_{r}}{d t}\right)&amp;=K_{1}\varepsilon(t)\end{aligned} \tag{19.77} \]</span></p>
+<p>or where <span class="math inline">\(\varepsilon(t)\)</span> is the usual feedback error term. We may now integrate Eq. (19.77) directly to obtain:</p>
+<!-- OCR source: page-0699.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-19-78"></a> <span class="math display">\[ y_{r}(t)\;=\;K_{1}\int_{0}^{t}\varepsilon(t)dt \tag{19.78} \]</span></p>
+<p>The control action required to cause the process modeled by Eq. (19.76) to follow the trajectory described by Eqs. (19.77) and (19.78) may now be obtained straightforwardly by substituting the desired trajectory expressions into the model equation and solving for <span class="math inline">\(u(t)\)</span>; the result is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-79"></a> <span class="math display">\[ u(t)\;=\;\frac{\tau K_{1}}{K}\Biggl[\varepsilon(t)\;+\;\frac{1}{\tau}\int_{0}^{t}\varepsilon(t)dt\Biggr] \tag{19.79} \]</span></p>
+<p>which, of course, is a PI controller. But beyond this fact, observe that this is precisely the same PI controller obtained for the direct synthesis controller in Eq. (19.11) with <span class="math inline">\(K_{1}=1/\tau_{r}\)</span>. Note that if the process output y is set equal to the reference trajectory <span class="math inline">\(y_{r}\)</span> in Eq. (19.73), a Laplace transform of the resulting expression gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-113"></a> <span class="math display">\[ y_{r}=\frac{1}{\left(1/K_{1}\right)s+1}y_{d} \]</span></p>
+<p>and only the substitution <span class="math inline">\(K_{1}=1/\tau_{r}\)</span> is required to establish that this desired trajectory is precisely the one indicated by <span class="math inline">\(q(s)\)</span> given in Eq. (19.5) and used by the direct synthesis controller.</p>
+</section>
+<section id="sec-gmc-for-higher-order-systems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-gmc-for-higher-order-systems">GMC for Higher Order Systems</h2>
+<p>For processes modeled by the general, nth-order, nonlinear differential equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-80"></a> <span class="math display">\[ f\left(y;\frac{d y}{d t};\frac{d^{2}y}{d t^{2}};\ldots;\frac{d^{n}y}{d t^{n}};u;d\right)=0 \tag{19.80} \]</span></p>
+<p>applying the GMC scheme requires no more than obtaining the required higher order derivatives of the desired trajectory, introducing these into the model in Eq. (19.80) and solving for u. Thus, control action will be obtained by solving:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-81"></a> <span class="math display">\[ f\left(y;\frac{d y_{r}}{d t};\frac{d^{2}y_{r}}{d t^{2}};\ldots;\frac{d^{n}y_{r}}{d t^{n}};u;d\right)=0 \tag{19.81} \]</span></p>
+<p>for u.</p>
+<p>For the purpose of illustration, consider the design of a GMC controller for the second-order process modeled by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-82"></a> <span class="math display">\[ \tau^{2}\ \frac{d^{2}y}{d t^{2}}\ +\ 2\zeta\tau\frac{d y}{d t}\ +\ y\ =\ K u \tag{19.82} \]</span></p>
+<!-- OCR source: page-0700.md -->
+<p>and suppose that the desired trajectory is obtained by setting <span class="math inline">\(K_{2}=0\)</span> in Eq. (19.73). Then as obtained previously, the first derivative of the desired trajectory is as given in Eq. (19.77), from which we easily obtain the second derivative as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-83"></a> <span class="math display">\[ \frac{d^{2}y_{r}}{dt^{2}}=K_{1}\frac{d\varepsilon(t)}{dt} \tag{19.83} \]</span></p>
+<p>And now, by introducing Eqs. (19.77), (19.78), and (19.83) into the process model in Eq. (19.82) and solving for u, we obtain:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-84"></a> <span class="math display">\[ u(t)=\frac{2\zeta\tau K_{1}}{K}\left\{\varepsilon(t)+\frac{1}{2\zeta\tau}\int_{0}^{t}\varepsilon(t)d t+\frac{\tau}{2\zeta}\left[\frac{d\varepsilon(t)}{d t}\right]\right\} \tag{19.84} \]</span></p>
+<p>the same PID controller obtained in Eq. (19.16) using the direct synthesis approach.</p>
+<p>For additional information about the GMC technique, including discussions about its applications on several experimental case studies, the reader is referred to Lee and coworkers [2, 5, 6].</p>
+</section>
+<section id="sec-19-5" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-5">19.5 OPTIMIZATION APPROACHES</h2>
+<p>Let us return, once again, to the process whose dynamics are represented by the differential equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-72-2"></a> <span class="math display">\[ \frac{dy}{dt}=f(y,u,d) \tag{19.72} \]</span></p>
+<p>which was used to introduce the GMC technique in Section 19.4; and instead of requiring that the process output approach its desired value of <span class="math inline">\(y_{d}\)</span> along a specific reference trajectory, <span class="math inline">\(y_{r}\)</span>, we now wish to approach the control problem differently. We start by setting up an objective functional of the general form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-85"></a> <span class="math display">\[ \Phi=G\left(y\left(t_{f}\right)\right)+\int_{0}^{t_{f}}F(y,u,d)dt \tag{19.85} \]</span></p>
+<p>where <span class="math inline">\(y(t_f)\)</span> is the value taken by the process output at the final time <span class="math inline">\(t = t_f\)</span>; and <span class="math inline">\(G(\cdot)\)</span> and <span class="math inline">\(F(\cdot, \cdot, \cdot)\)</span> are functions chosen by the control system designer to reflect the aspect of the process behavior to be optimized. The idea is now to find the control policy <span class="math inline">\(u(t)\)</span> that minimizes (or maximizes) <span class="math inline">\(\Phi\)</span>, perhaps even subject to such operating constraints as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-86a"></a> <span class="math display">\[ g\left(y,u\right)\leq0 \tag{19.86a} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-19-86b"></a> <span class="math display">\[ h\left(y,u\right)=0 \tag{19.86b} \]</span></p>
+<p>The philosophical differences between this technique known as “Optimal Control,” and GMC are as follows:</p>
+<!-- OCR source: page-0701.md -->
+<ol type="1">
+<li><p>When control action is determined according to the optimal control strategy, the trajectory followed by y is not prespecified; rather, the “best” possible trajectory, consistent with the process model and the objective embedded in Eqs. (19.85) and (19.86), will be found, and this will be followed by the process output. The prespecified trajectory of the GMC technique (or any other approach not based on optimization) is arbitrary and may quite possibly be unattainable.</p></li>
+<li><p>The optimal control strategy is automatically equipped to consider process operating constraints; the other strategies must incorporate additional considerations when process constraints are involved.</p></li>
+<li><p>The general optimal control problem as posed above cannot be solved in closed form, or even implicitly, as with the GMC in Eq. (19.72); quite often, intensive computation is required.</p></li>
+</ol>
+<p>Optimal control is not limited to the first-order nonlinear case presented above; in fact, the original development was for nonlinear multivariable systems of arbitrary order. The resulting optimal control problem, however, simplifies considerably when specific special cases of the general form are considered. These and other aspects of controller design by the optimization approach are discussed in Ray [7]. The application of these optimization techniques to the design of discrete-time multivariable controllers for industrial processes has led to the evolution of a class of control schemes known as Model Predictive Control; this will be discussed in greater detail in Chapter 27.</p>
+</section>
+<section id="sec-19-6" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-6">19.6 SUMMARY</h2>
+<p>The approach to controller design that we have introduced in this chapter is radically different from anything we have discussed up until now. These model-based approaches allow the control system designer to specify the closed-loop behavior desired of the process, and from this, to derive the controller required to obtain the specified closed-loop behavior directly, using the process model. Even though the two classes of model-based control techniques were identified, our discussion focussed more on the direct synthesis approaches (Direct Synthesis Control, Internal Model Control, and Generic Model Control) while passing more lightly over the optimization approaches. This latter class of techniques are much more naturally suited to multivariable systems and will therefore be discussed more fully later when it will be more appropriate to do so.</p>
+<p>We showed that model-based controllers all share in common the concept of using the process model inverse — in one form or another — as part of the controller; we also showed that even though philosophically different from conventional feedback control, model-based control strategies often give rise to controllers that may be rearranged to take on the familiar forms of these classical controllers. The special considerations required for dealing with those processes that exhibit more complex dynamics were carefully discussed, and we found that the derived controllers then take on special forms, some of which we had encountered earlier. Upon some simplification even these special forms reduce to classical feedback controllers.</p>
+<!-- OCR source: page-0702.md -->
+<p>The principles underlying model-based control make it applicable for the rational design of controllers for nonlinear systems. The Generic Model Control scheme was introduced as a strategy most suited for such applications, particularly when a nonlinear differential equation process model is available.</p>
+<p>With this, we conclude our discussion of controller design for single-input, single-output systems. Next, in Part IVB, we will devote our attention to the issue of control system analysis and design when the process has multiple input and output variables.</p>
+</section>
+<section id="sec-references-and-suggested-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</h2>
+<ol type="1">
+<li><p>Garcia, C. E. and M. Morari, “Internal Model Control: 1—A Unifying Review and Some New Results,” Ind. Eng. Chem. Proc. Res. Dev., 21, 308 (1982)</p></li>
+<li><p>Lee, P. L. and G. R. Sullivan, “Generic Model Control (GMC),” Computers and Chemical Engineering, 12, (6), 573 (1988)</p></li>
+<li><p>Frank, P. M., Entwurf von Regelkreisen mit vorgeschriebenem Verhalten, G. Braun, Karlsruhe (1974)</p></li>
+<li><p>Morari, M. and E. Zafiriou, Robust Process Control, Prentice-Hall, Englewood Cliffs, NJ (1989)</p></li>
+<li><p>Lee, P. L., G. R. Sullivan, and W. Zhou, “Process/Model Mismatch Compensation for Model-Based Controllers,” Chem. Eng. Comm., 80, 33 (1989)</p></li>
+<li><p>Newell, R. B. and P. L. Lee, Applied Process Control: A Case Study, Prentice-Hall, Englewood Cliffs, NJ (1989)</p></li>
+<li><p>Ray, W. H., Advanced Process Control, Butterworths, Boston (1989)</p></li>
+</ol>
+</section>
+<section id="sec-review-questions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-review-questions">REVIEW QUESTIONS</h2>
+<ol type="1">
+<li><p>What are the three fundamental problems of systems analysis?</p></li>
+<li><p>What is model-based control, and what differentiates it from conventional feedback control?</p></li>
+<li><p>What are the two approaches to model-based control system design?</p></li>
+<li><p>What are some of the model-based controllers encountered in earlier chapters?</p></li>
+<li><p>How is the controller design problem posed in the direct synthesis approach?</p></li>
+<li><p>What are some of the most important features of an acceptable closed-loop reference trajectory?</p></li>
+<li><p>What are some model forms and closed-loop reference trajectories that give rise to direct synthesis controllers in the form of the classical feedback controllers?</p></li>
+<li><p>What is the advantage of using the direct synthesis approach to design feedback controllers for low-order processes?</p></li>
+<li><p>What restrictions are placed on admissible reference trajectories for direct synthesis controller design when time-delay and inverse-response elements are present in process models? Why are these restrictions necessary?</p></li>
+<li><p>What additional approximations are needed in order to obtain classical feedback controllers from a direct synthesis controller designed for a first-order-plus-time-delay system?</p></li>
+</ol>
+<!-- OCR source: page-0703.md -->
+<ol start="11" type="1">
+<li><p>The direct synthesis controller designed for a first-order open-loop unstable system suffers from what problem if a first-order closed-loop reference trajectory is used? How is the problem remedied?</p></li>
+<li><p>Why is it rarely feasible to use the model inverse directly as the controller in the IMC strategy?</p></li>
+<li><p>What is the typical procedure for the IMC design?</p></li>
+<li><p>What is the purpose of the IMC filter?</p></li>
+<li><p>What is the relationship between the IMC filter and the transfer function for the direct synthesis reference trajectory?</p></li>
+<li><p>What are some of the main properties of Generic Model Control?</p></li>
+<li><p>What is the fundamental philosophy of the optimization approaches?</p></li>
+<li><p>What are some of the philosophical differences between optimal control and GMC?</p></li>
+</ol>
+</section>
+<section id="sec-problems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-problems">PROBLEMS</h2>
+<p>19.1 Suppose that the direct synthesis controller given in Eq. (19.2) is implemented as in Figure 19.2, but the true process transfer function is <span class="math inline">\(g_p\)</span> rather than <span class="math inline">\(g\)</span>. Obtain the closed-loop transfer function between <span class="math inline">\(y_d\)</span> and <span class="math inline">\(y\)</span>, and show that, despite the fact that <span class="math inline">\(g_p \neq g\)</span>, so long as the overall system is stable, this direct synthesis controller guarantees that at steady state, <span class="math inline">\(y = y_d\)</span>, and there will be no offset.</p>
+</section>
+<section id="sec-19-2-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-2-2">19.2 Obtain the direct synthesis controller for the process whose transfer function is given as:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-123"></a> <span class="math display">\[ g(s)=\frac{K\left(\xi s+1\right)}{(\tau_{1}s+1)(\tau_{2}s+1)} \]</span></p>
+<p>if the closed-loop reference trajectory in Eq. (19.5) is desired. Show that this controller may be arranged in two ways: first, as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-1"></a> <span class="math display">\[ g_{c}=\frac{(\tau_{1}+\tau_{2})}{K\tau_{r}}\left[1+\frac{1}{(\tau_{1}+\tau_{2})s}+\frac{\tau_{1}\tau_{2}}{(\tau_{1}+\tau_{2})}s\right]\left[\frac{1}{(\xi s+1)}\right] \tag{P19.1} \]</span></p>
+<p>which is a standard PID controller with an additional term; and then as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-125"></a> <span class="math display">\[ g_{c}=\frac{\tau_{1}}{K\tau_{r}}\Bigg(1+\frac{1}{\tau_{1}s}\Bigg)\Bigg(\frac{\tau_{2}s+1}{\xi s+1}\Bigg) \]</span></p>
+<p>which is the commercial PID controller form.</p>
+<p>19.3 Establish the result presented in Eq. (19.50) for the open-loop unstable system modeled by the transfer function in Eq. (19.49).</p>
+<p>19.4 The following problems have to do with the theoretical robustness stability properties of the direct synthesis controller.</p>
+<ol type="a">
+<li>Consider a first-order process whose true transfer function:</li>
+</ol>
+<!-- OCR source: page-0704.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-2"></a> <span class="math display">\[ g_{p}(s)\;=\;\frac{K_{p}}{\tau_{p}s\;+\;1} \tag{P19.2} \]</span></p>
+<p>is approximated by the model transfer function:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-3"></a> <span class="math display">\[ g(s)\;=\;\frac{K}{\tau s\;+\;1} \tag{P19.3} \]</span></p>
+<p>and suppose that this approximate transfer function is used to design a direct synthesis controller to achieve a first-order desired closed-loop trajectory in Eq. (19.5). Show that when the resulting controller is implemented on the “real” process in Eq. (P19.2), the overall closed-loop system will always be stable regardless of the value of the true process parameters, <span class="math inline">\(K_{p}\)</span> and <span class="math inline">\(\tau_{p}\)</span>, and for all values of <span class="math inline">\(\tau_{r}\)</span>, the reference trajectory time constant, provided <span class="math inline">\(K_{p}\)</span> and its estimate, K, have the same sign.</p>
+<ol start="2" type="a">
+<li>Suppose now that the true process transfer function is second order, i.e.:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-4"></a> <span class="math display">\[ g_{p}(s)\;=\;\frac{K_{p}}{(\tau_{p}s+1)(\tau_{n}s+1)} \tag{P19.4} \]</span></p>
+<p>containing an additional time constant, <span class="math inline">\(\tau_{n}\)</span>, which has been neglected by the model transfer function in Eq. (P19.3). Furthermore, suppose that the direct synthesis controller has been designed on the basis of the first-order desired trajectory, using the Eq. (P19.3) model. Establish that in implementing such a controller on the real second-order process, closed-loop stability will be guaranteed provided:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-5"></a> <span class="math display">\[ \tau_{r}&gt;\rho_{p}\left(\frac{\tau_{p}\tau_{n}}{\tau_{p}+\tau_{n}}-\tau\right) \tag{P19.5} \]</span></p>
+<p>where <span class="math inline">\(\rho_{p}\)</span> is the multiplicative uncertainty in the process gain estimate, defined by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-6"></a> <span class="math display">\[ K_{p}\;=\;\rho_{p}K \tag{P19.6} \]</span></p>
+<ol start="3" type="a">
+<li>To illustrate how relatively weak the restriction indicated in Eq. (P19.5) is, consider the situation in which the true process transfer function is:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-7"></a> <span class="math display">\[ g_{p}(s)\;=\;\frac{4}{(10s+1)(6s+1)} \tag{P19.7} \]</span></p>
+<p>and that the model not only ignores the smaller time constant, but in addition grossly underestimates the dominant time constant as 3.0, and the gain as 2.0; i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-8"></a> <span class="math display">\[ g(s)\;=\;\frac{2.0}{3.0s\;+\;1} \tag{P19.8} \]</span></p>
+<p>is the model used to design the direct synthesis controller. First show that, in this case, guaranteeing closed-loop stability merely requires that <span class="math inline">\(\tau_r &gt; 1.5\)</span>. Next obtain a PI controller for this process by direct synthesis, using the model in Eq. (P19.8) and a first-order desired reference trajectory with <span class="math inline">\(\tau_r = 2.5\)</span>; simulate and plot the response of the closed-loop system to a unit step change in the set-point.</p>
+<p>19.5 The following second-order transfer function was obtained via an identification experiment performed in a small neighborhood of a particular steady-state operating condition of a nonlinear process:</p>
+<!-- OCR source: page-0705.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-9"></a> <span class="math display">\[ g(s)\;=\;\frac{K}{(3.0s+1)(5.0s+1)} \tag{P19.9} \]</span></p>
+<p>While the time constants (in minutes) are relatively easy to estimate, the gain is very difficult to estimate; it is therefore left indeterminate as a free design parameter.</p>
+<ol type="a">
+<li><p>Use this model along with a first-order desired trajectory, with <span class="math inline">\(\tau_{r}=4.0\)</span>, to design a controller for this process. Leave your controller in terms of the parameter K.</p></li>
+<li><p>Suppose now that the true process has a transfer function of the form:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-10"></a> <span class="math display">\[ g_{p}(s)\;=\;\frac{K_{p}(-\xi s+1)}{(3.0s+1)(5.0s+1)} \tag{P19.10} \]</span></p>
+<p>where, as a consequence of the nonlinearity, the process sometimes passes through a region of operation in which it exhibits inverse-response behavior not captured by the approximate linear model in Eq. (P19.9). The time constants are assumed to be essentially perfectly known.</p>
+<p>If the controller designed in part (a) is now to be implemented on this process (assuming for simplicity that the parameters in Eq. (P19.10), even though unknown, are fixed), and if it is known that in the worst case <span class="math inline">\(K_p = 2K\)</span>, (i.e., in the worst case the process gain is underestimated by a factor of 2), find the maximum value of the unknown right-half plane zero parameter <span class="math inline">\(\xi\)</span> which the closed-loop system can tolerate without going unstable.</p>
+<ol start="3" type="a">
+<li>If it is now known that for the process in part (b), <span class="math inline">\(\xi\)</span> takes the value of 3.5 in the worst case, and that the worst case for the gain estimate remains as given in part (b), what value of <span class="math inline">\(\tau_{r}\)</span> is required for guaranteeing closed-loop system stability in the worst case?</li>
+</ol>
+</section>
+<section id="sec-19-6-2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-6-2">19.6 Revisit Problem 19.5 for the specific situation in which the true process transfer function is given as:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-135"></a> <span class="math display">\[ g_{p}(s)\;=\;\frac{3.0(-1.5s+1)}{(3.0s+1)(5.0s+1)} \]</span></p>
+<p>but the model transfer function is as in Eq. (P19.9) with K chosen as 2.0.</p>
+<ol type="a">
+<li><p>Use the model transfer function along with a first-order desired trajectory, with <span class="math inline">\(\tau_{r}=4.0\)</span>, to design a direct synthesis controller; implement the controller on the true process in Eq. (P19.10) and plot the closed-loop system response to a unit step change in set-point.</p></li>
+<li><p>Repeat part (a) for the choice of <span class="math inline">\(\tau_{r}=6.0\)</span>. Compare the performance of this controller with that obtained in part (a) and comment on the effect of larger values of <span class="math inline">\(\tau_{r}\)</span> on closed-loop performance in the face of plant/model mismatch.</p></li>
+</ol>
+<p>19.7 The nominal transfer function for an open-loop unstable process was obtained via closed-loop identification experimentation as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-11"></a> <span class="math display">\[ g(s)\;=\;\frac{-0.55}{(-5.2s+1)} \tag{P19.11} \]</span></p>
+<p>and the true process gain and time constant are known to lie in the following limits:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-12a"></a> <span class="math display">\[ -0.45\leq K_{p}\leq-0.65 \tag{P19.12a} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-12b"></a> <span class="math display">\[ -4.9\leq\tau_{p}\leq-5.5 \tag{P19.12b} \]</span></p>
+<p>Choose an appropriate desired closed-loop transfer function and design a direct synthesis controller for this process. Implement your controller on a process whose transfer function is given as:</p>
+<!-- OCR source: page-0706.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-13"></a> <span class="math display">\[ g_{p}(s)\;=\;\frac{-0.6(-1.5s+1)}{(-5.0s+1)} \tag{P19.13} \]</span></p>
+<p>and plot the closed-loop system response to a unit step change in set-point.</p>
+<p>19.8 The following sixth-order transfer function was obtained by linearizing the original set of ordinary differential equations used to model an industrial chemical reactor:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-14"></a> <span class="math display">\[ g(s)\;=\;\frac{10.3}{(1.5s+1)^{5}(15s+1)} \tag{P19.14} \]</span></p>
+<p>The indicated time constants are in minutes. For the purposes of designing a practical controller, this model was further simplified to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-15"></a> <span class="math display">\[ g_{1}(s)\;=\;\frac{10.3e^{-7.5s}}{15s+1} \tag{P19.15} \]</span></p>
+<ol type="a">
+<li><p>Design a controller for this process by direct synthesis, using the transfer function <span class="math inline">\(g_1(s)\)</span>, for <span class="math inline">\(\tau_r = 5.0\)</span> min. Introduce a first-order Padé approximation for the delay element in the controller. What further approximation will be required in order to reduce the result to a standard PID controller? Can you justify such an approximation?</p></li>
+<li><p>Implement the PID controller obtained in part (a) on the sixth-order process and obtain the closed-loop response to a step change of 0.5 in the output set-point.</p></li>
+<li><p>Repeat part (a) but this time introduce the Padé approximation for the delay element in the model before carrying out the controller design, and then design a direct synthesis controller for the resulting inverse-response system, again using <span class="math inline">\(\tau_{r}=5.0\)</span> mins. Compare the resulting controller with the one obtained in part (a).</p></li>
+</ol>
+<p>19.9 Use the IMC approach to design a classical controller for the process whose dynamics are represented by the general first-order-plus-time-delay transfer function:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-142"></a> <span class="math display">\[ g(s)\;=\;\frac{K\;e^{-\alpha s}}{\tau s\;+\;1} \]</span></p>
+<p>by following this procedure:</p>
+<ol type="1">
+<li><p>Introduce a first-order Padé approximation for the delay.</p></li>
+<li><p>Factor the resulting transfer function into <span class="math inline">\(g_{-}(s) g_{+}(s)\)</span> as required.</p></li>
+<li><p>Choose a first-order filter with time constant <span class="math inline">\(\lambda\)</span> and obtain the IMC controller.</p></li>
+<li><p>Convert from the IMC form to the standard feedback form. The result should be a PID controller.</p></li>
+</ol>
+<p>What values does this IMC procedure recommend for <span class="math inline">\(K_{c}\)</span>, <span class="math inline">\(\tau_{p}\)</span> and <span class="math inline">\(\tau_{D}\)</span>?</p>
+<p>19.10 Revisit Problem 19.8 and design a PID controller for the sixth-order process in Eq. (P19.14), based on the transfer function in Eq. (P19.15) and the IMC procedure of Problem 19.9, with the specific choice of <span class="math inline">\(\lambda = 5.0\)</span> min. Compare this controller to that obtained in part (a) of Problem 19.8. What does this example illustrate about the relationship between the IMC strategy and the direct synthesis strategy for PID controller tuning for systems with time delays?</p>
+</section>
+<section id="sec-19-11" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-11">19.11 [This problem is open ended]</h2>
+<p>Via frequency response identification, the following model was obtained for a heat exchanger:</p>
+<!-- OCR source: page-0707.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-16"></a> <span class="math display">\[ y(s)=\frac{K e^{-\alpha s}}{(\tau_{1}s+1)(\tau_{2}s+1)}u(s)+K_{d}e^{-\beta s}d(s) \tag{P19.16} \]</span></p>
+<p>with parameter values estimated as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-144"></a> <span class="math display">\[ \begin{aligned}K&amp;=2.07\pm0.8;(^{\circ}F/lb/hr)\\K_{d}&amp;=0.478\pm0.1;(^{\circ}F/^{\circ}F)\\\tau_{1}&amp;=7.60\pm0.5;(s)\\\tau_{2}&amp;=30.40\pm1.2;(s)\\\alpha&amp;=7.6\pm1.3;(s)\\\beta&amp;=25.3\pm5.5;(s)\end{aligned} \]</span></p>
+<p>It may be assumed that the bounds given above for the parameter values cover the entire range of possible values taken by the true process parameters.</p>
+<p>In terms of deviation from steady-state values, y is the exit temperature (°F); u is the steam rate (lb/hr); d is the inlet temperature of the process stream.</p>
+<ol type="a">
+<li><p>Assume that <span class="math inline">\(d(s)\)</span> is measured and design an IMC controller for this process using the supplied model. Justify all the design choices made.</p></li>
+<li><p>Implement the controller designed in part (a) on a “process” represented by:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-17"></a> <span class="math display">\[ g_{p}(s)\;=\;\frac{1.3e^{-8s}}{(8s+1)(29s+1)};\quad g_{d}(s)\;=\;0.55\;e^{-21s} \tag{P19.17} \]</span></p>
+<p>and plot the control system response to a change of <span class="math inline">\(2.0^{\circ}\)</span>F in the inlet temperature of the process stream. Evaluate the performance of your controller. If it is necessary to redesign your controller, explain what needs to be done, do it, and then implement the redesigned controller for the same disturbance.</p>
+</section>
+<section id="sec-19-12" class="level2">
+<h2 class="anchored" data-anchor-id="sec-19-12">19.12 The following model has been given for a CSTR in which an isothermal second-order reaction is taking place:</h2>
+<p><a class="textbook-anchor equation-anchor" id="eq-p19-18"></a> <span class="math display">\[ \frac{dC_{A}}{dt}=\frac{F}{V}\big(C_{A0}-C_{A}\big)-kC_{A}^{2} \tag{P19.18} \]</span></p>
+<p>Here F, the volumetric flowrate of reactant A into the reactor, is the manipulated variable; <span class="math inline">\(C_{A0}\)</span>, the inlet concentration of pure reactant in the feed, is the disturbance variable; and <span class="math inline">\(C_{A}\)</span>, the reactor concentration of A, is the output variable to be controlled; V is the reactor volume, assumed constant. The nominal process operating conditions are given as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-147"></a> <span class="math display">\[ \begin{aligned}F&amp;=7.0\times10^{-3}m^{3}/s\\V&amp;=7.0m^{3}/s\\k&amp;=1.5\times10^{-3}m^{3}/kg mole-s\\C_{A0}&amp;=2.5kg mole/m^{3}\\C_{A}&amp;=1.0kg mole/m^{3}\end{aligned} \]</span></p>
+<ol type="a">
+<li><p>Use this information to design a GMC controller for the reactor, leaving as unspecified the controller parameters <span class="math inline">\(K_{1}\)</span> and <span class="math inline">\(K_{2}\)</span>. Describe how such a controller would be implemented.</p></li>
+<li><p>Assume now that the gas chromatograph measurement of <span class="math inline">\(C_{A0}\)</span> made available to the controller is permanently biased such that the true measurement is always <span class="math inline">\(C_{A0} + 0.25 \, \text{kg mole/m}^3\)</span>. Under these circumstances, implement the GMC controller with <span class="math inline">\(K_1 = 1.0 \times 10^{-3}\)</span> and <span class="math inline">\(K_2 = 2.0 \times 10^{-3}\)</span> and plot the control system response to a change in the actual inlet concentration from 2.5 to 2.0 kg mole/m <span class="math inline">\(^3\)</span>. Assume all the other model parameters are as given.</p></li>
+</ol>
+<!-- OCR source: page-0708.md -->
+</section>
+<section id="sec-part-ivb" class="level2">
+<h2 class="anchored" data-anchor-id="sec-part-ivb">part IVB</h2>
+<p>MULTIVARIABLE</p>
+<p>PROCESS</p>
+<p>CONTROL</p>
+<p>“…how they have increased that trouble many are they that rise up against m</p>
+<p>Psalm</p>
+<p>“It is quite a three pipe problem and I beg that you won’t speak to for fifty minute</p>
+<p>Sherlock Holmes, The Red-Headed Leas (Sir Arthur Conan Doyle)</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="pagination-link" aria-label="Controller Design For Nonlinear Systems">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/23-introduction-to-multivariable-systems.html" class="pagination-link" aria-label="Introduction To Multivariable Systems">
+        <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Introduction To Multivariable Systems</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>37&nbsp; Review Of Matrix Algebra – Process dynamics, modeling, and control</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/37-computer-aided-control-system-design.html" rel="next">
+<link href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bf8541b1296accc9344c8d492b94c564.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  function linkBookTitleToIndex() {
+    const titleLink = document.querySelector('.sidebar-title a');
+    if (!titleLink) return;
+    const sidebarHref = titleLink.getAttribute('href') || './';
+    const bookRoot = new URL(sidebarHref, document.baseURI);
+    titleLink.setAttribute('href', new URL('index.html', bookRoot).href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', linkBookTitleToIndex);
+  } else {
+    linkBookTitleToIndex();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/36-review-of-matrix-algebra.html"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Review Of Matrix Algebra</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Process dynamics, modeling, and control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Process dynamics, modeling, and control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introductory Concepts Of Process Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Introduction To Control System Implementation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Basic Elements Of Dynamic Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Process Model</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Inverse-Response Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Time-Delay Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Frequency-Response Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Nonlinear Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Stability</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Part III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Theoretical Process Modeling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Process Identification: Empirical Process Modeling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Part IV</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Feedback Control Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Conventional Feedback Controller Design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Design Of More Complex Control Structures</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Model-Based Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Introduction To Multivariable Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Design Of Multivariable Controllers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Introduction To Sampled-Data Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Design Of Digital Controllers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Model Predictive Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Statistical Process Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Selected Topics In Advanced Process Control</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Review Of Matrix Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Computer-Aided Control System Design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Author Index</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Subject Index</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-d-1-definition-addition-and-subtraction" id="toc-sec-d-1-definition-addition-and-subtraction" class="nav-link active" data-scroll-target="#sec-d-1-definition-addition-and-subtraction">D.1 DEFINITION, ADDITION AND SUBTRACTION</a></li>
+  <li><a href="#sec-d-2-multiplication" id="toc-sec-d-2-multiplication" class="nav-link" data-scroll-target="#sec-d-2-multiplication">D.2 MULTIPLICATION</a></li>
+  <li><a href="#sec-example-d-2-matrix-multiplication" id="toc-sec-example-d-2-matrix-multiplication" class="nav-link" data-scroll-target="#sec-example-d-2-matrix-multiplication">Example D.2 MATRIX MULTIPLICATION</a></li>
+  <li><a href="#sec-example-d-3-noncommutativity-of-matrix-multiplication" id="toc-sec-example-d-3-noncommutativity-of-matrix-multiplication" class="nav-link" data-scroll-target="#sec-example-d-3-noncommutativity-of-matrix-multiplication">Example D.3 NONCOMMUTATIVITY OF MATRIX MULTIPLICATION</a></li>
+  <li><a href="#sec-d-3-transpose-of-a-matrix" id="toc-sec-d-3-transpose-of-a-matrix" class="nav-link" data-scroll-target="#sec-d-3-transpose-of-a-matrix">D.3 TRANSPOSE OF A MATRIX</a></li>
+  <li><a href="#sec-example-d-4-transpose-of-a-matrix-product" id="toc-sec-example-d-4-transpose-of-a-matrix-product" class="nav-link" data-scroll-target="#sec-example-d-4-transpose-of-a-matrix-product">Example D.4 TRANSPOSE OF A MATRIX PRODUCT</a></li>
+  <li><a href="#sec-d-4-some-scalar-properties-of-matrices" id="toc-sec-d-4-some-scalar-properties-of-matrices" class="nav-link" data-scroll-target="#sec-d-4-some-scalar-properties-of-matrices">D.4 SOME SCALAR PROPERTIES OF MATRICES</a></li>
+  <li><a href="#sec-cofactors" id="toc-sec-cofactors" class="nav-link" data-scroll-target="#sec-cofactors">Cofactors</a></li>
+  <li><a href="#sec-the-general-n-times-n-determinant" id="toc-sec-the-general-n-times-n-determinant" class="nav-link" data-scroll-target="#sec-the-general-n-times-n-determinant">The General <span class="math inline">\(n \times n\)</span> Determinant</a></li>
+  <li><a href="#sec-properties-of-determinants" id="toc-sec-properties-of-determinants" class="nav-link" data-scroll-target="#sec-properties-of-determinants">Properties of Determinants</a></li>
+  <li><a href="#sec-alien-cofactors" id="toc-sec-alien-cofactors" class="nav-link" data-scroll-target="#sec-alien-cofactors">Alien Cofactors</a></li>
+  <li><a href="#sec-rank-of-a-matrix" id="toc-sec-rank-of-a-matrix" class="nav-link" data-scroll-target="#sec-rank-of-a-matrix">Rank of a Matrix</a>
+  <ul class="collapse">
+  <li><a href="#sec-d-5-some-special-matrices" id="toc-sec-d-5-some-special-matrices" class="nav-link" data-scroll-target="#sec-d-5-some-special-matrices">D.5 SOME SPECIAL MATRICES</a></li>
+  <li><a href="#sec-1-the-diagonal-matrix" id="toc-sec-1-the-diagonal-matrix" class="nav-link" data-scroll-target="#sec-1-the-diagonal-matrix">1. The Diagonal Matrix</a></li>
+  <li><a href="#sec-2-the-triangular-matrix" id="toc-sec-2-the-triangular-matrix" class="nav-link" data-scroll-target="#sec-2-the-triangular-matrix">2. The Triangular Matrix</a></li>
+  <li><a href="#sec-3-the-identity-matrix" id="toc-sec-3-the-identity-matrix" class="nav-link" data-scroll-target="#sec-3-the-identity-matrix">3. The Identity Matrix</a></li>
+  <li><a href="#sec-4-orthogonal-matrices" id="toc-sec-4-orthogonal-matrices" class="nav-link" data-scroll-target="#sec-4-orthogonal-matrices">4. Orthogonal Matrices</a></li>
+  <li><a href="#sec-5-symmetric-and-skew-symmetric-matrices" id="toc-sec-5-symmetric-and-skew-symmetric-matrices" class="nav-link" data-scroll-target="#sec-5-symmetric-and-skew-symmetric-matrices">5. Symmetric and Skew-Symmetric Matrices</a></li>
+  <li><a href="#sec-6-hermitian-matrices" id="toc-sec-6-hermitian-matrices" class="nav-link" data-scroll-target="#sec-6-hermitian-matrices">6. Hermitian Matrices</a></li>
+  <li><a href="#sec-7-singular-matrices" id="toc-sec-7-singular-matrices" class="nav-link" data-scroll-target="#sec-7-singular-matrices">7. Singular Matrices</a></li>
+  <li><a href="#sec-8-idempotent-matrices" id="toc-sec-8-idempotent-matrices" class="nav-link" data-scroll-target="#sec-8-idempotent-matrices">8. Idempotent Matrices</a></li>
+  <li><a href="#sec-d-6-inverse-of-a-matrix" id="toc-sec-d-6-inverse-of-a-matrix" class="nav-link" data-scroll-target="#sec-d-6-inverse-of-a-matrix">D.6 INVERSE OF A MATRIX</a></li>
+  <li><a href="#sec-example-d-6-obtaining-matrix-inverses" id="toc-sec-example-d-6-obtaining-matrix-inverses" class="nav-link" data-scroll-target="#sec-example-d-6-obtaining-matrix-inverses">Example D.6 OBTAINING MATRIX INVERSES</a></li>
+  <li><a href="#sec-d-7-linear-algebraic-equations" id="toc-sec-d-7-linear-algebraic-equations" class="nav-link" data-scroll-target="#sec-d-7-linear-algebraic-equations">D.7 LINEAR ALGEBRAIC EQUATIONS</a></li>
+  <li><a href="#sec-example-d-7-solution-of-linear-algebraic-equations" id="toc-sec-example-d-7-solution-of-linear-algebraic-equations" class="nav-link" data-scroll-target="#sec-example-d-7-solution-of-linear-algebraic-equations">Example D.7 SOLUTION OF LINEAR ALGEBRAIC EQUATIONS</a></li>
+  <li><a href="#sec-d-8-generalized-inverses" id="toc-sec-d-8-generalized-inverses" class="nav-link" data-scroll-target="#sec-d-8-generalized-inverses">D.8 GENERALIZED INVERSES</a></li>
+  </ul></li>
+  <li><a href="#sec-overdefined-systems" id="toc-sec-overdefined-systems" class="nav-link" data-scroll-target="#sec-overdefined-systems">Overdefined Systems</a></li>
+  <li><a href="#sec-underdefined-systems" id="toc-sec-underdefined-systems" class="nav-link" data-scroll-target="#sec-underdefined-systems">Underdefined Systems</a>
+  <ul class="collapse">
+  <li><a href="#sec-example-d-8-solving-an-overdefined-system-of-equations-by-generalized-inverses" id="toc-sec-example-d-8-solving-an-overdefined-system-of-equations-by-generalized-inverses" class="nav-link" data-scroll-target="#sec-example-d-8-solving-an-overdefined-system-of-equations-by-generalized-inverses">Example D.8 SOLVING AN OVERDEFINED SYSTEM OF EQUATIONS BY GENERALIZED INVERSES</a></li>
+  <li><a href="#sec-example-d-9-solving-an-underdefined-system-of-equations-by-generalized-inverses" id="toc-sec-example-d-9-solving-an-underdefined-system-of-equations-by-generalized-inverses" class="nav-link" data-scroll-target="#sec-example-d-9-solving-an-underdefined-system-of-equations-by-generalized-inverses">Example D.9 SOLVING AN UNDERDEFINED SYSTEM OF EQUATIONS BY GENERALIZED INVERSES</a></li>
+  <li><a href="#sec-d-9-eigenvalues-eigenvectors-and-matrix-diagonalization" id="toc-sec-d-9-eigenvalues-eigenvectors-and-matrix-diagonalization" class="nav-link" data-scroll-target="#sec-d-9-eigenvalues-eigenvectors-and-matrix-diagonalization">D.9 EIGENVALUES, EIGENVECTORS, AND MATRIX DIAGONALIZATION</a></li>
+  <li><a href="#sec-example-d-10-eigenvalues-of-a-2-times-2-matrix" id="toc-sec-example-d-10-eigenvalues-of-a-2-times-2-matrix" class="nav-link" data-scroll-target="#sec-example-d-10-eigenvalues-of-a-2-times-2-matrix">Example D.10 EIGENVALUES OF A <span class="math inline">\(2 \times 2\)</span> MATRIX</a></li>
+  <li><a href="#sec-example-d-11-eigenvectors-of-a-2-times-2-matrix" id="toc-sec-example-d-11-eigenvectors-of-a-2-times-2-matrix" class="nav-link" data-scroll-target="#sec-example-d-11-eigenvectors-of-a-2-times-2-matrix">Example D.11 EIGENVECTORS OF A <span class="math inline">\(2 \times 2\)</span> MATRIX</a></li>
+  <li><a href="#sec-example-d-12-matrix-diagonalization" id="toc-sec-example-d-12-matrix-diagonalization" class="nav-link" data-scroll-target="#sec-example-d-12-matrix-diagonalization">Example D.12 MATRIX DIAGONALIZATION</a></li>
+  <li><a href="#sec-d-10-singular-value-decomposition" id="toc-sec-d-10-singular-value-decomposition" class="nav-link" data-scroll-target="#sec-d-10-singular-value-decomposition">D.10 SINGULAR VALUE DECOMPOSITION</a></li>
+  <li><a href="#sec-example-d-13-singular-value-decomposition-of-a-3-times-2-matrix" id="toc-sec-example-d-13-singular-value-decomposition-of-a-3-times-2-matrix" class="nav-link" data-scroll-target="#sec-example-d-13-singular-value-decomposition-of-a-3-times-2-matrix">Example D.13 SINGULAR VALUE DECOMPOSITION OF A <span class="math inline">\(3 \times 2\)</span> MATRIX</a></li>
+  </ul></li>
+  <li><a href="#sec-right-singular-vectors" id="toc-sec-right-singular-vectors" class="nav-link" data-scroll-target="#sec-right-singular-vectors">Right Singular Vectors</a></li>
+  <li><a href="#sec-left-singular-vectors" id="toc-sec-left-singular-vectors" class="nav-link" data-scroll-target="#sec-left-singular-vectors">Left Singular Vectors</a>
+  <ul class="collapse">
+  <li><a href="#sec-d-11-solution-of-linear-differential-equations-and-the-matrix-exponential" id="toc-sec-d-11-solution-of-linear-differential-equations-and-the-matrix-exponential" class="nav-link" data-scroll-target="#sec-d-11-solution-of-linear-differential-equations-and-the-matrix-exponential">D.11 SOLUTION OF LINEAR DIFFERENTIAL EQUATIONS AND THE MATRIX EXPONENTIAL</a></li>
+  <li><a href="#sec-example-d-14-solution-of-linear-matrix-differential-equations" id="toc-sec-example-d-14-solution-of-linear-matrix-differential-equations" class="nav-link" data-scroll-target="#sec-example-d-14-solution-of-linear-matrix-differential-equations">Example D.14 SOLUTION OF LINEAR MATRIX DIFFERENTIAL EQUATIONS</a></li>
+  <li><a href="#sec-example-d-15-solution-of-linear-nonhomogeneous-matrix-differential-equations" id="toc-sec-example-d-15-solution-of-linear-nonhomogeneous-matrix-differential-equations" class="nav-link" data-scroll-target="#sec-example-d-15-solution-of-linear-nonhomogeneous-matrix-differential-equations">Example D.15 SOLUTION OF LINEAR NONHOMOGENEOUS MATRIX DIFFERENTIAL EQUATIONS</a></li>
+  <li><a href="#sec-d-12-summary" id="toc-sec-d-12-summary" class="nav-link" data-scroll-target="#sec-d-12-summary">D.12 SUMMARY</a></li>
+  </ul></li>
+  <li><a href="#sec-references-and-suggested-further-reading-dagger" id="toc-sec-references-and-suggested-further-reading-dagger" class="nav-link" data-scroll-target="#sec-references-and-suggested-further-reading-dagger">REFERENCES AND SUGGESTED FURTHER READING <span class="math inline">\(^{\dagger}\)</span></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="chapter-36-review-of-matrix-algebra" class="quarto-section-identifier"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Review Of Matrix Algebra</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OCR source: page-1235.md -->
+<p>D</p>
+<p>The convenience of representing systems of several equations in compact, vector-matrix form — and how such representations facilitate further analysis — combine to make a working knowledge of matrix methods virtually indispensable to a proper study of multivariable control systems. Although most readers will have encountered matrix methods before, it is perhaps useful to briefly review the essential concepts here. Those readers who feel confident of their skills in this area may prefer to skip over this material and move on to another topic.</p>
+<section id="sec-d-1-definition-addition-and-subtraction" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-1-definition-addition-and-subtraction">D.1 DEFINITION, ADDITION AND SUBTRACTION</h3>
+<p>A matrix is an array of numbers arranged in rows and columns, written with the following notation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-1"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&amp;a_{12}&amp;a_{13}\\&amp;&amp;\\a_{21}&amp;a_{22}&amp;a_{23}\end{array}\right] \]</span></p>
+<p>(D.1)</p>
+<p>Here because A contains 2 rows and 3 columns, it is called a <span class="math inline">\(2 \times 3\)</span> matrix. The elements <span class="math inline">\(a_{11}, a_{12}, \ldots\)</span>, etc., have the notation that <span class="math inline">\(a_{ij}\)</span> is the element of the ith row and jth column of A.</p>
+<p>In general, a matrix with m rows and n columns is said to have dimension <span class="math inline">\(m \times n\)</span>. In the special case when <span class="math inline">\(n = m\)</span> (i.e., the number of rows and columns are identical) the matrix, for obvious reasons, is said to be square; otherwise the matrix is said to be rectangular or nonsquare.</p>
+<p>As in the case of scalar quantities, matrices can also be added, subtracted, multiplied, etc., but special rules of algebra must be followed.</p>
+<p>Only matrices having the same dimensions (i.e., same number of rows and columns) can be added or subtracted. For example, given the matrices A, B, C:</p>
+<!-- OCR source: page-1236.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-2"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&amp;a_{12}&amp;a_{13}\\ &amp;\\ a_{21}&amp;a_{22}&amp;a_{23}\end{array}\right];\mathbf{B}=\left[\begin{array}{ccc}b_{11}&amp;b_{12}&amp;b_{13}\\ &amp;\\ b_{21}&amp;b_{22}&amp;b_{23}\\ &amp;\\ b_{31}&amp;b_{32}&amp;b_{33}\end{array}\right];\mathbf{C}=\left[\begin{array}{ccc}c_{11}&amp;c_{12}&amp;c_{13}\\ &amp;\\ c_{21}&amp;c_{22}&amp;c_{23}\end{array}\right](D.2) \]</span></p>
+<p>only A and C can be added or subtracted; because its dimensions are different, B cannot be added to, or subtracted from, either A or C. The sum of <span class="math inline">\(A + C = D\)</span> can be written:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-3"></a> <span class="math display">\[ \begin{aligned}\mathbf{D}&amp;=\mathbf{A}+\mathbf{C}=\begin{bmatrix}a_{11}&amp;a_{12}&amp;a_{13}\\ &amp;\\ a_{21}&amp;a_{22}&amp;a_{23}\end{bmatrix}+\begin{bmatrix}c_{11}&amp;c_{12}&amp;c_{13}\\ &amp;\\ c_{21}&amp;c_{22}&amp;c_{23}\end{bmatrix}\\ &amp;=\begin{bmatrix}a_{11}+c_{11}&amp;a_{12}+c_{12}&amp;a_{13}+c_{13}\\ a_{21}+c_{21}&amp;a_{22}+c_{22}&amp;a_{23}+c_{23}\end{bmatrix}\end{aligned} \]</span></p>
+<p>(D.3)</p>
+<p>Thus addition (or subtraction) of two matrices is accomplished by adding (or subtracting) the corresponding elements of the two matrices. These operations may, of course, be extended to any number of matrices of the same order. In particular observe that adding k identical matrices A (equivalent to scalar multiplication of A by k) results in a matrix in which each element is merely the corresponding element of A multiplied by the scalar k. Thus, when a matrix is to be multiplied by a scalar, the required operation is done by multiplying each element of the matrix by the scalar; for example, for A given in Eq. (D.2):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-4"></a> <span class="math display">\[ k\mathbf{A}=k\left[\begin{array}{ccc}a_{11}&amp;a_{12}&amp;a_{13}\\ &amp;\\ a_{21}&amp;a_{22}&amp;a_{23}\end{array}\right]=\left[\begin{array}{ccc}ka_{11}&amp;ka_{12}&amp;ka_{13}\\ &amp;\\ ka_{21}&amp;ka_{22}&amp;ka_{23}\end{array}\right] \]</span></p>
+<p>(D.4)</p>
+<p>Example D.1 MATRIX ADDITION, SUBTRACTION, AND SCALAR MULTIPLICATION.</p>
+<p>The following are some simple numerical examples of matrix addition, subtraction, and scalar multiplication:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-5"></a> <span class="math display">\[ \left[\begin{array}{cc}{{{1}}}&amp;{{{4}}} \\{{{6}}}&amp;{{{9}}}\end{array}\right]+\left[\begin{array}{cc}{{{2}}}&amp;{{{3}}} \\{{{9}}}&amp;{{{5}}}\end{array}\right]=\left[\begin{array}{cc}{{{3}}}&amp;{{{7}}} \\{{{15}}}&amp;{{{14}}}\end{array}\right] \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-6"></a> <span class="math display">\[ 4\left[\begin{array}{cc}{{{1}}}&amp;{{{4}}} \\{{{6}}}&amp;{{{9}}}\end{array}\right]-3\left[\begin{array}{cc}{{{2}}}&amp;{{{3}}} \\{{{9}}}&amp;{{{5}}}\end{array}\right]=\left[\begin{array}{cc}{{{-2}}}&amp;{{{7}}} \\{{{-3}}}&amp;{{{21}}}\end{array}\right] \]</span></p>
+<!-- OCR source: page-1237.md -->
+</section>
+<section id="sec-d-2-multiplication" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-2-multiplication">D.2 MULTIPLICATION</h3>
+<p>Matrix multiplication can be performed on two matrices A and B to form the product AB only if the number of columns of A is equal to the number of rows in B. If this condition is satisfied, the matrices A and B are said to be conformable in the order AB.</p>
+<p>Let us consider that A is an <span class="math inline">\(m \times n\)</span> matrix (m rows and n columns); then to form the product P = AB, B must be an <span class="math inline">\(n \times r\)</span> matrix (n rows and r columns). The resulting product P is then an <span class="math inline">\(m \times r\)</span> matrix (m rows and r columns) whose elements <span class="math inline">\(p_{ij}\)</span> are determined from the elements of A and B according to the following rule:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-7"></a> <span class="math display">\[ p_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}\quad i=1,2,\ldots,m;j=1,2,\ldots,r \]</span></p>
+<p>(D.5)</p>
+<p>For example, if A and B are defined by Eq. (D.2), then A is a <span class="math inline">\(2 \times 3\)</span> matrix, B a <span class="math inline">\(3 \times 3\)</span> matrix, and the product P = AB a <span class="math inline">\(2 \times 3\)</span> matrix is obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-8"></a> <span class="math display">\[ \mathbf{P}=\left[\begin{array}{ccc}a_{11}&amp;a_{12}&amp;a_{13}\\ &amp;\\ a_{21}&amp;a_{22}&amp;a_{23}\end{array}\right]\left[\begin{array}{ccc}b_{11}&amp;b_{12}&amp;b_{13}\\ &amp;\\ b_{21}&amp;b_{22}&amp;b_{23}\\ &amp;\\ b_{31}&amp;b_{32}&amp;b_{33}\end{array}\right] \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-9"></a> <span class="math display">\[ \begin{aligned}=\left[\begin{array}{l}\left(a_{11}b_{11}+a_{12}b_{21}+a_{13}b_{31}\right)\left(a_{11}b_{12}+a_{12}b_{22}+a_{13}b_{32}\right)\left(a_{11}b_{13}+a_{12}b_{23}+a_{13}b_{33}\right)\\\end{array}\right]\\ \left(a_{21}b_{11}+a_{22}b_{21}+a_{23}b_{31}\right)\left(a_{21}b_{12}+a_{22}b_{22}+a_{23}b_{32}\right)\left(a_{21}b_{13}+a_{22}b_{23}+a_{23}b_{33}\right)\end{aligned} \]</span></p>
+<p>(D.6)</p>
+</section>
+<section id="sec-example-d-2-matrix-multiplication" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-2-matrix-multiplication">Example D.2 MATRIX MULTIPLICATION</h3>
+<p>The following are some simple examples to illustrate how matrix multiplication is carried out.</p>
+<ol type="1">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-10"></a> <span class="math display">\[ \begin{aligned}\left[\begin{array}{cc}{{{3}}}&amp;{{{4}}} \\{{{-2}}}&amp;{{{-1}}}\end{array}\right]\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{2}}}&amp;{{{5}}}\end{array}\right]\\=\left[\begin{array}{cc}{{{(3\times1+4\times2)}}}&amp;{{{(3\times2+4\times5)}}} \\{{{(-2\times1-1\times2)}}}&amp;{{{(-2\times2-1\times5)}}}\end{array}\right]=\left[\begin{array}{cc}{{{11}}}&amp;{{{26}}} \\{{{-4}}}&amp;{{{-9}}}\end{array}\right]\end{aligned} \]</span></p>
+<!-- OCR source: page-1238.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-11"></a> <span class="math display">\[ \left[x\ y\ z\right]\begin{bmatrix}a\\ b\\ c\end{bmatrix}=ax+by+cz;a scalar quantity \]</span></p>
+<ol start="3" type="1">
+<li></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-12"></a> <span class="math display">\[ \begin{bmatrix}x\\ y\\ z\end{bmatrix}\begin{bmatrix}a\ b\ c\end{bmatrix}=\begin{bmatrix}ax\ b x\ c x\\ a y\ b y\ c y\\ a z\ b z\ c z\end{bmatrix} \]</span></p>
+<p>Unlike in scalar algebra, the fact that AB exists does not imply that BA exists. For example, if A is <span class="math inline">\(m \times n\)</span> and B is <span class="math inline">\(n \times r\)</span>, then AB exists and is of order <span class="math inline">\(m \times r\)</span>, but BA does not exist since the dimension <span class="math inline">\(n \times r\)</span> is not conformable with <span class="math inline">\(m \times n\)</span>.</p>
+<p>But if instead B had been an <span class="math inline">\(n \times m\)</span> matrix, then both AB and BA exist. Thus, only in cases where the number of columns of A (n in this case) equals the number of rows of B, and the number of rows of A (m in this case) equals the number of columns of B, can we form both the products AB and BA. Note, however, that in this case, the order of AB will be <span class="math inline">\(m \times m\)</span> while BA will be of order <span class="math inline">\(n \times n\)</span>, so that, in general:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-13"></a> <span class="math display">\[ \mathbf{A}\mathbf{B}\neq\mathbf{B}\mathbf{A} \]</span></p>
+<p>(D.7)</p>
+<p>In matrix algebra, therefore, unlike in scalar algebra, the order of multiplication is very important.</p>
+<p>Those special matrices for which AB = BA are said to commute or to be permutable.</p>
+</section>
+<section id="sec-example-d-3-noncommutativity-of-matrix-multiplication" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-3-noncommutativity-of-matrix-multiplication">Example D.3 NONCOMMUTATIVITY OF MATRIX MULTIPLICATION</h3>
+<p>Let us illustrate Eq. (D.7) with the following two matrices:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-14"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{4}}}\end{array}\right];\qquad\mathbf{B}=\left[\begin{array}{cc}{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}\end{array}\right] \]</span></p>
+<p>Since A and B have the same number of rows and columns one may compute both AB:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-15"></a> <span class="math display">\[ \begin{aligned}\mathbf{A}\mathbf{B}&amp;=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{4}}}\end{array}\right]\left[\begin{array}{cc}{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}\end{array}\right]=\left[\begin{array}{cc}{{{(5+14)}}}&amp;{{{(6+16)}}} \\{{{(15+28)}}}&amp;{{{(18+32)}}}\end{array}\right]\\&amp;=\left[\begin{array}{cc}{{{19}}}&amp;{{{22}}} \\{{{43}}}&amp;{{{50}}}\end{array}\right]\end{aligned} \]</span></p>
+<p>and BA:</p>
+<!-- OCR source: page-1239.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-16"></a> <span class="math display">\[ \begin{aligned}\mathbf{B}\mathbf{A}&amp;=\begin{bmatrix}{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}\end{bmatrix}\begin{bmatrix}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{4}}}\end{bmatrix}=\begin{bmatrix}{{{(5+18)}}}&amp;{{{(10+24)}}} \\{{{(7+24)}}}&amp;{{{(14+32)}}}\end{bmatrix}\\&amp;=\begin{bmatrix}{{{23}}}&amp;{{{34}}} \\{{{31}}}&amp;{{{46}}}\end{bmatrix}\end{aligned} \]</span></p>
+<p>from where we see that, indeed, <span class="math inline">\(AB \neq BA\)</span>.</p>
+</section>
+<section id="sec-d-3-transpose-of-a-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-3-transpose-of-a-matrix">D.3 TRANSPOSE OF A MATRIX</h3>
+<p>The transpose of the matrix A, denoted <span class="math inline">\(A^{T}\)</span>, is the matrix formed by interchanging the rows with the columns. For example, if:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-17"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&amp;a_{12}&amp;a_{13}\\&amp;&amp;\\a_{21}&amp;a_{22}&amp;a_{23}\end{array}\right] \]</span></p>
+<p>then</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-18"></a> <span class="math display">\[ \mathbf{A}^{T}=\left[\begin{array}{cc}a_{11}&amp;a_{21}\\&amp;\\a_{12}&amp;a_{22}\\&amp;\\a_{13}&amp;a_{23}\end{array}\right] \]</span></p>
+<p>(D.8)</p>
+<p>Thus if A is an <span class="math inline">\(m \times n\)</span> matrix, then <span class="math inline">\(A^T\)</span> is an <span class="math inline">\(n \times m\)</span> matrix. Observe therefore that both products <span class="math inline">\(A^T A\)</span> and <span class="math inline">\(AA^T\)</span> can be formed, and that each will be a square matrix. However, we note again, that in general:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-19"></a> <span class="math display">\[ \mathbf{A}^{T}\mathbf{A}\neq\mathbf{A}\mathbf{A}^{T} \]</span></p>
+<p>(D.9)</p>
+<p>The transpose of a matrix made up of the product of other matrices may be expressed by the relation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-20"></a> <span class="math display">\[ (\mathbf{A}\mathbf{B}\mathbf{C}\mathbf{D})^{T}=\mathbf{D}^{T}\mathbf{C}^{T}\mathbf{B}^{T}\mathbf{A}^{T} \]</span></p>
+<p>(D.10)</p>
+<p>which is valid for any number of matrices A, B, C, D, …</p>
+</section>
+<section id="sec-example-d-4-transpose-of-a-matrix-product" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-4-transpose-of-a-matrix-product">Example D.4 TRANSPOSE OF A MATRIX PRODUCT</h3>
+<p>To illustrate relation Eq. (D.10), let us define:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-21"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{4}}}\end{array}\right]\qquad\mathbf{B}=\left[\begin{array}{cc}{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}\end{array}\right] \]</span></p>
+<p>and from Example D.3 we recall that:</p>
+<!-- OCR source: page-1240.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-22"></a> <span class="math display">\[ \mathbf{A}\mathbf{B}=\left[\begin{array}{cc}{{{19}}}&amp;{{{22}}} \\ \\{{{43}}}&amp;{{{50}}}\end{array}\right] \]</span></p>
+<p>so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-23"></a> <span class="math display">\[ \left(\mathbf{A}\mathbf{B}\right)^{T}=\left[\begin{array}{cc}{{{19}}}&amp;{{{43}}} \\ \\{{{22}}}&amp;{{{50}}}\end{array}\right] \]</span></p>
+<p>Now:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-24"></a> <span class="math display">\[ \mathbf{A}^{T}=\left[\begin{array}{cc}{{{1}}}&amp;{{{3}}} \\{{{2}}}&amp;{{{4}}}\end{array}\right];\mathbf{B}^{T}=\left[\begin{array}{cc}{{{5}}}&amp;{{{7}}} \\{{{6}}}&amp;{{{8}}}\end{array}\right] \]</span></p>
+<p>so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-25"></a> <span class="math display">\[ \mathbf{B}^{T}\mathbf{A}^{T}=\left[\begin{array}{cc}{{{5}}}&amp;{{{7}}} \\{{{6}}}&amp;{{{8}}}\end{array}\right]\left[\begin{array}{cc}{{{1}}}&amp;{{{3}}} \\{{{2}}}&amp;{{{4}}}\end{array}\right]=\left[\begin{array}{cc}{{{19}}}&amp;{{{43}}} \\{{{22}}}&amp;{{{50}}}\end{array}\right] \]</span></p>
+<p>and Eq. (D.10) may be seen to hold.</p>
+</section>
+<section id="sec-d-4-some-scalar-properties-of-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-4-some-scalar-properties-of-matrices">D.4 SOME SCALAR PROPERTIES OF MATRICES</h3>
+<p>Associated with each matrix are several scalar quantities that are quite useful for characterizing matrices in general; the following are some of the most important.</p>
+<section id="sec-d-4-1-trace-of-a-matrix" class="level4">
+<h4 class="anchored" data-anchor-id="sec-d-4-1-trace-of-a-matrix">D.4.1 Trace of a Matrix</h4>
+<p>If A is a square, <span class="math inline">\(n \times n\)</span> matrix, the trace of A, sometimes denoted <span class="math inline">\(\text{Tr}(A)\)</span>, is defined as the sum of the elements on the main diagonal, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-26"></a> <span class="math display">\[ \mathrm{Tr}(\mathbf{A})=\sum_{i=1}^{n}a_{ii} \]</span></p>
+<p>(D.11)</p>
+<p>For example, given:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-27"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{4}}}\end{array}\right];\quad\mathbf{C}=\left[\begin{array}{rrr}{{{0}}}&amp;{{{2}}}&amp;{{{1}}} \\{{{-1}}}&amp;{{{2}}}&amp;{{{-1}}} \\{{{3}}}&amp;{{{0}}}&amp;{{{1}}}\end{array}\right] \]</span></p>
+<p>we have that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-28"></a> <span class="math display">\[ \mathrm{Tr}(\mathbf{A})=(1+4)=5 \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-29"></a> <span class="math display">\[ \mathrm{Tr}(\mathbf{C})=(0+2+1)=3 \]</span></p>
+<!-- OCR source: page-1241.md -->
+</section>
+<section id="sec-d-4-2-determinants-and-cofactors" class="level4">
+<h4 class="anchored" data-anchor-id="sec-d-4-2-determinants-and-cofactors">D.4.2 Determinants and Cofactors</h4>
+<p>Of all the scalar properties of a matrix, none is perhaps more important than the determinant. By way of definition, the “absolute value” of a square matrix A, denoted <span class="math inline">\(|A|\)</span>, is called its determinant. For a simple <span class="math inline">\(2 \times 2\)</span> matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-30"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}a_{11}&amp;a_{12}\\ &amp;\\ a_{21}&amp;a_{22}\end{array}\right] \]</span></p>
+<p>(D.12)</p>
+<p>the determinant is defined by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-31"></a> <span class="math display">\[ |\mathbf{A}|=a_{11}a_{22}-a_{21}a_{12} \]</span></p>
+<p>(D.13)</p>
+<p>For higher order matrices, the determinant is more conveniently defined in terms of cofactors.</p>
+</section>
+</section>
+<section id="sec-cofactors" class="level2">
+<h2 class="anchored" data-anchor-id="sec-cofactors">Cofactors</h2>
+<p>The cofactor of the element <span class="math inline">\(a_{ij}\)</span> is defined as the determinant of the matrix left when the ith row and the jth column are removed, multiplied by the factor <span class="math inline">\((-1)^{i+j}\)</span>. For example, let us consider the <span class="math inline">\(3 \times 3\)</span> matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-32"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&amp;a_{12}&amp;a_{13}\\ &amp;\\ a_{21}&amp;a_{22}&amp;a_{23}\\ &amp;\\ a_{31}&amp;a_{32}&amp;a_{33}\end{array}\right] \]</span></p>
+<p>(D.14)</p>
+<p>The cofactor, <span class="math inline">\(C_{12}\)</span>, of element <span class="math inline">\(a_{12}\)</span> is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-33"></a> <span class="math display">\[ C_{12}=(-1)^{3}\left|\begin{array}{cc}a_{21}&amp;a_{23}\\ &amp;\\ a_{31}&amp;a_{33}\end{array}\right|=-\left(a_{21}a_{33}-a_{31}a_{23}\right) \]</span></p>
+<p>(D.15)</p>
+<p>Similarly, the cofactor <span class="math inline">\(C_{23}\)</span> is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-34"></a> <span class="math display">\[ C_{23}=(-1)^{5}\left|\begin{array}{cc}a_{11}&amp;a_{12}\\ &amp;\\ a_{31}&amp;a_{32}\end{array}\right|=-\left(a_{11}a_{32}-a_{31}a_{12}\right) \]</span></p>
+<p>(D.16)</p>
+</section>
+<section id="sec-the-general-n-times-n-determinant" class="level2">
+<h2 class="anchored" data-anchor-id="sec-the-general-n-times-n-determinant">The General <span class="math inline">\(n \times n\)</span> Determinant</h2>
+<p>For the general <span class="math inline">\(n \times n\)</span> matrix A whose elements <span class="math inline">\(a_{ij}\)</span> have corresponding cofactors <span class="math inline">\(C_{ij}\)</span>, the determinant <span class="math inline">\(|A|\)</span> is defined as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-35"></a> <span class="math display">\[ |\mathbf{A}|=\sum_{i=1}^{n}a_{ij}C_{ij}\qquad(for any column j) \]</span></p>
+<p>(D.17) or</p>
+<!-- OCR source: page-1242.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-36"></a> <span class="math display">\[ |\mathbf{A}|=\sum_{j=1}^{n}a_{ij}C_{ij}\qquad(for any row i) \]</span></p>
+<p>(D.18)</p>
+<p>Eqs. (D.17) and (D.18) are known as the Laplace expansion formulas; they imply that to obtain <span class="math inline">\(|A|\)</span>:</p>
+<ol type="1">
+<li><p>Choose any row or column of A</p></li>
+<li><p>Evaluate the n cofactors corresponding to the elements in the chosen row or column.</p></li>
+<li><p>The sum of the n products of elements and cofactors will give the required determinant. (It is important to note that the same answer is obtained regardless of the row or column chosen.)</p></li>
+</ol>
+<p>To illustrate, let us evaluate the determinant of the <span class="math inline">\(3 \times 3\)</span> matrix given by Eq. (D.14) by expanding in the first row. In this case, we have that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-37"></a> <span class="math display">\[ |\mathbf{A}|=a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13} \]</span></p>
+<p>That is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-38"></a> <span class="math display">\[ \begin{aligned}&amp;\begin{vmatrix} \\{{{a_{11}}}}&amp;{{{a_{12}}}}&amp;{{{a_{13}}}} \\{{{a_{21}}}}&amp;{{{a_{22}}}}&amp;{{{a_{23}}}} \\{{{a_{31}}}}&amp;{{{a_{32}}}}&amp;{{{a_{33}}}} \\\end{vmatrix}=\begin{vmatrix} \\{{{a_{22}}}}&amp;{{{a_{23}}}} \\{{{a_{32}}}}&amp;{{{a_{33}}}} \\\end{vmatrix}-a_{12}\begin{vmatrix} \\{{{a_{21}}}}&amp;{{{a_{23}}}} \\{{{a_{31}}}}&amp;{{{a_{33}}}} \\\end{vmatrix}+a_{13}\begin{vmatrix} \\{{{a_{21}}}}&amp;{{{a_{22}}}} \\{{{a_{31}}}}&amp;{{{a_{32}}}} \\\end{vmatrix}\\ &amp;=a_{11}a_{22}a_{33}-a_{11}a_{32}a_{23}+a_{12}a_{31}a_{23}-a_{12}a_{21}a_{33}+a_{13}a_{21}a_{32}-a_{13}a_{31}a_{22}\\ \end{aligned} \]</span></p>
+<p>(D.19)</p>
+<p>It is easily shown that the expansion by any other row or column yields the same result.</p>
+<p>Example D.5 DETERMINANT OF A <span class="math inline">\(3 \times 3\)</span> MATRIX.</p>
+<p>The determinant of the <span class="math inline">\(3 \times 3\)</span> matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-39"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{ccc}{{{1}}}&amp;{{{2}}}&amp;{{{3}}} \\{{{4}}}&amp;{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}&amp;{{{9}}}\end{array}\right] \]</span></p>
+<p>may be evaluated as indicated above: by expanding in row 1, for example, we have:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-40"></a> <span class="math display">\[ \begin{aligned}|\mathbf{A}|&amp;=1\left|\begin{array}{cc}{{{5}}}&amp;{{{6}}} \\{{{8}}}&amp;{{{9}}}\end{array}\right|-2\left|\begin{array}{cc}{{{4}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{9}}}\end{array}\right|+3\left|\begin{array}{cc}{{{4}}}&amp;{{{5}}} \\{{{7}}}&amp;{{{8}}}\end{array}\right|\\&amp;=1\left(45-48\right)-2\left(36\wedge42\right)+\left(32-35\right)\\&amp;=-3+12-9=0\end{aligned} \]</span></p>
+<p>Thus for this matrix, <span class="math inline">\(|A| = 0\)</span>. We will have cause to refer to this matrix later on.</p>
+<!-- OCR source: page-1243.md -->
+</section>
+<section id="sec-properties-of-determinants" class="level2">
+<h2 class="anchored" data-anchor-id="sec-properties-of-determinants">Properties of Determinants</h2>
+<p>The following are some important properties of determinants frequently used to simplify determinant evaluation.</p>
+<ol type="1">
+<li>Interchanging the rows with the columns leaves the value of a determinant unchanged.</li>
+</ol>
+<p>The main implications of this property are twofold:</p>
+<ol type="a">
+<li><p><span class="math inline">\(|A| = |A^T|\)</span>;</p></li>
+<li><p>Since rows and columns of a determinant are interchangeable, any statement that holds true for rows is also true for columns, and vice versa.</p></li>
+</ol>
+<ol start="2" type="1">
+<li><p>If any two rows (columns) are interchanged, the sign of the determinant is reversed.</p></li>
+<li><p>If any two rows (columns) are identical, the determinant is zero.</p></li>
+<li><p>Multiplying the elements of any one row (column) by the same constant results in the value of the determinant being multiplied by this constant factor; i.e., if, for example:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-41"></a> <span class="math display">\[ D_{1}=\left|\begin{array}{ccc}a_{11}&amp;a_{12}&amp;a_{13}\\a_{21}&amp;a_{22}&amp;a_{23}\\a_{31}&amp;a_{32}&amp;a_{33}\\\end{array}\right|\quad \text{and}\quad D_{2}=\left|\begin{array}{ccc}ka_{11}&amp;a_{12}&amp;a_{13}\\ka_{21}&amp;a_{22}&amp;a_{23}\\ka_{31}&amp;a_{32}&amp;a_{33}\\\end{array}\right| \]</span></p>
+<p>then <span class="math inline">\(D_{2}=kD_{1}\)</span></p>
+<ol start="5" type="1">
+<li>If, for any i and j ( <span class="math inline">\(i \neq j\)</span>) the elements of row (column) i are related to the elements of row (column) j by a constant multiplicative factor, the determinant is zero; i.e., if, for example:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-42"></a> <span class="math display">\[ D_{1}=\left|\begin{array}{ccc}ka_{12}&amp;a_{12}&amp;a_{13}\\ &amp;\\ ka_{22}&amp;a_{22}&amp;a_{23}\\ &amp;\\ ka_{32}&amp;a_{32}&amp;a_{33}\end{array}\right| \]</span></p>
+<p>where we observe that column 1 is k times column 2, then <span class="math inline">\(D_{1}=0\)</span>.</p>
+<ol start="6" type="1">
+<li>Adding a constant multiple of the elements of one row (column) to corresponding elements of another row (column) leaves the value of the determinant unchanged; i.e., if, for example:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-43"></a> <span class="math display">\[ D_{1}=\left|\begin{array}{ccc}a_{11}&amp;a_{12}&amp;a_{13}\\a_{21}&amp;a_{22}&amp;a_{23}\\a_{31}&amp;a_{32}&amp;a_{33}\\\end{array}\right|\quad \text{and}\quad D_{2}=\left|\begin{array}{ccc}(a_{11}+ka_{12})&amp;a_{12}&amp;a_{13}\\(a_{21}+ka_{22})&amp;a_{22}&amp;a_{23}\\(a_{31}+ka_{32})&amp;a_{32}&amp;a_{33}\\\end{array}\right| \]</span></p>
+<p>then <span class="math inline">\(D_{2}=D_{1}\)</span></p>
+<!-- OCR source: page-1244.md -->
+<ol start="7" type="1">
+<li><p>The value of a determinant that contains a whole row (column) of zeros is zero.</p></li>
+<li><p>The determinant of a diagonal matrix (a matrix with nonzero elements only on the main diagonal; see Section D.5 below) is the product of the elements on the main diagonal. The determinant of a triangular matrix (a matrix for which all elements below the main diagonal, or above the main diagonal are zero; see Section D.5 below) is also equal to the product of the elements on the main diagonal.</p></li>
+</ol>
+</section>
+<section id="sec-alien-cofactors" class="level2">
+<h2 class="anchored" data-anchor-id="sec-alien-cofactors">Alien Cofactors</h2>
+<p>As indicated in Eqs. (D.17) and (D.18), any expansion in which the elements of any row (column) in a matrix are combined with their corresponding cofactors (i.e., a Laplace expansion) gives rise to the determinant of the matrix in question. Any other expansion in which the elements of one row (column) are combined with cofactors of elements of another row (column) is called an expansion by alien cofactors, and its value is always zero.</p>
+<p>Thus, for example, while the Laplace expansion using row 1 of Eq. (D.14) gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-44"></a> <span class="math display">\[ a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13}=|\mathbf{A}| \]</span></p>
+<p>the expansion combining the elements of row 1 with the cofactors of row 2 gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-45"></a> <span class="math display">\[ a_{11}C_{21}+a_{12}C_{22}+a_{13}C_{23}=0 \]</span></p>
+<p>and similarly:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-46"></a> <span class="math display">\[ a_{11}C_{31}+a_{12}C_{32}+a_{13}C_{33}=0 \]</span></p>
+<p>In general, therefore, for any column j:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-47"></a> <span class="math display">\[ \sum_{i=1}^{n}a_{ij}C_{ik}=\begin{cases}|A|;&amp;j=k\\ 0;&amp;j\neq k\end{cases} \]</span></p>
+<p>(D.20)</p>
+<p>and for any row i:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-48"></a> <span class="math display">\[ \sum_{j=1}^{n}a_{ij}C_{kj}=\begin{cases}|A|;&amp;i=k\\ 0;&amp;i\neq k\end{cases} \]</span></p>
+<p>(D.21)</p>
+<p>Thus Laplace expansion by corresponding cofactors gives <span class="math inline">\(|A|\)</span>; expansion by alien cofactors always gives zero.</p>
+<p>A very important implication of these facts is that if we form a matrix C from the cofactors of A, then:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-49"></a> <span class="math display">\[ \mathbf{A}\mathbf{C}^{T}=\mathbf{C}^{T}\mathbf{A}=\left[\begin{array}{c c c c c}{{{|\mathbf{A}|}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{|\mathbf{A}|}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{|\mathbf{A}|}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{|\mathbf{A}|}}}\end{array}\right] \]</span></p>
+<p>(D.22) a diagonal matrix with the determinant of A on the main diagonal. We shall refer to this result later.</p>
+<!-- OCR source: page-1245.md -->
+<section id="sec-d-4-3-minors-and-rank-of-a-matrix" class="level4">
+<h4 class="anchored" data-anchor-id="sec-d-4-3-minors-and-rank-of-a-matrix">D.4.3 Minors and Rank of a Matrix</h4>
+<p>Let A be a general <span class="math inline">\(m \times n\)</span> matrix with <span class="math inline">\(m &lt; n\)</span>. Many <span class="math inline">\(m \times m\)</span> determinants may be formed from the m rows and any m of the n columns of A. These <span class="math inline">\(m \times m\)</span> determinants are called minors (of order m) of the matrix A. We may similarly obtain several <span class="math inline">\((m-1) \times (m-1)\)</span> determinants from the various combinations of <span class="math inline">\((m-1)\)</span> rows and <span class="math inline">\((m-1)\)</span> columns chosen from the m rows and n columns of A. These determinants are also minors, but of order <span class="math inline">\((m-1)\)</span>.</p>
+<p>Minors may also be categorized as 1st minor, 2nd minor, etc. The minor of the highest order is referred to the 1st minor, the next highest minor is the 2nd minor, etc., until we get to the lowest order minor, the one containing a single element. In the special case of a square <span class="math inline">\(n \times n\)</span> matrix, there is, of course, one and only one minor of order n, and there is no minor of higher order than this. Observe, therefore, that the 1st minor of a square matrix is what we have referred to as the determinant of the matrix. The second minor will be of order <span class="math inline">\((n-1)\)</span>. Note, therefore, that the cofactors of the elements of a square matrix are intimately related to the 2nd minors of the matrix.</p>
+</section>
+</section>
+<section id="sec-rank-of-a-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="sec-rank-of-a-matrix">Rank of a Matrix</h2>
+<p>The rank of a matrix is defined as the order of the highest nonvanishing minor of that matrix (or, equivalently, the order of the highest square submatrix having a nonzero determinant). In Example D.5, for instance, the 1st minor (of order 3) vanished, but none of the 2nd minors (of order 2) vanished; the single elements of the matrix — nine in all — are themselves minors (of order 1), and all are nonzero. Of the nonvanishing minors, therefore, the highest order is 2. Thus, A in Example D.5 is of rank 2. A square <span class="math inline">\(n \times n\)</span> matrix is said to be of full rank if its rank = n; the matrix is said to be rank deficient if its rank is less than n.</p>
+<p>In several practical applications of matrix methods, the rank of the matrix involved provides valuable information about the nature of the problem at hand. For example, in the solution of a system of linear algebraic equations by matrix methods (see Section D.7 below), the number of independent solutions that can be found is directly related to the rank of the matrix involved.</p>
+<section id="sec-d-5-some-special-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-5-some-special-matrices">D.5 SOME SPECIAL MATRICES</h3>
+</section>
+<section id="sec-1-the-diagonal-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="sec-1-the-diagonal-matrix">1. The Diagonal Matrix</h3>
+<p>If all the elements of a square matrix are zero except those on the main diagonal from the top left-hand corner to the bottom right-hand corner, the matrix is said to be diagonal. Some examples are:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-50"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{a_{11}}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{a_{22}}}}\end{array}\right];\quad\mathbf{B}=\left[\begin{array}{ccc}{{{b_{11}}}}&amp;{{{0}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{b_{22}}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{b_{33}}}}\end{array}\right] \]</span></p>
+<!-- OCR source: page-1246.md -->
+</section>
+<section id="sec-2-the-triangular-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="sec-2-the-triangular-matrix">2. The Triangular Matrix</h3>
+<p>A square matrix in which all the elements below the main diagonal are zero is called an upper triangular matrix. By the same token, a lower triangular matrix is one for which all the elements above the main diagonal are zero. Thus:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-51"></a> <span class="math display">\[ \left[\begin{array}{ccc}{{{b_{11}}}}&amp;{{{b_{12}}}}&amp;{{{b_{13}}}} \\{{{0}}}&amp;{{{b_{22}}}}&amp;{{{b_{23}}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{b_{33}}}}\end{array}\right]\quad \text{and}\quad\left[\begin{array}{ccc}{{{b_{11}}}}&amp;{{{0}}}&amp;{{{0}}} \\{{{b_{21}}}}&amp;{{{b_{22}}}}&amp;{{{0}}} \\{{{b_{31}}}}&amp;{{{b_{32}}}}&amp;{{{b_{33}}}}\end{array}\right] \]</span></p>
+<p>are, respectively, examples of upper and lower triangular matrices.</p>
+</section>
+<section id="sec-3-the-identity-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="sec-3-the-identity-matrix">3. The Identity Matrix</h3>
+<p>A diagonal matrix in which the nonzero elements on the main diagonal are all unity is called the identity matrix; it is frequently denoted by I, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-52"></a> <span class="math display">\[ \mathbf{I}=\left[\begin{array}{ccccc}{{{1}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{1}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{1}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{1}}}\end{array}\right] \]</span></p>
+<p>The significance of the identity matrix will be obvious later, but for now, we note that it has the unique property that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-53"></a> <span class="math display">\[ \mathbf{I}\mathbf{Q}=\mathbf{Q}=\mathbf{Q}\mathbf{I} \]</span></p>
+<p>(D.23)</p>
+<p>for any general matrix Q of conformable order with the multiplying identity matrix.</p>
+</section>
+<section id="sec-4-orthogonal-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="sec-4-orthogonal-matrices">4. Orthogonal Matrices</h3>
+<p>If <span class="math inline">\(\mathbf{A}^{T}\mathbf{A}=\mathbf{I}\)</span>, the identity matrix, then <span class="math inline">\(\mathbf{A}\)</span> is an orthogonal (or orthonormal, or unitary) matrix. For example, as the reader may easily verify:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-54"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{\frac{3}{5}}}}&amp;{{{\frac{4}{5}}}} \\{{{-\left(\frac{4}{5}\right)}}}&amp;{{{\frac{3}{5}}}}\end{array}\right] \]</span></p>
+<p>is an orthogonal matrix.</p>
+</section>
+<section id="sec-5-symmetric-and-skew-symmetric-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="sec-5-symmetric-and-skew-symmetric-matrices">5. Symmetric and Skew-Symmetric Matrices</h3>
+<p>When every pair of (real) elements that are symmetrically placed in a matrix with respect to the main diagonal are equal, the matrix is said to be a (real) symmetric matrix. That is, for a (real) symmetric matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-55"></a> <span class="math display">\[ a_{ij}=a_{ji} \]</span></p>
+<p>(D.24a)</p>
+<p>Some examples of symmetric matrices are:</p>
+<!-- OCR source: page-1247.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-56"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{ll}{{{1}}}&amp;{{{3}}} \\{{{3}}}&amp;{{{4}}}\end{array}\right];\qquad\mathbf{B}=\left[\begin{array}{rrr}{{{2}}}&amp;{{{1}}}&amp;{{{5}}} \\{{{1}}}&amp;{{{0}}}&amp;{{{-2}}} \\{{{5}}}&amp;{{{-2}}}&amp;{{{4}}}\end{array}\right] \]</span></p>
+<p>Thus a symmetric matrix and its transpose are identical, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-57"></a> <span class="math display">\[ \mathbf{A}=\mathbf{A}^{T} \]</span></p>
+<p>(D.24b)</p>
+<p>A skew-symmetric matrix is one for which:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-58"></a> <span class="math display">\[ a_{ij}=-a_{ji} \]</span></p>
+<p>(D.25a)</p>
+<p>The following are some examples of such matrices:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-59"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{rrr}{{{0}}}&amp;{{{-3}}} \\{{{3}}}&amp;{{{0}}}\end{array}\right];\mathbf{B}=\left[\begin{array}{rrr}{{{0}}}&amp;{{{1}}}&amp;{{{5}}} \\{{{-1}}}&amp;{{{0}}}&amp;{{{-2}}} \\{{{-5}}}&amp;{{{2}}}&amp;{{{0}}}\end{array}\right] \]</span></p>
+<p>For skew-symmetric matrices:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-60"></a> <span class="math display">\[ \mathbf{A}=-\mathbf{A}^{T} \]</span></p>
+<p>(D.25b)</p>
+<p>By noting that <span class="math inline">\(a_{ij}\)</span> can be expressed as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-61"></a> <span class="math display">\[ a_{ij}=\frac{1}{2}\left(a_{ij}+a_{ij}\right)+\frac{1}{2}\left(a_{ij}-a_{ij}\right) \]</span></p>
+<p>(D.26a)</p>
+<p>it is easily established that every square matrix A can be resolved into the sum of a symmetric matrix <span class="math inline">\(A^{0}\)</span> and a skew-symmetric matrix <span class="math inline">\(A'\)</span>, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-62"></a> <span class="math display">\[ \mathbf{A}=\mathbf{A}^{0}+\mathbf{A}^{^{\prime}} \]</span></p>
+<p>(D.26b)</p>
+</section>
+<section id="sec-6-hermitian-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="sec-6-hermitian-matrices">6. Hermitian Matrices</h3>
+<p>When symmetrically situated elements in a matrix of complex numbers are complex conjugates, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-63"></a> <span class="math display">\[ a_{ji}=\overline{a_{ij}} \]</span></p>
+<p>(D.27)</p>
+<p>the matrix is said to be Hermitian. For example:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-64"></a> <span class="math display">\[ \left[\begin{array}{cc}3&amp;(2-3j)\\ &amp;(2+3j)\quad5\end{array}\right] \]</span></p>
+<p>is a Hermitian matrix. Note that the (real) symmetric matrix is a special form of a Hermitian matrix in which the coefficients of j are absent.</p>
+</section>
+<section id="sec-7-singular-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="sec-7-singular-matrices">7. Singular Matrices</h3>
+<p>A matrix whose determinant is zero is said to be singular. Thus, for example, the matrix encountered in Example D.5 is a singular matrix. A matrix whose determinant is not zero is said to be nonsingular.</p>
+<!-- OCR source: page-1248.md -->
+</section>
+<section id="sec-8-idempotent-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="sec-8-idempotent-matrices">8. Idempotent Matrices</h3>
+<p>A matrix A is said to be idempotent if:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-65"></a> <span class="math display">\[ \mathbf{A}\mathbf{A}=\mathbf{A} \]</span></p>
+<p>(D.28)</p>
+<p>It is easily verified, for example, that the matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-66"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{3}}}&amp;{{{2}}} \\ \\{{{-3}}}&amp;{{{-2}}}\end{array}\right]. \]</span></p>
+<p>is idempotent. Note that the identity matrix is a special type of an idempotent matrix. It is easy to establish that the only nonsingular idempotent matrix is the identity matrix; all other idempotent matrices are singular.</p>
+</section>
+<section id="sec-d-6-inverse-of-a-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-6-inverse-of-a-matrix">D.6 INVERSE OF A MATRIX</h3>
+<p>The matrix counterpart of division is the inverse operation. Thus, corresponding to the reciprocal of a number in scalar algebra is the inverse of the matrix A, denoted by <span class="math inline">\(A^{-1}\)</span>, (read as “A inverse”): a matrix for which both <span class="math inline">\(AA^{-1}\)</span> and <span class="math inline">\(A^{-1}A\)</span> give I, the identity matrix, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-67"></a> <span class="math display">\[ \mathbf{A}\mathbf{A}^{-1}=\mathbf{A}^{-1}\mathbf{A}=\mathbf{I} \]</span></p>
+<p>(D.29)</p>
+<p>The inverse matrix <span class="math inline">\(A^{-1}\)</span> does not exist for all matrices; it exists only if:</p>
+<ol type="1">
+<li><p>A is square, <span class="math inline">\(\dagger\)</span> and</p></li>
+<li><p>Its determinant is not zero (i.e., the matrix is non-singular).</p></li>
+</ol>
+<p>The inverse of A is defined by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-68"></a> <span class="math display">\[ \mathbf{A}^{-1}=\frac{\mathbf{C}^{T}}{|\mathbf{A}|}=\frac{\mathrm{adj}\left(\mathbf{A}\right)}{|\mathbf{A}|} \]</span></p>
+<p>(D.30)</p>
+<p>where C is the matrix of cofactors, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-69"></a> <span class="math display">\[ \mathbf{C}=\left[\begin{array}{c c c c c}C_{11}&amp;C_{12}&amp;C_{13}&amp;\cdots&amp;C_{1n}\\ C_{21}&amp;C_{22}&amp;C_{23}&amp;\cdots&amp;C_{2n}\\ \cdots&amp;\cdots&amp;\cdots&amp;\cdots&amp;\cdots\\ C_{n1}&amp;C_{n2}&amp;C_{n3}&amp;\cdots&amp;C_{n n}\end{array}\right] \]</span></p>
+<p>and, as defined previously, <span class="math inline">\(C_{ij}\)</span> is the cofactor of the element <span class="math inline">\(a_{ij}\)</span> of the matrix A. <span class="math inline">\(C^{T}\)</span>, the transpose of this matrix of cofactors, is termed the adjoint of A and often abbreviated adj (A). This expression for the matrix inverse may be seen to follow directly from Eq. (D.22) and the definition of the inverse in Eq. (D.29).</p>
+<p><span class="math inline">\(^{\dagger}\)</span>Generalizing the concept of an inverse to include nonsquare matrices will be discussed shortly.</p>
+<!-- OCR source: page-1249.md -->
+<p>Clearly because <span class="math inline">\(|A| = 0\)</span> for singular matrices, the matrix inverse as expressed in Eq. (D.30) does not exist for such matrices.</p>
+<p>It should be noted that:</p>
+<ol type="1">
+<li>The inverse of a matrix composed of a product of other matrices may be written in the form:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-70"></a> <span class="math display">\[ (\mathbf{A}\mathbf{B}\mathbf{C}\mathbf{D})^{-1}=\mathbf{D}^{-1}\mathbf{C}^{-1}\mathbf{B}^{-1}\mathbf{A}^{-1} \]</span></p>
+<ol start="2" type="1">
+<li>For the simple <span class="math inline">\(2 \times 2\)</span> matrix, the general definition in Eq. (D.30) simplifies to a form easy to remember. Thus given:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-71"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}a_{11}&amp;a_{12}\\ &amp;\\ a_{21}&amp;a_{22}\end{array}\right] \]</span></p>
+<p>we have that <span class="math inline">\(|A| = a_{11}a_{22} - a_{12}a_{21}\)</span>, and it is easily shown that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-72"></a> <span class="math display">\[ \mathbf{A}^{-1}=\frac{1}{|\mathbf{A}|}\left[\begin{array}{cc}a_{22}&amp;-a_{12}\\ -a_{21}&amp;a_{11}\end{array}\right] \]</span></p>
+<p>(D.31)</p>
+</section>
+<section id="sec-example-d-6-obtaining-matrix-inverses" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-6-obtaining-matrix-inverses">Example D.6 OBTAINING MATRIX INVERSES</h3>
+<p>Let us illustrate the foregoing discussion by obtaining the inverses of the following three matrices:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-73"></a> <span class="math display">\[ \mathbf{A}_{1}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{1}}}&amp;{{{3}}}\end{array}\right];\mathbf{A}_{2}=\left[\begin{array}{ccc}{{{1}}}&amp;{{{2}}}&amp;{{{3}}} \\{{{4}}}&amp;{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}&amp;{{{9}}}\end{array}\right];\mathbf{A}_{3}=\left[\begin{array}{ccc}{{{2}}}&amp;{{{2}}}&amp;{{{3}}} \\{{{4}}}&amp;{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}&amp;{{{9}}}\end{array}\right] \]</span></p>
+<p>The first is a <span class="math inline">\(2 \times 2\)</span> matrix whose determinant is easily obtained as <span class="math inline">\(\left| A_1 \right| = 3 - 2 = 1\)</span>; according to Eq. (D.31) therefore, we easily have that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-74"></a> <span class="math display">\[ \left(\mathbf{A}_{1}\right)^{-1}=\left[\begin{array}{cc}{{{3}}}&amp;{{{-2}}} \\ \\{{{-1}}}&amp;{{{1}}}\end{array}\right] \]</span></p>
+<p>from where the reader may want to verify by direct multiplication that <span class="math inline">\(\mathbf{A}_1(\mathbf{A}_1)^{-1} = (\mathbf{A}_1)^{-1}\mathbf{A}_1 = \mathbf{I}\)</span>.</p>
+<p>Next we observe that determinant of the <span class="math inline">\(3 \times 3\)</span> matrix <span class="math inline">\(A_2\)</span> was obtained in Example D.5 as zero; thus it is a singular matrix, and therefore <span class="math inline">\((A_2)^{-1}\)</span> does not exist.</p>
+<p>The determinant of <span class="math inline">\(A_{3}\)</span> may be obtained by expanding in the cofactors of the first row, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-75"></a> <span class="math display">\[ \begin{aligned}\left|\mathbf{A}_{3}\right|&amp;=2\left|\begin{array}{cc}{{{5}}}&amp;{{{6}}} \\{{{8}}}&amp;{{{9}}}\end{array}\right|-2\left|\begin{array}{cc}{{{4}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{9}}}\end{array}\right|+3\left|\begin{array}{cc}{{{4}}}&amp;{{{5}}} \\{{{7}}}&amp;{{{8}}}\end{array}\right|\\&amp;=2\left(45-48\right)-2\left(36-42\right)+3\left(32-35\right)=-3\end{aligned} \]</span></p>
+<p>Thus the matrix is nonsingular, and we may proceed to compute the inverse. We recall from the definition of cofactors that the nine cofactors of A are obtained as:</p>
+<!-- OCR source: page-1250.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-76"></a> <span class="math display">\[ C_{11}=\left|\begin{array}{cc}{{{5}}}&amp;{{{6}}} \\{{{8}}}&amp;{{{9}}}\end{array}\right|=-3;\ C_{12}=(-1)\left|\begin{array}{cc}{{{4}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{9}}}\end{array}\right|=6;\ C_{13}=\left|\begin{array}{cc}{{{4}}}&amp;{{{5}}} \\{{{7}}}&amp;{{{8}}}\end{array}\right|=-3 \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-77"></a> <span class="math display">\[ C_{21}=(-1)\left|\begin{array}{cc}{{{2}}}&amp;{{{3}}} \\{{{8}}}&amp;{{{9}}}\end{array}\right|=6;\ C_{22}=\left|\begin{array}{cc}{{{2}}}&amp;{{{3}}} \\{{{7}}}&amp;{{{9}}}\end{array}\right|\rightleftharpoons-3;\ C_{23}=(-1)\left|\begin{array}{cc}{{{2}}}&amp;{{{2}}} \\{{{7}}}&amp;{{{8}}}\end{array}\right|=-2 \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-78"></a> <span class="math display">\[ C_{31}=\left|\begin{array}{cc}{{{2}}}&amp;{{{3}}} \\{{{5}}}&amp;{{{6}}}\end{array}\right|=-3;\ C_{32}=(-1)\left|\begin{array}{cc}{{{2}}}&amp;{{{3}}} \\{{{4}}}&amp;{{{6}}}\end{array}\right|=0;\ C_{33}=\left|\begin{array}{cc}{{{2}}}&amp;{{{2}}} \\{{{4}}}&amp;{{{5}}}\end{array}\right|=2 \]</span></p>
+<p>Thus the matrix of cofactors is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-79"></a> <span class="math display">\[ \mathbf{C}=\left[\begin{array}{ccc}{{{-3}}}&amp;{{{6}}}&amp;{{{-3}}} \\{{{6}}}&amp;{{{-3}}}&amp;{{{-2}}} \\{{{-3}}}&amp;{{{0}}}&amp;{{{2}}}\end{array}\right] \]</span></p>
+<p>so that the adjoint of <span class="math inline">\(A_{3}\)</span> is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-80"></a> <span class="math display">\[ \mathrm{adj}\left(\mathbf{A}_{3}\right)=\mathbf{C}^{T}=\left[\begin{array}{ccc}{{{-3}}}&amp;{{{6}}}&amp;{{{-3}}} \\{{{6}}}&amp;{{{-3}}}&amp;{{{0}}} \\{{{-3}}}&amp;{{{-2}}}&amp;{{{2}}}\end{array}\right] \]</span></p>
+<p>The inverse <span class="math inline">\((A_{3})^{-1}\)</span> is then:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-81"></a> <span class="math display">\[ \left(\mathbf{A}_{3}\right)^{-1}=\frac{\mathrm{adj}\left(\mathbf{A}_{3}\right)}{\left|\mathbf{A}_{3}\right|}=-\left(\frac{1}{3}\right)\left[\begin{array}{ccc}{{{-3}}}&amp;{{{6}}}&amp;{{{-3}}} \\{{{6}}}&amp;{{{-3}}}&amp;{{{0}}} \\{{{-3}}}&amp;{{{-2}}}&amp;{{{2}}}\end{array}\right]=\left[\begin{array}{ccc}{{{1}}}&amp;{{{-2}}}&amp;{{{1}}} \\{{{-2}}}&amp;{{{1}}}&amp;{{{0}}} \\{{{1}}}&amp;{{{\frac{2}{3}}}}&amp;{{{-\left(\frac{2}{3}\right)}}}\end{array}\right] \]</span></p>
+<p>To check, we see by matrix multiplication that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-82"></a> <span class="math display">\[ \mathbf{A}_{3}(\mathbf{A}_{3})^{-1}=\left[\begin{array}{ccc}{{{2}}}&amp;{{{2}}}&amp;{{{3}}} \\{{{4}}}&amp;{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}&amp;{{{9}}}\end{array}\right]\left[\begin{array}{ccc}{{{1}}}&amp;{{{-2}}}&amp;{{{1}}} \\{{{-2}}}&amp;{{{1}}}&amp;{{{0}}} \\{{{1}}}&amp;{{{\frac{2}{3}}}}&amp;{{{-\left(\frac{2}{3}\right)}}}\end{array}\right]=\left[\begin{array}{ccc}{{{1}}}&amp;{{{0}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{1}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{1}}}\end{array}\right]=\mathbf{I} \]</span></p>
+<p>and the reader may in similar fashion verify that <span class="math inline">\((A_{3})^{-1}A_{3}\)</span> is also equal to I.</p>
+</section>
+<section id="sec-d-7-linear-algebraic-equations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-7-linear-algebraic-equations">D.7 LINEAR ALGEBRAIC EQUATIONS</h3>
+<p>Much of the motivation behind developing matrix operations is due to their particular usefulness in handling sets of linear algebraic equations. For example, the three linear equations:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-83"></a> <span class="math display">\[ \begin{aligned}a_{11}x_{1}+a_{12}x_{2}+a_{13}x_{3}&amp;=b_{1}\\a_{21}x_{1}+a_{22}x_{2}+a_{23}x_{3}&amp;=b_{2}\\a_{31}x_{1}+a_{32}x_{2}+a_{33}x_{3}&amp;=b_{3}\end{aligned} \]</span></p>
+<p>(D.32) containing the unknowns <span class="math inline">\(x_{1}\)</span>, <span class="math inline">\(x_{2}\)</span>, <span class="math inline">\(x_{3}\)</span> can be represented by the single matrix equation:</p>
+<!-- OCR source: page-1251.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-84"></a> <span class="math display">\[ \mathbf{A}\mathbf{x}=\mathbf{b} \]</span></p>
+<p>(D.33)</p>
+<p>where</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-85"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{ccc}a_{11}&amp;a_{12}&amp;a_{13}\\a_{21}&amp;a_{22}&amp;a_{23}\\a_{31}&amp;a_{32}&amp;a_{33}\end{array}\right];\quad\mathbf{x}=\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\end{array}\right];\quad\mathbf{b}=\left[\begin{array}{c}b_{1}\\b_{2}\\b_{3}\end{array}\right] \]</span></p>
+<p>(D.34)</p>
+<p>The solution to these equations can be obtained very simply by premultiplying Eq. (D.33) by <span class="math inline">\(A^{-1}\)</span> to yield:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-86"></a> <span class="math display">\[ \mathbf{A}^{-1}\mathbf{A}\mathbf{x}=\mathbf{A}^{-1}\mathbf{b} \]</span></p>
+<p>which becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-87"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{-1}\mathbf{b} \]</span></p>
+<p>(D.35)</p>
+<p>upon recalling the property of a matrix inverse, that <span class="math inline">\(\mathbf{A}^{-1}\mathbf{A} = \mathbf{I}\)</span>, and recalling Eq. (D.23) for the property of the identity matrix.</p>
+<p>There are several standard, computer-oriented numerical procedures for performing the operation <span class="math inline">\(A^{-1}\)</span> to produce the solution given in Eq. (D.35). Indeed, the availability of these computer subroutines makes the use of matrix techniques very attractive from a practical viewpoint.</p>
+<p>It should be noted that the solution Eq. (D.35) exists only if A is nonsingular, as only then will <span class="math inline">\(A^{-1}\)</span> exist. When A is singular, <span class="math inline">\(A^{-1}\)</span> ceases to exist and Eq. (D.35) will be meaningless. The singularity of A of course implies that <span class="math inline">\(|A| = 0\)</span>, and from property 5 given for determinants in Section D.4, this indicates that some of the rows and columns of A are linearly dependent. Thus the singularity of A means that only a subset of the equations we are trying to solve are truly linearly independent; as such, linearly independent solutions can be found only for this subset. It can be shown that the actual number of such linearly independent solutions is equal to the rank of A.</p>
+</section>
+<section id="sec-example-d-7-solution-of-linear-algebraic-equations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-7-solution-of-linear-algebraic-equations">Example D.7 SOLUTION OF LINEAR ALGEBRAIC EQUATIONS</h3>
+<p>To illustrate the use of matrices in the solution of linear algebraic equations, let us consider the set of equations:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-88"></a> <span class="math display">\[ 2x_{1}\;+\;2x_{2}\;+\;3x_{3}\;=\;1 \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-89"></a> <span class="math display">\[ 4\dot{x}_{1}\;+\;5x_{2}\;+\;6x_{3}\;=\;3 \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-90"></a> <span class="math display">\[ 7x_{1}\;+\;8x_{2}\;+\;9x_{3}\;=\;5 \]</span></p>
+<p>which in matrix notation is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-91"></a> <span class="math display">\[ \mathbf{A}\mathbf{x}=\mathbf{b} \]</span></p>
+<!-- OCR source: page-1252.md -->
+<p>where A, b, x are:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-92"></a> <span class="math display">\[ \mathbf{A}=\begin{bmatrix}{{{2}}}&amp;{{{2}}}&amp;{{{3}}} \\{{{4}}}&amp;{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}&amp;{{{9}}}\end{bmatrix},\quad\mathbf{b}=\begin{bmatrix}{{{1}}} \\{{{3}}} \\{{{5}}}\end{bmatrix},\quad\mathbf{x}=\begin{bmatrix}{{{x_{1}}}} \\{{{x_{2}}}} \\{{{x_{3}}}}\end{bmatrix} \]</span></p>
+<p>Notice that A is simply the third matrix whose inverse was computed in Example D.6, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-93"></a> <span class="math display">\[ \mathbf{A}^{-1}=\begin{bmatrix}{{{1}}}&amp;{{{-2}}}&amp;{{{1}}} \\{{{-2}}}&amp;{{{1}}}&amp;{{{0}}} \\{{{1}}}&amp;{{{\frac{2}{3}}}}&amp;{{{-\left(\frac{2}{3}\right)}}}\end{bmatrix} \]</span></p>
+<p>Thus, from Eq. (D.35), the solution to this set of algebraic equations is obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-94"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{-1}\mathbf{b}=\begin{bmatrix}{{{1}}}&amp;{{{-2}}}&amp;{{{1}}} \\{{{-2}}}&amp;{{{1}}}&amp;{{{0}}} \\{{{1}}}&amp;{{{\frac{2}{3}}}}&amp;{{{-\left(\frac{2}{3}\right)}}}\end{bmatrix}\begin{bmatrix}{{{1}}} \\{{{3}}} \\{{{5}}}\end{bmatrix}=\begin{bmatrix}{{{(1-6+5)}}} \\{{{(-2+3+0)}}} \\{{{\left(1+\frac{6}{3}-\frac{10}{3}\right)}}}\end{bmatrix}=\begin{bmatrix}{{{0}}} \\{{{1}}} \\{{{-\frac{1}{3}}}}\end{bmatrix} \]</span></p>
+<p>Thus <span class="math inline">\(x_{1}=0\)</span>, <span class="math inline">\(x_{2}=1\)</span>, <span class="math inline">\(x_{3}=-1/3\)</span> is the required solution.</p>
+<p>Let us now alter the coefficient of <span class="math inline">\(x_{1}\)</span> in the first equation from 2 to 1 so that we now have the following set of equations to solve for the three unknowns:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-95"></a> <span class="math display">\[ \begin{aligned}x_{1}&amp;+2x_{2}+3x_{3}=1\\4x_{1}&amp;+5x_{2}+6x_{3}=3\\7x_{1}&amp;+8x_{2}+9x_{3}=5\end{aligned} \]</span></p>
+<p>Observe in this case that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-96"></a> <span class="math display">\[ \mathbf{A}=\begin{bmatrix}{{{1}}}&amp;{{{2}}}&amp;{{{3}}} \\{{{4}}}&amp;{{{5}}}&amp;{{{6}}} \\{{{7}}}&amp;{{{8}}}&amp;{{{9}}}\end{bmatrix} \]</span></p>
+<p>a matrix whose determinant had previously been obtained as 0 and whose rank was later identified as 2. The immediate implication is that since A is singular, we cannot solve this new set of equations for all the three unknowns.</p>
+<p>Observe now that by adding the first and third equations we obtain an equation that is exactly twice the second equation; thus, the three equations are in fact not completely independent. It is easily shown that we can solve these equations independently only for two of the unknowns; the third unknown can only be obtained as a linear combination of these two. Thus there are only two linearly independent solutions to this new set of equations, exactly the same as the rank of A.</p>
+<!-- OCR source: page-1253.md -->
+</section>
+<section id="sec-d-8-generalized-inverses" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-8-generalized-inverses">D.8 GENERALIZED INVERSES</h3>
+<p>Consider the general problem of solving m linear algebraic equations:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-97"></a> <span class="math display">\[ \begin{aligned}&amp;a_{11}x_{1}+a_{12}x_{2}+\ldots+a_{1n}x_{n}=b_{1}\\ &amp;\\ &amp;a_{21}x_{1}+a_{22}x_{2}+\ldots+a_{2n}x_{n}=b_{2}\\ &amp;\\ &amp;\cdots\quad\cdots\quad\cdots\quad\cdots\quad\cdots\\ &amp;\\ &amp;a_{m1}x_{1}+a_{m2}x_{2}+\ldots+a_{mn}x_{n}=b_{m}\\ \end{aligned} \]</span></p>
+<p>(D.36)</p>
+<p>containing the <span class="math inline">\(n\)</span> unknowns <span class="math inline">\(x_{1}, x_{2}, x_{3}, \ldots, x_{n}\)</span>. Observe that this system of equations, as in Eq. (D.32) can also be represented by the single matrix equation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-98"></a> <span class="math display">\[ \mathbf{A}\mathbf{x}=\mathbf{b} \]</span></p>
+<p>(D.33)</p>
+<p>except that in this case, A is an <span class="math inline">\(m \times n\)</span> matrix, x is an n-dimensional vector, and b is an m-dimensional vector:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-99"></a> <span class="math display">\[ \mathbf{A}=\begin{bmatrix}a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\ a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\ a_{31}&amp;a_{32}&amp;\cdots&amp;a_{3n}\\ \cdots&amp;\cdots&amp;\cdots&amp;\cdots\\ a_{m1}&amp;a_{m2}&amp;\cdots&amp;a_{mn}\end{bmatrix};\quad\mathbf{x}=\begin{bmatrix}x_{1}\\ x_{2}\\ \cdots\\ x_{n}\end{bmatrix};\quad\mathbf{b}=\begin{bmatrix}b_{1}\\ b_{2}\\ \cdots\\ b_{m}\end{bmatrix} \]</span></p>
+<p>(D.37)</p>
+<p>Three distinct cases of this general problem can be identified:</p>
+<p>CASE 1: m = n</p>
+<p>• Equal number of equations and unknowns (well-defined system).</p>
+<p>• if A is nonsingular then n independent solutions exist.</p>
+<p>This is the case discussed in Section D.7.</p>
+<p>CASE 2: m &gt; n</p>
+<p>• More equations than unknowns (overdefined system).</p>
+<ul>
+<li>No “regular” solutions exist (in the sense that no set of values for the unknowns will exactly satisfy all the equations simultaneously).</li>
+</ul>
+<p>CASE 3: m &lt; n</p>
+<p>• Fewer equations than unknowns (underdefined system).</p>
+<ul>
+<li>An infinite set of solutions exist (in the sense that the excess n - m unknowns can be assigned any arbitrary set of values and the remaining m unknowns solved for in terms of these arbitrary values).</li>
+</ul>
+<!-- OCR source: page-1254.md -->
+<p>For the Case 1 problem, as discussed in Section D.7, whenever <span class="math inline">\(|A| \neq 0\)</span>, the required solution is obtained as given in Eq. (D.35):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-100"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{-1}\mathbf{b} \]</span></p>
+<p>(D.35)</p>
+<p>(It is easy to establish that whenever the <span class="math inline">\(n \times n\)</span> matrix A is singular, the problem reduces to a Case 3 problem with m — now less than n — being equal to the rank of the rank-deficient A.)</p>
+<p>In each of the other two cases, solutions of the form given in Eq. (D.35) can be obtained but only after imposing additional conditions as we now show.</p>
+</section>
+</section>
+<section id="sec-overdefined-systems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-overdefined-systems">Overdefined Systems</h2>
+<p>The problem here is that there is no vector x for which Ax exactly equals b. However, it is possible to obtain a solution in which Ax is “closest” to b in the “least square” sense by finding a vector <span class="math inline">\(\hat{x}\)</span> that minimizes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-101"></a> <span class="math display">\[ \boldsymbol{\varPhi}=(\mathbf{A}\mathbf{x}-\mathbf{b})^{T}(\mathbf{A}\mathbf{x}-\mathbf{b}) \]</span></p>
+<p>(D.38)</p>
+<p>By applying the usual techniques of calculus, it is easy to show that provided <span class="math inline">\((A^{T}A)\)</span> is nonsingular, this “least squares solution” vector is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-102"></a> <span class="math display">\[ \hat{\mathbf{x}}=(\mathbf{A}^{T}\mathbf{A})^{-1}\mathbf{A}^{T}\mathbf{b} \]</span></p>
+<p>(D.39a)</p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-103"></a> <span class="math display">\[ \hat{\mathbf{x}}=\mathbf{A}^{L}\mathbf{b} \]</span></p>
+<p>(D.39b)</p>
+<p>which is of the form in Eq. (D.35) with <span class="math inline">\(A^{L}\)</span> defined by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-104"></a> <span class="math display">\[ \mathbf{A}^{L}=(\mathbf{A}^{T}\mathbf{A})^{-1}\mathbf{A}^{T} \]</span></p>
+<p>(D.40)</p>
+<p>now playing the role of <span class="math inline">\(A^{-1}\)</span></p>
+<p>Note the following about <span class="math inline">\(A^{L}\)</span> defined by Eq. (D.40):</p>
+<ol type="1">
+<li><p><span class="math inline">\(A^{L}\)</span> is an <span class="math inline">\(n \times m\)</span> matrix while <span class="math inline">\(A\)</span> is <span class="math inline">\(m \times n\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{A}^L \mathbf{A} = \mathbf{I}_n\)</span>, the <span class="math inline">\(n \times n\)</span> identity matrix, but <span class="math inline">\(\mathbf{A} \mathbf{A}^L \neq \mathbf{I}\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{A}\mathbf{A}^{L} = \mathbf{L}_{1}\)</span> an <span class="math inline">\(m \times m\)</span> idempotent matrix for which <span class="math inline">\(\mathbf{L}_{1}\mathbf{L}_{1} = \mathbf{L}_{1}\)</span></p></li>
+<li><p>Premultiplying in (2) above by A gives:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-105"></a> <span class="math display">\[ \mathbf{A}\mathbf{A}^{L}\mathbf{A}=\mathbf{A} \]</span></p>
+<p>(D.41)</p>
+<p>while postmultiplying by <span class="math inline">\(A^{L}\)</span> gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-106"></a> <span class="math display">\[ \mathbf{A}^{L}\mathbf{A}\mathbf{A}^{L}=\mathbf{A}_{1}^{L} \]</span></p>
+<p>(D.42)</p>
+<p>Because only when A is multiplied on the left by <span class="math inline">\(A^{L}\)</span> do we get an identity matrix, <span class="math inline">\(A^{L}\)</span> is called a left inverse.</p>
+<!-- OCR source: page-1255.md -->
+</section>
+<section id="sec-underdefined-systems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-underdefined-systems">Underdefined Systems</h2>
+<p>The problem here is that there is an infinite set of vectors x for which Ax exactly equals b. However, it is possible to obtain a solution vector x of minimum norm by posing the following constrained optimization problem:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-107"></a> <span class="math display">\[ \begin{aligned}Min\quad&amp;\Phi=\frac{1}{2}\left(\mathbf{x}^{T}\mathbf{x}\right)\\ \text{subject to }:\quad&amp;\mathbf{A}\mathbf{x}=\mathbf{b}\end{aligned} \]</span></p>
+<p>By the usual methods of solving such problems (for example, using Lagrange multipliers) we find that provided <span class="math inline">\((AA^{T})\)</span> is nonsingular the required “minimum norm solution” is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-108"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{T}(\mathbf{A}\mathbf{A}^{T})^{-1}\mathbf{b} \]</span></p>
+<p>(D.43a)</p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-109"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{R}\mathbf{b} \]</span></p>
+<p>(D.43b)</p>
+<p>which, once again, is of the form in Eq. (D.35) with <span class="math inline">\(A^{R}\)</span> defined by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-110"></a> <span class="math display">\[ \mathbf{A}^{R}=\mathbf{A}^{T}(\mathbf{A}\mathbf{A}^{T})^{-1} \]</span></p>
+<p>(D.44)</p>
+<p>now playing the role of <span class="math inline">\(A^{-1}\)</span>.</p>
+<p>Again, we note the following about <span class="math inline">\(A^{R}\)</span> defined by Eq. (D.44):</p>
+<ol type="1">
+<li><p><span class="math inline">\(A^{R}\)</span> is an <span class="math inline">\(n \times m\)</span> matrix while <span class="math inline">\(A\)</span> is <span class="math inline">\(m \times n\)</span></p></li>
+<li><p><span class="math inline">\(AA^{R} = I_{n'}\)</span>, the <span class="math inline">\(m \times m\)</span> identity matrix, but <span class="math inline">\(A^{R}A \neq I\)</span></p></li>
+<li><p><span class="math inline">\(A^{R}A = L_{2}\)</span> another <span class="math inline">\(n \times n\)</span> idempotent matrix for which, as usual, <span class="math inline">\(L_{2}L_{2} = L_{2}\)</span></p></li>
+<li><p>Postmultiplying the expression in item 2 above by A gives:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-111"></a> <span class="math display">\[ \mathbf{A}\mathbf{A}^{R}\mathbf{A}=\mathbf{A} \]</span></p>
+<p>(D.45)</p>
+<p>while premultiplying by <span class="math inline">\(A^{R}\)</span> gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-112"></a> <span class="math display">\[ \mathbf{A}^{R}\mathbf{A}\mathbf{A}^{R}=\mathbf{A}^{R} \]</span></p>
+<p>(D.46)</p>
+<p>In this case, we obtain an identity matrix only when A is multiplied on the right by <span class="math inline">\(A^{R}\)</span>; therefore <span class="math inline">\(A^{R}\)</span> is called a right inverse.</p>
+<p>Noting the similarities between Eqs. (D.41) and (D.45), and also the similarities between Eqs. (D.42) and (D.46), we can now state the following results:</p>
+<p>The general system of linear algebraic equations in Eq. (D.33):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-113"></a> <span class="math display">\[ \mathbf{A}\mathbf{x}=\mathbf{b} \]</span></p>
+<p>(D.33)</p>
+<p>with A as a general <span class="math inline">\(m \times n\)</span> matrix (for which m is not necessarily equal to n) has the solution:</p>
+<!-- OCR source: page-1256.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-114"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{+}\mathbf{b} \]</span></p>
+<p>(D.47)</p>
+<p>Here <span class="math inline">\(A^{+}\)</span>is referred to as a generalized (or pseudo) inverse of A, and it satisfies the following conditions:</p>
+<ol type="1">
+<li><p><span class="math inline">\(AA^{+}A = A\)</span></p></li>
+<li><p><span class="math inline">\(A^{+}A A^{+}=A^{+}\)</span></p></li>
+<li><p>Either: <span class="math inline">\(A^{+}A = I\)</span> (for the left inverse)</p></li>
+</ol>
+<p>or: <span class="math inline">\(AA^{+} = I\)</span> (for the right inverse)</p>
+<p>Observe that <span class="math inline">\(A^{-1}\)</span>, the regular inverse of a square, nonsingular matrix satisfies all these conditions. Thus <span class="math inline">\(A^{-1}\)</span> is actually a special case of <span class="math inline">\(A^{+}\)</span>, and the above is therefore the most general description of the inverse of any matrix. Note, finally, that only <span class="math inline">\(A^{-1}\)</span> is both a left and a right inverse; if Eq. (D.33) is an overdefined system of equations, then a least squares solution can be found only via a left inverse; for an underdefined system of equations, a minimum norm solution can be found only via a right inverse.</p>
+<section id="sec-example-d-8-solving-an-overdefined-system-of-equations-by-generalized-inverses" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-8-solving-an-overdefined-system-of-equations-by-generalized-inverses">Example D.8 SOLVING AN OVERDEFINED SYSTEM OF EQUATIONS BY GENERALIZED INVERSES</h3>
+<p>To illustrate the use of generalized inverses in the solution of a system of linear algebraic equations, let us consider the set of equations:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-115"></a> <span class="math display">\[ \begin{aligned}x_{1}&amp;+2x_{2}=25\\2x_{1}&amp;-x_{2}=-25\\-2x_{1}&amp;-x_{2}=-25\end{aligned} \]</span></p>
+<p>a set of three equations in two unknowns. Observe right away that the system is overdefined by one equation, and there is no single set of values for <span class="math inline">\(x_{1}\)</span> and <span class="math inline">\(x_{2}\)</span> that will simultaneously satisfy all three equations. These equations may be written in the form Eq. (D.33):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-116"></a> <span class="math display">\[ \mathbf{A}\mathbf{x}=\mathbf{b} \]</span></p>
+<p>(D.33)</p>
+<p>In this case:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-117"></a> <span class="math display">\[ \mathbf{A}=\begin{bmatrix}{{{1}}}&amp;{{{2}}} \\{{{2}}}&amp;{{{-1}}} \\{{{-2}}}&amp;{{{-1}}}\end{bmatrix};\quad\mathbf{x}=\begin{bmatrix}{{{x_{1}}}} \\{{{x_{2}}}}\end{bmatrix};\quad\mathbf{b}=\begin{bmatrix}{{{25}}} \\{{{-25}}} \\{{{-25}}}\end{bmatrix} \]</span></p>
+<p>(D.48)</p>
+<p>and from Eq. (D.47), the “least squares” solution is obtained from:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-118"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{+}\mathbf{b} \]</span></p>
+<p>(D.47)</p>
+<p>where, recalling Eq. (D.40):</p>
+<!-- OCR source: page-1257.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-119"></a> <span class="math display">\[ \mathbf{A}^{+}\;=\;(\mathbf{A}^{T}\mathbf{A})^{-1}\mathbf{A}^{T} \]</span></p>
+<p>Now, <span class="math inline">\(A^{T}A\)</span> is obtained by direct multiplication as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-120"></a> <span class="math display">\[ \mathbf{A}^{T}\mathbf{A}=\left[\begin{array}{cc}{{{9}}}&amp;{{{2}}} \\{{{2}}}&amp;{{{6}}}\end{array}\right] \]</span></p>
+<p>a nonsingular matrix whose determinant is 50; thus:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-121"></a> <span class="math display">\[ \left(\mathbf{A}^{T}\mathbf{A}\right)^{-1}=\frac{1}{50}\left[\begin{array}{cc}{{{6}}}&amp;{{{-2}}} \\{{{-2}}}&amp;{{{9}}}\end{array}\right] \]</span></p>
+<p>so that <span class="math inline">\(A^{+}\)</span>is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-122"></a> <span class="math display">\[ \mathbf{A}^{+}=\frac{1}{50}\left[\begin{array}{ccc}2&amp;14&amp;-10\\16&amp;-13&amp;-5\end{array}\right] \]</span></p>
+<p>(D.49)</p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-123"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{+}\mathbf{b}=\frac{1}{50}\left[\begin{array}{ccc}2&amp;14&amp;-10\\16&amp;-13&amp;-5\end{array}\right]\left[\begin{array}{c}25\\-25\\-25\end{array}\right] \]</span></p>
+<p>which, upon evaluation, gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-124"></a> <span class="math display">\[ \mathbf{x}=\begin{bmatrix}x_{1}\\ x_{2}\end{bmatrix}=\begin{bmatrix}-1\\ 17\end{bmatrix} \]</span></p>
+<p>(D.50)</p>
+<p>We now note that the solution in Eq. (D.50) “satisfies” the system of equations only in the least squares sense; i.e., of all possible x choices, this particular x given in Eq. (D.50) provides an Ax that comes closest to b in the least squares sense.</p>
+<p>We may also observe that, as asserted earlier:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-125"></a> <span class="math display">\[ \begin{aligned}\mathbf{A}^{+}\mathbf{A}&amp;=\frac{1}{50}\begin{bmatrix}{{{2}}}&amp;{{{14}}}&amp;{{{-10}}} \\{{{16}}}&amp;{{{-13}}}&amp;{{{-5}}}\end{bmatrix}\begin{bmatrix}{{{1}}}&amp;{{{2}}} \\{{{2}}}&amp;{{{-1}}} \\{{{-2}}}&amp;{{{-1}}}\end{bmatrix}\\&amp;=\begin{bmatrix}{{{1}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{1}}}\end{bmatrix}\end{aligned} \]</span></p>
+<p>a <span class="math inline">\(2 \times 2\)</span> identity matrix; also:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-126"></a> <span class="math display">\[ \mathbf{A}\mathbf{A}^{+}=\frac{1}{50}\left[\begin{array}{rr}{{{1}}}&amp;{{{2}}} \\{{{2}}}&amp;{{{-1}}} \\{{{-2}}}&amp;{{{-1}}}\end{array}\right]\left[\begin{array}{rrr}{{{2}}}&amp;{{{14}}}&amp;{{{-10}}} \\{{{16}}}&amp;{{{-13}}}&amp;{{{-5}}}\end{array}\right] \]</span></p>
+<!-- OCR source: page-1258.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-127"></a> <span class="math display">\[ =\left[\begin{array}{ccc}0.68&amp;-0.24&amp;-0.4\\-0.24&amp;0.82&amp;-0.3\\-0.4&amp;-0.3&amp;0.5\end{array}\right] \]</span></p>
+<p>(D.51)</p>
+<p>It will be a particularly worthwhile exercise for the reader to carefully multiply this matrix given in Eq. (D.51) by itself and therefore confirm that it is indeed an idempotent matrix.</p>
+</section>
+<section id="sec-example-d-9-solving-an-underdefined-system-of-equations-by-generalized-inverses" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-9-solving-an-underdefined-system-of-equations-by-generalized-inverses">Example D.9 SOLVING AN UNDERDEFINED SYSTEM OF EQUATIONS BY GENERALIZED INVERSES</h3>
+<p>Let us now consider the problem of solving the following set of equations:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-128"></a> <span class="math display">\[ x_{1}+2x_{2}+3x_{3}+4x_{4}=10 \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-129"></a> <span class="math display">\[ x_{1}+x_{2}+x_{3}+x_{4}=2 \]</span></p>
+<p>a set of two equations in four unknowns, clearly underdefined. Observe right away that we can arbitrarily assign any values to, say, <span class="math inline">\(x_{1}\)</span>, and <span class="math inline">\(x_{2}\)</span>, and solve the resulting equations for <span class="math inline">\(x_{3}\)</span> and <span class="math inline">\(x_{4}\)</span>. There is thus an infinite number of solutions.</p>
+<p>If these equations are written in the form Eq. (D.33):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-130"></a> <span class="math display">\[ \mathbf{A}\mathbf{x}=\mathbf{b} \]</span></p>
+<p>(D.33)</p>
+<p>we would have:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-131"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cccc}{{{1}}}&amp;{{{2}}}&amp;{{{3}}}&amp;{{{4}}} \\{{{1}}}&amp;{{{1}}}&amp;{{{1}}}&amp;{{{1}}}\end{array}\right];\quad\mathbf{x}=\left[\begin{array}{l}{{{x_{1}}}} \\{{{x_{2}}}} \\{{{x_{3}}}} \\{{{x_{4}}}}\end{array}\right];\quad\mathbf{b}=\left[\begin{array}{l}{{{10}}} \\{{{2}}}\end{array}\right] \]</span></p>
+<p>(D.52)</p>
+<p>and from Eq. (D.47), the “minimum norm” solution is obtained from:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-132"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{+}\mathbf{b} \]</span></p>
+<p>(D.47)</p>
+<p>where we now recall from Eq. (D.44) that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-133"></a> <span class="math display">\[ \mathbf{A}^{+}=\mathbf{A}^{T}(\mathbf{A}\mathbf{A}^{T})^{-1} \]</span></p>
+<p>By direct multiplication, we obtain <span class="math inline">\(AA^{T}\)</span> as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-134"></a> <span class="math display">\[ \mathbf{A}\mathbf{A}^{T}=\left[\begin{array}{cc}{{{30}}}&amp;{{{10}}} \\{{{10}}}&amp;{{{4}}}\end{array}\right] \]</span></p>
+<p>and hence:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-135"></a> <span class="math display">\[ (\mathbf{A}\mathbf{A}^{T})^{-1}=\frac{1^{1}}{20}\left[\begin{array}{cc}4&amp;-10\\ -10&amp;30\end{array}\right] \]</span></p>
+<!-- OCR source: page-1259.md -->
+<p>Thus, we have that <span class="math inline">\(A^{+}\)</span>is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-136"></a> <span class="math display">\[ \mathbf{A}^{+}=\frac{1}{20}\left[\begin{array}{cc}{{{1}}}&amp;{{{1}}} \\{{{2}}}&amp;{{{1}}} \\{{{3}}}&amp;{{{1}}} \\{{{4}}}&amp;{{{1}}}\end{array}\right]\left[\begin{array}{cc}{{{4}}}&amp;{{{-10}}} \\{{{-10}}}&amp;{{{30}}}\end{array}\right] \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-137"></a> <span class="math display">\[ \mathbf{A}^{+}=\left[\begin{array}{cc}{{{-0.3}}}&amp;{{{1}}} \\{{{-0.1}}}&amp;{{{0.5}}} \\{{{0.1}}}&amp;{{{0}}} \\{{{0.3}}}&amp;{{{-0.5}}}\end{array}\right] \]</span></p>
+<p>(D.53)</p>
+<p>and therefore:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-138"></a> <span class="math display">\[ \mathbf{x}=\mathbf{A}^{+}\mathbf{b}=\left[\begin{array}{cc}{{{-0.3}}}&amp;{{{1}}} \\{{{-0.1}}}&amp;{{{0.5}}} \\{{{0.1}}}&amp;{{{0}}} \\{{{0.3}}}&amp;{{{-0.5}}}\end{array}\right]\left[\begin{array}{c}{{{10}}} \\{{{2}}}\end{array}\right] \]</span></p>
+<p>which, upon evaluation, gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-139"></a> <span class="math display">\[ \mathbf{x}=\begin{bmatrix}x_{1}\\ x_{2}\\ x_{3}\\ x_{4}\end{bmatrix}=\begin{bmatrix}-1\\ 0\\ 1\\ 2\end{bmatrix} \]</span></p>
+<p>(D.54)</p>
+<p>The reader may now wish to verify that Eq. (D.54) does in fact satisfy the system of equations exactly, and that for the A given in Eq. (D.52) and <span class="math inline">\(A^{+}\)</span> given in Eq. (D.53), <span class="math inline">\(AA^{+}\)</span> results in the <span class="math inline">\(2 \times 2\)</span> identity matrix, while <span class="math inline">\(A^{+}A\)</span> results in the <span class="math inline">\(4 \times 4\)</span> idempotent matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-140"></a> <span class="math display">\[ \mathbf{A}^{+}\mathbf{A}=\left[\begin{array}{cccc}0.7&amp;0.4&amp;0.1&amp;-0.2\\0.4&amp;0.3&amp;0.2&amp;0.1\\0.1&amp;0.2&amp;0.3&amp;0.4\\-0.2&amp;0.1&amp;0.4&amp;0.7\end{array}\right] \]</span></p>
+</section>
+<section id="sec-d-9-eigenvalues-eigenvectors-and-matrix-diagonalization" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-9-eigenvalues-eigenvectors-and-matrix-diagonalization">D.9 EIGENVALUES, EIGENVECTORS, AND MATRIX DIAGONALIZATION</h3>
+<p>The eigenvalue/eigenvector problem arises in the determination of the values of a constant <span class="math inline">\(\lambda\)</span> for which the following set of n linear algebraic equations has nontrivial solutions:</p>
+<!-- OCR source: page-1260.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-141"></a> <span class="math display">\[ \begin{aligned}&amp;a_{11}x_{1}+a_{12}x_{2}+\ldots+a_{1n}x_{n}=\lambda x_{1}\\ &amp;\\ &amp;a_{21}x_{1}+a_{22}x_{2}+\ldots+a_{2n}x_{n}=\lambda x_{2}\\ &amp;\\ &amp;\ldots\quad\ldots\quad\ldots\quad\ldots\quad\ldots\\ &amp;\\ &amp;a_{n1}x_{1}+a_{n2}x_{2}+\ldots+a_{nn}x_{n}=\lambda x_{n}\\ \end{aligned} \]</span></p>
+<p>(D.55)</p>
+<p>This can be reexpressed as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-142"></a> <span class="math display">\[ \mathbf{A}\mathbf{x}=\lambda\mathbf{x} \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-143"></a> <span class="math display">\[ (\mathbf{A}-\lambda\mathbf{I})\mathbf{x}=0 \]</span></p>
+<p>(D.56)</p>
+<p>Being a system of linear homogeneous equations, the solution to Eq. (D.55) or equivalently Eq. (D.56) will be nontrivial (i.e., <span class="math inline">\(x \neq 0\)</span>) if and only if:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-144"></a> <span class="math display">\[ \left|\mathbf{A}-\lambda\mathbf{I}\right|=0 \]</span></p>
+<p>(D.57)</p>
+<p>Expanding this determinant results in a polynomial of order n in <span class="math inline">\(\lambda\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-145"></a> <span class="math display">\[ a_{0}\lambda^{n}+a_{1}\lambda^{n-1}+a_{2}\lambda^{n-2}\ldots+a_{n-1}\lambda+a_{n}=0 \]</span></p>
+<p>(D.58)</p>
+<p>This equation (or its determinant form in Eq. (D.57)) is called the characteristic equation of the <span class="math inline">\(n \times n\)</span> matrix A; its <span class="math inline">\(n\)</span> roots, <span class="math inline">\(\lambda_1, \lambda_2, \lambda_3, \ldots, \lambda_n\)</span> — which may be real or imaginary, and may or may not be distinct — are the eigenvalues of the matrix.</p>
+</section>
+<section id="sec-example-d-10-eigenvalues-of-a-2-times-2-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-10-eigenvalues-of-a-2-times-2-matrix">Example D.10 EIGENVALUES OF A <span class="math inline">\(2 \times 2\)</span> MATRIX</h3>
+<p>Let us illustrate the computation of eigenvalues by considering the matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-146"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{-4}}}\end{array}\right] \]</span></p>
+<p>In this case, the matrix <span class="math inline">\((A - \lambda I)\)</span> is obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-147"></a> <span class="math display">\[ \left(\mathbf{A}-\lambda\mathbf{I}\right)=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{-4}}}\end{array}\right]-\left[\begin{array}{cc}{{{\lambda}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{\lambda}}}\end{array}\right]=\left[\begin{array}{cc}{{{(1-\lambda)}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{(-4-\lambda)}}}\end{array}\right] \]</span></p>
+<p>from which the characteristic equation is obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-148"></a> <span class="math display">\[ \left|\mathbf{A}-\lambda\mathbf{I}\right|=-\left(1-\lambda\right)(4+\lambda)-6=\lambda^{2}+3\lambda-10=0 \]</span></p>
+<p>a second-order polynomial (quadratic) with the solution:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-149"></a> <span class="math display">\[ \lambda_{1},\lambda_{2}=-5,2 \]</span></p>
+<!-- OCR source: page-1261.md -->
+<p>Thus in this case the eigenvalues are both real. Note that <span class="math inline">\(\lambda_1 + \lambda_2 = -3\)</span>, and that <span class="math inline">\(\lambda_1 \lambda_2 = -10\)</span>; also note that <span class="math inline">\(\text{Tr}(\mathbf{A}) = 1 - 4 = -3\)</span> and <span class="math inline">\(|\mathbf{A}| = -10\)</span>. Thus, we see that <span class="math inline">\(\lambda_1 + \lambda_2 = \text{Tr}(\mathbf{A})\)</span> and <span class="math inline">\(\lambda_1 \lambda_2 = |\mathbf{A}|\)</span>.</p>
+<p>If we change A slightly to:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-150"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\ \\{{{-3}}}&amp;{{{4}}}\end{array}\right] \]</span></p>
+<p>then the characteristic equation becomes:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-151"></a> <span class="math display">\[ \left|\mathbf{A}-\lambda\mathbf{I}\right|=\left|\begin{array}{cc}{{{1-\lambda}}}&amp;{{{2}}} \\ \\{{{-3}}}&amp;{{{4-\lambda}}}\end{array}\right|=\lambda^{2}-5\lambda+10=0 \]</span></p>
+<p>whose roots are:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-152"></a> <span class="math display">\[ \lambda_{1},\lambda_{2}=\frac{1}{2}\left[5\pm\left(\sqrt{15}\right)j\right] \]</span></p>
+<p>which are complex conjugates. Note again that <span class="math inline">\(\mathrm{Tr}(\mathbf{A}) = 5 = \lambda_1 + \lambda_2\)</span> and <span class="math inline">\(|\mathbf{A}| = 10 = \lambda_1 \lambda_2\)</span>.</p>
+<p>Finally if we make another small change in A, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-153"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\ \\{{{-3}}}&amp;{{{-1}}}\end{array}\right] \]</span></p>
+<p>then the characteristic equation is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-154"></a> <span class="math display">\[ \left|\mathbf{A}-\lambda\mathbf{I}\right|=\lambda^{2}-1+6=0 \]</span></p>
+<p>which has solutions:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-155"></a> <span class="math display">\[ \lambda_{1},\lambda_{2}=\pm\left(\sqrt{5}\right)j \]</span></p>
+<p>so that the eigenvalues are purely imaginary in this case. Once again <span class="math inline">\(\mathrm{Tr}(\mathbf{A}) = 0 = \lambda_1 + \lambda_2\)</span> and <span class="math inline">\(|\mathbf{A}| = 5 = \lambda_1 \lambda_2\)</span>.</p>
+<p>Returning now to the original problem in Eqs. (D.55) and (D.56), we note that every distinct eigenvalue <span class="math inline">\(\lambda\)</span> when substituted into Eq. (D.56) gives rise to a corresponding nontrivial solution <span class="math inline">\(x_j\)</span> for which:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-156"></a> <span class="math display">\[ (\mathbf{A}-\lambda_{j}\mathbf{I})\mathbf{x}_{j}\;=\;0 \]</span></p>
+<p>(D.59)</p>
+<p>These nontrivial solution vectors are called the eigenvectors of A. Thus every distinct eigenvalue <span class="math inline">\(\lambda_{j}\)</span> of A has associated with it a corresponding eigenvector <span class="math inline">\(x_{j}\)</span>, <span class="math inline">\(j = 1, 2, \ldots, n\)</span>. When some eigenvalues are repeated, some specialized considerations — which we will not discuss here — are required. (See the bibliography at the end of the appendix for more details.) We shall restrict ourselves here to the case of distinct eigenvalues.</p>
+<p>The following are some useful properties of eigenvectors:</p>
+<!-- OCR source: page-1262.md -->
+<ol type="1">
+<li><p>Eigenvectors associated with separate, distinct eigenvalues are linearly independent.</p></li>
+<li><p>The eigenvectors <span class="math inline">\(x_j\)</span> are solutions of a set of homogeneous linear equations Eq. (D.59) and are thus determined only up to a scalar multiplier; i.e., <span class="math inline">\(x_j\)</span> and <span class="math inline">\(kx_j\)</span> will both be a solution to Eq. (D.59), if <span class="math inline">\(k\)</span> is a scalar constant. We obtain a normalized eigenvector <span class="math inline">\(\bar{x}_j\)</span> when the eigenvector <span class="math inline">\(x_j\)</span> is scaled by the vector norm <span class="math inline">\(\|x_j\|\)</span>, i.e.:</p></li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-157"></a> <span class="math display">\[ \overline{\mathbf{x}}_{j}=\frac{\mathbf{x}_{j}}{\left\|\mathbf{x}_{j}\right\|} \]</span></p>
+<ol start="3" type="1">
+<li><p>The normalized eigenvector <span class="math inline">\(\bar{x}_j\)</span> is a valid eigenvector since it is a scalar multiple of <span class="math inline">\(x_j\)</span>; it enjoys the sometimes desirable property that it has unity norm, i.e., <span class="math inline">\(\|\bar{x}_j\| = 1\)</span>.</p></li>
+<li><p>The eigenvectors <span class="math inline">\(x_{j}\)</span> may be calculated by resorting to methods of solution of homogeneous linear equations.</p></li>
+</ol>
+<p>It can be shown that the eigenvector <span class="math inline">\(x_j\)</span> associated with the eigenvalue <span class="math inline">\(\lambda_j\)</span> is given by any nonzero column of <span class="math inline">\(adj(\mathbf{A} - \lambda_j\mathbf{I})\)</span>; it can also be shown that there will always be one and only one independent, nonzero column of <span class="math inline">\(adj(\mathbf{A} - \lambda_j\mathbf{I})\)</span>.</p>
+</section>
+<section id="sec-example-d-11-eigenvectors-of-a-2-times-2-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-11-eigenvectors-of-a-2-times-2-matrix">Example D.11 EIGENVECTORS OF A <span class="math inline">\(2 \times 2\)</span> MATRIX</h3>
+<p>Let us illustrate the computation of eigenvectors by considering the <span class="math inline">\(2 \times 2\)</span> matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-158"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{-4}}}\end{array}\right] \]</span></p>
+<p>for which eigenvalues, <span class="math inline">\(\lambda_{1} = -5\)</span>, <span class="math inline">\(\lambda_{2} = 2\)</span> were computed in Example D.10. For <span class="math inline">\(\lambda_{1}\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-159"></a> <span class="math display">\[ \left(\mathbf{A}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{cc}{{{6}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{1}}}\end{array}\right] \]</span></p>
+<p>and the adjoint is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-160"></a> <span class="math display">\[ \mathrm{adj}\left(\mathbf{A}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{cc}{{{1}}}&amp;{{{-2}}} \\{{{-3}}}&amp;{{{6}}}\end{array}\right] \]</span></p>
+<p>We may now choose either column of the adjoint as the eigenvector <span class="math inline">\(\mathbf{x}\)</span>, since one is a scalar multiple of the other; let us choose:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-161"></a> <span class="math display">\[ \mathbf{x}_{1}=\begin{bmatrix}1\\ -3\end{bmatrix} \]</span></p>
+<p>as the eigenvector for <span class="math inline">\(\lambda_1 = -5\)</span>. Since the norm of this vector is <span class="math inline">\(\sqrt{1^2 + (-3)^2} = \sqrt{10}\)</span>, the normalized eigenvector corresponding to <span class="math inline">\(\lambda_1 = -5\)</span> will be:</p>
+<!-- OCR source: page-1263.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-162"></a> <span class="math display">\[ \overline{\mathbf{x}}_{1}=\begin{bmatrix}\frac{1}{\sqrt{10}}\\ \frac{-3}{\sqrt{10}}\end{bmatrix} \]</span></p>
+<p>Similarly for <span class="math inline">\(\lambda_{2}=2\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-163"></a> <span class="math display">\[ \left(\mathbf{A}-\lambda_{2}\mathbf{I}\right)=\left[\begin{array}{r r}{{{-1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{-6}}}\end{array}\right] \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-164"></a> <span class="math display">\[ \mathrm{adj}\left(\mathbf{A}-\lambda_{2}\mathbf{I}\right)=\left[\begin{array}{r r}{{{-6}}}&amp;{{{-2}}} \\{{{-3}}}&amp;{{{-1}}}\end{array}\right] \]</span></p>
+<p>Thus:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-165"></a> <span class="math display">\[ \mathbf{x}_{2}=\begin{bmatrix}2\\ 1\end{bmatrix} \]</span></p>
+<p>can be chosen as the eigenvector for eigenvalue <span class="math inline">\(\lambda_{2}=2\)</span>. The normalized eigenvector in this case is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-166"></a> <span class="math display">\[ \overline{\mathbf{x}}_{2}=\begin{bmatrix}\frac{2}{\sqrt{5}}\\ \frac{1}{\sqrt{5}}\end{bmatrix} \]</span></p>
+<p>Let us return again to the original eigenvalue/eigenvector problem, and choose the calculated <span class="math inline">\(n\)</span> linearly independent eigenvectors <span class="math inline">\(\mathbf{x}_j\)</span>, <span class="math inline">\(j=1,2,\ldots,n\)</span> to be the columns of a matrix <span class="math inline">\(\mathbf{M}\)</span>, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-167"></a> <span class="math display">\[ \mathbf{M}=\left[\mathbf{x}_{1}\vdots\mathbf{x}_{2}\vdots\ldots\vdots\mathbf{x}_{n}\right] \]</span></p>
+<p>(D.60)</p>
+<p>M is called a modal matrix. Obviously, if the eigenvalues <span class="math inline">\(\lambda_j\)</span> are distinct, then the eigenvectors <span class="math inline">\(x_j\)</span> are all independent, and the modal matrix M will be nonsingular, and <span class="math inline">\(M^{-1}\)</span> will always exist.</p>
+<p>This modal matrix is very useful in converting a matrix A to diagonal form. Recall the eigenvalue/eigenvector problem: to determine the values of <span class="math inline">\(\lambda_{j}\)</span> for which nontrivial solutions vectors <span class="math inline">\(x_{j}\)</span> can be found for:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-168"></a> <span class="math display">\[ \mathbf{A}\mathbf{x}_{j}=\lambda_{j}\mathbf{x}_{j};\qquad j=1,2,\ldots,n \]</span></p>
+<p>(D.61)</p>
+<p>For each j, the complete set of equations may be written more compactly as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-169"></a> <span class="math display">\[ \mathbf{A}[\mathbf{x}_{1}\vdots\mathbf{x}_{2}\vdots\ldots\vdots\mathbf{x}_{n}]=\left[\lambda_{1}\mathbf{x}_{1}\vdots\lambda_{2}\mathbf{x}_{2}\vdots\ldots\vdots\lambda_{n}\mathbf{x}_{n}\right] \]</span></p>
+<p>(D.62)</p>
+<p>If we define the diagonal matrix <span class="math inline">\(\Lambda\)</span> as:</p>
+<!-- OCR source: page-1264.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-170"></a> <span class="math display">\[ \Lambda=\left[\begin{array}{c c c c c}{{{\lambda_{1}}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{\lambda_{2}}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{\lambda_{n}}}}\end{array}\right] \]</span></p>
+<p>(D.63)</p>
+<p>a matrix whose diagonal elements are the n eigenvalues of A, and observe that the square bracket on the left-hand side in Eq. (D.62) is just the modal matrix M, then we see immediately that the square bracket on the right-hand side is just MΛ. Thus Eq. (D.62) may be written as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-171"></a> <span class="math display">\[ \mathbf{A}\mathbf{M}=\mathbf{M}\boldsymbol{\Lambda} \]</span></p>
+<p>(D.64)</p>
+<p>and premultiplying both sides by <span class="math inline">\(M^{-1}\)</span> thus yields:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-172"></a> <span class="math display">\[ \mathbf{M}^{-1}\mathbf{A}\mathbf{M}=\boldsymbol{\Lambda} \]</span></p>
+<p>(D.65)</p>
+<p>The <span class="math inline">\(n \times n\)</span> matrix A is thus reduced to what is known as the diagonal canonical form by using the transformation Eq. (D.65). By pre- and postmultiplying both sides of Eq. (D.65) by M and <span class="math inline">\(M^{-1}\)</span> respectively, one obtains the companion relation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-173"></a> <span class="math display">\[ \mathbf{A}=\mathbf{M}\boldsymbol{\Lambda}\mathbf{M}^{-1} \]</span></p>
+<p>(D.66)</p>
+<p>These two relations are very useful in the solution of linear algebraic and differential equations as shall be seen later. Note that the latter relation in Eq. (D.66) indicates that a square matrix A can be decomposed into three matrices involving only its eigenvalues and eigenvectors.</p>
+</section>
+<section id="sec-example-d-12-matrix-diagonalization" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-12-matrix-diagonalization">Example D.12 MATRIX DIAGONALIZATION</h3>
+<p>To illustrate matrix diagonalization, let us consider the <span class="math inline">\(2 \times 2\)</span> matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-174"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{-4}}}\end{array}\right] \]</span></p>
+<p>discussed in Examples D.10 and D.11. Recall that the eigenvalues and eigenvectors were determined to be:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-175"></a> <span class="math display">\[ \lambda_{1}=-5,\mathbf{x}_{1}=\begin{bmatrix}1\\ -3\end{bmatrix} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-176"></a> <span class="math display">\[ \lambda_{2}=2,\mathbf{x}_{2}=\begin{bmatrix}2\\ 1\end{bmatrix} \]</span></p>
+<p>Thus the modal matrix M is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-177"></a> <span class="math display">\[ \mathbf{M}=\left[\mathbf{x}_{1}\vdots\mathbf{x}_{2}\right]=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{-3}}}&amp;{{{1}}}\end{array}\right] \]</span></p>
+<!-- OCR source: page-1265.md -->
+<p>while</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-178"></a> <span class="math display">\[ \mathbf{M}^{-1}=\left[\begin{array}{cc}{{{\frac{1}{7}}}}&amp;{{{-\frac{2}{7}}}} \\ \\{{{\frac{3}{7}}}}&amp;{{{\frac{1}{7}}}}\end{array}\right] \]</span></p>
+<p>and the diagonal eigenvalue matrix is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-179"></a> <span class="math display">\[ \Lambda=\left[\begin{array}{cc}{{{-5}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{2}}}\end{array}\right] \]</span></p>
+<p>Evaluation of the LHS of Eq. (D.65) yields:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-180"></a> <span class="math display">\[ \begin{aligned}\mathbf{M}^{-1}\mathbf{A}\mathbf{M}&amp;=\begin{bmatrix}{{{\frac{1}{7}}}}&amp;{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&amp;{{{\frac{1}{7}}}}\end{bmatrix}\begin{bmatrix}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{-4}}}\end{bmatrix}\begin{bmatrix}{{{1}}}&amp;{{{2}}} \\{{{-3}}}&amp;{{{1}}}\end{bmatrix}\\ &amp;=\begin{bmatrix}{{{\frac{1}{7}}}}&amp;{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&amp;{{{\frac{1}{7}}}}\end{bmatrix}\begin{bmatrix}{{{-5}}}&amp;{{{4}}} \\{{{15}}}&amp;{{{2}}}\end{bmatrix}=\begin{bmatrix}{{{-5}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{2}}}\end{bmatrix}\end{aligned} \]</span></p>
+<p>which verifies Eq. (D.65). Similarly, evaluation of the RHS of Eq. (D.66) gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-181"></a> <span class="math display">\[ \begin{aligned}\mathbf{M}\boldsymbol{\Lambda}\mathbf{M}^{-1}&amp;=\begin{bmatrix}{{{1}}}&amp;{{{2}}} \\{{{-3}}}&amp;{{{1}}}\end{bmatrix}\begin{bmatrix}{{{-5}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{2}}}\end{bmatrix}\begin{bmatrix}{{{\frac{1}{7}}}}&amp;{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&amp;{{{\frac{1}{7}}}}\end{bmatrix}\\ &amp;=\begin{bmatrix}{{{-5}}}&amp;{{{4}}} \\{{{15}}}&amp;{{{2}}}\end{bmatrix}\begin{bmatrix}{{{\frac{1}{7}}}}&amp;{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&amp;{{{\frac{1}{7}}}}\end{bmatrix}=\begin{bmatrix}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{-4}}}\end{bmatrix}\end{aligned} \]</span></p>
+<p>verifying the equation.</p>
+<p>The following are some general properties of eigenvalues worth noting:</p>
+<ol type="1">
+<li>The sum of the eigenvalues of a matrix is equal to the trace of that matrix, i.e.:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-182"></a> <span class="math display">\[ \mathrm{Tr}(\mathbf{A})=\sum_{j=1}^{n}\lambda_{j} \]</span></p>
+<ol start="2" type="1">
+<li>The product of the eigenvalues of a matrix is equal to the determinant of that matrix, i.e.:</li>
+</ol>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-183"></a> <span class="math display">\[ |\mathbf{A}|=\prod_{j=1}^{n}\lambda_{j} \]</span></p>
+<!-- OCR source: page-1266.md -->
+<ol start="3" type="1">
+<li><p>A singular matrix has at least one zero eigenvalue.</p></li>
+<li><p>If the eigenvalues of A are <span class="math inline">\(\lambda_{1}, \lambda_{2}, \lambda_{3}, \ldots, \lambda_{n}\)</span>, then the eigenvalues of <span class="math inline">\(A^{-1}\)</span> are <span class="math inline">\(1/\lambda_{1}, 1/\lambda_{2}, 1/\lambda_{3}, \ldots, 1/\lambda_{n}\)</span>.</p></li>
+<li><p>The eigenvalues of a diagonal or a triangular matrix are identical to the elements on the main diagonal.</p></li>
+<li><p>Given any nonsingular matrix T, the matrices A, and <span class="math inline">\(\tilde{A} = TAT^{-1}\)</span> have identical eigenvalues. In this case, such matrices A and <span class="math inline">\(\tilde{A}\)</span> are called similar matrices.</p></li>
+</ol>
+</section>
+<section id="sec-d-10-singular-value-decomposition" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-10-singular-value-decomposition">D.10 SINGULAR VALUE DECOMPOSITION</h3>
+<p>The concept of matrix diagonalization indicated in Eq. (D.65) and the companion relation in Eq. (D.66) can be extended to all matrices, square and nonsquare, by singular value decomposition (SVD). The main SVD result may be summarized as follows:</p>
+<p>For any real <span class="math inline">\(m \times n\)</span> matrix A, it is always possible to find orthogonal (i.e., unitary) matrices W and V such that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-184"></a> <span class="math display">\[ \mathbf{W}^{T}\mathbf{A}\mathbf{V}=\boldsymbol{\Sigma} \]</span></p>
+<p>(D.67)</p>
+<p>Here, <span class="math inline">\(\Sigma\)</span> is the <span class="math inline">\(m \times n\)</span> matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-185"></a> <span class="math display">\[ \Sigma=\left[\begin{array}{l l}{{{\mathbf{S}}}}&amp;{{{\mathbf{0}}}} \\{{{0}}}&amp;{{{\mathbf{0}}}}\end{array}\right];\mathrm{w i t h}\mathbf{S}=\left[\begin{array}{c c c c c}{{{\sigma_{1}}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{\sigma_{2}}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{\sigma_{r}}}}\end{array}\right] \]</span></p>
+<p>(D.68)</p>
+<p>where, for <span class="math inline">\(p = \min(m, n)\)</span>, the diagonal elements of <span class="math inline">\(\mathbf{S}\)</span>, <span class="math inline">\(\sigma_1 \geq \sigma_2 \geq \ldots \geq \sigma_r \geq 0\)</span>, ( <span class="math inline">\(r \leq p\)</span>), together with <span class="math inline">\(\sigma_{r+1} = 0\)</span>, …, <span class="math inline">\(\sigma_p = 0\)</span> are called the singular values of <span class="math inline">\(\mathbf{A}\)</span>; these are the positive square roots of the eigenvalues of <span class="math inline">\(\mathbf{A}^T \mathbf{A}\)</span>; <span class="math inline">\(r\)</span> is the rank of <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<p>W is the <span class="math inline">\(m \times m\)</span> matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-186"></a> <span class="math display">\[ \mathbf{W}=\left[\mathbf{w}_{1}\vdots\mathbf{w}_{2}\vdots\ldots\vdots\mathbf{w}_{m}\right] \]</span></p>
+<p>(D.69)</p>
+<p>whose <span class="math inline">\(m\)</span> columns, <span class="math inline">\(\mathbf{w}_i, i = 1, 2, \ldots, m\)</span>, are called the left singular vectors of <span class="math inline">\(\mathbf{A}\)</span>; these are the normalized (orthonormal) eigenvectors of <span class="math inline">\(\mathbf{A}\mathbf{A}^T\)</span>. <span class="math inline">\(\mathbf{V}\)</span> is the <span class="math inline">\(n \times n\)</span> matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-187"></a> <span class="math display">\[ \mathbf{V}=\left[\mathbf{v}_{1}\vdots\mathbf{v}_{2}\vdots\ldots\vdots\mathbf{v}_{n}\right] \]</span></p>
+<p>(D.70)</p>
+<p>whose <span class="math inline">\(n\)</span> columns <span class="math inline">\(\mathbf{v}_{i}, i = 1, 2, \ldots, n\)</span>, are called the right singular vectors of <span class="math inline">\(\mathbf{A}\)</span>; these are the normalized (orthonormal) eigenvectors of <span class="math inline">\(\mathbf{A}^{T}\mathbf{A}\)</span>.</p>
+<p>By virtue of their being composed of orthonormal vectors, the matrices W and V are orthogonal (or unitary) matrices, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-188"></a> <span class="math display">\[ \mathbf{W}^{T}\mathbf{W}=\mathbf{I}=\mathbf{W}\mathbf{W}^{T} \]</span></p>
+<!-- OCR source: page-1267.md -->
+<p>so that</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-189"></a> <span class="math display">\[ \mathbf{W}^{-1}=\mathbf{W}^{T} \]</span></p>
+<p>Also:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-190"></a> <span class="math display">\[ \mathbf{V}^{T}\mathbf{V}=\mathbf{I}=\mathbf{V}\mathbf{V}^{T} \]</span></p>
+<p>so that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-191"></a> <span class="math display">\[ \mathbf{V}^{-1}=\mathbf{V}^{T} \]</span></p>
+<p>By applying these properties of unitary matrices, we easily obtain from Eq. (D.67) the companion relation:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-192"></a> <span class="math display">\[ \mathbf{A}=\mathbf{W}\Sigma\mathbf{V}^{T} \]</span></p>
+<p>(D.71)</p>
+<p>It can be shown that analogously to the eigenvalue/eigenvector expression for square matrices in Eq. (D.61), we have the more general pair of expressions:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-193"></a> <span class="math display">\[ \mathbf{A}\mathbf{v}_{i}\;=\;\sigma_{i}\mathbf{w}_{i} \]</span></p>
+<p>(D.72a)</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-194"></a> <span class="math display">\[ \mathbf{A}^{T}\mathbf{w}_{i}\;=\;\sigma_{i}\mathbf{v}_{i} \]</span></p>
+<p>(D.72b)</p>
+<p>The ratio of the largest to the smallest singular value is designated the condition number of A, i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-195"></a> <span class="math display">\[ \kappa(\mathbf{A})=\frac{\sigma_{1}}{\sigma_{p}} \]</span></p>
+<p>(D.73)</p>
+<p>and it provides the most reliable indication of how close A is to being singular. Note that for a singular matrix, <span class="math inline">\(\kappa(\mathbf{A}) = \infty\)</span>; thus nearness to singularity is indicated by excessively large — but finite — values for <span class="math inline">\(\kappa(\mathbf{A})\)</span>.</p>
+<p>There are several important applications of SVD, particularly in numerical linear algebra. Its applications in process control (discussed in Chapters 20 and 22) typically involves square, invertible matrices. It should be noted however, that the full benefit of SVD is realized in dealing with problems requiring the analysis of nonsquare, possibly rank-deficient matrices. The following example illustrates SVD applied to a nonsquare matrix; keep in mind, however, that efficient computer programs are available for SVD calculations.</p>
+</section>
+<section id="sec-example-d-13-singular-value-decomposition-of-a-3-times-2-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-13-singular-value-decomposition-of-a-3-times-2-matrix">Example D.13 SINGULAR VALUE DECOMPOSITION OF A <span class="math inline">\(3 \times 2\)</span> MATRIX</h3>
+<p>To illustrate SVD, let us consider the <span class="math inline">\(3 \times 2\)</span> matrix:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-196"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{rrr}{{{1}}}&amp;{{{2}}} \\{{{2}}}&amp;{{{-1}}} \\{{{-2}}}&amp;{{{1}}}\end{array}\right] \]</span></p>
+<p>(D.74)</p>
+<p>a slightly modified version of which was studied in Example D.8. For this matrix:</p>
+<!-- OCR source: page-1268.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-197"></a> <span class="math display">\[ \mathbf{A}^{T}\mathbf{A}=\begin{bmatrix}9&amp;-2\\ -2&amp;6\end{bmatrix} \]</span></p>
+<p>whose eigenvalues are obtained as 10, and 5; thus the singular values of A are:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-198"></a> <span class="math display">\[ \sigma_{1},\sigma_{2}=\sqrt{10},\sqrt{5} \]</span></p>
+<p>ordered such that <span class="math inline">\(\sigma_1 &gt; \sigma_2\)</span> as required by SVD analysis. Thus, the <span class="math inline">\(3 \times 2\)</span> matrix <span class="math inline">\(\Sigma\)</span> in this case is given by:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-199"></a> <span class="math display">\[ \Sigma=\left[\begin{array}{ccc}{{{\sqrt{10}}}}&amp;{{{0}}} \\ \\{{{0}}}&amp;{{{\sqrt{5}}}} \\ \\{{{0}}}&amp;{{{0}}}\end{array}\right] \]</span></p>
+<p>(D.75)</p>
+</section>
+</section>
+<section id="sec-right-singular-vectors" class="level2">
+<h2 class="anchored" data-anchor-id="sec-right-singular-vectors">Right Singular Vectors</h2>
+<p>The first eigenvector of <span class="math inline">\(A^T A\)</span> corresponding to <span class="math inline">\(\lambda_1\)</span> is obtained as usual from adj <span class="math inline">\((\mathbf{A}^T \mathbf{A} - \lambda_1 \mathbf{I})\)</span>, and since:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-200"></a> <span class="math display">\[ \mathrm{adj}\left(\mathbf{A}^{T}\mathbf{A}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{cc}{{{-4}}}&amp;{{{2}}} \\{{{2}}}&amp;{{{-1}}}\end{array}\right] \]</span></p>
+<p>a possible choice for the eigenvector is the second column. Normalizing this with <span class="math inline">\(\sqrt{2^2 + 1^2} = \sqrt{5}\)</span>, the norm of the vector, we obtain the first right singular vector <span class="math inline">\(\mathbf{v}_1\)</span> corresponding to <span class="math inline">\(\sigma_1 = \sqrt{10}\)</span> as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-201"></a> <span class="math display">\[ \mathbf{v}_{1}=\begin{bmatrix}\frac{2}{\sqrt{5}}\\ \frac{-1}{\sqrt{5}}\end{bmatrix} \]</span></p>
+<p>In similar fashion, the second normalized eigenvector corresponding to <span class="math inline">\(\lambda_{2}=5\)</span> is obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-202"></a> <span class="math display">\[ \mathbf{v}_{2}=\begin{bmatrix}\frac{1}{\sqrt{5}}\\ \frac{2}{\sqrt{5}}\end{bmatrix} \]</span></p>
+<p>Thus:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-203"></a> <span class="math display">\[ \mathbf{V}=\left[\begin{array}{cc}\frac{2}{\sqrt{5}}&amp;\frac{1}{\sqrt{5}}\\ \frac{-1}{\sqrt{5}}&amp;\frac{2}{\sqrt{5}}\end{array}\right] \]</span></p>
+<!-- OCR source: page-1269.md -->
+<p>and therefore:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-204"></a> <span class="math display">\[ \mathbf{V}^{T}=\left[\begin{array}{cc}\frac{2}{\sqrt{5}}&amp;\frac{-1}{\sqrt{5}}\\\frac{1}{\sqrt{5}}&amp;\frac{2}{\sqrt{5}}\end{array}\right] \]</span></p>
+<p>(D.76)</p>
+<p>The reader may want to verify that this V is truly a unitary matrix by evaluating <span class="math inline">\(V^{T}V\)</span> as well as <span class="math inline">\(VV^{T}\)</span> and confirming that each matrix product gives the <span class="math inline">\(2 \times 2\)</span> identity matrix.</p>
+</section>
+<section id="sec-left-singular-vectors" class="level2">
+<h2 class="anchored" data-anchor-id="sec-left-singular-vectors">Left Singular Vectors</h2>
+<p>For the given matrix A:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-205"></a> <span class="math display">\[ \mathbf{A}\mathbf{A}^{T}=\left[\begin{array}{ccc}{{{5}}}&amp;{{{0}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{5}}}&amp;{{{-5}}} \\{{{0}}}&amp;{{{-5}}}&amp;{{{5}}}\end{array}\right] \]</span></p>
+<p>The eigenvalues of this <span class="math inline">\(3 \times 3\)</span> matrix are obtained from the characteristic equation which in this case is:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-206"></a> <span class="math display">\[ (5-\lambda)\left[(5-\lambda)^{2}-25\right]=0 \]</span></p>
+<p>i.e.:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-207"></a> <span class="math display">\[ \lambda_{1},\lambda_{2},\lambda_{3}=10,5,0 \]</span></p>
+<p>Note that the nonzero eigenvalues of <span class="math inline">\(AA^{T}\)</span> are identical to the eigenvalues of <span class="math inline">\(A^{T}A\)</span>.</p>
+<p>For <span class="math inline">\(\lambda_{1}=10\)</span>:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-208"></a> <span class="math display">\[ \left(\mathbf{A}\mathbf{A}^{T}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{ccc}{{{-5}}}&amp;{{{0}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{-5}}}&amp;{{{-5}}} \\{{{0}}}&amp;{{{-5}}}&amp;{{{-5}}}\end{array}\right] \]</span></p>
+<p>To find the adjoint of this matrix, we first find the cofactors and take the transpose of the matrix of cofactors. In this case, this is easily obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-209"></a> <span class="math display">\[ \mathrm{adj}\left(\mathbf{A}\mathbf{A}^{T}-\lambda_{1}\mathbf{I}\right)=\left[\begin{array}{ccc}{{{0}}}&amp;{{{0}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{25}}}&amp;{{{-25}}} \\{{{0}}}&amp;{{{-25}}}&amp;{{{25}}}\end{array}\right] \]</span></p>
+<p>and by normalizing any of the nonzero columns, we obtain the first left singular vector of A as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-210"></a> <span class="math display">\[ \mathbf{w}_{1}=\begin{bmatrix}0\\ \frac{1}{\sqrt{2}}\\ \frac{-1}{\sqrt{2}}\end{bmatrix} \]</span></p>
+<!-- OCR source: page-1270.md -->
+<p>By a similar procedure the second and third left singular vectors respectively corresponding to the eigenvalues <span class="math inline">\(\lambda_{2}=5\)</span>, and <span class="math inline">\(\lambda_{3}=0\)</span> are obtained as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-211"></a> <span class="math display">\[ \mathbf{w}_{2}=\begin{bmatrix}1\\ 0\\ 0\end{bmatrix};\quad\mathbf{w}_{3}=\begin{bmatrix}0\\ \frac{1}{\sqrt{2}}\\ \frac{1}{\sqrt{2}}\end{bmatrix} \]</span></p>
+<p>with the result that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-212"></a> <span class="math display">\[ \mathbf{W}=\left[\begin{array}{ccc}{{{0}}}&amp;{{{1}}}&amp;{{{0}}} \\{{{\frac{1}{\sqrt{2}}}}}&amp;{{{0}}}&amp;{{{\frac{1}{\sqrt{2}}}}} \\{{{\frac{-1}{\sqrt{2}}}}}&amp;{{{0}}}&amp;{{{\frac{1}{\sqrt{2}}}}}\end{array}\right] \]</span></p>
+<p>(D.77)</p>
+<p>Once again, the reader may wish to verify that this is also a unitary matrix.</p>
+<p>The matrices given in Eqs. (D.75), (D.76), and (D.77) constitute the singular value decomposition of the matrix A in Eq. (D.71). We now observe that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-213"></a> <span class="math display">\[ \begin{aligned}\mathbf{W}\Sigma\mathbf{V}^{T}&amp;=\begin{bmatrix}{{{0}}}&amp;{{{1}}}&amp;{{{0}}} \\{{{\frac{1}{\sqrt{2}}}}}&amp;{{{0}}}&amp;{{{\frac{1}{\sqrt{2}}}}} \\{{{\frac{-1}{\sqrt{2}}}}}&amp;{{{0}}}&amp;{{{\frac{1}{\sqrt{2}}}}}\end{bmatrix}\begin{bmatrix}{{{\sqrt{10}}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{\sqrt{5}}}} \\{{{0}}}&amp;{{{0}}}\end{bmatrix}\begin{bmatrix}{{{\frac{2}{\sqrt{5}}}}}&amp;{{{\frac{-1}{\sqrt{5}}}}} \\{{{\frac{1}{\sqrt{5}}}}}&amp;{{{\frac{2}{\sqrt{5}}}}}\end{bmatrix}\\&amp;=\begin{bmatrix}{{{0}}}&amp;{{{\sqrt{5}}}} \\{{{\sqrt{5}}}}&amp;{{{0}}} \\{{{-\sqrt{5}}}}&amp;{{{0}}}\end{bmatrix}\begin{bmatrix}{{{\frac{2}{\sqrt{5}}}}}&amp;{{{\frac{-1}{\sqrt{5}}}}} \\{{{\frac{1}{\sqrt{5}}}}}&amp;{{{\frac{2}{\sqrt{5}}}}}\end{bmatrix}=\begin{bmatrix}{{{1}}}&amp;{{{2}}} \\{{{2}}}&amp;{{{-1}}} \\{{{-2}}}&amp;{{{1}}}\end{bmatrix}=\mathbf{A}\end{aligned} \]</span></p>
+<p>as in Eq. (D.74). As an exercise, the reader may also wish to verify Eq. (D.67) for this example.</p>
+<section id="sec-d-11-solution-of-linear-differential-equations-and-the-matrix-exponential" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-11-solution-of-linear-differential-equations-and-the-matrix-exponential">D.11 SOLUTION OF LINEAR DIFFERENTIAL EQUATIONS AND THE MATRIX EXPONENTIAL</h3>
+<p>It is possible to use the results of matrix algebra to provide general solutions to sets of linear ordinary differential equations. Let us recall a dynamic system with control and disturbances neglected:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-214"></a> <span class="math display">\[ \frac{d\mathbf{x}}{dt}=\mathbf{A}\mathbf{x};\quad\mathbf{x}(0)=\mathbf{x}_{0} \]</span></p>
+<p>(D.78)</p>
+<p>Here A is a constant <span class="math inline">\(n \times n\)</span> matrix with distinct eigenvalues, and <span class="math inline">\(\mathbf{x}(t)\)</span> is a time-varying solution vector. Let us define a new set of <span class="math inline">\(n\)</span> variables, <span class="math inline">\(\mathbf{z}(t)\)</span>, as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-215"></a> <span class="math display">\[ \mathbf{z}(t)=\mathbf{M}^{-1}\mathbf{x}(t) \]</span></p>
+<p>so that:</p>
+<p>(D.79)</p>
+<!-- OCR source: page-1271.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-216"></a> <span class="math display">\[ \mathbf{x}(t)\;=\;\mathbf{M}\mathbf{z}(t) \]</span></p>
+<p>(D.80)</p>
+<p>Here M is the modal matrix described above. Substituting Eq. (D.80) into Eq. (D.78) yields:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-217"></a> <span class="math display">\[ \mathbf{M}\frac{d\mathbf{z}(t)}{dt}=\mathbf{A}\mathbf{M}\mathbf{z}(t)\;;\quad\mathbf{z}(0)=\mathbf{M}^{-1}\mathbf{x}_{0} \]</span></p>
+<p>(D.81)</p>
+<p>Premultiplying both sides by <span class="math inline">\(M^{-1}\)</span> gives:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-218"></a> <span class="math display">\[ \mathbf{M}^{-1}\mathbf{M}\frac{d\mathbf{z}(t)}{dt}=\mathbf{M}^{-1}\mathbf{A}\mathbf{M}\mathbf{z}(t) \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-219"></a> <span class="math display">\[ \frac{d\mathbf{z}(t)}{dt}=\Lambda\mathbf{z}(t);\quad\mathbf{z}(0)=\mathbf{z}_{0}=\mathbf{M}^{-1}\mathbf{x}_{0} \]</span></p>
+<p>(D.82)</p>
+<p>Because <span class="math inline">\(\Lambda\)</span> is diagonal, these equations may now be written as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-220"></a> <span class="math display">\[ \frac{d z_{1}(t)}{d t}=\lambda_{1}z_{1}(t);\qquad z_{1}(0)=z_{10} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-221"></a> <span class="math display">\[ \frac{d z_{2}(t)}{d t}=\lambda_{2}z_{2}(t);\qquad z_{2}(0)=z_{20} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-222"></a> <span class="math display">\[ \cdots\cdots\cdots\cdots\cdots\cdots \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-223"></a> <span class="math display">\[ \frac{d z_{n}(t)}{d t}=\lambda_{n}z_{n}(t);\qquad z_{n}(0)=z_{n0} \]</span></p>
+<p>Thus the transformation Eq. (D.80) has converted the original Eqs. (D.78) into n completely decoupled equations, each of which has a solution of the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-224"></a> <span class="math display">\[ z_{j}(t)\;=\;e^{\lambda_{j}t}\;z_{j0}\;;\;j=1,2,...,n \]</span></p>
+<p>This may be expressed in matrix notation as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-225"></a> <span class="math display">\[ \mathbf{z}(t)\;=\;e^{\Lambda t}\mathbf{z}_{0} \]</span></p>
+<p>(D.83)</p>
+<p>where</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-226"></a> <span class="math display">\[ e^{\Lambda t}=\left[\begin{array}{c c c c c}{{{e^{\lambda_{1}t}}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{e^{\lambda_{2}t}}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{0}}} \\{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}}&amp;{{{\ldots}}} \\{{{0}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\ldots}}}&amp;{{{e^{\lambda_{n}t}}}}\end{array}\right] \]</span></p>
+<p>(D.84)</p>
+<p>is the matrix exponential for the diagonal matrix, <span class="math inline">\(\Lambda\)</span>. The solution Eq. (D.83) may be put back in terms of the original variables, <span class="math inline">\(\mathbf{x}(t)\)</span>, by using Eq. (D.79):</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-227"></a> <span class="math display">\[ \mathbf{M}^{-1}\mathbf{x}(t)\;=\;e^{\Lambda t}\mathbf{M}^{-1}\mathbf{x}_{0} \]</span></p>
+<!-- OCR source: page-1272.md -->
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-228"></a> <span class="math display">\[ \mathbf{x}(t)\;=\;\mathbf{M}e^{\Lambda t}\mathbf{M}^{-1}\mathbf{x}_{0} \]</span></p>
+<p>(D.85)</p>
+<p>This is often written:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-229"></a> <span class="math display">\[ \mathbf{x}(t)\;=\;e^{\Lambda t}\mathbf{x}_{0}\;, \]</span></p>
+<p>(D.86)</p>
+<p>where the matrix <span class="math inline">\(e^{At}\)</span>, defined as:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-230"></a> <span class="math display">\[ e^{\Lambda t}=\mathbf{M}e^{\Lambda t}\mathbf{M}^{-1} \]</span></p>
+<p>(D.87)</p>
+<p>is called the matrix exponential of At. It is very important to note that Eqs. (D.86) and (D.87) provide the general solution to any set of homogeneous equations Eq. (D.78) provided A has distinct eigenvalues.</p>
+</section>
+<section id="sec-example-d-14-solution-of-linear-matrix-differential-equations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-14-solution-of-linear-matrix-differential-equations">Example D.14 SOLUTION OF LINEAR MATRIX DIFFERENTIAL EQUATIONS</h3>
+<p>To illustrate the solution of linear, constant coefficient, homogeneous differential equations, let us consider the system:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-231"></a> <span class="math display">\[ \frac{d\mathbf{x}}{dt}=\mathbf{A}\mathbf{x}\ ;\quad\mathbf{x}=\mathbf{x}_{0} \]</span></p>
+<p>(D.88)</p>
+<p>where</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-232"></a> <span class="math display">\[ \mathbf{A}=\begin{bmatrix}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{-4}}}\end{bmatrix},\quad\mathbf{x}_{0}=\begin{bmatrix}{{{1}}} \\{{{2}}}\end{bmatrix} \]</span></p>
+<p>Observe that A is the same matrix we have analyzed in Examples D.10, D.11, and D.12 so we already know its eigenvalues, <span class="math inline">\(\lambda_{1}, \lambda_{2}\)</span>, and modal matrix, M. Thus, we have that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-233"></a> <span class="math display">\[ \Lambda=\left[\begin{array}{cc}{{{-5}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{2}}}\end{array}\right],\mathbf{M}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{-3}}}&amp;{{{1}}}\end{array}\right],\mathbf{M}^{-1}=\left[\begin{array}{cc}{{{\frac{1}{7}}}}&amp;{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&amp;{{{\frac{1}{7}}}}\end{array}\right] \]</span></p>
+<p>Using Eq. (D.87) we have that:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-234"></a> <span class="math display">\[ e^{\Lambda t}=\mathbf{M}e^{\Lambda t}\mathbf{M}^{-1}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{-3}}}&amp;{{{1}}}\end{array}\right]\left[\begin{array}{cc}{{{e^{-5t}}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{e^{2t}}}}\end{array}\right]\left[\begin{array}{cc}{{{\frac{1}{7}}}}&amp;{{{-\frac{2}{7}}}} \\{{{\frac{3}{7}}}}&amp;{{{\frac{1}{7}}}}\end{array}\right] \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-235"></a> <span class="math display">\[ e^{\Lambda t}=\left[\begin{array}{cc}\frac{e^{-5t}+6e^{2t}}{7}&amp;\frac{-2e^{-5t}+2e^{2t}}{7}\\\frac{-3e^{-5t}+3e^{2t}}{7}&amp;\frac{6e^{-5t}+e^{2t}}{7}\end{array}\right] \]</span></p>
+<p>Thus the solution given by Eq. (D.86) is:</p>
+<!-- OCR source: page-1273.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-236"></a> <span class="math display">\[ \mathbf{x}(t)=e^{\mathbf{A}t}\mathbf{x}_{0}=\begin{bmatrix}\frac{e^{-5t}+6e^{2t}}{7}&amp;\frac{-2e^{-5t}+2e^{2t}}{7}\\ \frac{-3e^{-5t}+3e^{2t}}{7}&amp;\frac{6e^{-5t}+e^{2t}}{7}\end{bmatrix}\begin{bmatrix}1\\ 2\end{bmatrix} \]</span></p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-237"></a> <span class="math display">\[ \mathbf{x}(t)=\begin{bmatrix}x_{1}(t)\\ x_{2}(t)\end{bmatrix}=\begin{bmatrix}\frac{-3e^{-5t}+10e^{2t}}{7}\\ \frac{9e^{-5t}+5e^{2t}}{7}\end{bmatrix} \]</span></p>
+<p>The extension of these ideas to provide solutions for the case of nonhomogeneous linear differential equations:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-238"></a> <span class="math display">\[ \frac{d\mathbf{x}(t)}{dt}=\mathbf{A}\mathbf{x}(t)+\mathbf{B}\mathbf{u}(t)+\Gamma\mathbf{d}(t);\quad\mathbf{x}(t_{0})=\mathbf{x}_{0} \]</span></p>
+<p>(D.89)</p>
+<p>is straightforward. Here <span class="math inline">\(\mathbf{u}(t)\)</span>, <span class="math inline">\(\mathbf{d}(t)\)</span> represent control variables and disturbances respectively. When the matrices A, B, <span class="math inline">\(\Gamma\)</span> are constant matrices, a derivation completely similar to the one just given leads to the solution:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-239"></a> <span class="math display">\[ \mathbf{x}(t)~=~e^{\mathbf{A}(t-t_{0})}\mathbf{x}_{0}+\int_{t_{0}}^{t}e^{\mathbf{A}(t-\tau)}\left[\mathbf{B}\mathbf{u}(\tau)+\Gamma\mathbf{d}(\tau)\right]d\tau \]</span></p>
+<p>(D.90)</p>
+<p>where the matrix exponentials, <span class="math inline">\(e^{\mathbf{A}(t-t_0)}\)</span>, <span class="math inline">\(e^{\mathbf{A}(t-\tau)}\)</span>, may be evaluated using the relation Eq. (D.87).</p>
+</section>
+<section id="sec-example-d-15-solution-of-linear-nonhomogeneous-matrix-differential-equations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-example-d-15-solution-of-linear-nonhomogeneous-matrix-differential-equations">Example D.15 SOLUTION OF LINEAR NONHOMOGENEOUS MATRIX DIFFERENTIAL EQUATIONS</h3>
+<p>To illustrate the solution of nonhomogeneous equations using Eq. (D.90), let us suppose we have a system Eq. (D.89) with A the same as the last example:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-240"></a> <span class="math display">\[ \mathbf{A}=\left[\begin{array}{cc}{{{1}}}&amp;{{{2}}} \\{{{3}}}&amp;{{{-4}}}\end{array}\right] \]</span></p>
+<p>and</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-241"></a> <span class="math display">\[ \mathbf{B}=\left[\begin{array}{cc}{{{1}}}&amp;{{{0}}} \\{{{0}}}&amp;{{{1}}}\end{array}\right],\quad\Gamma=\left[\begin{array}{l}{{{1}}} \\{{{0}}}\end{array}\right],\quad\mathbf{x}_{0}=\left[\begin{array}{l}{{{1}}} \\{{{2}}}\end{array}\right],\quad\mathbf{u}=\left[\begin{array}{l}{{{u_{1}}}} \\{{{u_{2}}}}\end{array}\right],\quad\mathbf{d}=d_{1}\left(\mathrm{a~scalar}\right) \]</span></p>
+<p>In addition assume <span class="math inline">\(u_{1}=u_{2}=0, d_{1}=1\)</span> (a constant disturbance) and that <span class="math inline">\(t_{0}=0\)</span>. In this case Eq. (D.90) takes the form:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-242"></a> <span class="math display">\[ \mathbf{x}(t)~=~e^{\mathbf{A}t}\mathbf{x}_{0}+\int_{0}^{t}e^{\mathbf{A}(t-\tau)}\Gamma\mathbf{d}(\tau)d\tau \]</span></p>
+<p>Substituting for <span class="math inline">\(e^{At}\)</span>, and <span class="math inline">\(e^{At}x_{0}\)</span> calculated in the Example D.14, we obtain the solution:</p>
+<!-- OCR source: page-1274.md -->
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-243"></a> <span class="math display">\[ \mathbf{x}(t)=\begin{bmatrix}\frac{-3e^{-5t}+10e^{2t}}{7}\\ \frac{9e^{-5t}+5e^{2t}}{7}\end{bmatrix}+\int_{0}^{t}\begin{bmatrix}\frac{e^{-5(t-\tau)}+6e^{2(t-\tau)}}{7}\\ \frac{-3e^{-5(t-\tau)}+3e^{2(t-\tau)}}{7}\end{bmatrix}d\tau \]</span></p>
+<p>or</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-244"></a> <span class="math display">\[ \mathbf{x}(t)=\begin{bmatrix}x_{1}(t)\\ x_{2}(t)\end{bmatrix}=\begin{bmatrix}-\frac{2}{5}-\frac{16}{35}e^{-5t}+\frac{13}{7}e^{2t}\\ -\frac{21}{70}+\frac{48}{35}e^{-5t}+\frac{13}{14}e^{2t}\end{bmatrix} \]</span></p>
+<p>For the situation where the matrices A, B, <span class="math inline">\(\Gamma\)</span> may themselves be functions of time, the solution requires a bit more computation. In this case:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-245"></a> <span class="math display">\[ \mathbf{x}(t)=\Phi(t,t_{0})\mathbf{x}_{0}+\Phi(t,t_{0})\int_{t_{0}}^{t}\Phi(\tau,t_{0})^{-1}\left[\mathbf{B}\mathbf{u}(\tau)+\Gamma\mathbf{d}(\tau)\right]d\tau \]</span></p>
+<p>(D.91)</p>
+<p>Here <span class="math inline">\(\Phi(t, t_0)\)</span> is an <span class="math inline">\(n \times n\)</span> time-varying matrix known as the fundamental matrix solution which may be found from:</p>
+<p><a class="textbook-anchor equation-anchor" id="eq-36-review-of-matrix-algebra-246"></a> <span class="math display">\[ \frac{d\Phi(t,t_{0})}{d t}=\mathbf{A}(t)\Phi(t,t_{0});\Phi(t_{0},t_{0})=\mathbf{I} \]</span></p>
+<p>(D.92)</p>
+<p>Because <span class="math inline">\(\mathbf{A}(t)\)</span>, <span class="math inline">\(\mathbf{B}(t)\)</span>, <span class="math inline">\(\Gamma(t)\)</span> may have arbitrary time dependence, the fundamental matrix solution is usually obtained by numerical methods. Nevertheless, once <span class="math inline">\(\Phi(t,t_0)\)</span> is determined, the solution <span class="math inline">\(\mathbf{x}(t)\)</span>, may be readily calculated for a variety of control and disturbance inputs, <span class="math inline">\(\mathbf{u}(t)\)</span>, <span class="math inline">\(\mathbf{d}(t)\)</span>, using Eq. (D.91).</p>
+</section>
+<section id="sec-d-12-summary" class="level3">
+<h3 class="anchored" data-anchor-id="sec-d-12-summary">D.12 SUMMARY</h3>
+<p>In this appendix, the techniques of matrix algebra have been reviewed. These methods find particularly useful application in providing very general solutions to sets of linear algebraic and linear ordinary differential equations. The importance of matrices as a tool for analyzing the dynamics of physical processes should not be undervalued by the reader. As an aid to further study, a bibliography is provided below.</p>
+</section>
+</section>
+<section id="sec-references-and-suggested-further-reading-dagger" class="level2">
+<h2 class="anchored" data-anchor-id="sec-references-and-suggested-further-reading-dagger">REFERENCES AND SUGGESTED FURTHER READING <span class="math inline">\(^{\dagger}\)</span></h2>
+<ol type="1">
+<li>Kreysig, E., Advanced Engineering Mathematics (2nd ed.), J. Wiley, New York (1967), Chap. 7</li>
+</ol>
+<p>2 Amundson, N. R., Mathematical Methods in Chemical Engineering, Prentice-Hall, Englewood Cliffs, NJ (1966)</p>
+<ol start="3" type="1">
+<li><p>Wylie, C. R., Advanced Engineering Mathematics, J. Wiley, New York (1966)</p></li>
+<li><p>Duncan, W. J., A. R. Collar, and R.Q. Frazer, Elementary Matrices, Cambridge University Press (1963)</p></li>
+<li><p>Bellman, R., Introduction to Matrix Analysis, McGraw-Hill, New York (1960)</p></li>
+<li><p>Gantmacher, F. R., The Theory of Matrices, (Vols. 1 and 2), Chelsea Publishing Company, New York (1960)</p></li>
+</ol>
+<p><span class="math inline">\(^{\dagger}\)</span>Listed in increasing order of depth.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="pagination-link" aria-label="Complex Variables, Differential Equations, And Difference Equations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/37-computer-aided-control-system-design.html" class="pagination-link" aria-label="Computer-Aided Control System Design">
+        <span class="nav-page-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Computer-Aided Control System Design</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
