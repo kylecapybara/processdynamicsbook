@@ -1,31 +1,75 @@
-/* Keep OCR tables readable on narrow screens and give them a clear header row. */
-table[border] {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  overflow-x: auto;
-  margin: 1rem auto 1.5rem;
-  border-collapse: collapse;
+/* Preserve table structure while making wide OCR tables readable. */
+.ocr-table {
+  margin: 2rem 0 2.25rem;
   border: 1px solid #cbd5e1;
-  font-size: 0.95rem;
+  border-radius: 0.55rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
 }
 
-table[border] td,
-table[border] th {
+.ocr-table-title {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #cbd5e1;
+  background: #eef7fb;
+  color: #164e63;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ocr-table-untitled {
+  padding-top: 0.25rem;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.25rem;
+}
+
+.ocr-table table[border] {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.ocr-table table[border] td,
+.ocr-table table[border] th {
   min-width: 4rem;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.72rem;
+  border: 1px solid #d7e1ea;
   vertical-align: middle;
 }
 
-table[border] tr:first-child td,
-table[border] tr:first-child th {
-  background: #eef2f7;
-  font-weight: 600;
+.ocr-table table[border] tr:first-child td,
+.ocr-table table[border] tr:first-child th {
+  background: #e6f1f7;
+  color: #163e52;
+  font-weight: 700;
 }
 
-table[border] tr:nth-child(even) td {
+.ocr-table table[border] tr:nth-child(even) td {
   background: #f8fafc;
+}
+
+.ocr-table table[border] td:empty {
+  background: #fbfdff;
+}
+
+@media (max-width: 640px) {
+  .ocr-table table[border] {
+    font-size: 0.84rem;
+  }
+
+  .ocr-table table[border] td,
+  .ocr-table table[border] th {
+    padding: 0.4rem 0.55rem;
+  }
 }
 
 /* Keep scanned figures readable while the lightbox opens the original image. */
@@ -59,6 +103,34 @@ main .textbook-figure-caption strong {
   color: #334e68;
   font-style: normal;
 }
+
+/* Examples have a clear visual boundary without hiding their calculations. */
+main .example-callout {
+  margin: 2rem 0;
+  border-left-color: #2f6f8f;
+}
+
+main .example-callout .callout-header {
+  background: #eef7fb;
+  color: #164e63;
+}
+
+main .example-callout .callout-title-container {
+  font-weight: 700;
+}
+
+main .example-callout h3 {
+  margin-top: 1.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #cbdde6;
+  color: #164e63;
+  font-size: 1.05rem;
+}
+
+
+
+
+
 
 .book-overview table td,
 .book-overview table th {

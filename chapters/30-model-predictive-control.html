@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.57">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Model Predictive Control – Process dynamics, modeling, and control</title>
+<title>27&nbsp; Model Predictive Control – Process dynamics, modeling, and control</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,16 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <link href="../chapters/31-statistical-process-control.html" rel="next">
 <link href="../chapters/29-design-of-digital-controllers.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e4d75f37de552aaec42646052b860b18.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -91,7 +98,7 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -104,7 +111,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -123,7 +130,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked">
+<body class="nav-sidebar docked quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -132,7 +139,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/30-model-predictive-control.html"><span class="chapter-title">27 Model Predictive Control</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/30-model-predictive-control.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Model Predictive Control</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -159,202 +166,242 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Process dynamics, modeling, and control</span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Process dynamics, modeling, and control</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1 Introductory Concepts Of Process Control</span></a>
+  <a href="../chapters/02-introductory-concepts-of-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introductory Concepts Of Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2 Introduction To Control System Implementation</span></a>
+  <a href="../chapters/03-introduction-to-control-system-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction To Control System Implementation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3 Basic Elements Of Dynamic Analysis</span></a>
+  <a href="../chapters/04-basic-elements-of-dynamic-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Basic Elements Of Dynamic Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4 The Process Model</span></a>
+  <a href="../chapters/05-the-process-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Process Model</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5 Dynamic Behavior Of Linear Low-Order Systems</span></a>
+  <a href="../chapters/06-dynamic-behavior-of-linear-low-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Low-Order Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6 Dynamic Behavior Of Linear Higher Order Systems</span></a>
+  <a href="../chapters/07-dynamic-behavior-of-linear-higher-order-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic Behavior Of Linear Higher Order Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7 Inverse-Response Systems</span></a>
+  <a href="../chapters/08-inverse-response-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Inverse-Response Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8 Time-Delay Systems</span></a>
+  <a href="../chapters/09-time-delay-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Time-Delay Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9 Frequency-Response Analysis</span></a>
+  <a href="../chapters/10-frequency-response-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Frequency-Response Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10 Nonlinear Systems</span></a>
+  <a href="../chapters/11-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Nonlinear Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11 Stability</span></a>
+  <a href="../chapters/12-stability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Stability</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part III</span></a>
+  <a href="../chapters/13-part-iii.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part III</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12 Theoretical Process Modeling</span></a>
+  <a href="../chapters/14-theoretical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Theoretical Process Modeling</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">13 Process Identification: Empirical Process Modeling</span></a>
+  <a href="../chapters/15-process-identification-empirical-process-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Process Identification: Empirical Process Modeling</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part IV</span></a>
+  <a href="../chapters/16-part-iv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part IV</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">14 Feedback Control Systems</span></a>
+  <a href="../chapters/17-feedback-control-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Feedback Control Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">15 Conventional Feedback Controller Design</span></a>
+  <a href="../chapters/18-conventional-feedback-controller-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Conventional Feedback Controller Design</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">16 Design Of More Complex Control Structures</span></a>
+  <a href="../chapters/19-design-of-more-complex-control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Design Of More Complex Control Structures</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">17 Controller Design For Processes With Difficult Dynamics</span></a>
+  <a href="../chapters/20-controller-design-for-processes-with-difficult-dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Controller Design For Processes With Difficult Dynamics</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">18 Controller Design For Nonlinear Systems</span></a>
+  <a href="../chapters/21-controller-design-for-nonlinear-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Controller Design For Nonlinear Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">19 Model-Based Control</span></a>
+  <a href="../chapters/22-model-based-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Model-Based Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">20 Introduction To Multivariable Systems</span></a>
+  <a href="../chapters/23-introduction-to-multivariable-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Introduction To Multivariable Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">21 Interaction Analysis And Multiple Single-Loop Designs</span></a>
+  <a href="../chapters/24-interaction-analysis-and-multiple-single-loop-designs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Interaction Analysis And Multiple Single-Loop Designs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">22 Design Of Multivariable Controllers</span></a>
+  <a href="../chapters/25-design-of-multivariable-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Design Of Multivariable Controllers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">23 Introduction To Sampled-Data Systems</span></a>
+  <a href="../chapters/26-introduction-to-sampled-data-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Introduction To Sampled-Data Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">24 Tools Of Discrete-Time Systems Analysis</span></a>
+  <a href="../chapters/27-tools-of-discrete-time-systems-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Tools Of Discrete-Time Systems Analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">25 Dynamic Analysis Of Discrete-Time Systems</span></a>
+  <a href="../chapters/28-dynamic-analysis-of-discrete-time-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dynamic Analysis Of Discrete-Time Systems</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">26 Design Of Digital Controllers</span></a>
+  <a href="../chapters/29-design-of-digital-controllers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Design Of Digital Controllers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">27 Model Predictive Control</span></a>
+  <a href="../chapters/30-model-predictive-control.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Model Predictive Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">28 Statistical Process Control</span></a>
+  <a href="../chapters/31-statistical-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Statistical Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">29 Selected Topics In Advanced Process Control</span></a>
+  <a href="../chapters/32-selected-topics-in-advanced-process-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Selected Topics In Advanced Process Control</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">30 Process Control System Synthesis — Some Case Studies</span></a>
+  <a href="../chapters/33-process-control-system-synthesis-some-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Process Control System Synthesis — Some Case Studies</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
+  <a href="../chapters/34-control-system-symbols-used-in-process-and-instrumentation-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control System Symbols Used In Process And Instrumentation Diagrams</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Variables, Differential Equations, And Difference Equations</span></a>
+  <a href="../chapters/35-complex-variables-differential-equations-and-difference-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Complex Variables, Differential Equations, And Difference Equations</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review Of Matrix Algebra</span></a>
+  <a href="../chapters/36-review-of-matrix-algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Review Of Matrix Algebra</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Computer-Aided Control System Design</span></a>
+  <a href="../chapters/37-computer-aided-control-system-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Computer-Aided Control System Design</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Author Index</span></a>
+  <a href="../chapters/38-author-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Author Index</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Subject Index</span></a>
+  <a href="../chapters/39-subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subject Index</span></a>
   </div>
 </li>
     </ul>
@@ -489,7 +536,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="chapter-30-model-predictive-control" class="quarto-section-identifier"><span class="chapter-title">Model Predictive Control</span></span></h1>
+<h1 class="title"><span id="chapter-30-model-predictive-control" class="quarto-section-identifier"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Model Predictive Control</span></span></h1>
 </div>
 
 
@@ -706,8 +753,6 @@ window.Quarto = {
 <p>Many factors contribute to whatever discrepancy is observed between actual plant measurements and model prediction: the effect of unmodeled, unmeasured disturbances, fundamental errors in the model structure, or errors in the model parameter estimates. As it is often impossible to isolate one cause from another, the standard MPC strategy is simply to attribute the discrepancy entirely to unmeasured disturbances, assume this value will remain constant for all future times over the prediction horizon, and update the model predictions accordingly. The strategy is realized therefore by simply adding the currently observed discrepancy to all the future predictions.</p>
 <p>Let us now examine in the next two sections how these general principles are applied specifically in the basic formulation of DMC and MAC, the two schemes considered as the pioneers of the MPC methodology.</p>
 <!-- OCR source: page-1026.md -->
-<p>1000</p>
-<p>SPECIAL CONTROL TOPICS</p>
 </section>
 <section id="sec-27-3" class="level2">
 <h2 class="anchored" data-anchor-id="sec-27-3">27.3 DYNAMIC MATRIX CONTROL</h2>
@@ -727,7 +772,6 @@ window.Quarto = {
 <p><strong>Figure 27.2.</strong> The unit step-response function.</p>
 </div>
 <!-- OCR source: page-1027.md -->
-<p>1001</p>
 <p>(see Figure 27.3) as given by the following equations, where the appended sequence, <span class="math inline">\(w(k+1)\)</span>, <span class="math inline">\(w(k+2)\)</span>, <span class="math inline">\(w(k+3)\)</span>, …, <span class="math inline">\(w(k+p)\)</span>, represents the collective effect of unmeasured disturbances on the output:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-10"></a> <span class="math display">\[ \hat{y}(k+1)\;=\;\hat{y}^{0}(k+1)\;+\;\beta(1)\Delta u(k)\;+\;w(k+1) \]</span></p>
 <p><a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-11"></a> <span class="math display">\[ \hat{y}(k+2)\;=\;\hat{y}^{0}(k+2)\;+\;\beta(2)\Delta u(k)\;+\;\beta(1)\Delta u(k+1)\;+\;w(k+2) \]</span></p>
@@ -745,8 +789,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-20"></a> <span class="math display">\[ \mathfrak{B}=\left[\begin{array}{c c c c c}{{{\beta(1)}}}&amp;{{{0}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{\beta(2)}}}&amp;{{{\beta(1)}}}&amp;{{{0}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{\beta(3)}}}&amp;{{{\beta(2)}}}&amp;{{{\beta(1)}}}&amp;{{{\cdots}}}&amp;{{{0}}} \\{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}}&amp;{{{\cdots}}} \\{{{\beta(m)}}}&amp;{{{\beta(m-1)}}}&amp;{{{\beta(m-2)}}}&amp;{{{\cdots}}}&amp;{{{\beta(1)}}} \\{{{\beta(m+1)}}}&amp;{{{\beta(m)}}}&amp;{{{\beta(m-1)}}}&amp;{{{\cdots}}}&amp;{{{\beta(2)}}} \\{{{\beta(p)}}}&amp;{{{\beta(p-1)}}}&amp;{{{\beta(p-2)}}}&amp;{{{\cdots}}}&amp;{{{\beta(p-m+1)}}}\end{array}\right] \]</span></p>
 <p>is called the system’s “dynamic matrix.” Observe that it is made up of m columns of the system’s step-response function appropriately shifted down in order. <span class="math inline">\(\Delta u(k)\)</span> represents the m-dimensional vector of control moves; and <span class="math inline">\(w(k+1)\)</span> is the vector of the collective effect of unmodeled disturbances. We are yet to resolve the nontrivial issue of how this latter vector is to be determined ahead of time.</p>
 <!-- OCR source: page-1028.md -->
-<p>1002</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-27-3"></a> <a href="../images/page-1028-bbox_241_41_892_354.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/page-1028-bbox_241_41_892_354.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 27.3.</strong> The elements of DMC: The “reference trajectory” is the set-point line.</p>
@@ -766,10 +808,8 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-27-8"></a> <span class="math display">\[ \mathbf{e}(k+1)\triangleq\mathbf{y}^{*}(k+1)-[\hat{\mathbf{y}}^{0}(k)+\mathbf{w}(k+1)] \tag{27.8} \]</span></p>
 <p>then the control problem reduces to choosing <span class="math inline">\(\Delta\mathbf{u}(k)\)</span> such that the equation:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-27-9"></a> <span class="math display">\[ \mathfrak{B}\Delta\mathbf{u}(k)\;=\;\mathbf{e}(k+1) \tag{27.9} \]</span></p>
-<p>is satisfied. This is the final process model form for the unconstrained DMC formulation. The set of equations ’represent, on the RHS, the predicted deviation of plant output from desired set-point in the absence of further control</p>
+<p>is satisfied. This is the final process model form for the unconstrained DMC formulation. The set of equations ’represent, on the RHS, the predicted deviation of plant output from desired set-point in the absence of further control action, and on the LHS, the predicted incremental change to be observed in the plant output as a result of implementing the sequence of control moves, <span class="math inline">\(\Delta\mathbf{u}(k)\)</span>.</p>
 <!-- OCR source: page-1029.md -->
-<p>1003</p>
-<p>action, and on the LHS, the predicted incremental change to be observed in the plant output as a result of implementing the sequence of control moves, <span class="math inline">\(\Delta\mathbf{u}(k)\)</span>.</p>
 </section>
 <section id="sec-unconstrained-problem-solution" class="level2">
 <h2 class="anchored" data-anchor-id="sec-unconstrained-problem-solution">Unconstrained Problem Solution</h2>
@@ -791,8 +831,6 @@ window.Quarto = {
 <p><a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-31"></a> <span class="math display">\[ \mathfrak{B}^{+}\mathfrak{B}=\mathbf{I} \]</span></p>
 <p>B B <span class="math inline">\(^{+}\)</span> on the other hand gives an idempotent matrix, and not the identity matrix I (see Appendix D).</p>
 <!-- OCR source: page-1030.md -->
-<p>1004</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <p>Observe therefore that while the model prediction in Eq. (27.9) involves the system’s dynamic matrix <span class="math inline">\(\mathfrak{B}\)</span>, the control action calculation in Eq. (27.11) involves the left inverse of <span class="math inline">\(\mathfrak{B}\)</span>.</p>
 <p>It is important to point out here that from the definition in Eq. (27.8), and from the model equation in Eq. (27.6), we see that:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-27-13"></a> <span class="math display">\[ \mathbf{e}(k+1)-\mathfrak{B}\Delta\mathbf{u}(k)\;=\;\mathbf{y}^{*}(k+1)-\hat{\mathbf{y}}(k+1) \tag{27.13} \]</span></p>
@@ -812,10 +850,8 @@ window.Quarto = {
 <section id="sec-unmeasured-disturbance-estimation-and-prediction-update" class="level2">
 <h2 class="anchored" data-anchor-id="sec-unmeasured-disturbance-estimation-and-prediction-update">Unmeasured Disturbance Estimation and Prediction Update</h2>
 <p>The projected error vector <span class="math inline">\(\mathbf{e}(k+1)\)</span> in Eq. (27.8) requires the vector of future values of unmeasured disturbance effects that are unknown at time instant <span class="math inline">\(k\)</span>; they can only be estimated solely on the basis of currently available information.</p>
-<p>At the penultimate time instant <span class="math inline">\((k-1)\)</span>, on the basis of this same step-response model, the value <span class="math inline">\(\hat{y}(k)\)</span> was predicted as the output value to expect at</p>
+<p>At the penultimate time instant <span class="math inline">\((k-1)\)</span>, on the basis of this same step-response model, the value <span class="math inline">\(\hat{y}(k)\)</span> was predicted as the output value to expect at time instant k. With the actual measurement <span class="math inline">\(y(k)\)</span> now available, the discrepancy in the model prediction, i.e.:</p>
 <!-- OCR source: page-1031.md -->
-<p>1005</p>
-<p>time instant k. With the actual measurement <span class="math inline">\(y(k)\)</span> now available, the discrepancy in the model prediction, i.e.:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-27-18"></a> <span class="math display">\[ \delta(k)\;=\;y(k)-\hat{y}(k) \tag{27.18} \]</span></p>
 <p>also becomes available.</p>
 <p>In DMC, this discrepancy is assumed to be due to the effect of unmodeled disturbances yet unaccounted for by the model; it is further assumed that this is the best estimate of the future values of such disturbance effects. Thus, each element <span class="math inline">\(w(k+i), i=1,2,\ldots,p\)</span> of the vector <span class="math inline">\(\mathbf{w}(k+1)\)</span> is estimated as:</p>
@@ -837,8 +873,6 @@ window.Quarto = {
 <li><p>Recompute the control move sequence using these updated and “shifted” vectors, implement the first one, and repeat the cycle.</p></li>
 </ol>
 <!-- OCR source: page-1032.md -->
-<p>1006</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <p>The discussion given above is easily extended to multivariable systems and to the constrained case. But before demonstrating how this is done, it is important to pause and observe the four MPC elements as utilized in the DMC scheme:</p>
 <ol type="1">
 <li><p>The reference trajectory is specified simply as a step to the desired set-point or target value.</p></li>
@@ -856,10 +890,8 @@ window.Quarto = {
 </section>
 <section id="sec-scaling" class="level2">
 <h2 class="anchored" data-anchor-id="sec-scaling">Scaling</h2>
-<p>With multivariable processes, it often happens that a unit change in one output variable is much more important than a unit change in another. A typical example is the two-point distillation control system in which the top product quality (measured in mole fractions) and a tray temperature in the bottoms</p>
+<p>With multivariable processes, it often happens that a unit change in one output variable is much more important than a unit change in another. A typical example is the two-point distillation control system in which the top product quality (measured in mole fractions) and a tray temperature in the bottoms section (measured in °F) are to be controlled. In the case of the first variable, a unit change represents the entire scale (since mole fractions must be between 0 and 1), while temperature changes of 10°F are not considered unusual. Thus in this particular case, a unit change in temperature may be deemed as important as a change of 0.01 in mole fraction.</p>
 <!-- OCR source: page-1033.md -->
-<p>1007</p>
-<p>section (measured in °F) are to be controlled. In the case of the first variable, a unit change represents the entire scale (since mole fractions must be between 0 and 1), while temperature changes of 10°F are not considered unusual. Thus in this particular case, a unit change in temperature may be deemed as important as a change of 0.01 in mole fraction.</p>
 <p>DMC recognizes the importance of scaling the error vector <span class="math inline">\(\mathbf{e}(k+1)\)</span> such that equally important changes in the various output variables are treated equally. This is done through the introduction of a weighting matrix <span class="math inline">\(\Gamma\)</span> as a tuning parameter so that Eq. (27.11) reads:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-30-model-predictive-control-40"></a> <span class="math display">\[ \Delta\mathbf{u}(k)\;=\;(\mathfrak{B}^{T}\Gamma\mathfrak{B})^{-1}\mathfrak{B}^{T}\Gamma\mathbf{e}(k+1) \]</span></p>
 <p>The role of this matrix and insight into how to chose its elements are best understood via the following considerations that show clearly how it arises fundamentally (cf.&nbsp;Ref. [53]).</p>
@@ -876,8 +908,6 @@ window.Quarto = {
 <p>It may be observed therefore that by definition, the weighting matrix <span class="math inline">\(\Gamma\)</span> is positive definite; and it arises from the scaling matrix W as shown in Eq. (27.23). It is thus best to determine <span class="math inline">\(\Gamma\)</span> by specifying the elements of W chosen to achieve the desired scaling effects in the various process outputs.</p>
 <p>Let us note in closing that the reader familiar with the statistical theory of parameter estimation will immediately have recognized the striking similarities between least squares parameter estimation and the DMC problem formulation, and how the results shown above are directly related to the ordinary least squares, and the weighted least squares problems in linear statistical parameter estimation. In fact, many concepts which are traditionally associated with various aspects of statistical analysis feature prominently in the structure of DMC. A detailed discussion of these issues are contained in Ref. [53].</p>
 <!-- OCR source: page-1034.md -->
-<p>1008</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <section id="sec-27-3-4" class="level3">
 <h3 class="anchored" data-anchor-id="sec-27-3-4">27.3.4 The General Constrained Problem</h3>
 <p>The most general form for specifying the DMC problem may now be expressed as:</p>
@@ -901,7 +931,6 @@ window.Quarto = {
 <p>The model form for the MAC scheme:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-27-29"></a> <span class="math display">\[ \hat{\mathbf{y}}(k+1)\;=\;\hat{\mathbf{y}}^{0}(k)\;+\;\mathbf{G}\mathbf{u}(k)\;+\;\mathbf{w}(k+1) \tag{27.29} \]</span></p>
 <!-- OCR source: page-1035.md -->
-<p>1009</p>
 <p>is very similar to that in Eq. (27.6): the main differences are that this is an impulse-response model involving u, the actual input, whereas the DMC model in Eq. (27.6) is a step-response model involving <span class="math inline">\(\Delta u\)</span>, the change in the input; the matrix G here is composed of impulse-response coefficients, in precisely the same manner in which the “dynamic matrix” in Eq. (27.6) is composed of the step-response coefficients.</p>
 </section>
 <section id="sec-27-4-2" class="level3">
@@ -922,8 +951,6 @@ window.Quarto = {
 <p>As noted in Ref. [46], it is possible to use higher order trajectories; however, the first-order strategy noted above is used almost exclusively.</p>
 <p>It is important to note that the parameter <span class="math inline">\(\alpha\)</span> determines the desired speed of approach to set-point; a small value (close to zero) indicates the desire for a swift approach to set-point, while a larger value (close to 1) indicates the opposite: a more sluggish approach to set-point. This parameter is thus the primary tuning parameter for the MAC controller, and its choice is very closely tied to the robustness of the overall control system (cf.&nbsp;Ref. [54]). As noted in Ref. [28] the parameter <span class="math inline">\(\alpha\)</span> is a more direct, and more intuitive, tuning parameter than the weighting matrices, horizon lengths, etc., utilized in the DMC formulation.</p>
 <!-- OCR source: page-1036.md -->
-<p>1010</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-27-4"></a> <a href="../images/page-1036-bbox_292_44_812_286.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/page-1036-bbox_292_44_812_286.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 27.4.</strong> The MAC desired trajectory.</p>
@@ -941,10 +968,8 @@ window.Quarto = {
 <section id="sec-implementation" class="level2">
 <h2 class="anchored" data-anchor-id="sec-implementation">Implementation</h2>
 <p>The model prediction is updated and corrected for the effect of modeling errors and unmodeled disturbances precisely as indicated in Eqs. (27.18) and (27.19) for DMC. The same strategy of implementing only the first element of the computed input sequence and then repeating the optimization at the next time instant is also adopted in MAC.</p>
-<p>The constrained problem poses no additional complications; the constraints are simply appended to the objective function and the resulting quadratic program (QP) is solved using a proprietary algorithm resident within the IDCOM software. For obvious reasons, not much has been disclosed about this algorithm; however, it is known to perform a two-step QP when there are more inputs than outputs. Under these conditions, because of the extra degrees of freedom, the objective of the second QP is to minimize the deviation of the</p>
+<p>The constrained problem poses no additional complications; the constraints are simply appended to the objective function and the resulting quadratic program (QP) is solved using a proprietary algorithm resident within the IDCOM software. For obvious reasons, not much has been disclosed about this algorithm; however, it is known to perform a two-step QP when there are more inputs than outputs. Under these conditions, because of the extra degrees of freedom, the objective of the second QP is to minimize the deviation of the input sequence from their respective prespecified ideal resting values in addition to meeting the objectives of the first QP. This ensures that the objectives of the first QP are met with the optimum expenditure of control effort.</p>
 <!-- OCR source: page-1037.md -->
-<p>1011</p>
-<p>input sequence from their respective prespecified ideal resting values in addition to meeting the objectives of the first QP. This ensures that the objectives of the first QP are met with the optimum expenditure of control effort.</p>
 </section>
 <section id="sec-27-5" class="level2">
 <h2 class="anchored" data-anchor-id="sec-27-5">27.5 COMMERCIAL MODEL PREDICTIVE CONTROL SCHEMES: A QUALITATIVE REVIEW</h2>
@@ -964,8 +989,6 @@ window.Quarto = {
 <p>The primary objective of the IDCOM controller is to determine the sequence of control moves that will minimize, over the prediction horizon of interest, the sum of squared deviations of the predicted outputs (Controlled Variables, in IDCOM parlance) from their set-points (or zone limits, when bounds rather than precise target values are specified) subject to both absolute, and rate-of-change, constraints on the inputs (Manipulated Variables in IDCOM parlance).</p>
 <p>When there are more manipulated variables than controlled variables, incorporated in the IDCOM framework is the concept of Ideal Resting Values for the manipulated variables. In this case, in addition to the primary objective, the IDCOM controller then tries to minimize the sum of squared deviations of the manipulated variables from their respective ideal resting values, but still subject to satisfying the primary objectives regarding the controlled variables.</p>
 <!-- OCR source: page-1038.md -->
-<p>1012</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <p>Thus the IDCOM strategy involves a two-step optimization problem: the primary problem involves choosing the control sequence required to drive controlled variables close to target; the second involves optimizing the use of control effort in achieving the objectives of the primary problem. This two-step optimization problem is solved using a quadratic programming (QP) approach.</p>
 <p>Even when there are no excess manipulated variables, the ideal resting values concept is still particularly valuable when, for operational and/or economic reasons, there is some benefit in having a manipulated variable at a specific steady-state value. No other MPC scheme incorporates this concept explicitly.</p>
 </section>
@@ -984,17 +1007,13 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="sec-27-5-2">27.5.2 DMC</h3>
 <p>The Dynamic Matrix Control (DMC) scheme was originally developed at Shell and is currently being marketed by Dynamic Matrix Control Corporation. It is also available from other vendors under license from DMC Corporation. As noted earlier, even though they differ in certain details, the basic control philosophies of DMC and IDCOM are similar.</p>
 <!-- OCR source: page-1039.md -->
-<p>1013</p>
 <p>DMC utilizes the step-response model form usually obtained from plant dynamic test data. The DMC package includes an identification software package — Dynamic Matrix Identification (DMI) — developed specifically for identifying step-response models for multivariable processes. The strategy employed remains undisclosed for proprietary reasons.</p>
 <p>The original version of the DMC algorithm finds the sequence of control moves that minimize the squared deviation of the predicted output from their respective set-points. This is done by first solving the unconstrained optimization problem with the quadratic objective function explicitly, obtaining the least square solution. The constraint handling capability is then added by iteratively checking for constraint violation and resolving the modified problem if violation occurs. In the subsequent Shell versions of DMC, constraints handling is incorporated more directly by formulating the problem as a Quadratic Program. This version, as noted earlier is known as Quadratic Dynamic Matrix Control (QDMC).</p>
 <p>The DMC package marketed by DMC Corporation is different from QDMC in that the controller objective function requires the minimization of the absolute value of the vector of errors between the predicted process output and their respective set-points or zone limits. This absolute value formulation allows the constrained optimization problem to be solved by the less computationally intensive linear programming (LP) approach.</p>
 <p>Since only a single-step optimization is performed, ideal resting value optimization is not an explicit part of the DMC algorithm. In order to keep manipulated variables close to their prespecified economic optimum values (in situations when there are more manipulated variables than controlled variables), additional terms are introduced into the overall objective function. The relative importance of the various aspects of this composite objective function (minimizing prediction error, versus penalty against excessive control action, versus keeping manipulated variables at the economic optimum) is indicated by the values introduced for the various weighting matrices associated with each individual component.</p>
 <p>The main tuning parameters are known as the move suppression factors (the scalar K in Eq. (27.17) or the matrix R in Eq. (27.25)); they indicate the trade-off between the amount of movement allowed in the manipulated variables and the rate at which the output deviation from set-point is reduced over the prediction horizon. The prediction horizon as well as the number of control moves computed at each optimization cycle are also available for use as tuning parameters.</p>
-<p>As earlier explained, the weighting matrix <span class="math inline">\(\Gamma\)</span> in Eqs. (27.23) and (27.25) is used primarily for scaling in the multivariable case; it permits the assignment of more or less weight to the objective of reducing the predicted error for the individual output variables; the matrix F in Eq. (27.25) is primarily for</p>
+<p>As earlier explained, the weighting matrix <span class="math inline">\(\Gamma\)</span> in Eqs. (27.23) and (27.25) is used primarily for scaling in the multivariable case; it permits the assignment of more or less weight to the objective of reducing the predicted error for the individual output variables; the matrix F in Eq. (27.25) is primarily for penalizing the movement of manipulated variables away from prespecified economic optimum values when such a policy is desired and reasonable.</p>
 <!-- OCR source: page-1040.md -->
-<p>1014</p>
-<p>SPECIAL CONTROL TOPICS</p>
-<p>penalizing the movement of manipulated variables away from prespecified economic optimum values when such a policy is desired and reasonable.</p>
 <p>The DMC software will typically reside in the process control computer. Some DMC Corporation applications include cases where DMC resides in the VAX computer and communicates with Honeywell TDC 3000 through CM-50s.</p>
 <p>DMC appears to have the largest industrial application base if the 15 or more years of applications at Shell Oil Company is considered. Nevertheless, DMC applications are very similar to IDCOM’s, with the majority in the oil and petrochemical industries. More recent DMC applications now include some chemical and polymerization reactors.</p>
 </section>
@@ -1006,7 +1025,6 @@ window.Quarto = {
 <p>The OPC objective function is essentially the same as that of the original DMC; control action is calculated by minimizing a quadratic performance index. However, in order to be able to handle constraints and still run OPC on smaller machines, the optimization problem, which is more naturally cast as the computationally intensive Quadratic Program (QP), had to be reformulated. By the introduction of two artificial variables, the original quadratic objective function is transformed into a linear objective function with one additional equality constraint; this permits the handling of constraints using less computationally intensive Linear Programming (LP) approach, so that OPC can indeed run on smaller machines.</p>
 <p>The major tuning parameters in OPC are the same as with DMC: the penalty weights on the control moves. Other variables such as the prediction horizon, the number of control moves, etc., are also available as tuning parameters.</p>
 <!-- OCR source: page-1041.md -->
-<p>1015</p>
 <p>With OPC the model building, controller design and simulation tasks are all carried out on IBM compatible personal computers. By design, the OPC controller implementation can be carried out on Bailey’s MFC03 multifunction controller. This eliminates the need to provide additional communication between the host computer and the DCS system.</p>
 <p>Treiber Control, Inc.&nbsp;is somewhat of a smaller company than Setpoint, Inc.&nbsp;and DMC Corporation. Thus there are not as many OPC applications as there are IDCOM or DMC applications. However, OPC has been applied on hydrocracking units, tar sands extraction cells, high-purity distillation columns, polymer extruders, pulp mills, and multivariable polyethylene reactors.</p>
 </section>
@@ -1019,8 +1037,6 @@ window.Quarto = {
 <p>In PC, as in IDCOM, the reference trajectory is used to define the desired closed-loop response; as such the filter time constant for obtaining the reference trajectory is the major tuning parameter.</p>
 <p>PC is implemented on the same platforms as IDCOM and DMC.</p>
 <!-- OCR source: page-1042.md -->
-<p>1016</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <p>Published applications of the PC algorithm have been mostly in oil operations, particularly on FCC units.</p>
 </section>
 <section id="sec-27-5-5" class="level3">
@@ -1034,7 +1050,6 @@ window.Quarto = {
 <p>The model building, controller design, and simulation modules for HMPC/HPC are implemented on the personal computer. Estimation of model parameters from plant dynamic test data is carried out using MATLAB’s system identification toolbox. The controller coefficients are transferred from the PC to the Honeywell DCS. The control algorithm is implemented directly in the Honeywell application module so that no process control computer is needed for implementing HMPC/HPC.</p>
 <p>Since HMPC/HPC are relatively new additions to the commercial MPC market, publicly documented industrial applications are still relatively few.</p>
 <!-- OCR source: page-1043.md -->
-<p>1017</p>
 </section>
 </section>
 <section id="sec-27-6" class="level2">
@@ -1045,14 +1060,11 @@ window.Quarto = {
 <p>As originally conceived and presented in the pioneering publications, DMC and MAC were clearly empirical techniques based on technically sound, but heuristic, arguments. Primarily because a strong theoretical framework was not yet available for these techniques therefore, the remarkable industrial success they enjoyed (especially where others had failed previously) was initially difficult to explain. Garcia and Morari [23] provided some theoretical results, putting these techniques as well as others which, at best appeared only vaguely related, into one unified structure they subsequently referred to as the “Internal Model Control” (IMC) structure (see Figure 27.5; see also the series of papers that followed [25, 26, 70, 20]). More fundamental theoretical results and insight into the stability, robustness, and other properties of MPC appeared later in the papers by Rawlings and coworkers [44, 51, 61].</p>
 <p>In the same year that the original Garcia and Morari paper was published, the first paper on the basic theoretical properties of MAC was published by Rouhani and Mehra [71] in which was discussed, among other things, the theoretical basis of how problematic dynamics (particularly inverse response) are handled by MAC.</p>
 <p>Seborg and coworkers (e.g., [10, 39]) connected the concepts of optimization via linear programming for constrained multivariable control with MPC; they also provided some fundamental analysis of the concepts involved in the design of both the predictor and the control elements of MPC. In the paper by Maurath et al.&nbsp;[42], the concept of principal component analysis was introduced for the design of MPC schemes.</p>
-<p>d</p>
 <p><a class="textbook-anchor figure-anchor" id="fig-27-5"></a> <a href="../images/page-1043-bbox_61_677_793_896.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/page-1043-bbox_61_677_793_896.jpg" class="img-fluid"></a></p>
 <div class="textbook-figure-caption">
 <p><strong>Figure 27.5.</strong> The IMC structure.</p>
 </div>
 <!-- OCR source: page-1044.md -->
-<p>1018</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <p>Brosilow and coworkers [7, 8] also contributed to the initial elucidation of the fundamental structure now known as IMC, as well as to the use of linear programming within the concept of multivariable control.</p>
 <p>The quadratic programming approach to MPC was first introduced by Garcia [24] and Ricker [66]. By posing the constrained MPC problem as a Quadratic Program, and by recognizing the similarity between the problem solved at every time instant in standard MPC, it is possible to take advantage of efficient algorithms that already exist for solving such optimization problems.</p>
 <p>A statistical interpretation of the DMC strategy was presented by Ogunnaike [53]. This work establishes that within the DMC framework reside the same principles upon which such time-proven statistical concepts as least squares parameter estimation, the Levenberg-Marquart nonlinear regression method, Ridge regression, and Bayesian sequential estimation are based, thereby providing another vehicle for understanding DMC’s success.</p>
@@ -1067,7 +1079,6 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="sec-1-generic-model-control-35-36">1. Generic Model Control [35, 36]:</h3>
 <p>In which any available process model (linear or nonlinear, dynamic or static) is incorporated directly into the algorithm designed to calculate the control action required to cause the process to follow the trajectory prescribed by a reference system. In the SISO case, the reference system has two poles and one zero whose locations constitute the tuning parameters. Lee [37] has compared this scheme with standard MPC (see Chapter 19).</p>
 <!-- OCR source: page-1045.md -->
-<p>1019</p>
 </section>
 <section id="sec-2-adaptive-generalized-predictive-control-11-12" class="level3">
 <h3 class="anchored" data-anchor-id="sec-2-adaptive-generalized-predictive-control-11-12">2. Adaptive Generalized Predictive Control [11, 12]:</h3>
@@ -1092,8 +1103,6 @@ window.Quarto = {
 <p>The fundamental elements of MPC, as noted in Section 27.2, are the model, the appropriate model inverse (explicit as in IMC, or implicit as in standard MPC when posed as an optimization problem), and the disturbance estimation, or model prediction updating scheme.</p>
 <p>The issues involved in improving the model representation aspects of MPC have been discussed, for example, by Morari and Lee [48], and by Muske and Rawlings [51]; extending MPC to accept nonlinear models will be discussed later.</p>
 <!-- OCR source: page-1046.md -->
-<p>1020</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <p>The constrained optimization approach to implementing the approximate process model inverse as the controller is not without its complications. For multivariable problems with long prediction horizons and requiring computation of a large number of future control moves, the resulting QP can be quite formidable. Strategies for improving this aspect of MPC have been proposed by Brosilow and coworkers [8]. It involves a two-step approach utilizing the less computationally taxing LP formulation.</p>
 <p>For good reason, the disturbance estimation strategy of MPC has received the most criticism. Recommendations for posing the MPC problem as a classical state estimation and regulation problem, and taking advantage of the rich heritage of these subject matters have been made by several authors (cf.&nbsp;Refs. [44, 48, 68, 69, and 82]).</p>
 </section>
@@ -1113,7 +1122,6 @@ window.Quarto = {
 <p>If one considers the basic concepts of MPC, there is nothing in the MPC structure that fundamentally forbids the use of a nonlinear model. In fact, the conceptual extension of the intrinsic MPC concept to nonlinear systems has been discussed by Frank [22] in 1974.</p>
 <p>However, some very serious practical issues arise that make the nonlinear extension of MPC a nontrivial exercise.</p>
 <!-- OCR source: page-1047.md -->
-<p>1021</p>
 <ol type="1">
 <li><p>Availability of Nonlinear Models. It is generally believed that the success of standard MPC is due in part to the relative ease with which step- and impulse-response models can be obtained; nonlinear models, on the other hand, are much more difficult to construct, either from first principles or from input/output data correlation.</p></li>
 <li><p>Nonlinear Model Inversion. The procedure for carrying out the model inversion required for the implementation of the standard MPC controller is itself not trivial; the inversion in the nonlinear case can only be expected to be even more complicated.</p></li>
@@ -1137,11 +1145,8 @@ window.Quarto = {
 </section>
 <section id="sec-scheduled-linearized-mpc" class="level2">
 <h2 class="anchored" data-anchor-id="sec-scheduled-linearized-mpc">Scheduled Linearized MPC</h2>
-<p>With this technique, a linearized model whose states are updated as the process conditions change is used to generate the step-response coefficients</p>
+<p>With this technique, a linearized model whose states are updated as the process conditions change is used to generate the step-response coefficients needed to implement the linear QDMC control computation; the model prediction is however carried out by integrating the full-scale nonlinear model on-line, in parallel with the plant. This procedure has worked well for a batch reactor [24].</p>
 <!-- OCR source: page-1048.md -->
-<p>1022</p>
-<p>SPECIAL CONTROL TOPICS</p>
-<p>needed to implement the linear QDMC control computation; the model prediction is however carried out by integrating the full-scale nonlinear model on-line, in parallel with the plant. This procedure has worked well for a batch reactor [24].</p>
 </section>
 <section id="sec-extended-linear-mpc" class="level2">
 <h2 class="anchored" data-anchor-id="sec-extended-linear-mpc">Extended Linear MPC</h2>
@@ -1161,7 +1166,6 @@ window.Quarto = {
 <p>As an alternative to the IMC approach, recall that the original MPC problem was posed as a QP (or an LP) primarily in order to take full advantage of these optimization techniques. If the linear model in the standard MPC scheme were then replaced by a full-scale nonlinear model of the type:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-27-36"></a> <span class="math display">\[ \frac{d\mathbf{x}}{dt}=\mathbf{f}(\mathbf{x},\mathbf{u},\mathbf{d};\boldsymbol{\theta}) \tag{27.36} \]</span></p>
 <!-- OCR source: page-1049.md -->
-<p>1023</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-27-37"></a> <span class="math display">\[ \mathbf{y}=\mathbf{g}(\mathbf{x},\mathbf{u},\mathbf{d}) \tag{27.37} \]</span></p>
 <p>and the constraints are permitted to enter in a nonlinear fashion if necessary, then the resulting problem becomes:</p>
 <p><a class="textbook-anchor equation-anchor" id="eq-27-22-2"></a> <span class="math display">\[ \min_{\mathbf{u}(t)}\phi[\mathbf{u}(t),\mathbf{x}(t),\mathbf{y}(t)] \tag{27.22} \]</span></p>
@@ -1189,8 +1193,6 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="sec-1-model-form">1. Model Form</h3>
 <p>It uses a step (or impulse) response model, a physically intuitive, easily understood, so-called nonparametric model form requiring little or no a priori decision about process order, or, for that matter, model structure.</p>
 <!-- OCR source: page-1050.md -->
-<p>1024</p>
-<p>SPECIAL CONTROL TOPICS</p>
 </section>
 <section id="sec-2-control-computation" class="level3">
 <h3 class="anchored" data-anchor-id="sec-2-control-computation">2. Control Computation</h3>
@@ -1217,10 +1219,8 @@ window.Quarto = {
 </section>
 <section id="sec-4-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="sec-4-analysis">4. Analysis</h3>
-<p>As attractive and as useful as conventional MPC has been, a systematic analysis of its stability and robustness properties is not possible in its</p>
+<p>As attractive and as useful as conventional MPC has been, a systematic analysis of its stability and robustness properties is not possible in its original finite horizon formulation. The control law is, in general, time-varying, and especially in the constrained case, cannot be represented in the closed form required for such general analyses. The infinite horizon formulation is more amenable to such analysis (cf.&nbsp;Refs. [51, 61]).</p>
 <!-- OCR source: page-1051.md -->
-<p>1025</p>
-<p>original finite horizon formulation. The control law is, in general, time-varying, and especially in the constrained case, cannot be represented in the closed form required for such general analyses. The infinite horizon formulation is more amenable to such analysis (cf.&nbsp;Refs. [51, 61]).</p>
 <p>A more detailed discussion of the strengths and weaknesses of MPC along with some recommendations for improvements may be found in Morari and Lee [48].</p>
 <p>A natural consequence of recognizing these deficiencies is that the areas of MPC in need of further work are more easily identified. These are summarized next.</p>
 </section>
@@ -1239,8 +1239,6 @@ window.Quarto = {
 <p>Most MPC schemes assume that all future model prediction errors remain the same as the current prediction error. Of course, any observed prediction error is composed of components contributed by unmeasurable disturbance, modeling error (parametric as well as structural), and measurement noise.</p>
 <p>Were all the contributions due to unmeasured disturbances alone, it would be possible to take advantage of some results from time series analysis and carry out on-line disturbance modeling using the current and past prediction errors. Predicting the future effects of these unmeasured (and hitherto unmodeled) disturbances can then be carried out more systematically and with reduced uncertainty. The closed-loop load response will thus be much improved. If, however, the contributions were primarily due to fundamental errors in the model structure, then such “disturbance modeling” will not be as effective.</p>
 <!-- OCR source: page-1052.md -->
-<p>1026</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <p>On the other hand, if the prediction error was due entirely to measurement noise, then, strictly speaking, no model correction is necessary. Observe therefore that there is a trade-off between closely estimating what is considered as the effect of unmeasured disturbance on the one hand and measurement noise rejection on the other (not to mention the fact that the effect of structural errors in the model may end up being incorrectly ascribed to unmeasured disturbances). How to resolve such issues as these is a subject still under active research.</p>
 </section>
 <section id="sec-systematic-treatment-of-modeling-error-and-uncertainty" class="level2">
@@ -1260,7 +1258,6 @@ window.Quarto = {
 <p>Regarding neural networks, the most critical unresolved issue is how to introduce dynamic elements into networks most effectively in such a way that multistep output prediction, as required by MPC, can be carried out with reasonable confidence.</p>
 <p>For the polynomial ARMA models, the major obstacles center around the fact that guidelines for choosing adequate model structures are still not widely available. As for NARMA models using radial basis functions, the underlying concepts are very similar to those on which neural network modeling is based; the two approaches therefore share similar limitations. However, unlike the neural network approach, not as much has been published in terms of developing NARMA models using radial basis functions. The primary concern with Volterra models is that they typically require large number of parameters to represent most nonlinear processes adequately.</p>
 <!-- OCR source: page-1053.md -->
-<p>1027</p>
 </section>
 <section id="sec-27-9" class="level2">
 <h2 class="anchored" data-anchor-id="sec-27-9">27.9 SUMMARY</h2>
@@ -1275,11 +1272,8 @@ window.Quarto = {
 <p>Yet for all its strengths and successes, not all processes will benefit from the power of MPC. Processes whose variables exhibit little or no interactions, processes with normal dynamic characteristics, and those which are seldom subject to constraints will most likely not benefit significantly from MPC: simpler techniques are just as likely to perform as well.</p>
 <p>The main areas where further work is needed MPC are:</p>
 <p>• Identification of models from plant dynamic test data,</p>
-<p>• Nonlinear extensions,</p>
+<p>• Nonlinear extensions, the former because to a large extent, the performance of the MPC scheme is really only as good as the model used, and the latter because nonlinearities are an integral part of all realistic processes, and they can still constitute significant problems in certain cases.</p>
 <!-- OCR source: page-1054.md -->
-<p>1028</p>
-<p>SPECIAL CONTROL TOPICS</p>
-<p>the former because to a large extent, the performance of the MPC scheme is really only as good as the model used, and the latter because nonlinearities are an integral part of all realistic processes, and they can still constitute significant problems in certain cases.</p>
 </section>
 <section id="sec-references-and-suggested-further-reading" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references-and-suggested-further-reading">REFERENCES AND SUGGESTED FURTHER READING</h2>
@@ -1309,7 +1303,6 @@ window.Quarto = {
 <li><p>Garcia, C. E. and M. Morari, “Internal Model Control —1. A Unifying Review and Some New Results,” Ind. Eng. Chem. Process Des. Dev., 21, 308 (1982)</p></li>
 </ol>
 <!-- OCR source: page-1055.md -->
-<p>1029</p>
 <ol start="24" type="1">
 <li><p>Garcia, C. E., “Quadratic Dynamic Matrix Control of Nonlinear Processes. An Application to a Batch Reaction Process,” AIChE Annual Mtg, San Francisco (1984)</p></li>
 <li><p>Garcia, C. E. and M. Morari, “Internal Model Control — 2. Design Procedure for Multivariable Systems,” Ind. Eng. Chem. Process Des. Dev., 24, 472 (1985a)</p></li>
@@ -1338,8 +1331,6 @@ window.Quarto = {
 <li><p>Morari, M. and J. H. Lee, “Model Predictive Control: The Good, the Bad, and the Ugly,” in Proceedings of CPC IV, 420–444 (1991)</p></li>
 </ol>
 <!-- OCR source: page-1056.md -->
-<p>1030</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <ol start="49" type="1">
 <li><p>Morari, M., C. E. Garcia, J. H. Lee, and D. M. Prett, Model Predictive Control, (in press) (1992)</p></li>
 <li><p>Moreau, P. and J. P. Littnaun, “European Transonic Wind Tunnel Dynamics, Simplified Model,” Adersa/Gerbios (1978)</p></li>
@@ -1368,7 +1359,6 @@ window.Quarto = {
 <li><p>Smith, O. J. M., “Closer Control of Loops with Dead Time,” Chem. Eng. Progress, 53, (5), 217 (1957)</p></li>
 </ol>
 <!-- OCR source: page-1057.md -->
-<p>1031</p>
 <ol start="74" type="1">
 <li><p>Smith, O. J. M., “A Controller to Overcome Dead-time,” ISA Journal, February (1959)</p></li>
 <li><p>Testud, J. L., “Commande Numerique Multivariable du Ballon de Recupération de Vapeur,” Adersa/Gerbios (1979)</p></li>
@@ -1400,8 +1390,6 @@ window.Quarto = {
 <li><p>Why is it inadvisable to implement the entire sequence of m control moves calculated at time instant k in automatic succession over the next m time intervals?</p></li>
 </ol>
 <!-- OCR source: page-1058.md -->
-<p>1032</p>
-<p>SPECIAL CONTROL TOPICS</p>
 <ol start="12" type="1">
 <li><p>Why is scaling important in using DMC for multivariable control problems posed as least squares optimization problems?</p></li>
 <li><p>What role does the scalar K play in the unconstrained DMC formulation?</p></li>
@@ -1421,239 +1409,243 @@ window.Quarto = {
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -1661,199 +1653,175 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/29-design-of-digital-controllers.html" class="pagination-link" aria-label="26 Design Of Digital Controllers">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">26 Design Of Digital Controllers</span></span>
+      <a href="../chapters/29-design-of-digital-controllers.html" class="pagination-link" aria-label="Design Of Digital Controllers">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Design Of Digital Controllers</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/31-statistical-process-control.html" class="pagination-link" aria-label="28 Statistical Process Control">
-        <span class="nav-page-text"><span class="chapter-title">28 Statistical Process Control</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/31-statistical-process-control.html" class="pagination-link" aria-label="Statistical Process Control">
+        <span class="nav-page-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Statistical Process Control</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","selector":".lightbox","loop":false,"openEffect":"zoom","descPosition":"bottom"});
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
