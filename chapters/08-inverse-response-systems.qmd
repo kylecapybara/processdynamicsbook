@@ -98,6 +98,8 @@ i.e., the initial slope of the opposing system response is greater than the init
 
 ::: {.textbook-figure-caption}
 **Figure 7.2.** Initial and final aspects of the behavior of the composite system of Figure 7.1.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-7-2.ipynb)
 :::
 
 <!-- OCR source: page-0254.md -->
@@ -283,6 +285,8 @@ The response of this system to other input functions can be found using the same
 
 ::: {.textbook-figure-caption}
 **Figure 7.4.** Unit step response of a system with one right-half plane zero.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-7-4.ipynb)
 :::
 
 <!-- OCR source: page-0260.md -->
@@ -399,6 +403,8 @@ When one zero is added to the System B transfer function, the result is System C
 
 ::: {.textbook-figure-caption}
 **Figure 7.5.** Unit step responses of systems A and B, demonstrating the effect of an additional pole.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-7-5.ipynb)
 :::
 
 <!-- OCR source: page-0263.md -->
@@ -408,6 +414,8 @@ When one zero is added to the System B transfer function, the result is System C
 
 ::: {.textbook-figure-caption}
 **Figure 7.6.** Unit step responses of systems B and C, demonstrating the effect of an additional zero.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-7-6.ipynb)
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-7-7"></a>
@@ -415,6 +423,8 @@ When one zero is added to the System B transfer function, the result is System C
 
 ::: {.textbook-figure-caption}
 **Figure 7.7.** Unit step responses of systems A and C, demonstrating the effect of an additional zero and pole.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-7-7.ipynb)
 :::
 
 Because the additional lag term,  $(4s + 1)$, contributing the pole has a stronger effect than the added lead term,  $(s + 1)$, contributing the zero, the overall effect is biased towards that due to the added pole; the system response is slowed down, and the strength of the initial inverse response is reduced.
@@ -475,6 +485,8 @@ a system with four RHP zeros (Figure 7.10).
 
 ::: {.textbook-figure-caption}
 **Figure 7.8.** Dynamic behavior of System D with two RHP zeros.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-7-8.ipynb)
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-7-9"></a>
@@ -482,6 +494,8 @@ a system with four RHP zeros (Figure 7.10).
 
 ::: {.textbook-figure-caption}
 **Figure 7.9.** Dynamic behavior of System E with three RHP zeros.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-7-9.ipynb)
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-7-10"></a>
@@ -489,6 +503,8 @@ a system with four RHP zeros (Figure 7.10).
 
 ::: {.textbook-figure-caption}
 **Figure 7.10.** Dynamic behavior of System F with four RHP zeros.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-7-10.ipynb)
 :::
 
 <!-- OCR source: page-0266.md -->

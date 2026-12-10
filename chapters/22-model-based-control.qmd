@@ -1182,7 +1182,7 @@ With this, we conclude our discussion of controller design for single-input, sin
 
 19.1 Suppose that the direct synthesis controller given in Eq. (19.2) is implemented as in Figure 19.2, but the true process transfer function is  $g_p$ rather than  $g$. Obtain the closed-loop transfer function between  $y_d$ and  $y$, and show that, despite the fact that  $g_p \neq g$, so long as the overall system is stable, this direct synthesis controller guarantees that at steady state,  $y = y_d$, and there will be no offset.
 
-## 19.2 Obtain the direct synthesis controller for the process whose transfer function is given as: {#sec-19-2-2}
+## 19.2 Obtain the direct synthesis controller for the process whose transfer function is given as: {#sec-19-2-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-22-model-based-control-123"></a>
 $$ g(s)=\frac{K\left(\xi s+1\right)}{(\tau_{1}s+1)(\tau_{2}s+1)} $$

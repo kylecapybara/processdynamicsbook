@@ -610,6 +610,8 @@ Let us note the following from Eq. (14.42):
 
 ::: {.textbook-figure-caption}
 **Figure 14.13.** Response of a first-order system under proportional feedback control to a unit step change in the set-point.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-14-13.ipynb)
 :::
 
 4. Because the final value attained by y is not the same as the desired value  $y_{d}$, there is said to be a steady-state offset defined by:
@@ -654,6 +656,8 @@ where the closed-loop disturbance gain is:
 
 ::: {.textbook-figure-caption}
 **Figure 14.14.** Response of a first-order system under proportional feedback control to a unit step in disturbance.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-14-14.ipynb)
 :::
 
 <a class="textbook-anchor equation-anchor" id="eq-14-48"></a>
@@ -967,6 +971,8 @@ which in this case is:
 
 ::: {.textbook-figure-caption}
 **Figure 14.15.** Transient response of the example system under proportional feedback control to a unit step change in set-point.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-14-15.ipynb)
 :::
 
 <a class="textbook-anchor equation-anchor" id="eq-17-feedback-control-systems-92"></a>
@@ -1538,6 +1544,8 @@ $$ g (s) = \frac {6}{(2 s + 1) (4 s + 1) (6 s + 1)} \tag {14.73} $$
 
 ::: {.textbook-figure-caption}
 **Figure 14.16.** Root locus diagram for the three-tank process under proportional feedback control.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-14-16.ipynb)
 :::
 
 Under proportional feedback control, the characteristic equation for this system (assuming $h = 1$) is:
@@ -1733,6 +1741,8 @@ $$ g g_{c}h=\frac{2K_{c}(s+1)(-s+1)}{(0.5s+1)(2s+1)(4s+1)} \tag{14.120} $$
 
 ::: {.textbook-figure-caption}
 **Figure 14.17.** Root locus diagram for process modeled by Eq. (14.120).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-14-17.ipynb)
 :::
 
 Solution:
@@ -1772,6 +1782,8 @@ We have shown that the roots of the closed-loop system characteristic equation s
 
 ::: {.textbook-figure-caption}
 **Figure 14.19.** Simulation of the closed-loop response for the system in Eq.(14.104).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-14-19.ipynb)
 :::
 
 <!-- OCR source: page-0530.md -->
@@ -1969,7 +1981,7 @@ Obtain the closed-loop transfer function equation for this system. Given that on
 
 (b) By using the method of direct substitution, or otherwise, repeat part (a) without using an approximation for the time-delay element. Compare your results with those obtained in part (a) and thereby assess the adequacy of the approximation used.
 
-## 14.7 (a) Given the control system in Figure P14.7: {#sec-14-7-2}
+## 14.7 (a) Given the control system in Figure P14.7: {#sec-14-7-2-problem}
 
 with the transfer functions given by:
 

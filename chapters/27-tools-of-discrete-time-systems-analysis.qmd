@@ -1370,7 +1370,7 @@ Detailed treatment of additional issues involved with digital control systems in
 <a class="textbook-anchor equation-anchor" id="eq-p24-1"></a>
 $$ f(z)\;=\;\frac{1-z^{-1}\cos\left(\omega\Delta t\right)}{1-2z^{-1}\cos\left(\omega\Delta t\right)+z^{-2}} \tag{P24.1} $$
 
-## 24.2 For a system whose continuous Laplace domain transfer function is given as: {#sec-24-2-2}
+## 24.2 For a system whose continuous Laplace domain transfer function is given as: {#sec-24-2-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p24-2"></a>
 $$ g(s)\;=\;\frac{K(\xi s+1)}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{P24.2} $$
@@ -1403,7 +1403,7 @@ $$ b_{1}=K\left[1-\left(\frac{\tau_{1}-\xi}{\tau_{1}-\tau_{2}}\right)\phi_{1}-\l
 <a class="textbook-anchor equation-anchor" id="eq-p24-4e"></a>
 $$ b_{2}=K\left[\phi_{1}\phi_{2}-\left(\frac{\tau_{1}-\xi}{\tau_{1}-\tau_{2}}\right)\phi_{2}-\left(\frac{\tau_{2}-\xi}{\tau_{2}-\tau_{1}}\right)\phi_{1}\right] \tag{P24.4e} $$
 
-## 24.3 Given the inverse-response process with the continuous Laplace domain transfer function: {#sec-24-3-2}
+## 24.3 Given the inverse-response process with the continuous Laplace domain transfer function: {#sec-24-3-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p24-5"></a>
 $$ g(s)\;=\;\frac{2.0(-3s+1)}{(2s+1)(5s+1)} \tag{P24.5} $$

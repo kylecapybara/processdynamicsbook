@@ -192,6 +192,8 @@ which satisfies the sampling rule:
 
 ::: {.textbook-figure-caption}
 **Figure 23.4.** Effect of aliasing resulting from sampling a sinusoidal function too slowly: $\times - \Delta t = 3T/4$; $o - \Delta t = T/2$; $\Delta - \Delta t = T/2$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-23-4.ipynb)
 :::
 
 <a class="textbook-anchor equation-anchor" id="eq-23-7"></a>
@@ -778,7 +780,7 @@ Polymer Reactor Pilot Plant Pulse Test Identification Data
 </div>
 </section>
 
-## 23.4 For the same polymer reactor data of Problem 23.3, postulate a discrete second-order model of the form: {#sec-23-4-2}
+## 23.4 For the same polymer reactor data of Problem 23.3, postulate a discrete second-order model of the form: {#sec-23-4-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p23-2"></a>
 $$ y (k) = a _ {1} y (k - 1) + a _ {2} y (k - 2) + b _ {1} u (k - 1) + b _ {2} u (k - 2) \tag {P23.2} $$

@@ -250,6 +250,8 @@ There are two practical situations that lead to problems with robustness. Both c
 
 ::: {.textbook-figure-caption}
 **Figure 29.6.** Bode plot for $g(s)$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-29-6.ipynb)
 :::
 
 ## Process Variability {#sec-process-variability}
@@ -296,6 +298,8 @@ If one were to convert the Bode plot in Figure 29.6 into a Nyquist diagram (see 
 
 ::: {.textbook-figure-caption}
 **Figure 29.8.** Bode plot for the variability factor $\psi(s)$ given by Eq. (29.12); $\Delta K = \pm 1$, $\Delta \alpha = \pm 2$, $K = \tau = \alpha = 5$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-29-8.ipynb)
 :::
 
 <!-- OCR source: page-1099.md -->
@@ -305,6 +309,8 @@ If one were to convert the Bode plot in Figure 29.6 into a Nyquist diagram (see 
 
 ::: {.textbook-figure-caption}
 **Figure 29.9.** Nyquist diagram for $g(s)$, $g_{m}(s)$ given by Eqs. (29.11) and (29.12).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-29-9.ipynb)
 :::
 
 The envelope of all these regions is the band given by  $K \pm |\Delta K_{\max}|$ shown in the figure. Notice that tuning rules involving phase margin and gain margin are designed to make sure that no part of the possible domain of  $g(s)$ encompasses the point -1 in the Nyquist diagram. The gain margin rules ensure that the gain variations  $K \pm |\Delta K_{\max}|$ do not cause  $g(s)$ to include -1 when  $\omega = \omega_c$; the phase margin rules on the other hand ensure that variations in phase lag due to time-delay variability  $(\alpha \pm |\Delta \alpha_{\max}|) \omega$ do not cause  $g(s)$ to encompass -1 for some  $\omega < \omega_c$ in the figure. Thus one can see how PID controller tuning rules address the question of robust stability in the face of process variations.
@@ -345,6 +351,8 @@ should have the frequency-dependent behavior shown in Figure 29.11.
 
 ::: {.textbook-figure-caption}
 **Figure 29.11.** Frequency dependence of the encompassing disk size $\overline{l}_{a}(\omega)$ as a fraction of the nominal process $|g_{m}(j\omega)|$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-29-11.ipynb)
 :::
 
 Note from Eqs. (29.13) and (29.14) that in terms of the variability factor  $\psi(j\omega)$,  $\overline{l}_{m}(\omega)$ must satisfy:
@@ -405,6 +413,8 @@ which may be used. Let us illustrate with a particular numerical example.
 
 ::: {.textbook-figure-caption}
 **Figure 29.14.** Bode plots for the control weightings $W(s)$ given by Eq. (29.19).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-29-14.ipynb)
 :::
 
 <!-- OCR source: page-1103.md -->
@@ -451,6 +461,8 @@ To illustrate the control system performance the closed-loop step response of th
 
 ::: {.textbook-figure-caption}
 **Figure 29.17.** Closed-loop step response for the process in Eq. (29.9) under PI control with no parameter variations: (a) uncompensated controller tuned to be ITSE optimal for $W(s) = 1(K_c = 0.184, 1/\tau_I = 0.126)$; (b) compensated controller tuned “manually” for good response when $W(s)$ is given by Eq. (29.19) ( $K_c = 0.45, 1/\tau_I = 0.06$).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-29-17.ipynb)
 :::
 
 <!-- OCR source: page-1105.md -->
@@ -460,6 +472,8 @@ To illustrate the control system performance the closed-loop step response of th
 
 ::: {.textbook-figure-caption}
 **Figure 29.18.** Closed-loop step response for the process in Eq. (29.9) under PI control with parameter variations $\Delta K = 1$, $\Delta \alpha = 2$; tuning as in Figures 29.17(a) and (b).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-29-18.ipynb)
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-29-19"></a>
@@ -467,6 +481,8 @@ To illustrate the control system performance the closed-loop step response of th
 
 ::: {.textbook-figure-caption}
 **Figure 29.19.** Closed-loop step response of the process in Eq. (29.9) under PI control with parameter variations $\Delta K = -1$, $\Delta \alpha = -2$; tuning as in Figures 29.17(a) and (b).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-29-19.ipynb)
 :::
 
 <!-- OCR source: page-1106.md -->
@@ -478,6 +494,8 @@ To illustrate the control system performance the closed-loop step response of th
 
 ::: {.textbook-figure-caption}
 **Figure 29.20.** Open-loop frequency response of the compensated plant for various process parameter variations.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-29-20.ipynb)
 :::
 
 For parameter variations that cause the plant to be less stable ( $\Delta K = 1$,  $\Delta \alpha = 2$), the two closed-loop step responses are shown in Figure 29.18. By contrast, parameter variations that cause the plant to be more sluggish ( $\Delta K = -1$,  $\Delta \alpha = -2$) are applied and the two closed-loop responses shown in Figure 29.19. Observe that the performance of the compensated PI controller is noticeably better for all parameter variations. Thus the compensator chosen has indeed improved both performance and robust stability when the process gain varies by 20% and the process time delay changes by 40%. The reason can be seen from the Bode plots of the compensated process shown in Figure 29.20. In addition to the fact that the amplitude ratio is reduced by the compensator close to the critical frequency  $\omega_c$ there is another valuable feature. Close to the critical frequency  $\omega_c$ there is some significant variation in phase lag with parameter variations, but the amplitude ratio is relatively flat. Thus there is robust stability for reasonably large process parameter variations.

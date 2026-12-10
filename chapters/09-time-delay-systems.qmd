@@ -195,6 +195,8 @@ with an infinite-order denominator polynomial. In accordance with our classifica
 
 ::: {.textbook-figure-caption}
 **Figure 8.3.** Response of the pure time-delay process to various inputs.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-8-3.ipynb)
 :::
 
 ### 8.2.1 Response to Various Inputs {#sec-8-2-1}
@@ -335,6 +337,8 @@ The issue of how this system will respond to changes in the input  $u(t)$ is now
 
 ::: {.textbook-figure-caption}
 **Figure 8.6.** Response of system in Figure 8.4 to a unit step change in pipe inlet concentration.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-8-6.ipynb)
 :::
 
 <!-- OCR source: page-0280.md -->
@@ -420,6 +424,8 @@ If we now combine with this the effect of the time delay, which is to shift the 
 
 ::: {.textbook-figure-caption}
 **Figure 8.8.** Unit step response for the system of Example 8.1.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-8-8.ipynb)
 :::
 
 <a class="textbook-anchor equation-anchor" id="eq-8-33"></a>
@@ -448,6 +454,8 @@ One system of importance in the process industries whose time-delay characterist
 
 ::: {.textbook-figure-caption}
 **Figure 8.9.** Comparison of step responses of a high-order system with that of a first-order-plus-time-delay system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-8-9.ipynb)
 :::
 
 <!-- OCR source: page-0283.md -->
@@ -634,6 +642,8 @@ $$ y(t)=\left\{\begin{array}{ll}0;&t<\alpha\\e^{-\alpha\beta};&t>\alpha\end{arra
 
 ::: {.textbook-figure-caption}
 **Figure 8.11.** Response of the heat exchanger exit temperature to a unit step change in steam temperature.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-8-11.ipynb)
 :::
 
 :::
@@ -695,6 +705,8 @@ $$ e^{-\alpha s}=\lim_{N\to\infty}\frac{1}{\left(\frac{\alpha s}{N}+1\right)^{N}
 
 ::: {.textbook-figure-caption}
 **Figure 8.12.** Unit step response of a pure time-delay system using first-, second-, and third-order Padé approximations.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-8-12.ipynb)
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-8-13"></a>
@@ -704,6 +716,8 @@ $$ e^{-\alpha s}=\lim_{N\to\infty}\frac{1}{\left(\frac{\alpha s}{N}+1\right)^{N}
 
 ::: {.textbook-figure-caption}
 **Figure 8.13.** Frequency response of a pure time delay and the first-, second-, and third-order Padé approximations.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-8-13.ipynb)
 :::
 
 <!-- OCR source: page-0290.md -->
@@ -713,6 +727,8 @@ $$ e^{-\alpha s}=\lim_{N\to\infty}\frac{1}{\left(\frac{\alpha s}{N}+1\right)^{N}
 
 ::: {.textbook-figure-caption}
 **Figure 8.14.** Unit step response of a pure time delay using the N first-order system approximation.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-8-14.ipynb)
 :::
 
 Therefore it is reasonable to consider approximating the time delay by a finite number of first-order processes:
@@ -727,6 +743,8 @@ The step response of Eq. (8.56) is shown in Figure 8.14 for N up to the 15th ord
 
 ::: {.textbook-figure-caption}
 **Figure 8.15.** Frequency response of a pure time-delay using the N first-order system approximation.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-8-15.ipynb)
 :::
 
 <!-- OCR source: page-0291.md -->
@@ -894,9 +912,9 @@ With this we have completed the discussion of the dynamic behavior of linear sys
 
 ## PROBLEMS {#sec-problems}
 
-## 8.1 Solve Eq. (8.36) and hence confirm Eq. (8.37). {#sec-8-1-2}
+## 8.1 Solve Eq. (8.36) and hence confirm Eq. (8.37). {#sec-8-1-2-problem}
 
-## 8.2 The transfer function model of the top portion of a distillation column is given as follows: {#sec-8-2-2}
+## 8.2 The transfer function model of the top portion of a distillation column is given as follows: {#sec-8-2-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p8-1"></a>
 $$ y(s)=\left(\frac{12.8e^{-s}}{16.7s+1}\right)u(s)+\left(\frac{3.8e^{-8s}}{14.9s+1}\right)d(s) \tag{P8.1} $$

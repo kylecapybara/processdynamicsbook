@@ -217,6 +217,8 @@ The ARL is defined as the number of sequential observations expected to pass bef
 
 ::: {.textbook-figure-caption}
 **Figure 28.2.** Implication of a positive shift of $2\sigma$ in the mean level of a process measurement.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-28-2.ipynb)
 :::
 
 <!-- OCR source: page-1067.md -->

@@ -3563,6 +3563,8 @@ $$ \begin{aligned}u(k)&=15.60\left[\varepsilon(k)-1.664\ \varepsilon(k-1)+0.7408
 
 ::: {.textbook-figure-caption}
 **Figure 26.4.** Closed-loop response of Dahlin controller for the second-order process of Example 26.3; (a) output response to set-point change, (b) controller action required.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-26-4.ipynb)
 :::
 
 Note that by comparing Eq. (26.77) with the earlier deadbeat controller Eq. (26.72), one sees that with  $\tau_r > 0$, the Dahlin controller is only a detuned deadbeat controller.
@@ -3862,7 +3864,7 @@ If such a feedforward controller is to be implemented in digital form with sampl
 
 (c) The Tutsin approximation
 
-## 26.4 For the general first-order system with the transfer function: {#sec-26-4-2}
+## 26.4 For the general first-order system with the transfer function: {#sec-26-4-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p26-7"></a>
 $$ g(s)=\frac{K}{\tau_{s}+1} \tag{P26.7} $$

@@ -41,6 +41,8 @@ Output for all the other input functions.
 
 ::: {.textbook-figure-caption}
 **Figure 10.1.** Step response of a truly linear system at two different steady states.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-10-1.ipynb)
 :::
 
 <!-- OCR source: page-0339.md -->
@@ -50,6 +52,8 @@ Output for all the other input functions.
 
 ::: {.textbook-figure-caption}
 **Figure 10.2.** "Step down" and "step up" response of a linear system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-10-2.ipynb)
 :::
 
 In particular, the ultimate response of the nonlinear system to a sinusoidal input function is not a perfect sinusoidal output function.
@@ -348,6 +352,8 @@ This purely mathematical idea will now be applied to the problem of nonlinear dy
 
 ::: {.textbook-figure-caption}
 **Figure 10.3.** Nonlinear function and linearized approximation.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-10-3.ipynb)
 :::
 
 <!-- OCR source: page-0347.md -->
@@ -582,6 +588,8 @@ $$ \frac{d h(t)}{d t}=\frac{1}{\left(2h_{s}^{5/2}\right)}\left\{h_{s}-h(t)+4h_{s
 
 ::: {.textbook-figure-caption}
 **Figure 10.5.** Response of nonlinear model Eq. (10.35) and linear model Eq. (10.37) for two different steps in feed flowrate up and down $\Delta F_i = \pm 0.05$ and $\pm 0.15$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-10-5.ipynb)
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-10-6"></a>
@@ -589,6 +597,8 @@ $$ \frac{d h(t)}{d t}=\frac{1}{\left(2h_{s}^{5/2}\right)}\left\{h_{s}-h(t)+4h_{s
 
 ::: {.textbook-figure-caption}
 **Figure 10.6.** Response of nonlinear model Eq. (10.35) and linear model Eq. (10.37) to sine wave in inlet flowrate with two different amplitudes $A = 0.05, 0.15$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-10-6.ipynb)
 :::
 
 The step response (up and down) for these models is shown in Figure 10.5 for steps of two different magnitudes. The response to a sine wave input of two different amplitudes is shown in Figure 10.6. Note that for small magnitude step inputs and small amplitude sine waves, the linear model is a good approximation of the nonlinear model; however, for the large amplitude inputs the linear model predictions deviate somewhat from the nonlinear model behavior. Also note the distinct differences in nonlinear response for a step up and step down.
@@ -722,7 +732,7 @@ only by the bilinear  $nY(t)U(t)$ term.
 
 (b) Recast Eq. (P10.7) in terms of the deviation variables of part (a) and obtain the first-order system transfer function. Compare this transfer function with the approximate transfer function obtained for the linearized bilinear system model. What effect does the presence of the bilinear term have on the steady-state gain and the time constant of a first-order system?
 
-## 10.3 The dynamic behavior of the liquid level in a certain cylindrical storage tank is modeled by: {#sec-10-3-2}
+## 10.3 The dynamic behavior of the liquid level in a certain cylindrical storage tank is modeled by: {#sec-10-3-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p10-8"></a>
 $$ A\frac{dh}{dt}=F_{i}-ch^{2/3} \tag{P10.8} $$

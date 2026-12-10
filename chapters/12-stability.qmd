@@ -29,6 +29,8 @@ These possible patterns of behavior are illustrated in Figure 11.1.
 
 ::: {.textbook-figure-caption}
 **Figure 11.1.** The three possible responses of a dynamic system to a disturbance: (a) returns to a steady state; (b) output grows indefinitely; (c) output oscillates indefinitely with a constant amplitude.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-11-1.ipynb)
 :::
 
 It now seems perfectly logical to consider the process that ultimately settles down after having been disturbed as being "stable" and the one that fails to settle down as being "unstable." A classic illustration of this concept is provided by the simple pendulum, consisting of a small bob of mass m connected to a fixed point pivot by a rod of length R, considered to be essentially rigid and of negligible mass.
@@ -615,6 +617,8 @@ Regardless of whether a system is open-loop stable or not, additional poles (pro
 
 ::: {.textbook-figure-caption}
 **Figure 11.7.** Unit step response of an open-loop-unstable system exhibiting exponential instability.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-11-7.ipynb)
 :::
 
 <!-- OCR source: page-0376.md -->
@@ -624,6 +628,8 @@ Regardless of whether a system is open-loop stable or not, additional poles (pro
 
 ::: {.textbook-figure-caption}
 **Figure 11.8.** Effect of an additional LHP pole on the unit step response of an open-loop-unstable system exhibiting exponential instability.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-11-8.ipynb)
 :::
 
 This fact is demonstrated in Figure 11.8 which compares the step response of the system in Eq. (11.40) (in the dashed line) with the response (in the solid line) of the system whose transfer function is given by:
@@ -645,6 +651,8 @@ is plotted in the solid line in Figure 11.9 and compared with the original unit 
 
 ::: {.textbook-figure-caption}
 **Figure 11.9.** Effect of an additional LHP zero on the unit step response of an open-loop-unstable system exhibiting exponential instability.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-11-9.ipynb)
 :::
 
 <!-- OCR source: page-0377.md -->
@@ -654,6 +662,8 @@ is plotted in the solid line in Figure 11.9 and compared with the original unit 
 
 ::: {.textbook-figure-caption}
 **Figure 11.10.** Unit step response of an open-loop-unstable system exhibiting oscillatory instability.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-11-10.ipynb)
 :::
 
 ### 11.4.2 Oscillatory Instability {#sec-11-4-2}
@@ -670,6 +680,8 @@ The retardation effect of an additional pole on the step response tends to reduc
 
 ::: {.textbook-figure-caption}
 **Figure 11.11.** Effect of an additional LHP pole on the unit step response of an open-loop-unstable system exhibiting oscillatory instability.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-11-11.ipynb)
 :::
 
 <!-- OCR source: page-0378.md -->
@@ -679,6 +691,8 @@ The retardation effect of an additional pole on the step response tends to reduc
 
 ::: {.textbook-figure-caption}
 **Figure 11.12.** Effect of an additional LHP zero on the unit step response of an open-loop-unstable system exhibiting oscillatory instability.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-11-12.ipynb)
 :::
 
 This is illustrated in Figure 11.11 (in the solid line) by the response of the system:
@@ -755,6 +769,8 @@ For the proportional controller with gain  $K_c$, i.e.,  $u(s) = K_c(y_d(s) - y_
 
 ::: {.textbook-figure-caption}
 **Figure 11.14.** Response of the three-tank system under proportional feedback control to a unit step change in set point; (a) $K_c = 1.0$; (b) $K_c = 1.67$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-11-14.ipynb)
 :::
 
 Note that for  $K_{c}=1.0$, the response is stable, while for  $K_{c}=1.67$ the response is purely oscillatory because the system is at the transition between stability and instability. For  $K_{c}>1.67$ the process becomes unstable. This example clearly shows that it is possible for this process to become unstable as a result of overly aggressive control action (i.e., by having the controller gain too large).
@@ -821,7 +837,7 @@ We have also investigated the dynamic behavior of inherently unstable systems, p
 
 ## PROBLEMS {#sec-problems}
 
-## 11.1 Given the following system transfer functions: {#sec-11-1-2}
+## 11.1 Given the following system transfer functions: {#sec-11-1-2-problem}
 
 (a)
 
@@ -862,7 +878,7 @@ where  $U(t)$ and  $Y(t)$ are, respectively, transformed versions of the dimensi
 
 (c) It has been reported that the reactor has never been successfully operated at the transformed dilution rate of  $U^{*}=6.0$. Establish that the reason for this is that the conditions correspond to an infeasible steady state, and that even if the steady state were feasible, the reactor will be unstable at such an operating point.
 
-## 11.4 In Problem 10.9, the model for a free-radical polymerization reactor was given as: {#sec-11-4-2}
+## 11.4 In Problem 10.9, the model for a free-radical polymerization reactor was given as: {#sec-11-4-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p10-16"></a>
 $$ \frac{d\xi_{1}}{d t}\;=\;10(6-\xi_{1})-2.45684\xi_{1}\sqrt{\xi_{2}} \tag{P10.16} $$

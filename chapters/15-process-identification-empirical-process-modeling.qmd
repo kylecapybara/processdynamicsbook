@@ -71,11 +71,13 @@ To put each modeling approach in proper perspective, the following table compare
 
 <!-- OCR source: page-0438.md -->
 
+```{=html}
 <section class="ocr-table ocr-table-untitled">
 <div class="table-scroll">
 <table border=1><tr><td>THEORETICAL MODELING</td><td>PROCESS IDENTIFICATION</td></tr><tr><td>1. Usually involves fewer measurements; requires experimentation only for the estimation of unknown model parameters.2. Provides information about the internal state of the process.3. Promotes fundamental understanding of the internal workings of the process.4. Requires fairly accurate and complete process knowledge.5. Not particularly useful for poorly understood and/or complex processes.6. Naturally produces both linear and nonlinear process models.</td><td>Requires extensive measurements, because it relies entirely on experimentation for the model development.Provides information only about that portion of the process which can be influenced by control action (i.e., the controllable part), and that portion can be measured (i.e., the observable part).Treats the process like a &quot;black box.&quot;Requires no such detailed knowledge; only that output data be obtainable in response to input changes.Quite often proves to be the only alternative for modeling the behavior of poorly understood and/or complex processes.Requires special methods to produce nonlinear models.</td></tr></table>
 </div>
 </section>
+```
 
 ## 13.2 PRINCIPLES OF EMPIRICAL MODELING {#sec-13-2}
 
@@ -1177,6 +1179,8 @@ It can be shown that the pulse input guaranteed to contain all possible frequenc
 
 ::: {.textbook-figure-caption}
 **Figure 13.6.** Theoretical frequency spectra of a rectangular pulse function of different duration.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-13-6.ipynb)
 :::
 
 As this is physically impossible to realize, it is best (in this context) to aim for an input pulse whose width is as small as possible while assuring an adequate amplitude of the excitation.
@@ -1519,7 +1523,7 @@ Compare these estimates with those obtained in Problem 13.2.
 
 (b) Obtain the theoretical response of your identified model to the indicated input, and plot and compare it with the given data. Comment on the model fit.
 
-## 13.5 Solve Eqs. (13.53a,b,c) simultaneously and confirm Eqs. (13.54), (13.55), and (13.56) as the required solutions. {#sec-13-5-2}
+## 13.5 Solve Eqs. (13.53a,b,c) simultaneously and confirm Eqs. (13.54), (13.55), and (13.56) as the required solutions. {#sec-13-5-2-problem}
 
 13.6 Given the step-response data for the distillation column used in Example 13.1, generate the corresponding (unit) impulse-response data. Reestimate the model parameters using the derived impulse-response data. Compare your estimates with those obtained in the example.
 

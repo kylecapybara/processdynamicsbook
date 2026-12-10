@@ -174,6 +174,8 @@ $$ y_{2}(t)\;=\;K\left(1-e^{-t/\tau}-\frac{t}{\tau}e^{-t/\tau}\right) \tag{6.14}
 
 ::: {.textbook-figure-caption}
 **Figure 6.4.** Unit step responses of the liquid level in the two-tank process.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-4.ipynb)
 :::
 
 A sketch of the two-tank system response is shown in Figure 6.4 and compared with the first-order response behavior of a single tank.
@@ -290,6 +292,8 @@ $$ y_{2}(t)\;=\;\left(1-1.171e^{-0.382t}+0.171e^{-2.618t}\right) \tag{6.23} $$
 
 ::: {.textbook-figure-caption}
 **Figure 6.5.** Step response of interacting and noninteracting tanks in series.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-5.ipynb)
 :::
 
 A plot of the two responses (6.21) and (6.23) are shown in Figure 6.5. It is now clear that the main effect of interaction is to make the response more sluggish. It should be easy to see, from purely physical grounds, that this is indeed to be expected once we take cognizance of the fact that with the interacting arrangement, any increase in tank 2 level will reduce the flow from tank 1, further slowing down the rate at which this level will increase. This is not the case in the noninteracting arrangement.
@@ -623,6 +627,8 @@ The indicated time response is another exponential approach to the ultimate valu
 
 ::: {.textbook-figure-caption}
 **Figure 6.8.** Step responses of the second-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-8.ipynb)
 :::
 
 <!-- OCR source: page-0217.md -->
@@ -757,6 +763,8 @@ Thus for new heavy duty shocks, the damping factor  $\zeta = 0.8$, for new regul
 
 ::: {.textbook-figure-caption}
 **Figure 6.9.** Response of suspension system to step change in force of 50 newtons.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-9.ipynb)
 :::
 
 Note that both new shocks give good response with the heavy duty ones giving less overshoot. The worn shocks oscillate for a long time before coming to rest, while removal of the shock absorbers (c = 0) gives sustained oscillations with no damping.
@@ -865,6 +873,8 @@ $$ t_{\mathrm{m a x}}=\frac{\pi}{\omega} \tag{6.55} $$
 
 ::: {.textbook-figure-caption}
 **Figure 6.10.** Characteristics of the underdamped response.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-10.ipynb)
 :::
 
 <!-- OCR source: page-0223.md -->
@@ -921,6 +931,8 @@ These responses are shown in Figure 6.11.
 
 ::: {.textbook-figure-caption}
 **Figure 6.11.** Impulse response of a second-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-11.ipynb)
 :::
 
 ### 6.3.3 Sinusoidal Response {#sec-6-3-3}
@@ -1111,6 +1123,8 @@ The response of this system to various other inputs can be derived along the sam
 
 ::: {.textbook-figure-caption}
 **Figure 6.13.** Unit step response of several noninteracting first-order systems in series.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-13.ipynb)
 :::
 
 The sinusoidal response, and the subsequent frequency response derived from the ultimate, purely periodic portion of this response, are of special significance and will be discussed in Chapter 9.
@@ -1155,6 +1169,8 @@ $$ \lim_{N\to\infty}J_{N}=\alpha \tag{6.80} $$
 
 ::: {.textbook-figure-caption}
 **Figure 6.14.** An intuitive deduction of the unit step response of a special infinite sequence of first-order systems in series.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-14.ipynb)
 :::
 
 This is a very helpful result because it implies that the area under the curve between the instantaneous unit response  $y^* = 1$ and the actual unit step response of this infinite sequence of systems is equal to  $\alpha$.
@@ -1255,6 +1271,8 @@ $$ y(t)\;=\;K\left[1\;-\;\left(\frac{\tau_{1}-\xi_{1}}{\tau_{1}-\tau_{2}}\right)
 
 ::: {.textbook-figure-caption}
 **Figure 6.15.** Unit step response of the $(2,1)$-order system, for various values of the lead time constant $\xi_{1}$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-15.ipynb)
 :::
 
 If we now compare this with the corresponding expression for the step response of the second-order system with no zero:
@@ -1296,6 +1314,8 @@ The response in this case does not show any overshoot, and it actually resembles
 
 ::: {.textbook-figure-caption}
 **Figure 6.16.** Comparison of the unit step responses of the second-order system, with and without a zero.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-16.ipynb)
 :::
 
 These facts are demonstrated in Figure 6.15, where the unit step response of a (2,1)-order system with  $\tau_{1}=1$,  $\tau_{2}=4$, is shown for four different values of  $\xi_{1}$ covering all the cases indicated above:
@@ -1388,6 +1408,8 @@ When the value of  $\xi_{1}$ is negative, so that the transfer function zero is 
 
 ::: {.textbook-figure-caption}
 **Figure 6.17.** Effect of a single zero on the unit step response of a third-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-6-17.ipynb)
 :::
 
 Such surprising responses are sometimes encountered in actual practice, and in processes of some importance. The dynamic behavior of such processes are so unusual that they will be discussed separately in the next chapter.
@@ -1478,7 +1500,7 @@ $$ \frac{d}{dt}\left(y_{step}\right)\;=\;\left(y_{impulse}\right) \tag{P6.1} $$
 
 where  $(y_{\text{step}})$ is the step response, and  $(y_{\text{impulse}})$ is the impulse response.
 
-## 6.4 A parallel arrangement of two first-order systems, each with individual transfer functions given by: {#sec-6-4-2}
+## 6.4 A parallel arrangement of two first-order systems, each with individual transfer functions given by: {#sec-6-4-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-07-dynamic-behavior-of-linear-higher-order-systems-155"></a>
 $$ g_{1}(s)\;=\;\frac{K_{1}}{\tau_{1}s+1} $$

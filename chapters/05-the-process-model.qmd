@@ -1802,7 +1802,7 @@ Obtain the corresponding set of differential equations to be solved in order to 
 
 (b) Choose 10 frequency values in the range of  $10^{-3} < \omega < 100$ and generate values for the  $g(jw)$ and  $g_d(jw)$ corresponding to the transfer functions given in Eq. (P4.7).
 
-## 4.6 An approximate model for a chemical reactor has the form: {#sec-4-6-2}
+## 4.6 An approximate model for a chemical reactor has the form: {#sec-4-6-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p4-8"></a>
 $$ y(k)\;=\;ay(k-1)+bu(k-4) \tag{P4.8} $$
@@ -1814,7 +1814,7 @@ $$ y(k)\;=\;\sum_{i=1}^{k}g(i)u(k-i) \tag{P4.9} $$
 
 What is  $g(i)$ in terms of a and b?
 
-## 4.7 A process has a transform-domain transfer function model: {#sec-4-7-2}
+## 4.7 A process has a transform-domain transfer function model: {#sec-4-7-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-05-the-process-model-185"></a>
 $$ y(s)\;=\;g(s)u(s) $$
@@ -1826,7 +1826,7 @@ $$ g(s)\;=\;\frac{K}{(\tau_{1}s+1)(\tau_{2}s+1)} \tag{P4.10} $$
 
 Obtain the equivalent impulse-response model. [Hint: Expand  $g(s)$ by partial fractions first and then obtain  $g(t)$.]
 
-## 4.8 For each of the following transform-domain transfer functions, state the number and location of the poles and zeros: {#sec-4-8-2}
+## 4.8 For each of the following transform-domain transfer functions, state the number and location of the poles and zeros: {#sec-4-8-2-problem}
 
 (a)
 

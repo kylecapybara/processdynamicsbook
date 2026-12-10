@@ -1224,6 +1224,8 @@ $$ E = 7 9 9 6 (\text { cal / gm - mole }) $$
 
 ::: {.textbook-figure-caption}
 **Figure 12.8.** Arrhenius plot for the CSTR.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-12-8.ipynb)
 :::
 
 It is important to realize that the error structure is altered by rearranging the raw  $c_{As}$ data to  $c_{Af}/c_{As}$ so that if the experimental errors are large, better estimates may sometimes be obtained by leaving the measurements  $c_{As}$ in the original form:
@@ -1603,8 +1605,10 @@ Given that initially the nominal operating reactor conditions were such that  $x
 TABLE P12.2
 Reactor Experimental Data
 
+```{=html}
 <section class="ocr-table ocr-table-untitled">
 <div class="table-scroll">
 <table border=1><tr><td>Time t (min)</td><td>Normalized Product Conc, y (Deviation from nominal value)</td></tr><tr><td>0.0</td><td>0.00</td></tr><tr><td>1.0</td><td>- 0.160</td></tr><tr><td>2.0</td><td>- 0.175</td></tr><tr><td>3.0</td><td>- 0.090</td></tr><tr><td>4.0</td><td>0.025</td></tr><tr><td>5.0</td><td>0.150</td></tr><tr><td>6.0</td><td>0.259</td></tr><tr><td>7.0</td><td>0.401</td></tr><tr><td>8.0</td><td>0.490</td></tr><tr><td>9.0</td><td>0.555</td></tr><tr><td>10.0</td><td>0.650</td></tr><tr><td>11.0</td><td>0.725</td></tr><tr><td>12.0</td><td>0.750</td></tr><tr><td>13.0</td><td>0.801</td></tr><tr><td>14.0</td><td>0.852</td></tr><tr><td>16.0</td><td>0.901</td></tr><tr><td>18.0</td><td>0.922</td></tr><tr><td>20.0</td><td>0.947</td></tr><tr><td>22.0</td><td>0.965</td></tr><tr><td>24.0</td><td>0.971</td></tr><tr><td>26.0</td><td>0.985</td></tr><tr><td>28.0</td><td>0.990</td></tr><tr><td>30.0</td><td>0.992</td></tr></table>
 </div>
 </section>
+```

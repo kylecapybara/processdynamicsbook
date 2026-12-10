@@ -2628,7 +2628,7 @@ The importance of the material covered in this chapter will become even more evi
 
 ## PROBLEMS {#sec-problems}
 
-## 25.1 Given the following pulse transfer function model for a first-order system incorporating a ZOH element: {#sec-25-1-2}
+## 25.1 Given the following pulse transfer function model for a first-order system incorporating a ZOH element: {#sec-25-1-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p25-1"></a>
 $$ y(z)=\frac{2.0(1-\phi)z^{-1}}{1-\phi z^{-1}}u(z) \tag{P25.1} $$
@@ -2716,7 +2716,7 @@ $$ g(z)\;=\;\frac{b_{1}z^{-1}}{1-p_{1}z^{-1}}-\frac{b_{2}z^{-1}}{1-p_{2}z^{-1}} 
 
 (b) By relating Eq. (P25.2) to Eq. (P25.4), show that in the limit as the sampling time  $\Delta t$ tends to zero, the conditions derived in part (a) reduce to the conditions in Eq. (P25.3).
 
-## 25.4 Establish the result given in Eq. (25.35). {#sec-25-4-2}
+## 25.4 Establish the result given in Eq. (25.35). {#sec-25-4-2-problem}
 
 25.5 For each of the block diagrams shown in Figure P25.1, determine the open-loop transfer function between  $y(z)$ and  $u(z)$. In each case:
 

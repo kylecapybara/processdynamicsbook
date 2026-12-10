@@ -233,20 +233,24 @@ In order to use a real-time computer to implement a process control algorithm, o
 It is useful to consider some of the transducers and actuators most frequently encountered in the process industries. A representative sample of data acquisition sensors for some of the more common process variables is listed in Table 2.5. Depending on the sensor chosen, the primary output can be either digital, pneumatic (air pressure), current, or voltage. Because the digital
 
 <!-- OCR source: page-0073.md -->
+```{=html}
 <section class="ocr-table">
 <p class="ocr-table-title">Table 2.5 Some Common Data Acquisition Sensors</p>
 <div class="table-scroll">
 <table border=1><tr><td>Process variable</td><td>Device</td><td>Output</td><td>Comments</td></tr><tr><td rowspan="2">1. Temperature</td><td>ThermocoupleResistance sensor(e.g., thermistors)</td><td>mVResistivity</td><td>Cheap, ruggedHigh sensitivity</td></tr><tr><td>Oscillatingquartz crystalRadiationpyrometer</td><td>OscillatingfrequencymV</td><td>High sensitivityFor high-temperatureapplications</td></tr><tr><td rowspan="3">2. Pressure</td><td>DiaphragmbellowsBourdon tube</td><td>CapacitanceInductance</td><td>Low pressureBoth low and high pressure</td></tr><tr><td>Strain gaugePiezoelectricIonization gauge</td><td>ResistanceReluctanceEmf</td><td>From low to very high pressures</td></tr><tr><td rowspan="5">3. Flow</td><td>Pitot tube</td><td>Differential pressure</td><td>Ultra-low pressure</td></tr><tr><td>Orifice</td><td>Differential pressure</td><td></td></tr><tr><td>TurbineElectromagnetic field</td><td>Rotational speedGenerated emf</td><td>For difficult flow measurements</td></tr><tr><td>Neutron bombardment</td><td>Nuclear radiation</td><td>For difficult flow measurements</td></tr><tr><td>UltrasoundHot-wire anemometry</td><td>Doppler shiftResistivity</td><td>High precision</td></tr><tr><td>Angular momentum</td><td>Force</td><td>Rugged</td></tr><tr><td>4. Density</td><td>Vibrating tubeX-rayBubblesDifferential head pressure</td><td>Frequency shiftNuclear radiationDifferential press.Differential press.</td><td></td></tr></table>
 </div>
 </section>
+```
 
 <!-- OCR source: page-0074.md -->
+```{=html}
 <section class="ocr-table">
 <p class="ocr-table-title">Table 2.5 (continued)</p>
 <div class="table-scroll">
 <table border=1><tr><td>Process variable</td><td>Device</td><td>Output</td><td>Comments</td></tr><tr><td rowspan="6">5. Liquid level</td><td>Float</td><td>Mechanical deflection</td><td></td></tr><tr><td>Sonic resonance</td><td>Resonant frequency</td><td></td></tr><tr><td>Conductivity</td><td>Resistance</td><td></td></tr><tr><td>Dielectric variability</td><td>Capacitance</td><td></td></tr><tr><td>Thermoelectric probe</td><td>Resistivity</td><td></td></tr><tr><td>Nuclear radiation</td><td>Radiation intensity</td><td></td></tr><tr><td>Photoelectric cell</td><td>Voltage</td><td></td></tr><tr><td>Head pressure</td><td>Differential press.</td><td></td></tr><tr><td rowspan="2">6. Viscosity</td><td>Capillary</td><td>Differential pressure</td><td></td></tr><tr><td>Vibrating ball Rheometry</td><td>Frequency shift Frequency response</td><td>For polymer properties</td></tr><tr><td rowspan="6">7. Composition</td><td>Potentiometry</td><td>mV</td><td></td></tr><tr><td>Moisture content: Hygrometry Psychrometry</td><td>Resistivity Wet- and dry-bulb temperatures</td><td></td></tr><tr><td>Chromatography</td><td>mV</td><td>Long analysis times</td></tr><tr><td>Refractive index Ultrasound Spectroscopy: UV, visible, IR, Mössbauer, Raman, atomic-emission, X-ray, electron, ion, nuclear magnetic resonance</td><td>mV Sound velocity, freq. Intensity spectra</td><td></td></tr><tr><td>Polarography Conductimetry Mass spectrometry</td><td>mV Resistance mV</td><td></td></tr><tr><td>Differential thermal analysis</td><td>Heat transferred</td><td></td></tr><tr><td>Thermogravimetric analysis</td><td>Mass changes</td><td></td></tr></table>
 </div>
 </section>
+```
 
 <!-- OCR source: page-0075.md -->
 <section class="ocr-table">
@@ -296,6 +300,8 @@ Noise suppression, either before or after signal transmission to the computer, i
 
 ::: {.textbook-figure-caption}
 **Figure 2.5.** Frequency response characteristics of some common filters.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-2-5.ipynb)
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-2-6"></a>

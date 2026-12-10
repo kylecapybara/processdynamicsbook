@@ -1383,7 +1383,7 @@ $$ \mathbf{K}_{c}=\left[\begin{array}{c c}{{{K_{c_{1}}}}}&{{{0}}} \\{{{0}}}&{{{K
 
 given that  $K_{c_2} = 2$, find the range of values which  $K_{c_1}$ must take for the closed-loop system to be stable.
 
-## 20.4 A  $2 \times 2$ system is modeled approximately by: {#sec-20-4-2}
+## 20.4 A  $2 \times 2$ system is modeled approximately by: {#sec-20-4-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p20-6"></a>
 $$ \begin{bmatrix}y_{1}\\ y_{2}\end{bmatrix}=\begin{bmatrix}\frac{2}{s+3}&\frac{-1}{s+1}\\ \frac{-1}{s+7}&\frac{1/2}{s+4}\end{bmatrix}\begin{bmatrix}m_{1}\\ m_{2}\end{bmatrix} \tag{P20.6} $$

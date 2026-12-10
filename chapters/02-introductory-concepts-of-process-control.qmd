@@ -452,6 +452,8 @@ The design of effective control systems is the main objective of the process con
 
 ::: {.textbook-figure-caption}
 **Figure 1.15.** Possible process responses under (a) servo; (b) regulatory control.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-1-15.ipynb)
 :::
 
 ### 1.5.1 General Principles {#sec-1-5-1}
@@ -592,6 +594,8 @@ This is known as proportional control — for obvious reasons — and the parame
 
 ::: {.textbook-figure-caption}
 **Figure 1.18.** Tank level response to inlet flowrate (proportional control).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-1-18.ipynb)
 :::
 
 Let us note here that with the above control law, an increase in the value of h over its steady-state value  $h_{s}$ provokes an increase in outflow F, an action that brings down the liquid level. Observe, therefore, that this controller appears to make sensible control decisions.
@@ -894,7 +898,7 @@ Under proportional-only feedback control with  $K = 0.05$, derive the system res
 
 To what new level does the liquid in the tank settle down after steady state is achieved? What is the offset?
 
-## 1.4 For the Problem 1.3 situation, consider now that a new feedback control law: {#sec-1-4-2}
+## 1.4 For the Problem 1.3 situation, consider now that a new feedback control law: {#sec-1-4-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p1-2"></a>
 $$ u=K\left[y\quad+\quad\int_{0}^{t}y(\tau)d\tau\right] \tag{P1.2} $$

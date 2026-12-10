@@ -62,6 +62,8 @@ A process with time delay thus violates the first condition noted above for norm
 
 ::: {.textbook-figure-caption}
 **Figure 17.2.** Step responses for processes with difficult dynamics: (a) time delay, (b) inverse response, (c) open-loop unstable.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-17-2.ipynb)
 :::
 
 <!-- OCR source: page-0627.md -->
@@ -383,6 +385,8 @@ $$ g(s)g_{c}(s)=\frac{K_{c}(1-3s)}{(2s+1)(5s+1)} \tag{17.26} $$
 
 ::: {.textbook-figure-caption}
 **Figure 17.6.** Bode diagram for Example 17.1.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-17-6.ipynb)
 :::
 
 From this diagram, we obtain the following critical pieces of information required for the Ziegler-Nichols design:
@@ -458,6 +462,8 @@ Figure 17.7 shows the unit step response of the original inverse-response system
 
 ::: {.textbook-figure-caption}
 **Figure 17.7.** Comparison of the unit step responses of an inverse-response system and its time-delay approximation using a reverse Padé approximation.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-17-7.ipynb)
 :::
 
 <!-- OCR source: page-0638.md -->
@@ -493,6 +499,8 @@ Figure 17.8 shows the closed-loop system response to a unit step change in the s
 
 ::: {.textbook-figure-caption}
 **Figure 17.8.** Comparison of closed-loop response of the inverse-response system under PID control. (Dashed line: Cohen-Coon controller; solid line: Ziegler-Nichols Controller; dotted line: inverse-response compensator).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-17-8.ipynb)
 :::
 
 <!-- OCR source: page-0639.md -->
@@ -881,7 +889,7 @@ The open-loop unstable system was shown to be a comparatively less demanding sys
 
 ## PROBLEMS {#sec-problems}
 
-## 17.1 For the time-delay process with the following transfer-function model: {#sec-17-1-2}
+## 17.1 For the time-delay process with the following transfer-function model: {#sec-17-1-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p17-1"></a>
 $$ y(s)\;=\;\frac{5.0e^{-10.0s}}{15.0s\;+\;1}u(s) \tag{P17.1} $$
@@ -919,7 +927,7 @@ Compare this response with the "perfect" Smith predictor response, and with the 
 
 From this specific example, comment on which error causes the most significant performance degradation.
 
-## 17.3 It is required to control a certain inverse-response system whose transfer-function model is given as: {#sec-17-3-2}
+## 17.3 It is required to control a certain inverse-response system whose transfer-function model is given as: {#sec-17-3-2-problem}
 
 <a class="textbook-anchor equation-anchor" id="eq-p17-5"></a>
 $$ g(s)\;=\;\frac{2(1-4s)}{(2s+1)(5s+1)} \tag{P17.5} $$

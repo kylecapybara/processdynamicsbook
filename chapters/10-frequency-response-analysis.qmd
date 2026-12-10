@@ -19,6 +19,8 @@ For any given system, the AR and  $\phi$ values vary with  $\omega$, the frequen
 
 ::: {.textbook-figure-caption}
 **Figure 9.1.** Frequency response of a linear process.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-1.ipynb)
 :::
 
 Our interest in this sort of analysis is justified in part by the fact that the dynamics of a linear process can be entirely characterized by the AR and  $\phi$ behavior over a range of  $\omega$ values. Since we have earlier introduced the Bode diagram as the most common method of presenting the AR and  $\phi$ behavior as a function of  $\omega$, the implication here is that the dynamic behavior of a linear process system is entirely characterized by its Bode diagram.
@@ -474,6 +476,8 @@ One important point to note from these examples is that applying the general fre
 
 ::: {.textbook-figure-caption}
 **Figure 9.3.** Bode diagram for a first-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-3.ipynb)
 :::
 
 <!-- OCR source: page-0312.md -->
@@ -483,6 +487,8 @@ One important point to note from these examples is that applying the general fre
 
 ::: {.textbook-figure-caption}
 **Figure 9.4.** A Nyquist plot of $g(j\omega)$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-4.ipynb)
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-9-5"></a>
@@ -490,6 +496,8 @@ One important point to note from these examples is that applying the general fre
 
 ::: {.textbook-figure-caption}
 **Figure 9.5.** Nyquist plots of first- and second-order process $g(j\omega)$ given by Eqs. (9.23) and (9.26).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-5.ipynb)
 :::
 
 The method presented earlier, which involves first finding the complete sinusoidal response and then dropping off the transient terms, is clearly more tedious.
@@ -651,6 +659,8 @@ The important aspects of the asymptotic behavior of the phase angle are as follo
 
 ::: {.textbook-figure-caption}
 **Figure 9.6.** Bode diagram for a pure gain system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-6.ipynb)
 :::
 
 These facts tell us that the phase angle for the first-order system becomes asymptotic to  $-90^{\circ}$ as frequency increases, never falling below this value at any time.
@@ -731,6 +741,8 @@ It is important to note that both the MR and  $\phi$ behavior correspond to the 
 
 ::: {.textbook-figure-caption}
 **Figure 9.7.** Bode diagram for a pure capacity system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-7.ipynb)
 :::
 
 <!-- OCR source: page-0318.md -->
@@ -791,6 +803,8 @@ the reciprocal of the lead time constant.
 
 ::: {.textbook-figure-caption}
 **Figure 9.8.** Bode diagram for a first-order lead system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-8.ipynb)
 :::
 
 The phase angle asymptotic behavior is as follows:
@@ -850,6 +864,8 @@ Thus for the lead/lag system, the high- and low-frequency asymptotes are the sam
 
 ::: {.textbook-figure-caption}
 **Figure 9.9.** Bode diagram for the lead/lag system when $\xi < \tau$; ( $\xi = 0.5$, $\tau = 1$).
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-9.ipynb)
 :::
 
 <!-- OCR source: page-0321.md -->
@@ -859,6 +875,8 @@ Thus for the lead/lag system, the high- and low-frequency asymptotes are the sam
 
 ::: {.textbook-figure-caption}
 **Figure 9.10.** Bode diagram for the lead/lag system $\xi > \tau$, $(\xi = 2, \tau = 1)$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-10.ipynb)
 :::
 
 It is easy to see, once again, that there are three possible types of behavior arising from the lead/lag system, depending on the relationship between the lead and lag time constants.
@@ -915,6 +933,8 @@ It is important to emphasize again that, as far as the construction of Bode diag
 
 ::: {.textbook-figure-caption}
 **Figure 9.11.** Bode diagram for two first-order systems in series.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-11.ipynb)
 :::
 
 <!-- OCR source: page-0323.md -->
@@ -983,6 +1003,8 @@ The frequency at the point where the AR plot passes through this maximum, called
 
 ::: {.textbook-figure-caption}
 **Figure 9.12.** Bode diagram for the second-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-12.ipynb)
 :::
 
 <!-- OCR source: page-0325.md -->
@@ -1027,6 +1049,8 @@ Some of the important aspects to note here are:
 
 ::: {.textbook-figure-caption}
 **Figure 9.13.** Bode diagram for the $(2,1)$-order system with $\xi_1 < \tau_1 < \tau_2$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-13.ipynb)
 :::
 
 1. The high-frequency amplitude ratio asymptote is a straight line of slope -1; and the phase angle tends asymptotically to  $-90^{\circ}$ at high frequencies. It is left as an exercise to the reader to confirm that this is indeed what should be expected when two lag terms are combined with a lead term.
@@ -1058,6 +1082,8 @@ we recall first that, as was shown in Figure 6.15 (for this same system), the st
 
 ::: {.textbook-figure-caption}
 **Figure 9.14.** Bode diagram for the $(2,1)$-order system with $\tau_1 < \xi_1 < \tau_2$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-14.ipynb)
 :::
 
 The Bode diagram for this system is shown in Figure 9.15. It is interesting to note that both the AR and  $\phi$ aspects of this Bode diagram exhibit "overshoot." The AR plot overshoots the value of 1 over a certain range of frequency values, and the phase angle is actually positive for some low-frequency values. This is, of course, due to the fact that the influence of the lead term is stronger in this case than in the earlier two cases.
@@ -1069,6 +1095,8 @@ The Bode diagram for this system is shown in Figure 9.15. It is interesting to n
 
 ::: {.textbook-figure-caption}
 **Figure 9.15.** Bode diagram for the $(2,1)$-order system with a stronger lead influence; $\tau_1 < \tau_2 < \xi_1$.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-15.ipynb)
 :::
 
 <!-- OCR source: page-0328.md -->
@@ -1078,6 +1106,8 @@ The Bode diagram for this system is shown in Figure 9.15. It is interesting to n
 
 ::: {.textbook-figure-caption}
 **Figure 9.16.** Bode diagram for the $(2,1)$-order system with $\xi_{1} < 0$; i.e., an inverse-response system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-16.ipynb)
 :::
 
 ## Inverse-Response Systems {#sec-inverse-response-systems}
@@ -1135,6 +1165,8 @@ The most important features are the constant, unity AR characteristics, and the 
 
 Figure 9.17 Bode diagram for the pure time-delay system.
 
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-17.ipynb)
+
 <!-- OCR source: page-0330.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-18"></a>
@@ -1142,6 +1174,8 @@ Figure 9.17 Bode diagram for the pure time-delay system.
 
 ::: {.textbook-figure-caption}
 **Figure 9.18.** Bode diagram for a first-order-plus-time-delay system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-18.ipynb)
 :::
 
 For any system with an associated delay, we note from Eq. (9.62a) that the logarithm of the AR contributed by the time-delay element is zero; we therefore have the following result:
@@ -1211,6 +1245,8 @@ b)
 Figure 9.19.
 
 Bode diagrams for (a) the PI controller and (b) the PID controller.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-9-19.ipynb)
 
 <!-- OCR source: page-0332.md -->
 
@@ -1303,7 +1339,7 @@ $$ g(s)\;=\;g^{*}(s)\;e^{-\alpha s} $$
 
 and rederive these results for the time-delay system and show that the expressions given for AR and  $\phi$ in Eq. (9.4) hold regardless of the presence of time delays.
 
-## 9.3 (a) Establish Eqs. (9.56) and (9.57). {#sec-9-3-2}
+## 9.3 (a) Establish Eqs. (9.56) and (9.57). {#sec-9-3-2-problem}
 
 (b) Plot the Nyquist diagrams for the systems whose transfer functions are given as follows:
 

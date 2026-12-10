@@ -182,6 +182,8 @@ $$ \left(\frac{dy}{dt}\right)\bigg|_{t=0}=\frac{AK}{\tau} \tag{5.14} $$
 
 ::: {.textbook-figure-caption}
 **Figure 5.3.** Response of a first-order system to the step function.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-3.ipynb)
 :::
 
 This has the following implication: if the initial rate of change of  $y(t)$ were maintained, the ultimate value of AK would be attained in exactly  $\tau$ time units, providing an interesting interpretation of the first-order system time constant  $\tau$.
@@ -207,6 +209,8 @@ Thus, for a unit step input, the area under the curve bounded by the "instantane
 
 ::: {.textbook-figure-caption}
 **Figure 5.4.** Response of a first-order process to a unit step input.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-4.ipynb)
 :::
 
 ## Process Information Obtainable from the Step Response {#sec-process-information-obtainable-from-the-step-response}
@@ -355,6 +359,8 @@ $$ \begin{aligned}y(s)&=\frac{K}{\tau s+1}\frac{A}{s}\left(1-e^{-bs}\right)\\&=\
 
 ::: {.textbook-figure-caption}
 **Figure 5.5.** Rectangular pulse response of a first-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-5.ipynb)
 :::
 
 The inversion of this apparently complicated function is made easier by splitting the terms into two parts as follows:
@@ -421,6 +427,8 @@ The impulse response is shown in Figure 5.6.
 
 ::: {.textbook-figure-caption}
 **Figure 5.6.** Impulse response of a first-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-6.ipynb)
 :::
 
 <!-- OCR source: page-0176.md -->
@@ -474,6 +482,8 @@ The ramp response is shown in Figure 5.7.
 
 ::: {.textbook-figure-caption}
 **Figure 5.7.** Ramp response of a first-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-7.ipynb)
 :::
 
 ### 5.2.5 Sinusoidal Response {#sec-5-2-5}
@@ -513,6 +523,8 @@ which we shall refer to as the Ultimate Periodic Response (UPR) because it is to
 
 ::: {.textbook-figure-caption}
 **Figure 5.8.** Sinusoidal response of a first-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-8.ipynb)
 :::
 
 ## Characteristics of the Ultimate Periodic Response {#sec-characteristics-of-the-ultimate-periodic-response}
@@ -579,6 +591,8 @@ The transfer function for the pure gain system has no poles and no zeros.
 
 ::: {.textbook-figure-caption}
 **Figure 5.9.** Bode diagram for a first-order system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-9.ipynb)
 :::
 
 ### 5.3.1 Physical Examples of Pure Gain System {#sec-5-3-1}
@@ -824,6 +838,8 @@ a response that starts out as a ramp function, and subsequently settles down to 
 
 ::: {.textbook-figure-caption}
 **Figure 5.12.** Pure capacity system responses.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-12.ipynb)
 :::
 
 <a class="textbook-anchor equation-anchor" id="eq-5-51"></a>
@@ -863,6 +879,8 @@ Diagrammatic representations of the step, pulse, impulse, and ramp responses are
 
 ::: {.textbook-figure-caption}
 **Figure 5.13.** Sinusoidal response of a pure capacity system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-13.ipynb)
 :::
 
 ## 5.5 THE LEAD/LAG SYSTEM {#sec-5-5}
@@ -1042,6 +1060,8 @@ As we might therefore expect from note 3 above, three distinct types of response
 
 ::: {.textbook-figure-caption}
 **Figure 5.15.** The unit step response of the lead/lag system.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-5-15.ipynb)
 :::
 
 <!-- OCR source: page-0192.md -->
@@ -1236,6 +1256,8 @@ Now use this directly with Eq. (P5.7) to obtain the required response.
 
 ::: {.textbook-figure-caption}
 **Figure P5.3.** Reactor feed program.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-p5-3.ipynb)
 :::
 
 5.7 A storage tank of the type shown in Figure 5.11 in the main text is subject to periodic loading from the upstream process. Because a steady rate of product withdrawal is maintained by the constant speed pump at the tank outlet, this is a true "pure capacity" process. The tank's cross-sectional area is given as  $2.5 \, ft^2$, and that the incoming feedstream fluctuates around its nominal flowrate in essentially sinusoidal fashion with maximum deviation of  $10 \, ft^3/hr$; the frequency of the sinusoidal fluctuation is different from shift to shift, but it may be considered constant on any particular shift.

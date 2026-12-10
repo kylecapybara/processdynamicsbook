@@ -1277,6 +1277,8 @@ The lesson here is that the RGA provides only a guide to steady-state interactio
 
 ::: {.textbook-figure-caption}
 **Figure 21.4.** Set-point response for adverse RGA pairing in Example 21.12.
+
+[Code to recreate this figure](https://github.com/kylecapybara/processdynamicsbook/blob/main/figures/fig-21-4.ipynb)
 :::
 
 <!-- OCR source: page-0785.md -->
@@ -1745,7 +1747,7 @@ $$ \mathbf{G}(s)=\left[\begin{array}{c c c c c}{{{\frac{0.34}{0.85s+1}}}}&{{{\fr
 
 The input and output variables are now to be paired to give the minimum possible (steady-state) interaction. How should this be done? [Hint: Some pairings are obvious upon careful inspection of the transfer function matrix; eliminate these and reduce the problem down before carrying out further analysis.]
 
-## 21.9 The steady-state gain matrices for three multivariable  $(2 \times 2)$ systems are given as follows: {#sec-21-9-2}
+## 21.9 The steady-state gain matrices for three multivariable  $(2 \times 2)$ systems are given as follows: {#sec-21-9-2-problem}
 
 SYSTEM A:  $K = \begin{bmatrix} -10.00 & 0.04 \\ -10.00 & -0.04 \end{bmatrix}$
 
