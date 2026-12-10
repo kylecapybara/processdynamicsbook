@@ -37,7 +37,7 @@ A nonlinear system does not exhibit any of these properties; the response to a s
 Output for all the other input functions.
 
 <a class="textbook-anchor figure-anchor" id="fig-10-1"></a>
-![](../images/page-0338-bbox_279_791_777_906.jpg){.lightbox}
+![](../figures/fig-10-1.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 10.1.** Step response of a truly linear system at two different steady states.
@@ -48,7 +48,7 @@ Output for all the other input functions.
 <!-- OCR source: page-0339.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-10-2"></a>
-![](../images/page-0339-bbox_221_68_669_155.jpg){.lightbox}
+![](../figures/fig-10-2.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 10.2.** "Step down" and "step up" response of a linear system.
@@ -348,7 +348,7 @@ $$ \begin{aligned}f(x_{1},x_{2})&=f(x_{1s},x_{2s})+\left(\frac{\partial f}{\part
 This purely mathematical idea will now be applied to the problem of nonlinear dynamic analysis.
 
 <a class="textbook-anchor figure-anchor" id="fig-10-3"></a>
-![](../images/page-0346-bbox_372_761_716_911.jpg){.lightbox}
+![](../figures/fig-10-3.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 10.3.** Nonlinear function and linearized approximation.
@@ -584,7 +584,7 @@ $$ \frac{d h(t)}{d t}=\frac{1}{\left(2h_{s}^{5/2}\right)}\left\{h_{s}-h(t)+4h_{s
 <!-- OCR source: page-0352.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-10-5"></a>
-![](../images/page-0352-bbox_272_67_790_286.jpg){.lightbox}
+![](../figures/fig-10-5.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 10.5.** Response of nonlinear model Eq. (10.35) and linear model Eq. (10.37) for two different steps in feed flowrate up and down $\Delta F_i = \pm 0.05$ and $\pm 0.15$.
@@ -593,7 +593,7 @@ $$ \frac{d h(t)}{d t}=\frac{1}{\left(2h_{s}^{5/2}\right)}\left\{h_{s}-h(t)+4h_{s
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-10-6"></a>
-![](../images/page-0352-bbox_264_367_796_584.jpg){.lightbox}
+![](../figures/fig-10-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 10.6.** Response of nonlinear model Eq. (10.35) and linear model Eq. (10.37) to sine wave in inlet flowrate with two different amplitudes $A = 0.05, 0.15$.

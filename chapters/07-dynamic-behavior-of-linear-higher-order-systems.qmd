@@ -170,7 +170,7 @@ $$ y_{2}(t)\;=\;K\left(1-e^{-t/\tau}-\frac{t}{\tau}e^{-t/\tau}\right) \tag{6.14}
 <!-- OCR source: page-0206.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-6-4"></a>
-![](../images/page-0206-bbox_301_79_789_260.jpg){.lightbox}
+![](../figures/fig-6-4.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.4.** Unit step responses of the liquid level in the two-tank process.
@@ -288,7 +288,7 @@ $$ y_{2}(t)\;=\;\left(1-1.171e^{-0.382t}+0.171e^{-2.618t}\right) \tag{6.23} $$
 <!-- OCR source: page-0209.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-6-5"></a>
-![](../images/page-0209-bbox_191_65_682_281.jpg){.lightbox}
+![](../figures/fig-6-5.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.5.** Step response of interacting and noninteracting tanks in series.
@@ -623,7 +623,7 @@ $$ \cosh\theta\equiv\frac{1}{2}(e^{\theta}+e^{-\theta}) $$
 The indicated time response is another exponential approach to the ultimate value of AK. Although perhaps not immediately obvious from Eq. (6.40), it is true, however, that this particular exponential approach is somewhat slower than the one indicated in Eq. (6.39).
 
 <a class="textbook-anchor figure-anchor" id="fig-6-8"></a>
-![](../images/page-0216-bbox_366_761_739_925.jpg){.lightbox}
+![](../figures/fig-6-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.8.** Step responses of the second-order system.
@@ -759,7 +759,7 @@ Thus for new heavy duty shocks, the damping factor  $\zeta = 0.8$, for new regul
 <!-- OCR source: page-0220.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-6-9"></a>
-![](../images/page-0220-bbox_267_64_812_271.jpg){.lightbox}
+![](../figures/fig-6-9.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.9.** Response of suspension system to step change in force of 50 newtons.
@@ -869,7 +869,7 @@ The time to achieve this maximum value is:
 $$ t_{\mathrm{m a x}}=\frac{\pi}{\omega} \tag{6.55} $$
 
 <a class="textbook-anchor figure-anchor" id="fig-6-10"></a>
-![](../images/page-0222-bbox_309_747_791_924.jpg){.lightbox}
+![](../figures/fig-6-10.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.10.** Characteristics of the underdamped response.
@@ -927,7 +927,7 @@ These responses are shown in Figure 6.11.
 <!-- OCR source: page-0224.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-6-11"></a>
-![](../images/page-0224-bbox_219_71_856_359.jpg){.lightbox}
+![](../figures/fig-6-11.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.11.** Impulse response of a second-order system.
@@ -1119,7 +1119,7 @@ once more, a mere generalization of Eq. (6.15).
 The response of this system to various other inputs can be derived along the same lines as illustrated with the unit step response. This is left as an exercise to the reader.
 
 <a class="textbook-anchor figure-anchor" id="fig-6-13"></a>
-![](../images/page-0228-bbox_343_745_751_897.jpg){.lightbox}
+![](../figures/fig-6-13.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.13.** Unit step response of several noninteracting first-order systems in series.
@@ -1165,7 +1165,7 @@ $$ \lim_{N\to\infty}J_{N}=\alpha \tag{6.80} $$
 <!-- OCR source: page-0230.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-6-14"></a>
-![](../images/page-0230-bbox_291_71_774_251.jpg){.lightbox}
+![](../figures/fig-6-14.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.14.** An intuitive deduction of the unit step response of a special infinite sequence of first-order systems in series.
@@ -1267,7 +1267,7 @@ $$ y(t)\;=\;K\left[1\;-\;\left(\frac{\tau_{1}-\xi_{1}}{\tau_{1}-\tau_{2}}\right)
 <!-- OCR source: page-0233.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-6-15"></a>
-![](../images/page-0233-bbox_217_61_661_227.jpg){.lightbox}
+![](../figures/fig-6-15.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.15.** Unit step response of the $(2,1)$-order system, for various values of the lead time constant $\xi_{1}$.
@@ -1310,7 +1310,7 @@ The response in this case does not show any overshoot, and it actually resembles
 <!-- OCR source: page-0234.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-6-16"></a>
-![](../images/page-0234-bbox_342_70_736_217.jpg){.lightbox}
+![](../figures/fig-6-16.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.16.** Comparison of the unit step responses of the second-order system, with and without a zero.
@@ -1404,7 +1404,7 @@ When the value of  $\xi_{1}$ is negative, so that the transfer function zero is 
 <!-- OCR source: page-0237.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-6-17"></a>
-![](../images/page-0237-bbox_301_62_587_191.jpg){.lightbox}
+![](../figures/fig-6-17.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 6.17.** Effect of a single zero on the unit step response of a third-order system.

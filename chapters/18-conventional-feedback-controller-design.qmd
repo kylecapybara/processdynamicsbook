@@ -53,7 +53,7 @@ More detailed information about types, design, and guidelines for selection of s
 <!-- OCR source: page-0541.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-15-1"></a>
-![](../images/page-0541-bbox_261_60_631_269.jpg){.lightbox}
+![](../figures/fig-15-1.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.1.** Control valve flow characteristics.
@@ -292,9 +292,7 @@ $$ y(s)=\frac{6K_{c}\left(\tau_{I}s+1\right)}{6K_{c}\left(\tau_{I}s+1\right)+\ta
 (a)  $1/\tau_{I}=0.05$
 
 <a class="textbook-anchor figure-anchor" id="fig-15-3"></a>
-![](../images/page-0548-bbox_237_56_846_334.jpg){.lightbox}
-
-![](../images/page-0548-bbox_231_342_846_619.jpg){.lightbox}
+![](../figures/fig-15-3.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.3.** Closed-loop responses of the three-tank system under PI control.
@@ -401,7 +399,7 @@ ITAE:  $K_{c}=0.207;\quad1/\tau_{I}=0.0996;$
 ITSE:  $K_{c}=0.343;\quad1/\tau_{I}=0.0708;$
 
 <a class="textbook-anchor figure-anchor" id="fig-15-4"></a>
-![](../images/page-0551-bbox_141_609_757_891.jpg){.lightbox}
+![](../figures/fig-15-4.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.4.** Closed-loop responses for the three-tank system with a PI controller that results from minimizing the time integral objectives Eq. (15.11).
@@ -541,7 +539,7 @@ which produces the underdamped trajectory shown in Figure 15.5. Note that from E
 <!-- OCR source: page-0555.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-15-5"></a>
-![](../images/page-0555-bbox_177_52_721_299.jpg){.lightbox}
+![](../figures/fig-15-5.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.5.** Results of direct synthesis tuning of the three-tank (PID) and two-tank (PI) processes. The reference and feedback trajectories are identical here as are the resulting trajectories for the two problems.
@@ -643,7 +641,7 @@ $$ P _ {u} = \frac {2 \pi}{\omega_ {c}} = 4 \pi = 1 2. 5 6 $$
 <!-- OCR source: page-0558.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-15-6"></a>
-![](../images/page-0558-bbox_221_54_846_336.jpg){.lightbox}
+![](../figures/fig-15-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.6.** Closed-loop response of the three-tank process under P, PI, and PID control using Ziegler-Nichols settings.
@@ -689,7 +687,7 @@ We will consider each aspect in order.
 Cohen and Coon [5] first noted that the process reaction curve for most controlled processes may be reasonably well approximated by the step response of a first-order system with time delay (see Figure 15.7), requiring only the three parameters in Eq. (15.30) to characterize the process. All that need be determined are the values of K,  $\tau$, and  $\alpha$ which give a first-order-plus-time-delay step response that most closely approximates the actual process reaction curve. In other words, the process is characterized by a steady-state gain, an effective time constant, and an effective time delay.
 
 <a class="textbook-anchor figure-anchor" id="fig-15-7"></a>
-![](../images/page-0559-bbox_219_704_681_879.jpg){.lightbox}
+![](../figures/fig-15-7.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.7.** The process reaction curve and the first-order-plus-time-delay approximation.
@@ -743,7 +741,7 @@ We now illustrate this procedure with an example.
 <!-- OCR source: page-0561.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-15-9"></a>
-![](../images/page-0561-bbox_157_56_744_337.jpg){.lightbox}
+![](../figures/fig-15-9.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.9.** Process reaction curve for the three-tank system and the graphically determined approximate model.
@@ -763,7 +761,7 @@ $$ g(s)\approx\frac{6e^{-3s}}{(15s+1)} \tag{15.33} $$
 Figure 15.10 shows a comparison of the responses of the exact and the approximate models to a unit step input for the three-tank system.
 
 <a class="textbook-anchor figure-anchor" id="fig-15-10"></a>
-![](../images/page-0561-bbox_162_661_739_886.jpg){.lightbox}
+![](../figures/fig-15-10.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.10.** Comparison of actual and approximate unit step responses for the three-tank system.
@@ -873,7 +871,7 @@ Based on all of the tuning rules discussed above, the controller tuning paramete
 </section>
 
 <a class="textbook-anchor figure-anchor" id="fig-15-11"></a>
-![](../images/page-0566-bbox_167_537_907_879.jpg){.lightbox}
+![](../figures/fig-15-11.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.11.** Closed-loop set-point change responses for the three-tank process using a PI controller designed with various controller tuning rules (the IMC and direct synthesis results are identical).
@@ -884,7 +882,7 @@ Based on all of the tuning rules discussed above, the controller tuning paramete
 <!-- OCR source: page-0567.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-15-12"></a>
-![](../images/page-0567-bbox_73_54_811_386.jpg){.lightbox}
+![](../figures/fig-15-12.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.12.** Closed-loop set-point change responses for the three-tank process using a PID controller designed with various tuning rules (the IMC and direct synthesis results are identical).
@@ -990,7 +988,7 @@ If necessary, the reader may wish to refer back to Chapter 9 and Appendix B for 
 The relations (15.39) – (15.42) can then be represented in the complex plane by a Nyquist plot as shown in Figure 15.14.
 
 <a class="textbook-anchor figure-anchor" id="fig-15-14"></a>
-![](../images/page-0569-bbox_267_705_610_891.jpg){.lightbox}
+![](../figures/fig-15-14.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.14.** A Nyquist plot of $g_{L}(j\omega)$.
@@ -1147,11 +1145,7 @@ the entire curve shifts beyond the point  $(-1,0)$ and the system becomes stable
 (a)
 
 <a class="textbook-anchor figure-anchor" id="fig-15-16"></a>
-![](../images/page-0574-bbox_293_57_772_289.jpg){.lightbox}
-
-![](../images/page-0574-bbox_301_327_764_614.jpg){.lightbox}
-
-![](../images/page-0574-bbox_316_654_781_891.jpg){.lightbox}
+![](../figures/fig-15-16.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.16.** Nyquist plots of the three-tank system under (a) P control, (b) PI control ( $\tau_{I}=20$), (c) PID control ( $\tau_{I}=0.75$, $\tau_{D}=10$).
@@ -1162,7 +1156,7 @@ the entire curve shifts beyond the point  $(-1,0)$ and the system becomes stable
 <!-- OCR source: page-0575.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-15-17"></a>
-![](../images/page-0575-bbox_141_56_733_350.jpg){.lightbox}
+![](../figures/fig-15-17.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.17.** Root locus diagram for the three-tank system under PID control $(1/\tau_I = 1.33, \tau_D = 10)$. Compare with Nyquist plot (Figure 15.16(c)) and Bode plot (Figure 15.20).
@@ -1220,7 +1214,7 @@ b) PI control  $(1/\tau_{I}=0.05)$
 c) PID control  $(1/\tau_{I}=1.33,\tau_{D}=10)$ are shown in Figures 15.18 – 15.20.
 
 <a class="textbook-anchor figure-anchor" id="fig-15-18"></a>
-![](../images/page-0576-bbox_276_597_806_899.jpg){.lightbox}
+![](../figures/fig-15-18.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.18.** Open-loop Bode plot for three-tank process with P control; $K_{c}=1$.
@@ -1231,7 +1225,7 @@ c) PID control  $(1/\tau_{I}=1.33,\tau_{D}=10)$ are shown in Figures 15.18 – 1
 <!-- OCR source: page-0577.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-15-19"></a>
-![](../images/page-0577-bbox_171_60_702_361.jpg){.lightbox}
+![](../figures/fig-15-19.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.19.** Open-loop Bode plot for three-tank process with PI control; $K_{c}=1, 1/\tau_{I}=0.05$.
@@ -1248,7 +1242,7 @@ Note that the same procedure is applied in each figure:
 3. Calculate the stability limit on  $K_c$ from  $K_c < 1/\mathrm{AR}_c$.
 
 <a class="textbook-anchor figure-anchor" id="fig-15-20"></a>
-![](../images/page-0577-bbox_151_564_723_885.jpg){.lightbox}
+![](../figures/fig-15-20.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 15.20.** Open-loop Bode plot for three-tank process with PID control; $K_{c}=1, 1/\tau_{I}=1.33, \tau_{D}=10$.

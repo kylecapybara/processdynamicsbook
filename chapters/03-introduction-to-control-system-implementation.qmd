@@ -292,11 +292,7 @@ Noise suppression, either before or after signal transmission to the computer, i
 <!-- OCR source: page-0077.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-2-5"></a>
-![](../images/page-0077-bbox_201_61_621_177.jpg){.lightbox}
-
-![](../images/page-0077-bbox_201_186_621_306.jpg){.lightbox}
-
-![](../images/page-0077-bbox_201_316_621_434.jpg){.lightbox}
+![](../figures/fig-2-5.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 2.5.** Frequency response characteristics of some common filters.

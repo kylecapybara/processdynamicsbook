@@ -213,7 +213,7 @@ The Shewart Chart is particularly good for detecting large shifts of the order o
 The ARL is defined as the number of sequential observations expected to pass before a “signal” is declared. For example, for the classical Shewart Chart with its 3-sigma limits, when the process is truly “on-target,” the probability that an observation from this process will fall outside the control limits is 0.0027 (see Eqs. (28.6) and (28.7)). Thus, on the average, we would expect  $1/0.0027 \approx 371$ observations to pass before a first “signal” is declared. For this Shewart Chart therefore, the ARL = 371 (370.37 rounded up to the nearest integer).
 
 <a class="textbook-anchor figure-anchor" id="fig-28-2"></a>
-![](../images/page-1066-bbox_329_700_759_871.jpg){.lightbox}
+![](../figures/fig-28-2.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 28.2.** Implication of a positive shift of $2\sigma$ in the mean level of a process measurement.

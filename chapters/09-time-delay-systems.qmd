@@ -185,13 +185,7 @@ with an infinite-order denominator polynomial. In accordance with our classifica
 <!-- OCR source: page-0276.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-8-3"></a>
-![](../images/page-0276-bbox_242_73_461_154.jpg){.lightbox}
-
-![](../images/page-0276-bbox_476_70_693_149.jpg){.lightbox}
-
-![](../images/page-0276-bbox_242_175_463_254.jpg){.lightbox}
-
-![](../images/page-0276-bbox_477_171_694_250.jpg){.lightbox}
+![](../figures/fig-8-3.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 8.3.** Response of the pure time-delay process to various inputs.
@@ -333,7 +327,7 @@ This is the transfer function representation of a first-order system with delay,
 The issue of how this system will respond to changes in the input  $u(t)$ is now easily answered. The key lies in recognizing that the effect of the pipe is merely to delay the input function. The overall response will therefore be exactly like that of the first-order system as already discussed in Chapter 5, only shifted by  $\alpha$ time units.
 
 <a class="textbook-anchor figure-anchor" id="fig-8-6"></a>
-![](../images/page-0279-bbox_261_756_655_890.jpg){.lightbox}
+![](../figures/fig-8-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 8.6.** Response of system in Figure 8.4 to a unit step change in pipe inlet concentration.
@@ -420,7 +414,7 @@ $$ y(t)\;=\;0.66\big(1-e^{-t/6.7}\big) $$
 If we now combine with this the effect of the time delay, which is to shift the response by 2.6 minutes, the time-delay system step response is now given by:
 
 <a class="textbook-anchor figure-anchor" id="fig-8-8"></a>
-![](../images/page-0281-bbox_282_773_652_914.jpg){.lightbox}
+![](../figures/fig-8-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 8.8.** Unit step response for the system of Example 8.1.
@@ -450,7 +444,7 @@ Approximating the behavior of very high-order systems with that of low-order sys
 One system of importance in the process industries whose time-delay characteristics are explicitly due to the physical presence of a flow time delay is the heat exchanger. Let us now briefly examine its dynamic behavior.
 
 <a class="textbook-anchor figure-anchor" id="fig-8-9"></a>
-![](../images/page-0282-bbox_314_703_756_871.jpg){.lightbox}
+![](../figures/fig-8-9.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 8.9.** Comparison of step responses of a high-order system with that of a first-order-plus-time-delay system.
@@ -638,7 +632,7 @@ $$ y(t)=\left\{\begin{array}{ll}0;&t<\alpha\\e^{-\alpha\beta};&t>\alpha\end{arra
 <!-- OCR source: page-0287.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-8-11"></a>
-![](../images/page-0287-bbox_326_61_644_204.jpg){.lightbox}
+![](../figures/fig-8-11.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 8.11.** Response of the heat exchanger exit temperature to a unit step change in steam temperature.
@@ -701,7 +695,7 @@ $$ e^{-\alpha s}=\lim_{N\to\infty}\frac{1}{\left(\frac{\alpha s}{N}+1\right)^{N}
 <!-- OCR source: page-0289.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-8-12"></a>
-![](../images/page-0289-bbox_129_70_791_373.jpg){.lightbox}
+![](../figures/fig-8-12.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 8.12.** Unit step response of a pure time-delay system using first-, second-, and third-order Padé approximations.
@@ -710,9 +704,7 @@ $$ e^{-\alpha s}=\lim_{N\to\infty}\frac{1}{\left(\frac{\alpha s}{N}+1\right)^{N}
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-8-13"></a>
-![](../images/page-0289-bbox_111_436_810_611.jpg){.lightbox}
-
-![](../images/page-0289-bbox_111_627_810_800.jpg){.lightbox}
+![](../figures/fig-8-13.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 8.13.** Frequency response of a pure time delay and the first-, second-, and third-order Padé approximations.
@@ -723,7 +715,7 @@ $$ e^{-\alpha s}=\lim_{N\to\infty}\frac{1}{\left(\frac{\alpha s}{N}+1\right)^{N}
 <!-- OCR source: page-0290.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-8-14"></a>
-![](../images/page-0290-bbox_291_75_761_252.jpg){.lightbox}
+![](../figures/fig-8-14.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 8.14.** Unit step response of a pure time delay using the N first-order system approximation.
@@ -739,7 +731,7 @@ $$ e^{-\alpha s}\cong\frac{1}{\left(\frac{\alpha s}{N}+1\right)^{N}} \tag{8.56} 
 The step response of Eq. (8.56) is shown in Figure 8.14 for N up to the 15th order. The frequency response of this approximation is shown in Figure 8.15. Note that the phase lag can be matched reasonably well, but the amplitude ratio fails badly at high frequencies. In general, the Padé approximation gives much better results for the same model order than the high-order system approximation.
 
 <a class="textbook-anchor figure-anchor" id="fig-8-15"></a>
-![](../images/page-0290-bbox_247_581_821_855.jpg){.lightbox}
+![](../figures/fig-8-15.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 8.15.** Frequency response of a pure time-delay using the N first-order system approximation.

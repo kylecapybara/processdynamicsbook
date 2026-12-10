@@ -92,9 +92,7 @@ $$ \frac{K_{2}}{\tau_{2}}>\frac{K_{1}}{\tau_{1}} \tag{7.7} $$
 i.e., the initial slope of the opposing system response is greater than the initial slope of the "main" system response; then the net initial slope of the overall system response as given in Eq. (7.6) will be negative.
 
 <a class="textbook-anchor figure-anchor" id="fig-7-2"></a>
-![](../images/page-0253-bbox_221_542_637_696.jpg){.lightbox}
-
-![](../images/page-0253-bbox_217_737_626_891.jpg){.lightbox}
+![](../figures/fig-7-2.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 7.2.** Initial and final aspects of the behavior of the composite system of Figure 7.1.
@@ -281,7 +279,7 @@ $$ y(t)=\left(1+\frac{5}{3}e^{-t/2}-\frac{8}{3}e^{-t/5}\right) \tag{7.17} $$
 The response of this system to other input functions can be found using the same principles and is left as an exercise for the reader (also see problems at the end of the chapter).
 
 <a class="textbook-anchor figure-anchor" id="fig-7-4"></a>
-![](../images/page-0259-bbox_191_706_659_874.jpg){.lightbox}
+![](../figures/fig-7-4.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 7.4.** Unit step response of a system with one right-half plane zero.
@@ -399,7 +397,7 @@ Figure 7.5 shows the unit step responses of Systems A and B. Right away, we clea
 When one zero is added to the System B transfer function, the result is System C. A comparison of the unit step responses of these two systems is shown in Figure 7.6. As expected, the additional zero causes the System C response to be somewhat swifter than that of System B. The effect of a simultaneous addition of a pole and a zero to the transfer function of System A, to produce System C, is demonstrated by the unit step responses shown in Figure 7.7.
 
 <a class="textbook-anchor figure-anchor" id="fig-7-5"></a>
-![](../images/page-0262-bbox_346_701_763_891.jpg){.lightbox}
+![](../figures/fig-7-5.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 7.5.** Unit step responses of systems A and B, demonstrating the effect of an additional pole.
@@ -410,7 +408,7 @@ When one zero is added to the System B transfer function, the result is System C
 <!-- OCR source: page-0263.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-7-6"></a>
-![](../images/page-0263-bbox_239_64_623_221.jpg){.lightbox}
+![](../figures/fig-7-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 7.6.** Unit step responses of systems B and C, demonstrating the effect of an additional zero.
@@ -419,7 +417,7 @@ When one zero is added to the System B transfer function, the result is System C
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-7-7"></a>
-![](../images/page-0263-bbox_229_296_634_466.jpg){.lightbox}
+![](../figures/fig-7-7.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 7.7.** Unit step responses of systems A and C, demonstrating the effect of an additional zero and pole.
@@ -481,7 +479,7 @@ $$ g(s)=\frac{(-3s+1)(-s+1)(-2.5s+1)(-6s+1)}{(2s+1)(5s+1)(4s+1)(3.5s+1)(1+7s)} \
 a system with four RHP zeros (Figure 7.10).
 
 <a class="textbook-anchor figure-anchor" id="fig-7-8"></a>
-![](../images/page-0265-bbox_223_294_631_460.jpg){.lightbox}
+![](../figures/fig-7-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 7.8.** Dynamic behavior of System D with two RHP zeros.
@@ -490,7 +488,7 @@ a system with four RHP zeros (Figure 7.10).
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-7-9"></a>
-![](../images/page-0265-bbox_231_495_624_668.jpg){.lightbox}
+![](../figures/fig-7-9.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 7.9.** Dynamic behavior of System E with three RHP zeros.
@@ -499,7 +497,7 @@ a system with four RHP zeros (Figure 7.10).
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-7-10"></a>
-![](../images/page-0265-bbox_219_706_634_879.jpg){.lightbox}
+![](../figures/fig-7-10.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 7.10.** Dynamic behavior of System F with four RHP zeros.

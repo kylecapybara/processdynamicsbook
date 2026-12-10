@@ -3557,9 +3557,7 @@ $$ \begin{aligned}u(k)&=15.60\left[\varepsilon(k)-1.664\ \varepsilon(k-1)+0.7408
 <!-- OCR source: page-1001.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-26-4"></a>
-![](../images/page-1001-bbox_224_61_653_275.jpg){.lightbox}
-
-![](../images/page-1001-bbox_214_287_661_494.jpg){.lightbox}
+![](../figures/fig-26-4.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 26.4.** Closed-loop response of Dahlin controller for the second-order process of Example 26.3; (a) output response to set-point change, (b) controller action required.

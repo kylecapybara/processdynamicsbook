@@ -246,7 +246,7 @@ There are two practical situations that lead to problems with robustness. Both c
 <!-- OCR source: page-1097.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-29-6"></a>
-![](../images/page-1097-bbox_166_61_731_356.jpg){.lightbox}
+![](../figures/fig-29-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 29.6.** Bode plot for $g(s)$.
@@ -292,9 +292,7 @@ Thus, the nominal process when  $\Delta K = \Delta \alpha = 0$ has a variability
 If one were to convert the Bode plot in Figure 29.6 into a Nyquist diagram (see Figure 29.9), then we can see the uncertainty in gain and phase angle in the same graph. Notice that the variability factor  $\psi(s)$ causes the possible domain of  $g(s)$ to appear as wedge-shaped regions of uncertainty around  $g_m(j\omega)$ when there is variability in only K and  $\alpha$. For example, see the wedge formed around the point  $g(j\omega_1)$ as a result of the uncertainty in the actual values of  $\angle g(j\omega_1)$ and  $|g(j\omega_1)|$.
 
 <a class="textbook-anchor figure-anchor" id="fig-29-8"></a>
-![](../images/page-1098-bbox_201_519_887_684.jpg){.lightbox}
-
-![](../images/page-1098-bbox_201_709_887_875.jpg){.lightbox}
+![](../figures/fig-29-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 29.8.** Bode plot for the variability factor $\psi(s)$ given by Eq. (29.12); $\Delta K = \pm 1$, $\Delta \alpha = \pm 2$, $K = \tau = \alpha = 5$.
@@ -305,7 +303,7 @@ If one were to convert the Bode plot in Figure 29.6 into a Nyquist diagram (see 
 <!-- OCR source: page-1099.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-29-9"></a>
-![](../images/page-1099-bbox_142_65_759_369.jpg){.lightbox}
+![](../figures/fig-29-9.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 29.9.** Nyquist diagram for $g(s)$, $g_{m}(s)$ given by Eqs. (29.11) and (29.12).
@@ -347,7 +345,7 @@ $$ \overline{{l}}_{m}(\omega)\equiv\frac{\overline{{l}}_{a}(\omega)}{\left|g_{m}
 should have the frequency-dependent behavior shown in Figure 29.11.
 
 <a class="textbook-anchor figure-anchor" id="fig-29-11"></a>
-![](../images/page-1100-bbox_251_679_834_836.jpg){.lightbox}
+![](../figures/fig-29-11.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 29.11.** Frequency dependence of the encompassing disk size $\overline{l}_{a}(\omega)$ as a fraction of the nominal process $|g_{m}(j\omega)|$.
@@ -407,9 +405,7 @@ $$ W(s)\;=\;\frac{(\tau_{w}s+1)^{n}}{(\tau_{w}s+1)^{n}\;+\;K_{w}(1-e^{-\beta_{w}
 which may be used. Let us illustrate with a particular numerical example.
 
 <a class="textbook-anchor figure-anchor" id="fig-29-14"></a>
-![](../images/page-1102-bbox_299_611_782_751.jpg){.lightbox}
-
-![](../images/page-1102-bbox_299_765_782_901.jpg){.lightbox}
+![](../figures/fig-29-14.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 29.14.** Bode plots for the control weightings $W(s)$ given by Eq. (29.19).
@@ -457,7 +453,7 @@ To illustrate the control system performance the closed-loop step response of th
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-29-17"></a>
-![](../images/page-1104-bbox_251_494_887_814.jpg){.lightbox}
+![](../figures/fig-29-17.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 29.17.** Closed-loop step response for the process in Eq. (29.9) under PI control with no parameter variations: (a) uncompensated controller tuned to be ITSE optimal for $W(s) = 1(K_c = 0.184, 1/\tau_I = 0.126)$; (b) compensated controller tuned “manually” for good response when $W(s)$ is given by Eq. (29.19) ( $K_c = 0.45, 1/\tau_I = 0.06$).
@@ -468,7 +464,7 @@ To illustrate the control system performance the closed-loop step response of th
 <!-- OCR source: page-1105.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-29-18"></a>
-![](../images/page-1105-bbox_91_65_806_394.jpg){.lightbox}
+![](../figures/fig-29-18.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 29.18.** Closed-loop step response for the process in Eq. (29.9) under PI control with parameter variations $\Delta K = 1$, $\Delta \alpha = 2$; tuning as in Figures 29.17(a) and (b).
@@ -477,7 +473,7 @@ To illustrate the control system performance the closed-loop step response of th
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-29-19"></a>
-![](../images/page-1105-bbox_111_494_796_854.jpg){.lightbox}
+![](../figures/fig-29-19.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 29.19.** Closed-loop step response of the process in Eq. (29.9) under PI control with parameter variations $\Delta K = -1$, $\Delta \alpha = -2$; tuning as in Figures 29.17(a) and (b).
@@ -488,9 +484,7 @@ To illustrate the control system performance the closed-loop step response of th
 <!-- OCR source: page-1106.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-29-20"></a>
-![](../images/page-1106-bbox_197_50_913_219.jpg){.lightbox}
-
-![](../images/page-1106-bbox_197_237_913_411.jpg){.lightbox}
+![](../figures/fig-29-20.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 29.20.** Open-loop frequency response of the compensated plant for various process parameter variations.

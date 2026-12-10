@@ -54,11 +54,7 @@ As we recall from Chapter 8, when the response of a process is as depicted in Fi
 A process with time delay thus violates the first condition noted above for normal dynamic behavior: it does not respond instantaneously to input changes. Unfortunately, a substantial number of chemical processes exhibit time-delay (or time-delay-like) behavior.
 
 <a class="textbook-anchor figure-anchor" id="fig-17-2"></a>
-![](../images/page-0626-bbox_297_770_444_875.jpg){.lightbox}
-
-![](../images/page-0626-bbox_476_769_625_875.jpg){.lightbox}
-
-![](../images/page-0626-bbox_657_766_809_876.jpg){.lightbox}
+![](../figures/fig-17-2.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 17.2.** Step responses for processes with difficult dynamics: (a) time delay, (b) inverse response, (c) open-loop unstable.
@@ -381,7 +377,7 @@ $$ g(s)g_{c}(s)=\frac{K_{c}(1-3s)}{(2s+1)(5s+1)} \tag{17.26} $$
 <!-- OCR source: page-0636.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-17-6"></a>
-![](../images/page-0636-bbox_316_56_802_324.jpg){.lightbox}
+![](../figures/fig-17-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 17.6.** Bode diagram for Example 17.1.
@@ -458,7 +454,7 @@ $$ \widetilde{g}(s)\;=\;\frac{(1+3s)e^{-6s}}{(2s+1)(5s+1)} \tag{17.29} $$
 Figure 17.7 shows the unit step response of the original inverse-response system of Eq. (17.25) and the time-delay approximation Eq. (17.29), indicating quite reasonable agreement.
 
 <a class="textbook-anchor figure-anchor" id="fig-17-7"></a>
-![](../images/page-0637-bbox_204_676_675_904.jpg){.lightbox}
+![](../figures/fig-17-7.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 17.7.** Comparison of the unit step responses of an inverse-response system and its time-delay approximation using a reverse Padé approximation.
@@ -495,7 +491,7 @@ $$ K_{c}=0.91;\quad\tau_{I}=9.84;\quad\tau_{D}=1.71 $$
 Figure 17.8 shows the closed-loop system response to a unit step change in the set-point under Cohen-Coon PID controller design and under the Ziegler-Nichols PID controller design of Example 17.1. Both controllers perform very well, with the Cohen-Coon PID controller being somewhat more conservative.
 
 <a class="textbook-anchor figure-anchor" id="fig-17-8"></a>
-![](../images/page-0638-bbox_299_611_816_857.jpg){.lightbox}
+![](../figures/fig-17-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 17.8.** Comparison of closed-loop response of the inverse-response system under PID control. (Dashed line: Cohen-Coon controller; solid line: Ziegler-Nichols Controller; dotted line: inverse-response compensator).

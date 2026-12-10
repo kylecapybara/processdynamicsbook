@@ -15,7 +15,7 @@ For any given system, the AR and  $\phi$ values vary with  $\omega$, the frequen
 <!-- OCR source: page-0302.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-1"></a>
-![](../images/page-0302-bbox_161_107_893_406.jpg){.lightbox}
+![](../figures/fig-9-1.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.1.** Frequency response of a linear process.
@@ -472,7 +472,7 @@ as in Eq. (9.27a,b).
 One important point to note from these examples is that applying the general frequency-response result greatly facilitates the determination of a system's frequency response.
 
 <a class="textbook-anchor figure-anchor" id="fig-9-3"></a>
-![](../images/page-0311-bbox_256_687_656_911.jpg){.lightbox}
+![](../figures/fig-9-3.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.3.** Bode diagram for a first-order system.
@@ -483,7 +483,7 @@ One important point to note from these examples is that applying the general fre
 <!-- OCR source: page-0312.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-4"></a>
-![](../images/page-0312-bbox_384_59_664_218.jpg){.lightbox}
+![](../figures/fig-9-4.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.4.** A Nyquist plot of $g(j\omega)$.
@@ -492,7 +492,7 @@ One important point to note from these examples is that applying the general fre
 :::
 
 <a class="textbook-anchor figure-anchor" id="fig-9-5"></a>
-![](../images/page-0312-bbox_386_260_669_418.jpg){.lightbox}
+![](../figures/fig-9-5.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.5.** Nyquist plots of first- and second-order process $g(j\omega)$ given by Eqs. (9.23) and (9.26).
@@ -655,7 +655,7 @@ The important aspects of the asymptotic behavior of the phase angle are as follo
 <!-- OCR source: page-0316.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-6"></a>
-![](../images/page-0316-bbox_276_59_764_304.jpg){.lightbox}
+![](../figures/fig-9-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.6.** Bode diagram for a pure gain system.
@@ -737,7 +737,7 @@ Thus the log-log plot of the magnitude ratio vs.  $\omega$ for the pure capacity
 It is important to note that both the MR and  $\phi$ behavior correspond to the asymptotic behavior of a first-order system at high frequency.
 
 <a class="textbook-anchor figure-anchor" id="fig-9-7"></a>
-![](../images/page-0317-bbox_221_672_689_891.jpg){.lightbox}
+![](../figures/fig-9-7.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.7.** Bode diagram for a pure capacity system.
@@ -797,9 +797,7 @@ the reciprocal of the lead time constant.
 <!-- OCR source: page-0319.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-8"></a>
-![](../images/page-0319-bbox_166_71_743_207.jpg){.lightbox}
-
-![](../images/page-0319-bbox_216_215_746_360.jpg){.lightbox}
+![](../figures/fig-9-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.8.** Bode diagram for a first-order lead system.
@@ -860,7 +858,7 @@ The asymptotic characteristics of this frequency response are a combination of t
 Thus for the lead/lag system, the high- and low-frequency asymptotes are the same for the phase angle plot, and similar in character for the AR plot (similar in the sense that both the low- and high-frequency asymptotes are horizontal straight lines).
 
 <a class="textbook-anchor figure-anchor" id="fig-9-9"></a>
-![](../images/page-0320-bbox_301_671_761_901.jpg){.lightbox}
+![](../figures/fig-9-9.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.9.** Bode diagram for the lead/lag system when $\xi < \tau$; ( $\xi = 0.5$, $\tau = 1$).
@@ -871,7 +869,7 @@ Thus for the lead/lag system, the high- and low-frequency asymptotes are the sam
 <!-- OCR source: page-0321.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-10"></a>
-![](../images/page-0321-bbox_227_69_689_304.jpg){.lightbox}
+![](../figures/fig-9-10.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.10.** Bode diagram for the lead/lag system $\xi > \tau$, $(\xi = 2, \tau = 1)$.
@@ -927,9 +925,7 @@ $$ g(s)\;=\;\frac{1}{(s+1)(5s+1)} \tag{9.52} $$
 It is important to emphasize again that, as far as the construction of Bode diagrams go, employing the methods illustrated by this example are of historical, and pedagogical interest only; the typical computer generated plot will show only the overall AR and  $\phi$ curves.
 
 <a class="textbook-anchor figure-anchor" id="fig-9-11"></a>
-![](../images/page-0322-bbox_291_646_773_761.jpg){.lightbox}
-
-![](../images/page-0322-bbox_300_764_775_887.jpg){.lightbox}
+![](../figures/fig-9-11.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.11.** Bode diagram for two first-order systems in series.
@@ -997,9 +993,7 @@ $$ \zeta<\frac{1}{\sqrt{2}}=0.707 \tag{9.56} $$
 The frequency at the point where the AR plot passes through this maximum, called the resonance frequency,  $\omega_{\tau}$, is:
 
 <a class="textbook-anchor figure-anchor" id="fig-9-12"></a>
-![](../images/page-0324-bbox_289_549_781_691.jpg){.lightbox}
-
-![](../images/page-0324-bbox_329_703_783_859.jpg){.lightbox}
+![](../figures/fig-9-12.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.12.** Bode diagram for the second-order system.
@@ -1045,7 +1039,7 @@ Some of the important aspects to note here are:
 <!-- OCR source: page-0326.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-13"></a>
-![](../images/page-0326-bbox_281_67_766_350.jpg){.lightbox}
+![](../figures/fig-9-13.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.13.** Bode diagram for the $(2,1)$-order system with $\xi_1 < \tau_1 < \tau_2$.
@@ -1076,9 +1070,7 @@ we recall first that, as was shown in Figure 6.15 (for this same system), the st
 <!-- OCR source: page-0327.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-14"></a>
-![](../images/page-0327-bbox_177_70_737_217.jpg){.lightbox}
-
-![](../images/page-0327-bbox_201_227_737_381.jpg){.lightbox}
+![](../figures/fig-9-14.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.14.** Bode diagram for the $(2,1)$-order system with $\tau_1 < \xi_1 < \tau_2$.
@@ -1089,9 +1081,7 @@ we recall first that, as was shown in Figure 6.15 (for this same system), the st
 The Bode diagram for this system is shown in Figure 9.15. It is interesting to note that both the AR and  $\phi$ aspects of this Bode diagram exhibit "overshoot." The AR plot overshoots the value of 1 over a certain range of frequency values, and the phase angle is actually positive for some low-frequency values. This is, of course, due to the fact that the influence of the lead term is stronger in this case than in the earlier two cases.
 
 <a class="textbook-anchor figure-anchor" id="fig-9-15"></a>
-![](../images/page-0327-bbox_206_567_699_707.jpg){.lightbox}
-
-![](../images/page-0327-bbox_215_714_699_861.jpg){.lightbox}
+![](../figures/fig-9-15.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.15.** Bode diagram for the $(2,1)$-order system with a stronger lead influence; $\tau_1 < \tau_2 < \xi_1$.
@@ -1102,7 +1092,7 @@ The Bode diagram for this system is shown in Figure 9.15. It is interesting to n
 <!-- OCR source: page-0328.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-16"></a>
-![](../images/page-0328-bbox_282_66_769_352.jpg){.lightbox}
+![](../figures/fig-9-16.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.16.** Bode diagram for the $(2,1)$-order system with $\xi_{1} < 0$; i.e., an inverse-response system.
@@ -1159,9 +1149,7 @@ once again confirming the results given earlier in Eq. (8.19). The Bode diagram 
 The most important features are the constant, unity AR characteristics, and the perpetually increasing nature of the phase lag. This is in contrast to each of the systems we have considered so far, where there has always been a limiting value to which the phase angle tends at very high frequency: the pure time-delay system is unique in that its phase angle decreases indefinitely as frequency increases.
 
 <a class="textbook-anchor figure-anchor" id="fig-9-17"></a>
-![](../images/page-0329-bbox_239_574_686_717.jpg){.lightbox}
-
-![](../images/page-0329-bbox_249_729_690_879.jpg){.lightbox}
+![](../figures/fig-9-17.png){.lightbox}
 
 Figure 9.17 Bode diagram for the pure time-delay system.
 
@@ -1170,7 +1158,7 @@ Figure 9.17 Bode diagram for the pure time-delay system.
 <!-- OCR source: page-0330.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-9-18"></a>
-![](../images/page-0330-bbox_276_62_775_322.jpg){.lightbox}
+![](../figures/fig-9-18.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 9.18.** Bode diagram for a first-order-plus-time-delay system.
@@ -1234,13 +1222,7 @@ a)
 b)
 
 <a class="textbook-anchor figure-anchor" id="fig-9-19"></a>
-![](../images/page-0331-bbox_239_601_469_707.jpg){.lightbox}
-
-![](../images/page-0331-bbox_471_606_679_705.jpg){.lightbox}
-
-![](../images/page-0331-bbox_243_721_469_831.jpg){.lightbox}
-
-![](../images/page-0331-bbox_474_721_679_821.jpg){.lightbox}
+![](../figures/fig-9-19.png){.lightbox}
 
 Figure 9.19.
 

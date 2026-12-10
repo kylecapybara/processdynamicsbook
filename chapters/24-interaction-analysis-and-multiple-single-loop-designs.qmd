@@ -1273,7 +1273,7 @@ In fact, with this reverse pairing, the closed-loop response for the same set-po
 The lesson here is that the RGA provides only a guide to steady-state interactions and must be used together with all other engineering considerations in choosing the loop pairing.
 
 <a class="textbook-anchor figure-anchor" id="fig-21-4"></a>
-![](../images/page-0784-bbox_241_558_861_857.jpg){.lightbox}
+![](../figures/fig-21-4.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 21.4.** Set-point response for adverse RGA pairing in Example 21.12.

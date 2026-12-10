@@ -21,11 +21,7 @@ These possible patterns of behavior are illustrated in Figure 11.1.
 <!-- OCR source: page-0360.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-11-1"></a>
-![](../images/page-0360-bbox_231_56_811_161.jpg){.lightbox}
-
-![](../images/page-0360-bbox_231_164_811_266.jpg){.lightbox}
-
-![](../images/page-0360-bbox_233_271_811_376.jpg){.lightbox}
+![](../figures/fig-11-1.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 11.1.** The three possible responses of a dynamic system to a disturbance: (a) returns to a steady state; (b) output grows indefinitely; (c) output oscillates indefinitely with a constant amplitude.
@@ -613,7 +609,7 @@ $$ g(s)=\frac{2}{5s-1} \tag{11.40} $$
 Regardless of whether a system is open-loop stable or not, additional poles (provided they are regular, LHP poles) have the effect of slowing down the system response. For the open-loop-unstable system, having other LHP poles in addition to its RHP pole may slow down the response, but it will not eliminate the instability.
 
 <a class="textbook-anchor figure-anchor" id="fig-11-7"></a>
-![](../images/page-0375-bbox_295_724_613_900.jpg){.lightbox}
+![](../figures/fig-11-7.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 11.7.** Unit step response of an open-loop-unstable system exhibiting exponential instability.
@@ -624,7 +620,7 @@ Regardless of whether a system is open-loop stable or not, additional poles (pro
 <!-- OCR source: page-0376.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-11-8"></a>
-![](../images/page-0376-bbox_326_61_703_249.jpg){.lightbox}
+![](../figures/fig-11-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 11.8.** Effect of an additional LHP pole on the unit step response of an open-loop-unstable system exhibiting exponential instability.
@@ -647,7 +643,7 @@ $$ g(s)=\frac{2(4s+1)}{(5s-1)} \tag{11.42} $$
 is plotted in the solid line in Figure 11.9 and compared with the original unit step response for the system in Eq. (11.40), and we can clearly observe the acceleration effect of the zero.
 
 <a class="textbook-anchor figure-anchor" id="fig-11-9"></a>
-![](../images/page-0376-bbox_361_676_713_863.jpg){.lightbox}
+![](../figures/fig-11-9.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 11.9.** Effect of an additional LHP zero on the unit step response of an open-loop-unstable system exhibiting exponential instability.
@@ -658,7 +654,7 @@ is plotted in the solid line in Figure 11.9 and compared with the original unit 
 <!-- OCR source: page-0377.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-11-10"></a>
-![](../images/page-0377-bbox_183_66_721_324.jpg){.lightbox}
+![](../figures/fig-11-10.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 11.10.** Unit step response of an open-loop-unstable system exhibiting oscillatory instability.
@@ -676,7 +672,7 @@ $$ g(s)=\frac{10}{(s^{2}-2s+629)} \tag{11.43} $$
 The retardation effect of an additional pole on the step response tends to reduce the amplitude of the oscillations somewhat, but it cannot completely arrest the unstable behavior.
 
 <a class="textbook-anchor figure-anchor" id="fig-11-11"></a>
-![](../images/page-0377-bbox_219_631_683_874.jpg){.lightbox}
+![](../figures/fig-11-11.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 11.11.** Effect of an additional LHP pole on the unit step response of an open-loop-unstable system exhibiting oscillatory instability.
@@ -687,7 +683,7 @@ The retardation effect of an additional pole on the step response tends to reduc
 <!-- OCR source: page-0378.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-11-12"></a>
-![](../images/page-0378-bbox_299_61_767_329.jpg){.lightbox}
+![](../figures/fig-11-12.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 11.12.** Effect of an additional LHP zero on the unit step response of an open-loop-unstable system exhibiting oscillatory instability.
@@ -763,9 +759,7 @@ $$ g(s)=\frac{6}{(2s+1)(4s+1)(6s+1)} \tag{11.50} $$
 For the proportional controller with gain  $K_c$, i.e.,  $u(s) = K_c(y_d(s) - y_3(s))$ we can see in Figure 11.14 the effect of increasing the controller  $K_c$ on the dynamic response for a unit step change in set point for  $y_{3}$.
 
 <a class="textbook-anchor figure-anchor" id="fig-11-14"></a>
-![](../images/page-0380-bbox_290_415_776_641.jpg){.lightbox}
-
-![](../images/page-0380-bbox_293_649_781_879.jpg){.lightbox}
+![](../figures/fig-11-14.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 11.14.** Response of the three-tank system under proportional feedback control to a unit step change in set point; (a) $K_c = 1.0$; (b) $K_c = 1.67$.

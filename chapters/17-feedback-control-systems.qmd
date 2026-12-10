@@ -606,7 +606,7 @@ Let us note the following from Eq. (14.42):
 <!-- OCR source: page-0502.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-14-13"></a>
-![](../images/page-0502-bbox_322_54_729_231.jpg){.lightbox}
+![](../figures/fig-14-13.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 14.13.** Response of a first-order system under proportional feedback control to a unit step change in the set-point.
@@ -652,7 +652,7 @@ $$ y(s)\;=\;\frac{K_{d}^{*}}{\theta^{*}s\;+\;1}\;\frac{1}{s} \tag{14.47} $$
 where the closed-loop disturbance gain is:
 
 <a class="textbook-anchor figure-anchor" id="fig-14-14"></a>
-![](../images/page-0503-bbox_176_61_704_240.jpg){.lightbox}
+![](../figures/fig-14-14.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 14.14.** Response of a first-order system under proportional feedback control to a unit step in disturbance.
@@ -967,7 +967,7 @@ $$ y(\infty)\;=\;\frac{K K_{c}}{1+K K_{c}} $$
 which in this case is:
 
 <a class="textbook-anchor figure-anchor" id="fig-14-15"></a>
-![](../images/page-0510-bbox_347_705_736_879.jpg){.lightbox}
+![](../figures/fig-14-15.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 14.15.** Transient response of the example system under proportional feedback control to a unit step change in set-point.
@@ -1540,7 +1540,7 @@ $$ g (s) = \frac {6}{(2 s + 1) (4 s + 1) (6 s + 1)} \tag {14.73} $$
 <!-- OCR source: page-0523.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-14-16"></a>
-![](../images/page-0523-bbox_122_60_773_362.jpg){.lightbox}
+![](../figures/fig-14-16.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 14.16.** Root locus diagram for the three-tank process under proportional feedback control.
@@ -1737,7 +1737,7 @@ $$ g g_{c}h=\frac{2K_{c}(s+1)(-s+1)}{(0.5s+1)(2s+1)(4s+1)} \tag{14.120} $$
 <!-- OCR source: page-0528.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-14-17"></a>
-![](../images/page-0528-bbox_239_59_834_359.jpg){.lightbox}
+![](../figures/fig-14-17.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 14.17.** Root locus diagram for process modeled by Eq. (14.120).
@@ -1778,7 +1778,7 @@ Before leaving the issue of the root locus, it is enlightening to think about th
 We have shown that the roots of the closed-loop system characteristic equation start from the poles of the open-loop transfer function  $gg_{c}h$, and end at its zeros. Thus as  $K_{c}$ increases, the roots of the characteristic equation are attracted towards the zeros. If the open-loop transfer function of a system has zeros that all lie in the LHP, then we see that as  $K_{c}$ increases, the tendency is for such a system to be more stable than the system with no zeros to attract the poles.
 
 <a class="textbook-anchor figure-anchor" id="fig-14-19"></a>
-![](../images/page-0529-bbox_139_631_741_897.jpg){.lightbox}
+![](../figures/fig-14-19.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 14.19.** Simulation of the closed-loop response for the system in Eq.(14.104).

@@ -1220,7 +1220,7 @@ $$ E = 7 9 9 6 (\text { cal / gm - mole }) $$
 <!-- OCR source: page-0423.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-12-8"></a>
-![](../images/page-0423-bbox_273_56_652_300.jpg){.lightbox}
+![](../figures/fig-12-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 12.8.** Arrhenius plot for the CSTR.

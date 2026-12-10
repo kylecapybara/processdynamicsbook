@@ -18,7 +18,7 @@ To illustrate this point, consider the possible responses to a step change in th
 <!-- OCR source: page-0094.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-3-1"></a>
-![](../images/page-0094-bbox_206_82_881_411.jpg){.lightbox}
+![](../figures/fig-3-1.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 3.1.** Possible responses of a linear process.
@@ -335,7 +335,7 @@ If the above stated conditions are not satisfied, the implication is that  $f(t)
 <!-- OCR source: page-0103.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-3-2"></a>
-![](../images/page-0103-bbox_219_65_627_259.jpg){.lightbox}
+![](../figures/fig-3-2.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 3.2.** The time-shifted function.
@@ -496,7 +496,7 @@ where the Heaviside function is defined as:
 $$ \mathcal{H}(t)=\begin{cases}0;&t<0\\1;&t>0\end{cases} \tag{3.37b} $$
 
 <a class="textbook-anchor figure-anchor" id="fig-3-4"></a>
-![](../images/page-0106-bbox_329_739_784_896.jpg){.lightbox}
+![](../figures/fig-3-4.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 3.4.** The ideal step function.
@@ -532,7 +532,7 @@ $$ u(t)\;=\;A[\mathcal{H}(t)-\mathcal{H}(t-b)] \tag{3.40} $$
 where, of course,  $\mathcal{H}(t-b)$ is understood to be the unit step function delayed by b time units so that its value remains at zero until  $t=b$, i.e.:
 
 <a class="textbook-anchor figure-anchor" id="fig-3-5"></a>
-![](../images/page-0107-bbox_172_737_655_897.jpg){.lightbox}
+![](../figures/fig-3-5.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 3.5.** The rectangular pulse function.
@@ -574,7 +574,7 @@ and
 $$ \int_{-\infty}^{+\infty}\delta(t)dt=\int_{-\varepsilon}^{+\varepsilon}\delta(t)dt=1 \tag{3.45} $$
 
 <a class="textbook-anchor figure-anchor" id="fig-3-6"></a>
-![](../images/page-0108-bbox_325_749_810_917.jpg){.lightbox}
+![](../figures/fig-3-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 3.6.** The Dirac delta function.
@@ -623,7 +623,7 @@ Observe that this function can be obtained by integrating the step function of m
 <!-- OCR source: page-0110.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-3-7"></a>
-![](../images/page-0110-bbox_311_69_786_241.jpg){.lightbox}
+![](../figures/fig-3-7.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 3.7.** The ramp function.
@@ -657,7 +657,7 @@ As might be expected, it is quite difficult to implement a perfect sinusoidal in
 <!-- OCR source: page-0111.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-3-8"></a>
-![](../images/page-0111-bbox_207_75_631_207.jpg){.lightbox}
+![](../figures/fig-3-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 3.8.** The sinusoidal function.

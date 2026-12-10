@@ -1175,7 +1175,7 @@ It can be shown that the pulse input guaranteed to contain all possible frequenc
 <!-- OCR source: page-0468.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-13-6"></a>
-![](../images/page-0468-bbox_287_61_738_252.jpg){.lightbox}
+![](../figures/fig-13-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 13.6.** Theoretical frequency spectra of a rectangular pulse function of different duration.

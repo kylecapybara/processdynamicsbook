@@ -176,9 +176,7 @@ $$ \left(\frac{dy}{dt}\right)\bigg|_{t=0}=\frac{AK}{\tau} \tag{5.14} $$
 <!-- OCR source: page-0170.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-5-3"></a>
-![](../images/page-0170-bbox_309_69_782_183.jpg){.lightbox}
-
-![](../images/page-0170-bbox_347_197_786_312.jpg){.lightbox}
+![](../figures/fig-5-3.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.3.** Response of a first-order system to the step function.
@@ -205,7 +203,7 @@ Thus, for a unit step input, the area under the curve bounded by the "instantane
 <!-- OCR source: page-0171.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-5-4"></a>
-![](../images/page-0171-bbox_171_66_684_220.jpg){.lightbox}
+![](../figures/fig-5-4.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.4.** Response of a first-order process to a unit step input.
@@ -353,9 +351,7 @@ $$ \begin{aligned}y(s)&=\frac{K}{\tau s+1}\frac{A}{s}\left(1-e^{-bs}\right)\\&=\
 <!-- OCR source: page-0174.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-5-5"></a>
-![](../images/page-0174-bbox_249_66_790_202.jpg){.lightbox}
-
-![](../images/page-0174-bbox_256_224_791_362.jpg){.lightbox}
+![](../figures/fig-5-5.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.5.** Rectangular pulse response of a first-order system.
@@ -421,9 +417,7 @@ $$ y(t)=\frac{A K}{\tau}e^{-\nu/\tau} \tag{5.20} $$
 The impulse response is shown in Figure 5.6.
 
 <a class="textbook-anchor figure-anchor" id="fig-5-6"></a>
-![](../images/page-0175-bbox_191_631_623_750.jpg){.lightbox}
-
-![](../images/page-0175-bbox_196_770_625_887.jpg){.lightbox}
+![](../figures/fig-5-6.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.6.** Impulse response of a first-order system.
@@ -476,9 +470,7 @@ The ramp response is shown in Figure 5.7.
 <!-- OCR source: page-0177.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-5-7"></a>
-![](../images/page-0177-bbox_179_66_627_191.jpg){.lightbox}
-
-![](../images/page-0177-bbox_182_204_627_328.jpg){.lightbox}
+![](../figures/fig-5-7.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.7.** Ramp response of a first-order system.
@@ -519,7 +511,7 @@ which we shall refer to as the Ultimate Periodic Response (UPR) because it is to
 <!-- OCR source: page-0178.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-5-8"></a>
-![](../images/page-0178-bbox_297_71_764_316.jpg){.lightbox}
+![](../figures/fig-5-8.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.8.** Sinusoidal response of a first-order system.
@@ -587,7 +579,7 @@ The transfer function for the pure gain system has no poles and no zeros.
 <!-- OCR source: page-0180.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-5-9"></a>
-![](../images/page-0180-bbox_287_67_794_377.jpg){.lightbox}
+![](../figures/fig-5-9.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.9.** Bode diagram for a first-order system.
@@ -828,13 +820,7 @@ a response that starts out as a ramp function, and subsequently settles down to 
 <!-- OCR source: page-0186.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-5-12"></a>
-![](../images/page-0186-bbox_207_66_509_175.jpg){.lightbox}
-
-![](../images/page-0186-bbox_532_66_843_173.jpg){.lightbox}
-
-![](../images/page-0186-bbox_217_211_509_319.jpg){.lightbox}
-
-![](../images/page-0186-bbox_551_206_841_316.jpg){.lightbox}
+![](../figures/fig-5-12.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.12.** Pure capacity system responses.
@@ -875,7 +861,7 @@ Diagrammatic representations of the step, pulse, impulse, and ramp responses are
 <!-- OCR source: page-0187.md -->
 
 <a class="textbook-anchor figure-anchor" id="fig-5-13"></a>
-![](../images/page-0187-bbox_189_64_687_361.jpg){.lightbox}
+![](../figures/fig-5-13.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.13.** Sinusoidal response of a pure capacity system.
@@ -1056,7 +1042,7 @@ The important points to note about this response are:
 As we might therefore expect from note 3 above, three distinct types of responses are represented in this figure, and they depend on the parameter  $\rho$.
 
 <a class="textbook-anchor figure-anchor" id="fig-5-15"></a>
-![](../images/page-0191-bbox_211_651_652_889.jpg){.lightbox}
+![](../figures/fig-5-15.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 5.15.** The unit step response of the lead/lag system.
@@ -1252,7 +1238,7 @@ $$ y(t)=\int_{0}^{t}g(\sigma)u(t-\sigma)d\sigma \tag{P5.8} $$
 Now use this directly with Eq. (P5.7) to obtain the required response.
 
 <a class="textbook-anchor figure-anchor" id="fig-p5-3"></a>
-![](../images/page-0197-bbox_191_531_671_774.jpg){.lightbox}
+![](../figures/fig-p5-3.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure P5.3.** Reactor feed program.

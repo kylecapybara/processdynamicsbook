@@ -186,9 +186,7 @@ $$ \omega_{s}=\frac{2\pi}{\Delta t} \tag{23.6} $$
 which satisfies the sampling rule:
 
 <a class="textbook-anchor figure-anchor" id="fig-23-4"></a>
-![](../images/page-0853-bbox_221_517_635_667.jpg){.lightbox}
-
-![](../images/page-0853-bbox_219_712_649_862.jpg){.lightbox}
+![](../figures/fig-23-4.png){.lightbox}
 
 ::: {.textbook-figure-caption}
 **Figure 23.4.** Effect of aliasing resulting from sampling a sinusoidal function too slowly: $\times - \Delta t = 3T/4$; $o - \Delta t = T/2$; $\Delta - \Delta t = T/2$.
